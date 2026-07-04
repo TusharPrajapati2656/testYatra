@@ -1,0 +1,237 @@
+.sb-hd-wrap {
+  width: min(1440px, 94%);
+  margin: 26px auto 30px;
+}
+.sb-hd-back {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sb-hd-stay-line {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.sb-hd-gallery {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.sb-hd-gallery-main {
+  height: 360px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+}
+.sb-hd-gallery-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sb-hd-thumb {
+  flex: 1;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  min-height: 60px;
+  padding: 0;
+  cursor: pointer;
+}
+.sb-hd-thumb-active {
+  border-color: var(--blue);
+}
+.sb-hd-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 10px;
+  align-items: start;
+}
+.sb-hd-info {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 10px;
+}
+.sb-hd-eyebrow {
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sb-hd-info h1 {
+  margin: 6px 0 4px;
+  font: 800 26px "Manrope";
+}
+.sb-hd-address {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 16px;
+  display: flex;
+  font-weight: 700;
+  align-items: center;
+  gap: 6px;
+}
+.sb-hd-rating {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sb-hd-rating-badge {
+  background: #eaf6ff;
+  color: var(--blue);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-weight: 800;
+}
+.sb-hd-desc {
+  margin: 0;
+  color: #4a5b6b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sb-hd-block {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 10px;
+}
+.sb-hd-block h3 {
+  margin: 0 0 14px;
+  font: 800 16px "Manrope";
+}
+.sb-hd-policy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sb-hd-policy-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sb-hd-policy-list i {
+  color: var(--green);
+}
+.sb-hd-review {
+  padding: 14px 0;
+  border-top: 1px solid #edf1f5;
+}
+.sb-hd-review:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.sb-hd-review-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.sb-hd-review-top em {
+  font-style: normal;
+  color: #f5a623;
+}
+.sb-hd-review p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.sb-hd-side {
+  position: sticky;
+  top: 18px;
+}
+.sb-hd-side h3 {
+  margin: 0 0 14px;
+  font: 800 16px "Manrope";
+}
+.sb-hd-rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sb-hd-room-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.sb-hd-room-card h4 {
+  margin: 0 0 5px;
+  font: 800 14px "Manrope";
+}
+.sb-hd-room-meta {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.sb-hd-room-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: #35566f;
+}
+.sb-hd-room-price {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #cdd8e1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sb-hd-room-price span {
+  font: 800 17px "Manrope";
+  color: var(--blue);
+}
+.sb-hd-room-price small {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.sb-hd-room-price b {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.sb-hd-room-price .sb-primary {
+  width: 100%;
+  padding: 11px;
+}
+@media (max-width: 900px) {
+  .sb-hd-gallery {
+    grid-template-columns: 1fr;
+  }
+  .sb-hd-gallery-thumbs {
+    flex-direction: row;
+  }
+  .sb-hd-layout {
+    grid-template-columns: 1fr;
+  }
+  .sb-hd-side {
+    position: static;
+  }
+}

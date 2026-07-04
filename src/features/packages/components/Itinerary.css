@@ -1,0 +1,100 @@
+.itinerary-container {
+  margin-bottom: 30px;
+}
+
+.itinerary-title {
+  font-size: 1.8rem;
+  color: #1f2937;
+  margin-bottom: 24px;
+}
+
+.days-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.day-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.day-card.expanded {
+  border-color: #e11d48;
+  box-shadow: 0 8px 25px rgba(225, 29, 72, 0.1);
+}
+
+.day-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: #f8fafc;
+  user-select: none;
+}
+
+.day-number {
+  background: #e11d48;
+  color: white;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-right: 18px;
+  flex-shrink: 0;
+}
+
+.day-title {
+  flex: 1;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.toggle-icon {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #64748b;
+  width: 28px;
+  text-align: center;
+}
+
+.day-details {
+  padding: 24px;
+  animation: slideDown 0.3s ease;
+}
+
+.day-description {
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 20px;
+  font-size: 1.02rem;
+}
+
+.activities h4 {
+  margin-bottom: 12px;
+  color: #1e40af;
+}
+
+.activities ul {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.meals {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

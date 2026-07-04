@@ -1,0 +1,245 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --navy: #0f3f38;      /* deep pine — brand dark, hero/footer */
+  --blue: #b5722e;      /* warm brass — primary actions, links */
+  --blue2: #93591f;     /* brass hover/darker */
+  --sky: #e9efe6;       /* soft sage tint for pill/chip backgrounds */
+  --coral: #b5432a;     /* rust — badges/tags */
+  --ink: #1b2420;       /* body/heading text */
+  --muted: #3d4a43;
+  --line: #dbe2d5;      /* sage-tinted hairline borders */
+  --bg: #eff2ea;        /* warm sage-paper page background */
+  --green: #2e6e49;     /* success/confirmed */
+  --shadow: 0 1px 3px rgba(15, 40, 30, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  margin: 0 0 0.4em;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+h1,
+.h1 {
+  font-size: clamp(26px, 2vw, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h2,
+.h2 {
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+h3,
+.h3 {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+h4,
+.h4 {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+h5,
+.h5 {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+p {
+  margin: 0 0 1em;
+  color: #5a675e;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.sb-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 max(4vw, 24px);
+}
+
+/* Shared small-label styling using the same sans-serif system as the rest of the app */
+.sb-mono {
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-weight: 600;
+}
+
+/* Shared buttons used across all modules — pill-shaped, uppercase ticket-stub voice */
+.sb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 24px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: 0.2s;
+}
+.sb-btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+.sb-btn-primary:hover {
+  background: var(--blue2);
+}
+.sb-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sb-btn-outline {
+  background: transparent;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+.sb-btn-outline:hover {
+  background: var(--navy);
+  color: #fff;
+}
+.sb-btn-block {
+  width: 100%;
+}
+.sb-btn-lg {
+  padding: 15px 28px;
+  font-size: 13.5px;
+}
+.sb-btn-sm {
+  padding: 8px 16px;
+  font-size: 11.5px;
+}
+
+.sb-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--blue2);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Cards read like printed stock — sharp corners, hairline rule, no glossy shadow.
+   Deliberately contrasts with the fully-rounded pill buttons. */
+.sb-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--navy);
+  border-radius: 3px;
+  padding: 22px;
+  transition: 0.2s;
+}
+.sb-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.sb-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.sb-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.sb-toggle span {
+  position: absolute;
+  inset: 0;
+  background: var(--line);
+  border-radius: 999px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+.sb-toggle span::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+.sb-toggle input:checked + span {
+  background: var(--blue);
+}
+.sb-toggle input:checked + span::before {
+  transform: translateX(20px);
+}
+.sb-toggle input:disabled + span {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

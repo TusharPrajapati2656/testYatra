@@ -1,0 +1,30 @@
+@import "../../shared/flow.css";
+
+/* Customize page uses shared flow styles for layout, cards and toggles.
+   These overrides keep the section spacing and summary card comfortable. */
+
+.sb-page-band {
+  padding-top: 28px;
+}
+
+.sb-flow-layout {
+  padding-top: 14px;
+  padding-bottom: 64px;
+}
+
+.sb-summary-card {
+  padding: 24px;
+}
+
+@media (max-width: 720px) {
+  .sb-option-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sb-option-row > b,
+  .sb-option-row > .sb-btn,
+  .sb-option-row > .sb-qty {
+    align-self: flex-end;
+  }
+}

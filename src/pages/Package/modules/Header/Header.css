@@ -1,0 +1,97 @@
+.sb-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(239, 242, 234, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.sb-header-inner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.sb-logo-button {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-style: normal;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.sb-logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+}
+.sb-header nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.sb-header nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.sb-header nav a:hover {
+  color: var(--blue);
+}
+.sb-header nav button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+}
+.sb-mytrips {
+  padding-right: 22px !important;
+  border-right: 1px solid rgba(150, 170, 190, 0.4) !important;
+}
+.sb-login {
+  color: var(--blue) !important;
+}
+.sb-nav-toggle {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: var(--navy);
+}
+
+@media (max-width: 720px) {
+  .sb-header nav {
+    display: none;
+  }
+  .sb-header nav.sb-open {
+    display: flex;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sb-nav-toggle {
+    display: block;
+  }
+}
