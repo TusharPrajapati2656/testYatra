@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Stepper from "../Stepper/Stepper";
-import { paymentMethods } from "../../shared/packageData";
+import Stepper from "../../../../components/common/Stepper/Stepper";
+import { paymentMethods, PACKAGE_STEPS } from "../../shared/packageData";
 import "./Payment.css";
 
 export default function Payment({ onConfirm }) {
@@ -16,7 +16,7 @@ export default function Payment({ onConfirm }) {
 
   return (
     <>
-      <Stepper active={3} />
+      <Stepper steps={PACKAGE_STEPS} currentStep={3} variant="banded" />
       <div className="sb-wrap sb-page-band">
         <span className="sb-pill">Step 7 of 8</span>
         <h1>Complete your payment</h1>

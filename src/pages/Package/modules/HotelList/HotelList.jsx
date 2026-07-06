@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Stepper from "../Stepper/Stepper";
-import { hotelListData } from "../../shared/packageData";
+import Stepper from "../../../../components/common/Stepper/Stepper";
+import { hotelListData, PACKAGE_STEPS } from "../../shared/packageData";
 import "./HotelList.css";
 
 const ALL_AMENITIES = ["WiFi", "Pool", "Breakfast", "AC", "Sea View", "Spa", "Gym", "Private Pool"];
@@ -70,14 +70,14 @@ export default function HotelList({ booking, setBooking, customize, setCustomize
 
   return (
     <>
-      <Stepper active={1} />
+      <Stepper steps={PACKAGE_STEPS} currentStep={1} variant="banded" />
       <div className="sb-wrap sb-page-band">
         <span className="sb-pill">Step 1 of 8</span>
         <h1>Choose your hotel</h1>
         <p className="sb-lead-dark">Pick a stay for your Goa trip — filter by star rating, price and amenities to find your perfect fit.</p>
       </div>
 
-      <div className="sb-wrap sb-hotel-layout">
+      <div className="sb-hotel-layout">
         <aside className="sb-card sb-filter-panel">
           <div className="sb-filter-head">
             <h4><i className="bi bi-sliders" /> Filters</h4>

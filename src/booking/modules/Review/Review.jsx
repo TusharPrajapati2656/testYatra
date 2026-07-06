@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { money } from "../../shared/bookingData";
+import { money, FLIGHT_STEPS } from "../../shared/bookingData";
 import Header from "../Header/Header";
-import Stepper from "../Stepper/Stepper";
-import PriceSummary from "../PriceSummary/PriceSummary";
+import Stepper from "../../../components/common/Stepper/Stepper";
+import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 import ItineraryCard from "../ItineraryCard/ItineraryCard";
 import "./Review.css";
 
@@ -59,7 +59,7 @@ export default function Review({
   return (
     <div className="sb-app-bg">
       <Header />
-      <Stepper active={1} />
+      <Stepper steps={FLIGHT_STEPS} currentStep={1} />
 
       <main className="sb-checkout">
         <div className="sb-checkout-main">
@@ -355,6 +355,7 @@ export default function Review({
 
         <div className="sb-checkout-side">
           <PriceSummary
+            type="flight"
             search={search}
             booking={booking}
             insurance={insurance}

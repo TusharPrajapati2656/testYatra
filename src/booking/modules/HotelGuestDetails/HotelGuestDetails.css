@@ -1,9 +1,4 @@
 /* HotelGuestDetails component styles live in ../../booking.css. */
-/* ==========================================================================
-   HotelGuestDetails.css
-   Design tokens are scoped to .sb-app-bg so this file can't leak into
-   other pages that reuse generic class names.
-   ========================================================================== */
 
 .sb-app-bg {
   --sb-blue: #0b57d0;
@@ -29,7 +24,6 @@
 
   background: var(--sb-bg);
   color: var(--sb-text);
-  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -332,7 +326,6 @@
   padding: 6px 14px;
   font-size: 14.5px;
   color: var(--sb-navy);
-  font-family: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -471,7 +464,6 @@
   font-size: 14px;
   color: var(--sb-navy);
   background: var(--sb-bg);
-  font-family: inherit;
 }
 
 .sb-promo input::placeholder {

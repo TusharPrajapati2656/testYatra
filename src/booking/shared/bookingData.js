@@ -581,3 +581,12 @@ export const maskDobInput = (value) => {
   if (cleaned.length <= 4) return `${cleaned.slice(0, 2)}-${cleaned.slice(2)}`;
   return `${cleaned.slice(0, 2)}-${cleaned.slice(2, 4)}-${cleaned.slice(4)}`;
 };
+
+export const FLIGHT_STEPS = [
+  "Traveller details",
+  "Seat selection",
+  "Payment",
+  "Confirmation",
+];
+
+export const HOTEL_STEPS = ["Guest details", "Review", "Payment", "Confirmation"];

@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
-
 :root {
   --navy: #102a43;
   --blue: #087dd1;
@@ -23,7 +21,6 @@ body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
 }
 button,
 input,
@@ -37,11 +34,10 @@ button {
 .sb-header {
   max-width: 1440px;
   margin: 0 auto;
-  height: 72px;
-  padding: 0 max(4vw, 24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 10px 30px;
   position: relative;
   z-index: 20;
   border-radius: 0 0 12px 12px;
@@ -67,7 +63,7 @@ button {
 }
 
 .sb-header:not(.sb-header-hero) {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.895);
   color: var(--ink);
 }
 
@@ -101,9 +97,8 @@ button {
   border-radius: 9px !important;
 }
 .sb-hero {
-  /* min-height: 100vh; */
   color: white;
-  background-size: 100vw 50vh;
+  background-size: 100vw 300px;
   background-repeat: no-repeat;
   position: relative;
 }
@@ -2262,7 +2257,6 @@ button {
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-family: Arial, sans-serif !important;
     font-size: 12px !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -2302,7 +2296,6 @@ button {
   border: 1px solid #dfe7ef;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  font-family: "DM Sans", sans-serif;
   color: #152536;
 }
 

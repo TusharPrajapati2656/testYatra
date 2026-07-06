@@ -30,51 +30,89 @@ export const getPackageRoutes = ({
   confirmation,
   confirm,
 }) => {
-  const withHeader = (element) => (
+  const withHeader = (element, showHeader = true) => (
     <>
-      <Header />
+      {showHeader && <Header />}
       {element}
     </>
   );
 
   return [
-    { path: "/package", element: withHeader(<Home search={search} setSearch={setSearch} />) },
-    { path: "/packages", element: withHeader(<Home search={search} setSearch={setSearch} />) },
-  {
-    path: "/package/:id/hotels",
-    element: withHeader(
-      <HotelList
-        booking={booking}
-        setBooking={setBooking}
-        customize={customize}
-        setCustomize={setCustomize}
-      />
-    ),
-  },
-  {
-    path: "/package/:id",
-    element: withHeader(<PackageDetails booking={booking} setBooking={setBooking} />),
-  },
-  { path: "/package/customize", element: withHeader(<Customize customize={customize} setCustomize={setCustomize} />) },
-  {
-    path: "/package/traveller-details",
-    element: withHeader(
-      <TravellerDetails
-        traveller={traveller}
-        setTraveller={setTraveller}
-        contact={contact}
-        setContact={setContact}
-        gst={gst}
-        setGst={setGst}
-        emergencyContact={emergencyContact}
-        setEmergencyContact={setEmergencyContact}
-      />
-    ),
-  },
-  { path: "/package/addons", element: withHeader(<Addons selectedAddons={selectedAddons} setSelectedAddons={setSelectedAddons} />) },
-  { path: "/package/review", element: withHeader(<ReviewBooking traveller={traveller} selectedAddons={selectedAddons} />) },
-  { path: "/package/payment", element: withHeader(<Payment onConfirm={confirm} />) },
-  { path: "/package/success", element: withHeader(<BookingSuccess confirmation={confirmation} />) },
-  { path: "*", element: <Navigate to="/package" replace /> },
+    {
+      path: "/package",
+      element: withHeader(
+        <Home search={search} setSearch={setSearch} />,
+        false,
+      ),
+    },
+    {
+      path: "/packages",
+      element: withHeader(
+        <Home search={search} setSearch={setSearch} />,
+        false,
+      ),
+    },
+    {
+      path: "/package/:id/hotels",
+      element: withHeader(
+        <HotelList
+          booking={booking}
+          setBooking={setBooking}
+          customize={customize}
+          setCustomize={setCustomize}
+        />,
+      ),
+    },
+    {
+      path: "/package/:id",
+      element: withHeader(
+        <PackageDetails booking={booking} setBooking={setBooking} />,
+      ),
+    },
+    {
+      path: "/package/customize",
+      element: withHeader(
+        <Customize customize={customize} setCustomize={setCustomize} />,
+      ),
+    },
+    {
+      path: "/package/traveller-details",
+      element: withHeader(
+        <TravellerDetails
+          traveller={traveller}
+          setTraveller={setTraveller}
+          contact={contact}
+          setContact={setContact}
+          gst={gst}
+          setGst={setGst}
+          emergencyContact={emergencyContact}
+          setEmergencyContact={setEmergencyContact}
+        />,
+      ),
+    },
+    {
+      path: "/package/addons",
+      element: withHeader(
+        <Addons
+          selectedAddons={selectedAddons}
+          setSelectedAddons={setSelectedAddons}
+        />,
+      ),
+    },
+    {
+      path: "/package/review",
+      element: withHeader(
+        <ReviewBooking traveller={traveller} selectedAddons={selectedAddons} />,
+      ),
+    },
+    {
+      path: "/package/payment",
+      element: withHeader(<Payment onConfirm={confirm} />),
+    },
+    {
+      path: "/package/success",
+      element: withHeader(<BookingSuccess confirmation={confirmation} />),
+    },
+    { path: "*", element: <Navigate to="/package" replace /> },
   ];
 };

@@ -15,10 +15,10 @@ import {
   MdPhotoLibrary,
 } from "react-icons/md";
 
-import { dateLabel } from "../../shared/bookingData";
+import { dateLabel, HOTEL_STEPS } from "../../shared/bookingData";
 import Header from "../Header/Header";
-import HotelStepper from "../HotelStepper/HotelStepper";
-import HotelPriceSummary from "../HotelPriceSummary/HotelPriceSummary";
+import Stepper from "../../../components/common/Stepper/Stepper";
+import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 
 import "./HotelReview.css";
 
@@ -50,7 +50,7 @@ export default function HotelReview({
 
       <Header />
 
-      <HotelStepper active={2} />
+      <Stepper steps={HOTEL_STEPS} currentStep={2} />
 
       <main className="hr-layout">
 
@@ -369,7 +369,8 @@ export default function HotelReview({
 
         <aside className="hr-right">
 
-          <HotelPriceSummary
+          <PriceSummary
+            type="hotel"
             search={search}
             booking={booking}
             promo={promo}

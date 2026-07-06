@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Stepper from "../Stepper/Stepper";
-import { defaultTraveller, defaultContact, defaultGst, defaultEmergencyContact } from "../../shared/packageData";
+import Stepper from "../../../../components/common/Stepper/Stepper";
+import { defaultTraveller, defaultContact, defaultGst, defaultEmergencyContact, PACKAGE_STEPS } from "../../shared/packageData";
 import "./TravellerDetails.css";
 
 const TABS = ["Lead Traveller", "Adult 1", "Adult 2", "Child", "Infant"];
@@ -16,7 +16,7 @@ export default function TravellerDetails({ traveller, setTraveller, contact, set
 
   return (
     <>
-      <Stepper active={2} />
+      <Stepper steps={PACKAGE_STEPS} currentStep={2} variant="banded" />
       <div className="sb-wrap sb-page-band">
         <span className="sb-pill">Step 4 of 8</span>
         <h1>Who's travelling?</h1>

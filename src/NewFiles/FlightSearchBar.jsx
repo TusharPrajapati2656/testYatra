@@ -522,7 +522,7 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
         ),
       );
     }
-  };
+  }; 
 
   return (
     <div className="fsb-card">

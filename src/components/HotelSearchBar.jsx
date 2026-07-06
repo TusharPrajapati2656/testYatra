@@ -14,26 +14,11 @@ const CITIES = [
   { city: "Ahmedabad", country: "India", state: "Gujarat", properties: 521 },
   { city: "Jaipur", country: "India", state: "Rajasthan", properties: 798 },
   { city: "Goa", country: "India", state: "Goa", properties: 1205 },
-  {
-    city: "Manali",
-    country: "India",
-    state: "Himachal Pradesh",
-    properties: 543,
-  },
-  {
-    city: "Shimla",
-    country: "India",
-    state: "Himachal Pradesh",
-    properties: 412,
-  },
+  { city: "Manali", country: "India", state: "Himachal Pradesh", properties: 543, },
+  { city: "Shimla", country: "India", state: "Himachal Pradesh", properties: 412, },
   { city: "Udaipur", country: "India", state: "Rajasthan", properties: 521 },
   { city: "Kochi", country: "India", state: "Kerala", properties: 678 },
-  {
-    city: "Darjeeling",
-    country: "India",
-    state: "West Bengal",
-    properties: 356,
-  },
+  { city: "Darjeeling", country: "India", state: "West Bengal", properties: 356, },
 ];
 
 const POPULAR_DESTINATIONS = [

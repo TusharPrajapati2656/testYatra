@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { getTripMultiplier, money } from "../../shared/bookingData";
+import { getTripMultiplier, money, FLIGHT_STEPS } from "../../shared/bookingData";
 import Header from "../Header/Header";
-import Stepper from "../Stepper/Stepper";
-import PriceSummary from "../PriceSummary/PriceSummary";
+import Stepper from "../../../components/common/Stepper/Stepper";
+import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 import "./Payment.css";
 
 export default function Payment({
@@ -60,7 +60,7 @@ export default function Payment({
   return (
     <div className="sb-app-bg">
       <Header />
-      <Stepper active={3} />
+      <Stepper steps={FLIGHT_STEPS} currentStep={3} />
       <main className="sb-checkout">
         <div className="sb-checkout-main">
           <button className="sb-back-link" onClick={() => navigate("/seats")}>
@@ -202,6 +202,7 @@ export default function Payment({
         </div>
         <div className="sb-checkout-side">
           <PriceSummary
+            type="flight"
             search={search}
             booking={booking}
             insurance={insurance}

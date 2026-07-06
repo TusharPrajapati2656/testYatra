@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Stepper from "../Stepper/Stepper";
+import Stepper from "../../../../components/common/Stepper/Stepper";
+import { PACKAGE_STEPS } from "../../shared/packageData";
 import "./PackageDetails.css";
 
 const TABS = [
@@ -37,7 +38,7 @@ export default function PackageDetails({ booking, setBooking }) {
 
   return (
     <>
-      <Stepper active={1} />
+      <Stepper steps={PACKAGE_STEPS} currentStep={1} variant="banded" />
       <div className="sb-wrap sb-pd-gallery">
         <div className="sb-pd-main" style={{ backgroundImage: "url('https://picsum.photos/seed/goamain/900/700')" }} />
         <div className="sb-pd-side">

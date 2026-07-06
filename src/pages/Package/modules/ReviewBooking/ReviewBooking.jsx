@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Stepper from "../Stepper/Stepper";
+import Stepper from "../../../../components/common/Stepper/Stepper";
+import { PACKAGE_STEPS } from "../../shared/packageData";
 import "./ReviewBooking.css";
 
 export default function ReviewBooking({ traveller, selectedAddons }) {
@@ -10,7 +11,7 @@ export default function ReviewBooking({ traveller, selectedAddons }) {
 
   return (
     <>
-      <Stepper active={3} />
+      <Stepper steps={PACKAGE_STEPS} currentStep={3} variant="banded" />
       <div className="sb-wrap sb-page-band">
         <span className="sb-pill">Step 6 of 8</span>
         <h1>Review your booking</h1>

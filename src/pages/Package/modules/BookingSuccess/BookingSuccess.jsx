@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import Stepper from "../Stepper/Stepper";
+import Stepper from "../../../../components/common/Stepper/Stepper";
+import { PACKAGE_STEPS } from "../../shared/packageData";
 import "./BookingSuccess.css";
 
 const DOCS = [
@@ -14,7 +15,7 @@ export default function BookingSuccess({ confirmation }) {
 
   return (
     <>
-      <Stepper active={4} />
+      <Stepper steps={PACKAGE_STEPS} currentStep={4} variant="banded" />
       <div className="sb-wrap sb-success-hero">
         <div className="sb-success-check"><i className="bi bi-check-lg" /></div>
         <h1 style={{ fontSize: 30 }}>Booking Confirmed!</h1>

@@ -1,8 +1,8 @@
 import { Navigate, useNavigate } from "react-router-dom";
 import SeatSelection from "../../../NewFiles/AeroPage/page/SeatSelection/SeatSelect";
-import { flights } from "../../shared/bookingData";
+import { flights, FLIGHT_STEPS } from "../../shared/bookingData";
 import Header from "../Header/Header";
-import Stepper from "../Stepper/Stepper";
+import Stepper from "../../../components/common/Stepper/Stepper";
 import "./SeatPage.css";
 
 export default function SeatPage({ search, booking, travellers, contact, promo, onSeats }) {
@@ -11,7 +11,7 @@ export default function SeatPage({ search, booking, travellers, contact, promo, 
   return (
     <div className="sb-app-bg">
       <Header />
-      <Stepper active={2} />
+      <Stepper steps={FLIGHT_STEPS} currentStep={2} />
       <SeatSelection
         search={search}
         booking={booking}

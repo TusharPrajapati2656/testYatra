@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { dateLabel } from "../../shared/bookingData";
+import { dateLabel, HOTEL_STEPS } from "../../shared/bookingData";
 import Header from "../Header/Header";
-import HotelStepper from "../HotelStepper/HotelStepper";
-import HotelPriceSummary from "../HotelPriceSummary/HotelPriceSummary";
+import Stepper from "../../../components/common/Stepper/Stepper";
+import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 import "./HotelGuestDetails.css";
 
 // Maps a free-text amenity label to a Bootstrap icon so the pill list
@@ -104,7 +104,7 @@ export default function HotelGuestDetails({
   return (
     <div className="sb-app-bg">
       <Header />
-      <HotelStepper active={1} />
+      <Stepper steps={HOTEL_STEPS} currentStep={1} />
 
       <main className="sb-checkout">
         <div className="sb-checkout-main">
@@ -353,7 +353,7 @@ export default function HotelGuestDetails({
         </div>
 
         <div className="sb-checkout-side">
-          <HotelPriceSummary search={search} booking={booking} promo={promo} />
+          <PriceSummary type="hotel" search={search} booking={booking} promo={promo} />
 
           <div className="sb-promo">
             <b>Have a promo code?</b>

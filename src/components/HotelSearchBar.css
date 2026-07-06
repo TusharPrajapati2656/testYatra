@@ -14,8 +14,8 @@
 
 /* NAV */
 .hsb-nav-row {
-  display: flex;
-  align-items: center;
+   display: grid;
+  grid-template-columns: repeat(4, 200px);
   gap: 4px;
   padding: 16px 24px 0;
   border-bottom: 1px solid #eee;
@@ -23,6 +23,7 @@
 
 .hsb-nav-tab {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 7px;
   padding: 12px 20px;
@@ -156,6 +157,7 @@
   transition: background 0.18s;
   box-sizing: border-box;
   width: 100%;
+  text-align: center;
 }
 
 .hsb-field-inner:hover {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Stepper from "../Stepper/Stepper";
-import { defaultCustomize } from "../../shared/packageData";
+import Stepper from "../../../../components/common/Stepper/Stepper";
+import { defaultCustomize, PACKAGE_STEPS } from "../../shared/packageData";
 import "./Customize.css";
 
 export default function Customize({ customize, setCustomize }) {
@@ -15,7 +15,7 @@ export default function Customize({ customize, setCustomize }) {
 
   return (
     <>
-      <Stepper active={2} />
+      <Stepper steps={PACKAGE_STEPS} currentStep={2} variant="banded" />
       <div className="sb-wrap sb-page-band">
         <span className="sb-pill">Step 3 of 8</span>
         <h1>Make it yours</h1>

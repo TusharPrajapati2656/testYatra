@@ -151,3 +151,5 @@ export const paymentMethods = [
   { key: "emi", label: "EMI", icon: "bi-calendar3" },
   { key: "giftcard", label: "Gift Card", icon: "bi-gift" },
 ];
+
+export const PACKAGE_STEPS = ["Select", "Customize", "Review & Pay", "Confirmed"];

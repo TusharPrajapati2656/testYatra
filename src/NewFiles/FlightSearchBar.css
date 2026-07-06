@@ -22,14 +22,14 @@
   --border-light: #e8e8e8;
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 2px 24px rgba(0, 0, 0, 0.10);
+  --shadow-md: 0 2px 24px rgba(0, 0, 0, 0.1);
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 20px;
 
-  --transition: all .2s ease;
+  --transition: all 0.2s ease;
 }
 
 /* =========================
@@ -37,7 +37,7 @@
 ========================= */
 
 .fsb-card {
-  max-width: min(1440px, 94%) !important;
+  max-width: min(1440px, 94%);
   background: var(--white);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -50,7 +50,8 @@
 ========================= */
 
 .fsb-nav-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 200px);
   align-items: center;
   padding: 12px 20px 0;
   border-bottom: 1px solid #eee;
@@ -59,6 +60,7 @@
 .fsb-nav-tab {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 12px 20px;
   border: none;
@@ -205,7 +207,7 @@
 .fsb-field-label {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   color: #888;
 }
@@ -214,168 +216,142 @@
    BOTTOM SECTION
 ========================== */
 
-.fsb-bottom-section{
-    display:flex;
-    gap:18px;
-    margin-block:10px;
+.fsb-bottom-section {
+  display: flex;
+  gap: 18px;
+  margin-block: 10px;
 }
 
-.fsb-fare-row{
-
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-
-    gap:12px;
-
-    margin-bottom:16px;
-
+.fsb-fare-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
-.fsb-popular-row{
+.fsb-popular-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-
-    gap:10px;
-
+  gap: 10px;
 }
 
-.fsb-section-label{
+.fsb-section-label {
+  width: 90px;
 
-    width:90px;
+  color: #64748b;
 
-    color:#64748b;
+  font-size: 13px;
+  font-weight: 700;
 
-    font-size:13px;
-    font-weight:700;
-
-    flex-shrink:0;
-
+  flex-shrink: 0;
 }
 
-.fsb-fare-btn{
+.fsb-fare-btn {
+  padding: 8px 18px;
 
-    padding:8px 18px;
+  background: #fff;
 
-    background:#fff;
+  border: 1px solid #d6e3ef;
+  border-radius: 999px;
 
-    border:1px solid #d6e3ef;
-    border-radius:999px;
+  color: #334155;
 
-    color:#334155;
+  font-size: 13px;
+  font-weight: 600;
 
-    font-size:13px;
-    font-weight:600;
+  cursor: pointer;
 
-    cursor:pointer;
-
-    transition:.25s;
-
+  transition: 0.25s;
 }
 
-.fsb-fare-btn:hover{
-
-    border-color:var(--primary);
-
+.fsb-fare-btn:hover {
+  border-color: var(--primary);
 }
 
-.fsb-fare-active{
-
-    background:var(--primary);
-    color:#fff;
-    border-color:var(--primary);
-
+.fsb-fare-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
 }
 
-.fsb-popular-btn{
+.fsb-popular-btn {
+  padding: 7px 14px;
 
-    padding:7px 14px;
+  border: none;
+  border-radius: 999px;
 
-    border:none;
-    border-radius:999px;
+  background: #eef6ff;
 
-    background:#eef6ff;
+  color: var(--primary);
 
-    color:var(--primary);
+  font-size: 12px;
+  font-weight: 700;
 
-    font-size:12px;
-    font-weight:700;
+  cursor: pointer;
 
-    cursor:pointer;
-
-    transition:.25s;
-
+  transition: 0.25s;
 }
 
-.fsb-popular-btn:hover{
+.fsb-popular-btn:hover {
+  background: var(--primary);
 
-    background:var(--primary);
-
-    color:#fff;
-
+  color: #fff;
 }
 
-.fsb-search-btn{
+.fsb-search-btn {
+  width: 85%;
 
-    width:85%;
+  height: 58px;
 
-    height:58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
+  border: none;
+  border-radius: 40px;
 
-    border:none;
-    border-radius:40px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
 
-    background:linear-gradient(
-        135deg,
-        var(--primary),
-        var(--primary-dark)
-    );
+  color: #fff;
 
-    color:#fff;
+  font-size: 18px;
+  font-weight: 700;
 
-    font-size:18px;
-    font-weight:700;
+  cursor: pointer;
 
-    cursor:pointer;
+  box-shadow: 0 12px 30px rgba(8, 125, 209, 0.25);
 
-    box-shadow:0 12px 30px rgba(8,125,209,.25);
-
-    transition:.3s;
-
+  transition: 0.3s;
 }
 
-.fsb-search-btn:hover{
+.fsb-search-btn:hover {
+  transform: translateY(-3px);
 
-    transform:translateY(-3px);
-
-    box-shadow:0 16px 36px rgba(8,125,209,.35);
-
+  box-shadow: 0 16px 36px rgba(8, 125, 209, 0.35);
 }
 
 /* ==========================
    LEFT CARD
 ========================== */
 
-.fsb-filter-box{
-    flex:1;
-    padding: 0 20px;
+.fsb-filter-box {
+  flex: 1;
+  padding: 0 20px;
 }
 
 /* ==========================
    RIGHT CARD
 ========================== */
 
-.fsb-search-box{
-    width:250px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+.fsb-search-box {
+  width: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .fsb-big-city {
@@ -405,7 +381,7 @@
 }
 
 .fsb-return-disabled {
-  opacity: .55;
+  opacity: 0.55;
 }
 
 .fsb-add-date {
@@ -439,10 +415,10 @@
 
   cursor: pointer;
 
-  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 
   transform: translate(-50%, -50%);
-  transition: all .25s ease;
+  transition: all 0.25s ease;
 }
 
 .fsb-swap-btn:hover {
@@ -530,7 +506,7 @@
   border-radius: 50%;
 
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .fsb-counter-btn:hover {
@@ -559,7 +535,7 @@
 
 .fsb-class-grid {
   display: grid;
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 
@@ -572,7 +548,7 @@
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .fsb-class-btn:hover {
@@ -599,7 +575,7 @@
   font-weight: 700;
 
   cursor: pointer;
-  transition: background .2s;
+  transition: background 0.2s;
 }
 
 .fsb-apply-btn:hover {
@@ -629,7 +605,7 @@
   border: 1px solid #eee;
   border-radius: 10px;
 
-  box-shadow: 0 8px 32px rgba(0, 0, 0, .14);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
 
   scrollbar-width: thin;
   scrollbar-color: #087dd1 #f1f1f1;
@@ -680,7 +656,7 @@
 
   border-bottom: 1px solid #f5f5f5;
 
-  transition: background .18s ease;
+  transition: background 0.18s ease;
 }
 
 .fsb-dropdown-item:last-child {
@@ -813,7 +789,7 @@
 
   cursor: pointer;
 
-  transition: .2s ease;
+  transition: 0.2s ease;
 }
 
 .fsb-counter-btn:hover {
@@ -822,7 +798,7 @@
 }
 
 .fsb-counter-btn:disabled {
-  opacity: .45;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -870,7 +846,7 @@
 
   cursor: pointer;
 
-  transition: .2s ease;
+  transition: 0.2s ease;
 }
 
 .fsb-class-btn:hover {
@@ -902,7 +878,7 @@
 
   cursor: pointer;
 
-  transition: background .2s ease;
+  transition: background 0.2s ease;
 }
 
 .fsb-apply-btn:hover {
@@ -963,7 +939,7 @@
 
   cursor: pointer;
 
-  transition: all .2s ease;
+  transition: all 0.2s ease;
 }
 
 .fsb-calendar-header button:hover {
@@ -1044,7 +1020,7 @@
 
   cursor: pointer;
 
-  transition: all .18s ease;
+  transition: all 0.18s ease;
 }
 
 .fsb-calendar-day:hover:not(.fsb-disabled):not(.fsb-selected) {
@@ -1067,7 +1043,7 @@
 }
 
 .fsb-calendar-day.fsb-disabled {
-  opacity: .4;
+  opacity: 0.4;
   color: #999;
   cursor: not-allowed;
   pointer-events: none;
@@ -1111,7 +1087,7 @@
 
   cursor: pointer;
 
-  transition: all .2s ease;
+  transition: all 0.2s ease;
 }
 
 .fsb-calendar-footer button:hover {
@@ -1176,7 +1152,7 @@
 
   cursor: pointer;
 
-  transition: all .2s ease;
+  transition: all 0.2s ease;
 }
 
 .fsb-multi-head button {
@@ -1234,7 +1210,7 @@
 
   outline: none;
 
-  transition: border-color .2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .fsb-multi-row input:focus,
@@ -1243,7 +1219,7 @@
 }
 
 .fsb-multi-row input {
-  flex: .7;
+  flex: 0.7;
 }
 
 /* =========================
@@ -1278,23 +1254,23 @@
 }
 
 .fsb-search-btn {
+  text-decoration: none;
+  padding: 14px 60px;
+  background: #087dd1;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 30px;
+  min-width: 100px;
+  transition: all 0.18s;
+  letter-spacing: 0.3px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-width: 190px;
-  padding: 14px 36px;
-  border: none;
-  border-radius: 30px;
-  background: #087dd1;
-  color: #fff;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: .3px;
-  cursor: pointer;
-  box-shadow: 0 5px 14px rgba(8,125,209,.22);
-  transition: all .25s ease;
+  box-shadow: 0 5px 14px rgba(8, 125, 209, 0.22);
 }
 
 .fsb-search-btn:hover {
@@ -1303,11 +1279,11 @@
 
   transform: translateY(-2px);
 
-  box-shadow: 0 10px 22px rgba(8,125,209,.30);
+  box-shadow: 0 10px 22px rgba(8, 125, 209, 0.3);
 }
 
 .fsb-search-btn:active {
-  transform: scale(.97);
+  transform: scale(0.97);
 }
 
 .fsb-search-icon {
@@ -1323,7 +1299,6 @@
 ========================= */
 
 @media (max-width: 1024px) {
-
   .fsb-card {
     margin: 10px;
   }
@@ -1338,7 +1313,6 @@
 ========================= */
 
 @media (max-width: 900px) {
-
   .fsb-fields-outer {
     flex-direction: column;
     border-radius: 12px;
@@ -1362,15 +1336,13 @@
   .fsb-swap-btn:hover {
     transform: translate(-50%, -50%) rotate(270deg);
   }
-  
 }
 
 /* =========================
    768px
 ========================= */
 
-@media (max-width:768px) {
-
+@media (max-width: 768px) {
   .fsb-nav-row,
   .fsb-trip-row {
     padding-inline: 16px;
@@ -1404,7 +1376,7 @@
   }
 
   .fsb-calendar-dropdown {
-    width: min(94vw,360px);
+    width: min(94vw, 360px);
   }
 
   .fsb-calendar-months {
@@ -1425,13 +1397,20 @@
     display: none;
   }
 }
+.fsb-bottom-section{
+  flex-direction: column;
+}
+
+.fsb-search-box{
+  width: 100%;
+  justify-content: center;
+}
 
 /* =========================
    480px
 ========================= */
 
-@media (max-width:480px) {
-
+@media (max-width: 480px) {
   .fsb-card {
     border-radius: 12px;
     padding-bottom: 16px;
@@ -1450,7 +1429,6 @@
   .fsb-fields-outer {
     margin: 0 8px;
   }
-
 
   .fsb-fare-btn,
   .fsb-popular-btn {

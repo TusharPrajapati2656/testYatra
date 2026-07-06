@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { money } from "../../shared/bookingData";
+import { money, HOTEL_STEPS } from "../../shared/bookingData";
 import Header from "../Header/Header";
-import HotelStepper from "../HotelStepper/HotelStepper";
-import HotelPriceSummary from "../HotelPriceSummary/HotelPriceSummary";
+import Stepper from "../../../components/common/Stepper/Stepper";
+import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 import "./HotelPayment.css";
 
 export default function HotelPayment({ search, booking, promo, onConfirm }) {
@@ -44,7 +44,7 @@ export default function HotelPayment({ search, booking, promo, onConfirm }) {
   return (
     <div className="sb-app-bg">
       <Header />
-      <HotelStepper active={3} />
+      <Stepper steps={HOTEL_STEPS} currentStep={3} />
       <main className="sb-checkout">
         <div className="sb-checkout-main">
           <button className="sb-back-link" onClick={() => navigate("/hotel-review")}>
@@ -176,7 +176,7 @@ export default function HotelPayment({ search, booking, promo, onConfirm }) {
           </section>
         </div>
         <div className="sb-checkout-side">
-          <HotelPriceSummary search={search} booking={booking} promo={promo} />
+          <PriceSummary type="hotel" search={search} booking={booking} promo={promo} />
           <button
             className="sb-primary sb-pay-continue"
             disabled={!canPay || busy}

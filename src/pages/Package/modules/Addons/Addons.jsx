@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Stepper from "../Stepper/Stepper";
-import { addonItems } from "../../shared/packageData";
+import Stepper from "../../../../components/common/Stepper/Stepper";
+import { addonItems, PACKAGE_STEPS } from "../../shared/packageData";
 import "./Addons.css";
 
 export default function Addons({ selectedAddons, setSelectedAddons }) {
@@ -12,7 +12,7 @@ export default function Addons({ selectedAddons, setSelectedAddons }) {
 
   return (
     <>
-      <Stepper active={2} />
+      <Stepper steps={PACKAGE_STEPS} currentStep={2} variant="banded" />
       <div className="sb-wrap sb-page-band">
         <span className="sb-pill">Step 5 of 8</span>
         <h1>A few finishing touches</h1>

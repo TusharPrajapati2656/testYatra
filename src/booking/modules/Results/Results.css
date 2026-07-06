@@ -57,15 +57,6 @@
    HEADER
 ======================= */
 
-.sb-header{
-  height:72px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:0 32px;
-  background:#fff;
-  box-shadow:0 1px 10px rgba(0,0,0,.05);
-}
 
 .sb-header nav{
   display:flex;
