@@ -1,0 +1,490 @@
+/* ==========================================================================
+   PREMIUM CORPORATE FOOTER DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  /* Color Palette (Matching Travel Website Theme) */
+  --pb-bg-main: #102a43;        /* Deep navy from website brand */
+  --pb-bg-surface: #0f1f2e;     /* Slightly lighter navy surface */
+  --pb-bg-card-hover: #1a3550;  /* Card hover state with brand blue tint */
+  
+  --pb-accent-blue: #087dd1;    /* Primary brand blue from website */
+  --pb-accent-red: #ff5b4d;     /* Coral accent matching website */
+  
+  --pb-text-primary: #ffffff;   /* Pure clean titles */
+  --pb-text-secondary: #e2e8f0; /* Clear body readability */
+  --pb-text-muted: #8a9ba8;     /* Secondary placeholder/descriptions */
+  
+  --pb-border-subtle: rgba(255, 255, 255, 0.06);
+  --pb-border-focus: rgba(8, 125, 209, 0.3);
+  
+  /* Layout Adjustments */
+  --pb-radius-sm: 6px;
+  --pb-radius-md: 12px;
+  --pb-radius-lg: 20px;
+  --pb-transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Master wrapper */
+.premium-footer {
+  background-color: var(--pb-bg-main);
+  color: var(--pb-text-secondary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding-top: 5rem;
+  overflow: hidden;
+  border-top: 1px solid var(--pb-border-subtle);
+}
+
+/* Global Container Box */
+.footer-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ==========================================================================
+   SECTION 1: MAIN NAVIGATION GRID
+   ========================================================================== */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr 1fr;
+  gap: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--pb-border-subtle);
+}
+
+/* Brand Meta Info Block */
+.brand-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-desc {
+  color: var(--pb-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0 0 2rem 0;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.contact-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+  color: var(--pb-text-secondary);
+}
+
+.meta-icon {
+  color: var(--pb-accent-blue);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.interactive-link {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--pb-transition-smooth);
+}
+
+.interactive-link:hover {
+  color: var(--pb-accent-blue);
+}
+
+/* Circular Social Buttons */
+.social-button-row {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.social-circular-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--pb-bg-surface);
+  border: 1px solid var(--pb-border-subtle);
+  color: var(--pb-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: var(--pb-transition-smooth);
+}
+
+.social-circular-btn:hover {
+  background-color: var(--pb-accent-blue);
+  color: var(--pb-text-primary);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(8, 125, 209, 0.25);
+}
+
+/* Links Columns Navigation Wrapper */
+.navigation-links-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.section-heading {
+  color: var(--pb-text-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 1.8rem 0;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-nav-anchor {
+  text-decoration: none;
+  color: var(--pb-text-muted);
+  font-size: 0.95rem;
+  transition: var(--pb-transition-smooth);
+  display: inline-block;
+}
+
+.footer-nav-anchor:hover {
+  color: var(--pb-text-primary);
+  transform: translateX(4px);
+}
+
+/* Payments and App Cards Wrapper */
+.payment-info-text {
+  color: var(--pb-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 1.2rem 0;
+}
+
+.payment-badges {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.badge-placeholder {
+  background-color: var(--pb-bg-surface);
+  border: 1px solid var(--pb-border-subtle);
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: var(--pb-radius-sm);
+  color: var(--pb-text-primary);
+  letter-spacing: 0.5px;
+}
+
+/* App Download Embedded Card Layout */
+.app-download-card {
+  background-color: var(--pb-bg-surface);
+  border: 1px solid var(--pb-border-subtle);
+  padding: 1.5rem;
+  border-radius: var(--pb-radius-md);
+}
+
+.app-download-card h4 {
+  color: var(--pb-text-primary);
+  font-size: 1rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.app-download-card p {
+  color: var(--pb-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0 0 1.2rem 0;
+}
+
+.store-buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.market-btn {
+  display: flex;
+  flex-direction: center;
+  align-items: center;
+  background-color: var(--pb-accent-blue);
+  color: var(--pb-text-primary);
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--pb-radius-sm);
+  transition: var(--pb-transition-smooth);
+}
+
+.market-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.btn-subtitle {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  display: block;
+}
+
+.btn-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: block;
+}
+
+/* ==========================================================================
+   SECTION 2: CORPORATE METRICS ROW
+   ========================================================================= */
+
+.corporate-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--pb-border-subtle);
+}
+
+.stat-node {
+  background-color: var(--pb-bg-surface);
+  border: 1px solid var(--pb-border-subtle);
+  padding: 2.5rem 1.5rem;
+  border-radius: var(--pb-radius-md);
+  text-align: center;
+  transition: var(--pb-transition-smooth);
+}
+
+.stat-node:hover {
+  border-color: var(--pb-border-focus);
+  background-color: var(--pb-bg-card-hover);
+  transform: translateY(-8px);
+}
+
+.stat-metric {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  color: var(--pb-accent-blue);
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--pb-text-muted);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 3: TRUST & B2B VALUES CARDS
+   ========================================================================== */
+
+.trust-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--pb-border-subtle);
+}
+
+.trust-card-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  background-color: var(--pb-bg-surface);
+  border: 1px solid var(--pb-border-subtle);
+  padding: 1.5rem;
+  border-radius: var(--pb-radius-md);
+  transition: var(--pb-transition-smooth);
+}
+
+.trust-card-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--pb-border-focus);
+  background-color: var(--pb-bg-card-hover);
+}
+
+.trust-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background-color: rgba(8, 125, 209, 0.12);
+  color: var(--pb-accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+/* Red-Accent configuration for specific core branding items */
+.trust-card-item.accent-red .trust-icon-box {
+  background-color: rgba(255, 91, 77, 0.12);
+  color: var(--pb-accent-red);
+}
+.trust-card-item.accent-red:hover {
+  border-color: rgba(255, 91, 77, 0.35);
+}
+
+.trust-text-box h4 {
+  color: var(--pb-text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem 0;
+}
+
+.trust-text-box p {
+  color: var(--pb-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 4: DESTINATION HUB (PILL TAGS)
+   ========================================================================== */
+
+.destination-hub-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding: 3rem 0;
+}
+
+.hub-heading {
+  color: var(--pb-text-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 1.5rem 0;
+}
+
+.pill-tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.pill-tag-anchor {
+  text-decoration: none;
+  background-color: var(--pb-bg-surface);
+  color: var(--pb-text-muted);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  border-radius: 30px;
+  border: 1px solid var(--pb-border-subtle);
+  transition: var(--pb-transition-smooth);
+}
+
+.pill-tag-anchor:hover {
+  background-color: var(--pb-accent-blue);
+  color: var(--pb-text-primary);
+  border-color: var(--pb-accent-blue);
+}
+
+/* ==========================================================================
+   SECTION 5: LEGAL FOOTER NOTE BAR
+   ========================================================================== */
+
+.legal-footnote-bar {
+  background-color: #0a1a2a;
+  padding: 1.8rem 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--pb-border-subtle);
+}
+
+.footnote-flex-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.copyright-text {
+  color: var(--pb-text-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.legal-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.legal-nav-links a {
+  text-decoration: none;
+  color: var(--pb-text-muted);
+  font-size: 0.85rem;
+  transition: var(--pb-transition-smooth);
+}
+
+.legal-nav-links a:hover {
+  color: var(--pb-text-primary);
+}
+
+.divider-dot {
+  color: rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1140px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .trust-cards-grid,
+  .corporate-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation-links-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .destination-hub-section {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .footnote-flex-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .trust-cards-grid,
+  .corporate-stats-row {
+    grid-template-columns: 1fr;
+  }
+}

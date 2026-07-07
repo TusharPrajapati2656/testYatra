@@ -1,0 +1,381 @@
+/* Shared across all package-booking flow modules, imported once in App.jsx
+   — mirrors the project's booking.css convention of one shared stylesheet
+   for cross-page flow components (page bands, summary card, rows, forms). */
+
+.sb-page-band {
+  padding: 10px 30px;
+}
+.sb-page-band h1 {
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 32px);
+}
+.sb-lead-dark {
+  color: #363c38;
+  max-width: 560px;
+}
+
+.sb-flow-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 26px;
+  align-items: start;
+  padding: 22px 0 60px;
+}
+.sb-summary-card {
+  position: sticky;
+  top: 96px;
+}
+.sb-summary-card img {
+  border-radius: 10px;
+  margin-bottom: 12px;
+  height: 130px;
+  object-fit: cover;
+  width: 100%;
+}
+.sb-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line);
+  color: #5a675e;
+}
+.sb-summary-row.sb-total {
+  position: relative;
+  border-bottom: none;
+  border-top: 1.5px dashed var(--line);
+  padding-top: 14px;
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.sb-summary-row.sb-total::before,
+.sb-summary-row.sb-total::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.sb-summary-row.sb-total::before {
+  left: -28px;
+}
+.sb-summary-row.sb-total::after {
+  right: -28px;
+}
+.sb-summary-row span:last-child {
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+}
+
+.sb-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1.5px solid var(--line);
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+.sb-tab {
+  padding: 11px 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7669;
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sb-tab.sb-active {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.sb-day-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sb-day-item:last-child {
+  border-bottom: none;
+}
+.sb-day-badge {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px dashed var(--blue);
+  color: var(--blue2);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sb-day-item h5 {
+  font-size: 15px;
+  margin: 0 0 3px;
+  color: var(--ink);
+}
+
+.sb-accordion {
+  border-bottom: 1px solid var(--line);
+}
+.sb-accordion summary {
+  padding: 14px 2px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink);
+}
+.sb-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.sb-accordion summary::after {
+  content: "+";
+  font-size: 18px;
+  color: var(--blue);
+}
+.sb-accordion[open] summary::after {
+  content: "\2013";
+}
+.sb-accordion p {
+  padding: 0 2px 14px;
+}
+
+.sb-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sb-chip {
+  font-size: 12.5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: #5a675e;
+}
+
+.sb-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sb-option-row:last-child {
+  border-bottom: none;
+}
+.sb-option-row h5 {
+  font-size: 15px;
+  margin: 0 0 3px;
+  color: var(--ink);
+}
+.sb-option-row p {
+  font-size: 12.5px;
+  margin: 0;
+}
+.sb-option-row b {
+  font-size: 14px;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.sb-qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sb-qty button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 15px;
+}
+
+.sb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+.sb-field-block label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7669;
+  margin-bottom: 6px;
+}
+.sb-field-block input,
+.sb-field-block select,
+.sb-field-block textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+.sb-field-block input:focus,
+.sb-field-block select:focus,
+.sb-field-block textarea:focus {
+  border-color: var(--blue);
+}
+.sb-field-block.sb-full {
+  grid-column: 1 / -1;
+}
+.sb-traveller-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+.sb-traveller-tab {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5a675e;
+  cursor: pointer;
+}
+.sb-traveller-tab.sb-active {
+  border-color: var(--blue);
+  background: var(--sky);
+  color: var(--blue);
+}
+
+.sb-addon-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sb-addon-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--sky);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.sb-addon-card h4 {
+  font-size: 15px;
+  margin: 0;
+}
+.sb-addon-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sb-pay-methods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.sb-pay-method {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 15px 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a675e;
+  cursor: pointer;
+}
+.sb-pay-method.sb-active {
+  border-color: var(--blue);
+  background: var(--sky);
+  color: var(--blue);
+}
+.sb-pay-method i {
+  font-size: 20px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.sb-success-hero {
+  text-align: center;
+  padding: 60px 0 36px;
+}
+.sb-success-check {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+.sb-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.sb-doc-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 18px;
+  text-align: center;
+}
+.sb-doc-card i {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--blue);
+}
+
+@media (max-width: 1024px) {
+  .sb-flow-layout {
+    grid-template-columns: 1fr;
+  }
+  .sb-summary-card {
+    position: static;
+  }
+  .sb-doc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sb-pay-methods {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .sb-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .sb-pay-methods {
+    grid-template-columns: 1fr 1fr;
+  }
+}

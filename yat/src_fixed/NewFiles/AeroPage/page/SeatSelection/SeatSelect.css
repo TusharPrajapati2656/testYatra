@@ -1,0 +1,944 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.seat-selection-page {
+  --primary: #ff4b2b;
+  --primary-dark: #e83817;
+  --success: #159947;
+  --info: #1677ff;
+  --warning: #f4a42c;
+  --green: #159947;
+  --border: #d9d9d9;
+  --border-strong: #dfe3e9;
+  --surface: #ffffff;
+  --surface-soft: #fff7f5;
+  --surface-muted: #f7f8fb;
+  --surface-soft-alt: #fff8f8;
+  --surface-soft-alt-2: #fbeeee;
+  --text: #111827;
+  --muted: #5f6670;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 14px 10px 32px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.seat-selection-container {
+  width: min(1260px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.seat-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.seat-right {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------------- COMMON CARDS ---------------- */
+
+.card,
+.trip-card,
+.accordion-strip,
+.comfort-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* ---------------- ADDON SUMMARY ---------------- */
+
+.addon-summary {
+  margin-top: 18px;
+  padding: 18px;
+}
+
+.addon-summary h3 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.addon-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.addon-summary-item:last-child {
+  margin-bottom: 0;
+}
+
+.addon-summary-item span {
+  color: var(--muted);
+}
+
+.addon-summary-item strong {
+  color: var(--text);
+}
+
+/* ---------------- TRIP CARD ---------------- */
+
+.trip-card {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.trip-status,
+.accordion-strip i:first-child {
+  width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--surface);
+  font-size: 11px;
+}
+
+.trip-title-row,
+.trip-flight-row,
+.baggage-line,
+.accordion-strip {
+  display: flex;
+  align-items: center;
+}
+
+.trip-title-row {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.trip-title-row h2,
+.comfort-heading h2,
+.promo-card h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.fare-pill {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 7px 12px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.trip-flight-row {
+  display: grid;
+  grid-template-columns: 34px 120px 1fr auto;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.airline-mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.airline-copy,
+.trip-route,
+.trip-time {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.airline-copy span,
+.trip-route span,
+.trip-time span,
+.baggage-line span,
+.accordion-strip span,
+.accordion-strip small {
+  color: var(--text);
+  font-size: 11px;
+}
+
+.baggage-line {
+  gap: 14px;
+  margin-top: 9px;
+  font-size: 12px;
+}
+
+/* ---------------- ACCORDION ---------------- */
+
+.accordion-strip {
+  min-height: 58px;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+}
+
+.accordion-strip > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.accordion-strip > div span {
+  flex-basis: 100%;
+  margin-left: 27px;
+}
+
+/* ---------------- COMFORT ---------------- */
+
+.comfort-card {
+  border: 0;
+  padding-top: 10px;
+}
+
+.comfort-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.comfort-tabs {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 12px;
+}
+
+.comfort-tabs button {
+  border: 0;
+  background: var(--surface);
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.comfort-tabs button i {
+  margin-right: 6px;
+  color: var(--primary);
+}
+
+.comfort-tabs button.active {
+  color: var(--text);
+  font-weight: 800;
+  border-bottom: 3px solid var(--primary);
+}
+
+/* Only one definition kept */
+
+.comfort-content {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* ---------------- COMMON BUTTONS ---------------- */
+
+.skip-btn,
+.back-link,
+.promo-offer button,
+.applied-promo button {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skip-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.compulsory-dot {
+  color: var(--primary);
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+/* =========================
+   PART 2 STARTS FROM HERE
+   MEAL GRID + MEAL CARD
+========================= */ /* ==========================================================
+   PART 2 : MEAL SECTION (CLEANED)
+   ========================================================== */
+
+/* ---------- Meal Grid ---------- */
+
+/* ---------- GRID ---------- */
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* ---------- CARD ---------- */
+
+.meal-card {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  background: #fff;
+
+  transition: 0.2s;
+}
+
+.meal-card:hover {
+  border-color: #ff4b2b;
+  transform: translateY(-2px);
+}
+
+.meal-card.selected {
+  border-color: #ff4b2b;
+  box-shadow: 0 3px 8px rgba(255, 75, 43, 0.15);
+}
+
+/* ---------- IMAGE ---------- */
+
+.meal-card-image {
+  position: relative;
+
+  flex: 1;
+
+  overflow: hidden;
+
+  background: #f8fafc;
+}
+
+.meal-card-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain; /* complete image visible */
+  object-position: center;
+
+  display: block;
+}
+
+/* ---------- VEG ---------- */
+
+.meal-type {
+  position: absolute;
+
+  top: 4px;
+  right: 4px;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+.meal-type.veg {
+  background: #16a34a;
+}
+
+.meal-type.nonveg {
+  background: #dc2626;
+}
+
+/* ---------- DETAILS ---------- */
+
+.meal-card-details {
+  padding: 5px;
+
+  border-top: 1px solid #eee;
+}
+
+.meal-card-details h4 {
+  margin: 0;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meal-bottom {
+  margin-top: 4px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meal-price {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ---------- ADD ---------- */
+
+.meal-add-btn {
+  width: 20px;
+  height: 20px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #ff4b2b;
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+/* ---------- QUANTITY ---------- */
+
+.meal-qty {
+  display: flex;
+  align-items: center;
+
+  background: #ff4b2b;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.meal-qty button {
+  width: 18px;
+  height: 20px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #fff;
+
+  cursor: pointer;
+
+  font-size: 12px;
+}
+
+.meal-qty span {
+  width: 18px;
+
+  color: #fff;
+
+  text-align: center;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+/* ==========================================================
+   PART 3 STARTS FROM HERE
+   BAGGAGE + COMFORT OPTION GRID
+   ========================================================== */
+
+/* ==========================================================
+   PART 3 : BAGGAGE & COMFORT SECTION (CLEANED)
+   ========================================================== */
+
+/* ---------- GRID ---------- */
+
+.baggage-grid,
+.comfort-option-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+}
+
+
+/* ---------- CARD ---------- */
+
+.baggage-card {
+  width: 7.5rem;
+  height: 7.5rem;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 0.0625rem solid #e5e7eb;
+  border-radius: 0.5rem;
+
+  background: #fff;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.baggage-card:hover {
+  border-color: #ff4b2b;
+  transform: translateY(-0.125rem);
+}
+
+.baggage-card.selected {
+  border-color: #ff4b2b;
+  box-shadow: 0 0.1875rem 0.5rem rgba(255, 75, 43, 0.15);
+}
+/* ---------- IMAGE ---------- */
+
+.baggage-card-image {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  background: #f8fafc;
+}
+.baggage-card-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  display: block;
+}
+
+
+/* ---------- DETAILS ---------- */
+
+.baggage-card-copy {
+  padding: 0.3125rem;
+
+  border-top: 0.0625rem solid #eee;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+
+  text-align: center;
+}
+
+
+.baggage-card-copy b {
+  margin: 0;
+
+  font-size: 0.625rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  color: #1f2937;
+}
+
+.baggage-card-copy small {
+  font-size: 0.5625rem;
+  line-height: 1.2;
+
+  color: #6b7280;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+/* ---------- PRICE ---------- */
+
+.baggage-price {
+  margin-top: 0.25rem;
+
+  font-size: 0.625rem;
+  font-weight: 700;
+
+  color: #ff4b2b;
+}
+/* ---------- Disabled State ---------- */
+
+.addon-disabled-hint {
+  padding: 18px;
+
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+
+  background: var(--surface-muted);
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ==========================================================
+   PART 4 STARTS FROM HERE
+   ROUTE TABS + SEAT WORKSPACE + SIDEBAR + PROMO
+   ========================================================== */ /* ==========================================================
+   PART 4 : SEAT WORKSPACE + SIDEBAR + PROMO (CLEANED)
+   ========================================================== */
+
+/* ---------------- Route Tabs ---------------- */
+
+.route-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.route-tabs button {
+  min-width: 78px;
+  padding: 10px 12px;
+
+  border: 1px solid var(--text);
+  border-radius: 4px 4px 0 0;
+
+  background: var(--surface);
+  color: var(--text);
+
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.route-tabs button.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--surface);
+}
+
+/* ---------------- Seat Workspace ---------------- */
+
+.seat-workspace {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+
+  min-height: 510px;
+
+  border: 1px solid var(--border-strong);
+}
+
+.seat-stage {
+  min-width: 0;
+  overflow: hidden;
+
+  background: linear-gradient(
+    90deg,
+    #fbeeee 0%,
+    #fff8f8 38%,
+    #ffffff 38%,
+    #ffffff 62%,
+    #fff8f8 62%,
+    #fbeeee 100%
+  );
+}
+
+/* ---------------- Bottom Buttons ---------------- */
+
+.bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.continue-btn {
+  min-width: 198px;
+  height: 48px;
+
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 4px;
+
+  background: var(--primary);
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.continue-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.continue-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------------- Seat Addons ---------------- */
+
+.seat-addons,
+.promo-card {
+  padding: 14px;
+}
+
+.seat-addons-head span {
+  color: var(--primary);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.seat-addons-head h2 {
+  margin: 3px 0 14px;
+  font-size: 16px;
+}
+
+.seat-addon-group + .seat-addon-group {
+  margin-top: 14px;
+}
+
+.seat-addon-group h3 {
+  margin: 0 0 8px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+.seat-addon-option {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 8px;
+  padding: 10px;
+
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.seat-addon-option i {
+  width: 28px;
+  height: 28px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 4px;
+
+  background: var(--surface-soft);
+  color: var(--primary);
+}
+
+.seat-addon-option span {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.seat-addon-option b {
+  font-size: 12px;
+}
+
+.seat-addon-option small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.seat-addon-option strong {
+  color: var(--primary);
+
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.seat-addon-option.selected {
+  border-color: var(--primary);
+  background: var(--surface-soft);
+}
+
+/* ---------------- Promo ---------------- */
+
+.promo-card h2 {
+  margin-bottom: 12px;
+}
+
+.applied-promo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px;
+
+  border-radius: 4px;
+
+  background: var(--surface-muted);
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.promo-tabs {
+  display: flex;
+  margin: 12px 0;
+
+  border-bottom: 1px solid #dce1e8;
+}
+
+.promo-tabs button {
+  flex: 1;
+
+  padding: 8px;
+
+  border: none;
+  background: var(--surface);
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.promo-tabs button.active {
+  color: var(--primary);
+
+  border-bottom: 2px solid var(--primary);
+
+  font-weight: 800;
+}
+
+.promo-offer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #e3e6eb;
+}
+
+.promo-offer.selected {
+  background: var(--surface-soft);
+}
+
+.promo-offer b {
+  width: fit-content;
+
+  padding: 2px 6px;
+
+  border: 1px dashed var(--primary);
+
+  color: var(--primary);
+
+  font-size: 12px;
+}
+
+.promo-offer span {
+  grid-column: 1 / -1;
+
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+/* ---------------- Reset Button ---------------- */
+
+.reset-btn {
+  width: 100%;
+  height: 42px;
+
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+
+  background: #fff;
+  color: var(--primary);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reset-btn:hover {
+  background: #fff4f1;
+}
+
+/* ---------------- Summary ---------------- */
+
+.summary-meals-list {
+  width: 100%;
+  margin-top: 4px;
+  padding-left: 6px;
+}
+
+.summary-meal-row {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 3px;
+
+  color: #475569;
+  font-size: 11px;
+}
+
+/* ---------------- Scrollbar ---------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8e8e8e;
+  border-radius: 50px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==========================================================
+   PART 5 STARTS HERE
+   RESPONSIVE MEDIA QUERIES (UNCHANGED)
+   ========================================================== */

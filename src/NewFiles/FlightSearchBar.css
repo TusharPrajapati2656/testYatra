@@ -217,8 +217,10 @@
 ========================== */
 
 .fsb-bottom-section {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 265px;
   gap: 18px;
+  padding: 0 20px;
   margin-block: 10px;
 }
 
@@ -302,14 +304,6 @@
 }
 
 .fsb-search-btn {
-  width: 85%;
-
-  height: 58px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
 
   border: none;
   border-radius: 40px;
@@ -340,7 +334,6 @@
 
 .fsb-filter-box {
   flex: 1;
-  padding: 0 20px;
 }
 
 /* ==========================
@@ -348,10 +341,9 @@
 ========================== */
 
 .fsb-search-box {
-  width: 350px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: end;
 }
 
 .fsb-big-city {
@@ -1397,14 +1389,7 @@
     display: none;
   }
 }
-.fsb-bottom-section{
-  flex-direction: column;
-}
 
-.fsb-search-box{
-  width: 100%;
-  justify-content: center;
-}
 
 /* =========================
    480px

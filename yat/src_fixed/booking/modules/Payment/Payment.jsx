@@ -1,0 +1,237 @@
+import { useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { getTripMultiplier, money, FLIGHT_STEPS } from "../../shared/bookingData";
+import Header from "../Header/Header";
+import Stepper from "../../../components/common/Stepper/Stepper";
+import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
+import "./Payment.css";
+
+export default function Payment({
+  search,
+  booking,
+  insurance,
+  promo,
+  selectedSeats,
+  onConfirm,
+}) {
+  const navigate = useNavigate();
+  const [method, setMethod] = useState("upi");
+  const [busy, setBusy] = useState(false);
+  const [upi, setUpi] = useState("");
+  const [card, setCard] = useState({
+    number: "",
+    name: "",
+    expiry: "",
+    cvv: "",
+  });
+  if (!booking.flight) return <Navigate to="/flights" replace />;
+  const tripMultiplier = getTripMultiplier(search);
+  const seatCost = selectedSeats.reduce((sum, seat) => sum + (seat.price || 0), 0);
+  const base = (booking.flight.price + booking.fare.extra) * search.adults * tripMultiplier,
+    total =
+      base +
+      899 * search.adults * tripMultiplier +
+      349 * tripMultiplier +
+      (insurance ? 249 * search.adults : 0) -
+      (promo ? 500 : 0) +
+      seatCost;
+  const canPay =
+    method === "upi"
+      ? upi.includes("@")
+      : method === "card"
+        ? card.number.replace(/\s/g, "").length === 16 &&
+          card.name &&
+          card.expiry.length >= 5 &&
+          card.cvv.length === 3
+        : true;
+  const pay = () => {
+    setBusy(true);
+    setTimeout(() => {
+      const confirmed = {
+        pnr: `FH${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
+        bookingId: `FH-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`,
+        total,
+        paidAt: new Date().toISOString(),
+      };
+      onConfirm(confirmed);
+      navigate("/ticket");
+    }, 1400);
+  };
+  return (
+    <div className="sb-app-bg">
+      <Header />
+      <Stepper steps={FLIGHT_STEPS} currentStep={3} />
+      <main className="sb-checkout">
+        <div className="sb-checkout-main">
+          <button className="sb-back-link" onClick={() => navigate("/seats")}>
+            <i className="bi bi-arrow-left" /> Back to seat selection
+          </button>
+          <h1>Choose payment method</h1>
+          <p>All transactions are secure and encrypted.</p>
+          <section className="sb-payment-card">
+            <div className="sb-payment-tabs">
+              {[
+                ["upi", "bi-phone", "UPI"],
+                ["card", "bi-credit-card", "Credit / Debit Card"],
+                ["netbanking", "bi-bank", "Net banking"],
+              ].map((m) => (
+                <button
+                  key={m[0]}
+                  className={method === m[0] ? "active" : ""}
+                  onClick={() => setMethod(m[0])}
+                >
+                  <i className={`bi ${m[1]}`} />
+                  <span>{m[2]}</span>
+                </button>
+              ))}
+            </div>
+            <div className="sb-payment-form">
+              {method === "upi" && (
+                <>
+                  <h2>Pay using UPI</h2>
+                  <p>Enter your UPI ID to receive a payment request.</p>
+                  <label>
+                    UPI ID
+                    <div className="sb-upi">
+                      <input
+                        value={upi}
+                        onChange={(e) => setUpi(e.target.value)}
+                        placeholder="name@bank"
+                      />
+                      <i className="bi bi-patch-check-fill" />
+                    </div>
+                  </label>
+                  <div className="sb-upi-apps">
+                    <span>Or pay with</span>
+                    <button>G Pay</button>
+                    <button>PhonePe</button>
+                    <button>Paytm</button>
+                  </div>
+                </>
+              )}
+              {method === "card" && (
+                <>
+                  <h2>Card details</h2>
+                  <div className="sb-card-fields">
+                    <label>
+                      Card number
+                      <input
+                        maxLength="19"
+                        value={card.number}
+                        onChange={(e) =>
+                          setCard({
+                            ...card,
+                            number: e.target.value
+                              .replace(/\D/g, "")
+                              .replace(/(.{4})/g, "$1 ")
+                              .trim(),
+                          })
+                        }
+                        placeholder="1234 5678 9012 3456"
+                      />
+                    </label>
+                    <label>
+                      Name on card
+                      <input
+                        value={card.name}
+                        onChange={(e) =>
+                          setCard({ ...card, name: e.target.value })
+                        }
+                        placeholder="Full name"
+                      />
+                    </label>
+                    <div>
+                      <label>
+                        Expiry
+                        <input
+                          maxLength="5"
+                          value={card.expiry}
+                          onChange={(e) =>
+                            setCard({ ...card, expiry: e.target.value })
+                          }
+                          placeholder="MM/YY"
+                        />
+                      </label>
+                      <label>
+                        CVV
+                        <input
+                          type="password"
+                          maxLength="3"
+                          value={card.cvv}
+                          onChange={(e) =>
+                            setCard({
+                              ...card,
+                              cvv: e.target.value.replace(/\D/g, ""),
+                            })
+                          }
+                          placeholder="•••"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </>
+              )}
+              {method === "netbanking" && (
+                <>
+                  <h2>Select your bank</h2>
+                  <div className="sb-banks">
+                    {[
+                      "HDFC Bank",
+                      "ICICI Bank",
+                      "State Bank of India",
+                      "Axis Bank",
+                    ].map((b) => (
+                      <label key={b}>
+                        <input
+                          type="radio"
+                          name="bank"
+                          defaultChecked={b === "HDFC Bank"}
+                        />
+                        <span>{b}</span>
+                      </label>
+                    ))}
+                  </div>
+                </>
+              )}
+              <div className="sb-payment-security">
+                <i className="bi bi-lock-fill" /> Your payment information is
+                never stored on our servers.
+              </div>
+            </div>
+          </section>
+        </div>
+        <div className="sb-checkout-side">
+          <PriceSummary
+            type="flight"
+            search={search}
+            booking={booking}
+            insurance={insurance}
+            promo={promo}
+            seatCost={seatCost}
+          />
+          <button
+            className="sb-primary sb-pay-continue"
+            disabled={!canPay || busy}
+            onClick={pay}
+          >
+            {busy ? (
+              <>
+                <span className="sb-spinner" /> Processing payment...
+              </>
+            ) : (
+              <>
+                Pay {money(total)} securely <i className="bi bi-lock-fill" />
+              </>
+            )}
+          </button>
+          <div className="sb-accepted">
+            <span>We accept</span>
+            <b>VISA</b>
+            <b>RuPay</b>
+            <b>UPI</b>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

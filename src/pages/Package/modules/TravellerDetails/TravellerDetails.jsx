@@ -45,7 +45,10 @@ export default function TravellerDetails({ traveller, setTraveller, contact, set
           <div className="sb-card" style={{ marginBottom: 18 }}>
             <h4><i className="bi bi-telephone" /> Contact Information</h4>
             <div className="sb-form-grid">
-              <div className="sb-field-block"><label>Mobile Number</label><input type="tel" value={c.mobile} onChange={(e) => setContact({ ...c, mobile: e.target.value })} placeholder="+91 90000 00000" /></div>
+              <div className="sb-country-phone-row">
+                <div className="sb-field-block sb-country-code"><label>Country Code</label><select value={c.countryCode} onChange={(e) => setContact({ ...c, countryCode: e.target.value })}><option value="+91">+91</option><option value="+1">+1</option><option value="+44">+44</option><option value="+61">+61</option><option value="+65">+65</option><option value="+60">+60</option><option value="+66">+66</option><option value="+84">+84</option><option value="+33">+33</option></select></div>
+                <div className="sb-field-block sb-phone-number"><label>Mobile Number</label><input type="tel" value={c.mobile} onChange={(e) => setContact({ ...c, mobile: e.target.value })} placeholder="90000 00000" /></div>
+              </div>
               <div className="sb-field-block"><label>Email Address</label><input type="email" value={c.email} onChange={(e) => setContact({ ...c, email: e.target.value })} placeholder="you@example.com" /></div>
             </div>
           </div>
@@ -68,7 +71,10 @@ export default function TravellerDetails({ traveller, setTraveller, contact, set
             <div className="sb-form-grid">
               <div className="sb-field-block"><label>Contact Name</label><input type="text" value={e.name} onChange={(ev) => setEmergencyContact({ ...e, name: ev.target.value })} placeholder="Full name" /></div>
               <div className="sb-field-block"><label>Relationship</label><input type="text" value={e.relation} onChange={(ev) => setEmergencyContact({ ...e, relation: ev.target.value })} placeholder="e.g. Parent, Spouse" /></div>
-              <div className="sb-field-block sb-full"><label>Contact Number</label><input type="tel" value={e.phone} onChange={(ev) => setEmergencyContact({ ...e, phone: ev.target.value })} placeholder="+91 90000 00000" /></div>
+              <div className="sb-country-phone-row">
+                <div className="sb-field-block sb-country-code"><label>Country Code</label><select value={e.countryCode} onChange={(ev) => setEmergencyContact({ ...e, countryCode: ev.target.value })}><option value="+91">+91</option><option value="+1">+1</option><option value="+44">+44</option><option value="+61">+61</option><option value="+65">+65</option><option value="+60">+60</option><option value="+66">+66</option><option value="+84">+84</option><option value="+33">+33</option></select></div>
+                <div className="sb-field-block sb-phone-number"><label>Contact Number</label><input type="tel" value={e.phone} onChange={(ev) => setEmergencyContact({ ...e, phone: ev.target.value })} placeholder="90000 00000" /></div>
+              </div>
             </div>
           </div>
         </div>

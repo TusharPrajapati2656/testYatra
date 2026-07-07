@@ -139,11 +139,6 @@ button {
   accent-color: var(--blue);
   margin-right: 7px;
 }
-.sb-search-grid {
-  display: flex;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
 .sb-search-field {
   padding: 13px 15px;
   min-width: 0;
@@ -354,7 +349,7 @@ button {
 }
 .sb-search-compact {
   border-radius: 13px;
-  padding: 14px 120px 14px 14px;
+  padding: 10px 20px;
   box-shadow: none;
 }
 .sb-search-compact .sb-search-button {

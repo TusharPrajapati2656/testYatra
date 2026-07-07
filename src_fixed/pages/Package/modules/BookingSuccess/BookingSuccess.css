@@ -1,0 +1,16 @@
+.sb-booking-id {
+  margin-top: 14px;
+  font-size: 13px;
+  padding: 7px 16px;
+}
+.sb-confirm-card {
+  max-width: 620px;
+  margin: 30px auto 0;
+}
+.sb-success-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}

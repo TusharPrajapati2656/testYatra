@@ -1,0 +1,13 @@
+/* Home.css */
+.pb-page {
+  background-image: url(/src/assets//images/package-back.jpg);
+  background-size: 100vw 300px;
+  background-repeat: no-repeat;
+}
+
+.home-search-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: 44px;
+  padding-bottom: 20px;
+}

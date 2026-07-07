@@ -1,0 +1,1454 @@
+/* =====================================================
+   FLIGHT SEARCH CARD
+   PART 1
+   Variables + Card + Navigation + Trip Type
+===================================================== */
+
+/* =========================
+   THEME
+========================= */
+
+:root {
+  --primary: #087dd1;
+  --primary-dark: #055fa5;
+
+  --white: #fff;
+
+  --text-dark: #1a1a2e;
+  --text: #555;
+  --text-light: #888;
+
+  --border: #ddd;
+  --border-light: #e8e8e8;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 24px rgba(0, 0, 0, 0.1);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 20px;
+
+  --transition: all 0.2s ease;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.fsb-card {
+  max-width: min(1440px, 94%);
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: visible;
+  padding-bottom: 5px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.fsb-nav-row {
+  display: grid;
+  grid-template-columns: repeat(4, 200px);
+  align-items: center;
+  padding: 12px 20px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.fsb-nav-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.fsb-nav-active {
+  padding: 8px 18px;
+
+  margin-bottom: 6px;
+
+  color: var(--white);
+  background: var(--primary);
+
+  border-radius: var(--radius-pill);
+}
+
+.fsb-nav-icon {
+  font-size: 15px;
+}
+
+/* =========================
+   TRIP TYPE
+========================= */
+
+.fsb-trip-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 24px 10px;
+}
+
+.fsb-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 10px;
+
+  color: #333;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: var(--transition);
+}
+
+.fsb-radio-label:hover,
+.fsb-radio-active {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.fsb-radio-hidden {
+  display: none;
+}
+
+.fsb-radio-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+
+  /* border: 1px solid var(--primary); */
+  border-radius: 50%;
+
+  flex-shrink: 0;
+}
+
+.fsb-radio-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--primary);
+}
+
+/* =========================
+   COMMON BUTTON STYLE
+========================= */
+
+.fsb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+/* ===============================
+   SEARCH FIELDS
+================================= */
+
+.fsb-fields-outer {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  margin: 0 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: visible;
+}
+
+.fsb-field-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  border-right: 1px solid #e8e8e8;
+}
+
+.fsb-field-cell:last-child {
+  border-right: none;
+}
+
+.fsb-field-inner {
+  min-height: 80px;
+  padding: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.fsb-field-inner:hover {
+  background: #f5f8ff;
+}
+
+.fsb-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #888;
+}
+
+/* ==========================
+   BOTTOM SECTION
+========================== */
+
+.fsb-bottom-section {
+  display: flex;
+  gap: 18px;
+  margin-block: 10px;
+}
+
+.fsb-fare-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fsb-popular-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.fsb-section-label {
+  width: 90px;
+
+  color: #64748b;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  flex-shrink: 0;
+}
+
+.fsb-fare-btn {
+  padding: 8px 18px;
+
+  background: #fff;
+
+  border: 1px solid #d6e3ef;
+  border-radius: 999px;
+
+  color: #334155;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.fsb-fare-btn:hover {
+  border-color: var(--primary);
+}
+
+.fsb-fare-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.fsb-popular-btn {
+  padding: 7px 14px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: #eef6ff;
+
+  color: var(--primary);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.fsb-popular-btn:hover {
+  background: var(--primary);
+
+  color: #fff;
+}
+
+.fsb-search-btn {
+  width: 85%;
+
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: none;
+  border-radius: 40px;
+
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+
+  color: #fff;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 12px 30px rgba(8, 125, 209, 0.25);
+
+  transition: 0.3s;
+}
+
+.fsb-search-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 16px 36px rgba(8, 125, 209, 0.35);
+}
+
+/* ==========================
+   LEFT CARD
+========================== */
+
+.fsb-filter-box {
+  flex: 1;
+  padding: 0 20px;
+}
+
+/* ==========================
+   RIGHT CARD
+========================== */
+
+.fsb-search-box {
+  width: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fsb-big-city {
+  overflow: hidden;
+  color: #1a1a2e;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fsb-sub-city {
+  overflow: hidden;
+  color: #888;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===============================
+   DATE
+================================= */
+
+.fsb-date-cell .fsb-field-inner {
+  min-height: 82px;
+}
+
+.fsb-return-disabled {
+  opacity: 0.55;
+}
+
+.fsb-add-date {
+  color: #087dd1;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* ===============================
+   SWAP BUTTON
+================================= */
+
+.fsb-swap-btn {
+  position: absolute;
+  top: 50%;
+  left: calc(2 * 100% / 10.03);
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  color: #087dd1;
+  background: #fff;
+
+  border: 1.5px solid #087dd1;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+  transform: translate(-50%, -50%);
+  transition: all 0.25s ease;
+}
+
+.fsb-swap-btn:hover {
+  color: #fff;
+  background: #055fa5;
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+/* ===============================
+   TRAVELLERS
+================================= */
+
+.fsb-traveller-count {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.fsb-person-label {
+  color: #1a1a2e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ===============================
+   TRAVELLER DROPDOWN
+================================= */
+
+.fsb-traveller-dropdown {
+  right: 0;
+  left: auto;
+  min-width: 290px;
+  padding: 16px;
+}
+
+.fsb-traveller-section,
+.fsb-class-section {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.fsb-traveller-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 0;
+  border-top: 1px solid #f4f4f4;
+}
+
+.fsb-traveller-row:first-child {
+  border-top: none;
+}
+
+.fsb-tr-label {
+  color: #1a1a2e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fsb-tr-sub {
+  margin-top: 2px;
+  color: #999;
+  font-size: 11px;
+}
+
+.fsb-counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fsb-counter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  color: #087dd1;
+  background: #fff;
+
+  border: 1.5px solid #087dd1;
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.fsb-counter-btn:hover {
+  color: #fff;
+  background: #087dd1;
+}
+
+.fsb-counter-val {
+  min-width: 18px;
+  color: #1a1a2e;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ===============================
+   CLASS
+================================= */
+
+.fsb-class-title {
+  margin-bottom: 10px;
+  color: #1a1a2e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fsb-class-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.fsb-class-btn {
+  padding: 8px;
+  color: #555;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.fsb-class-btn:hover {
+  color: #087dd1;
+  border-color: #087dd1;
+}
+
+.fsb-class-active {
+  color: #fff;
+  background: #087dd1;
+  border-color: #087dd1;
+}
+
+.fsb-apply-btn {
+  width: 100%;
+  padding: 11px;
+
+  color: #fff;
+  background: #087dd1;
+
+  border: none;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fsb-apply-btn:hover {
+  background: #055fa5;
+}
+/* =====================================================
+   PART 3
+   DROPDOWNS
+===================================================== */
+
+/* =========================
+   COMMON DROPDOWN
+========================= */
+
+.fsb-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 200;
+
+  min-width: 320px;
+  max-height: 320px;
+
+  overflow-y: auto;
+
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+
+  scrollbar-width: thin;
+  scrollbar-color: #087dd1 #f1f1f1;
+}
+
+.fsb-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.fsb-dropdown::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.fsb-dropdown::-webkit-scrollbar-thumb {
+  background: #087dd1;
+  border-radius: 8px;
+}
+
+/* =========================
+   SEARCH INPUT
+========================= */
+
+.fsb-dropdown-input {
+  width: 100%;
+  padding: 12px 16px;
+
+  border: none;
+  border-bottom: 1px solid #eee;
+
+  background: #f9f9f9;
+
+  font-size: 14px;
+  outline: none;
+}
+
+.fsb-dropdown-input:focus {
+  background: #fff;
+  border-bottom-color: #087dd1;
+}
+
+/* =========================
+   DROPDOWN ITEM
+========================= */
+
+.fsb-dropdown-item {
+  padding: 12px 16px;
+  cursor: pointer;
+
+  border-bottom: 1px solid #f5f5f5;
+
+  transition: background 0.18s ease;
+}
+
+.fsb-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.fsb-dropdown-item:hover {
+  background: #eef8ff;
+}
+
+/* =========================
+   ROW
+========================= */
+
+.fsb-drop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================
+   CITY
+========================= */
+
+.fsb-drop-city {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.fsb-drop-airport {
+  margin-top: 2px;
+
+  color: #999;
+  font-size: 11px;
+}
+
+.fsb-drop-code {
+  min-width: 44px;
+
+  color: #087dd1;
+
+  font-size: 17px;
+  font-weight: 800;
+  text-align: right;
+}
+
+/* =========================
+   TRAVELLER DROPDOWN
+========================= */
+
+.fsb-traveller-dropdown {
+  left: auto;
+  right: 0;
+
+  min-width: 290px;
+  padding: 16px;
+}
+
+/* =========================
+   TRAVELLER SECTION
+========================= */
+
+.fsb-traveller-section,
+.fsb-class-section {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.fsb-class-section:last-child {
+  border-bottom: none;
+}
+
+/* =========================
+   TRAVELLER ROW
+========================= */
+
+.fsb-traveller-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 0;
+
+  border-top: 1px solid #f4f4f4;
+}
+
+.fsb-traveller-row:first-child {
+  border-top: none;
+}
+
+.fsb-tr-label {
+  color: #1a1a2e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fsb-tr-sub {
+  margin-top: 2px;
+
+  color: #999;
+
+  font-size: 11px;
+}
+
+/* =========================
+   COUNTER
+========================= */
+
+.fsb-counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fsb-counter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border: 1.5px solid #087dd1;
+  border-radius: 50%;
+
+  background: #fff;
+  color: #087dd1;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.fsb-counter-btn:hover {
+  background: #087dd1;
+  color: #fff;
+}
+
+.fsb-counter-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fsb-counter-val {
+  min-width: 20px;
+
+  text-align: center;
+
+  color: #1a1a2e;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* =========================
+   CLASS
+========================= */
+
+.fsb-class-title {
+  margin-bottom: 10px;
+
+  color: #1a1a2e;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fsb-class-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.fsb-class-btn {
+  padding: 8px;
+
+  border: 1px solid #ddd;
+  border-radius: 7px;
+
+  background: #fff;
+  color: #555;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.fsb-class-btn:hover {
+  border-color: #087dd1;
+  color: #087dd1;
+}
+
+.fsb-class-active {
+  background: #087dd1;
+  color: #fff;
+  border-color: #087dd1;
+}
+
+/* =========================
+   APPLY BUTTON
+========================= */
+
+.fsb-apply-btn {
+  width: 100%;
+  padding: 11px;
+
+  border: none;
+
+  background: #087dd1;
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.fsb-apply-btn:hover {
+  background: #055fa5;
+}
+/* =====================================================
+   PART 4
+   CALENDAR
+===================================================== */
+
+/* =========================
+   CALENDAR DROPDOWN
+========================= */
+
+.fsb-calendar-dropdown {
+  width: 620px;
+  max-height: none;
+  overflow: visible;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.fsb-calendar {
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.fsb-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 16px;
+
+  color: #102a43;
+  font-weight: 800;
+}
+
+.fsb-calendar-header button {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid #d7edf9;
+  border-radius: 9px;
+
+  background: #eef8ff;
+  color: #087dd1;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.fsb-calendar-header button:hover {
+  background: #087dd1;
+  color: #fff;
+}
+
+/* =========================
+   MONTHS
+========================= */
+
+.fsb-calendar-months {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.fsb-calendar-month {
+  width: 100%;
+}
+
+.fsb-calendar-title {
+  margin-bottom: 10px;
+
+  color: #1a1a2e;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================
+   WEEK DAYS
+========================= */
+
+.fsb-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+
+  margin-bottom: 8px;
+
+  text-align: center;
+
+  color: #7a8da1;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.fsb-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+/* =========================
+   DAY
+========================= */
+
+.fsb-calendar-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #fff;
+  color: #1a1a2e;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.fsb-calendar-day:hover:not(.fsb-disabled):not(.fsb-selected) {
+  background: #eef8ff;
+  color: #087dd1;
+}
+
+/* =========================
+   STATES
+========================= */
+
+.fsb-calendar-day.fsb-selected {
+  background: #087dd1;
+  color: #fff;
+}
+
+.fsb-calendar-day.fsb-today:not(.fsb-selected) {
+  color: #087dd1;
+  box-shadow: inset 0 0 0 1px #9dd6f6;
+}
+
+.fsb-calendar-day.fsb-disabled {
+  opacity: 0.4;
+  color: #999;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.fsb-calendar-empty {
+  min-height: 36px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.fsb-calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-top: 16px;
+  padding-top: 14px;
+
+  border-top: 1px solid #e8eef4;
+
+  color: #6a7e8f;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fsb-calendar-footer button {
+  padding: 7px 14px;
+
+  border: 1px solid #087dd1;
+  border-radius: 18px;
+
+  background: #fff;
+  color: #087dd1;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.fsb-calendar-footer button:hover {
+  background: #087dd1;
+  color: #fff;
+}
+/* =====================================================
+   PART 5
+   MULTI CITY
+===================================================== */
+
+.fsb-multi-panel {
+  margin: 14px 20px 0;
+  padding: 14px;
+
+  background: #f8fbfd;
+
+  border: 1px solid #dce8f1;
+  border-radius: 10px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.fsb-multi-head,
+.fsb-multi-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fsb-multi-head {
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  color: #102a43;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.fsb-multi-head button,
+.fsb-remove-sector {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  border: 1px solid #087dd1;
+  border-radius: 18px;
+
+  background: #fff;
+  color: #087dd1;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.fsb-multi-head button {
+  padding: 7px 12px;
+}
+
+.fsb-multi-head button:hover {
+  background: #087dd1;
+  color: #fff;
+}
+
+/* =========================
+   ROW
+========================= */
+
+.fsb-multi-row {
+  padding: 10px 0;
+  border-top: 1px solid #e6eef5;
+}
+
+.fsb-multi-row:first-of-type {
+  border-top: none;
+}
+
+.fsb-sector-count {
+  min-width: 70px;
+
+  color: #5f7284;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.fsb-multi-row input,
+.fsb-multi-row select {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+
+  padding: 0 10px;
+
+  border: 1px solid #ced9e2;
+  border-radius: 8px;
+
+  background: #fff;
+
+  color: #1a1a2e;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.fsb-multi-row input:focus,
+.fsb-multi-row select:focus {
+  border-color: #087dd1;
+}
+
+.fsb-multi-row input {
+  flex: 0.7;
+}
+
+/* =========================
+   REMOVE BUTTON
+========================= */
+
+.fsb-remove-sector {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  border-color: #d9e2ea;
+
+  color: #6b7f90;
+}
+
+.fsb-remove-sector:hover {
+  background: #f4f7fa;
+}
+
+/* =====================================================
+   SEARCH BUTTON
+===================================================== */
+
+.fbs-searching-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-left: auto;
+  margin-top: 20px;
+}
+
+.fsb-search-btn {
+  text-decoration: none;
+  padding: 14px 60px;
+  background: #087dd1;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 30px;
+  min-width: 100px;
+  transition: all 0.18s;
+  letter-spacing: 0.3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 5px 14px rgba(8, 125, 209, 0.22);
+}
+
+.fsb-search-btn:hover {
+  background: #055fa5;
+  color: #fff;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 22px rgba(8, 125, 209, 0.3);
+}
+
+.fsb-search-btn:active {
+  transform: scale(0.97);
+}
+
+.fsb-search-icon {
+  font-size: 18px;
+}
+/* =====================================================
+   PART 6
+   RESPONSIVE
+===================================================== */
+
+/* =========================
+   1024px
+========================= */
+
+@media (max-width: 1024px) {
+  .fsb-card {
+    margin: 10px;
+  }
+
+  .fsb-fields-outer {
+    margin: 0 16px;
+  }
+}
+
+/* =========================
+   900px
+========================= */
+
+@media (max-width: 900px) {
+  .fsb-fields-outer {
+    flex-direction: column;
+    border-radius: 12px;
+  }
+
+  .fsb-field-cell {
+    border-right: none;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .fsb-field-cell:last-child {
+    border-bottom: none;
+  }
+
+  .fsb-swap-btn {
+    left: 85%;
+    top: 22%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .fsb-swap-btn:hover {
+    transform: translate(-50%, -50%) rotate(270deg);
+  }
+}
+
+/* =========================
+   768px
+========================= */
+
+@media (max-width: 768px) {
+  .fsb-nav-row,
+  .fsb-trip-row {
+    padding-inline: 16px;
+  }
+
+  .fsb-nav-tab {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .fsb-trip-row {
+    gap: 8px;
+  }
+
+  .fsb-fields-outer {
+    margin: 0 12px;
+  }
+
+  .fsb-field-inner {
+    min-height: 72px;
+    padding: 12px 14px;
+  }
+
+  .fsb-big-city {
+    font-size: 18px;
+  }
+
+  .fsb-search-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .fsb-calendar-dropdown {
+    width: min(94vw, 360px);
+  }
+
+  .fsb-calendar-months {
+    grid-template-columns: 1fr;
+  }
+
+  .fsb-calendar-month:nth-child(2) {
+    display: none;
+  }
+
+  .fsb-multi-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .fsb-multi-row > i {
+    display: none;
+  }
+}
+.fsb-bottom-section{
+  flex-direction: column;
+}
+
+.fsb-search-box{
+  width: 100%;
+  justify-content: center;
+}
+
+/* =========================
+   480px
+========================= */
+
+@media (max-width: 480px) {
+  .fsb-card {
+    border-radius: 12px;
+    padding-bottom: 16px;
+  }
+
+  .fsb-nav-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .fsb-nav-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fsb-fields-outer {
+    margin: 0 8px;
+  }
+
+  .fsb-fare-btn,
+  .fsb-popular-btn {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .fsb-dropdown {
+    left: 10px;
+    right: 10px;
+    min-width: auto;
+    max-height: 280px;
+  }
+
+  .fbs-searching-btn {
+    margin-top: 16px;
+  }
+
+  .fsb-search-btn {
+    width: 100%;
+    max-width: 100%;
+  }
+}

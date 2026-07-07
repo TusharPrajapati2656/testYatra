@@ -61,14 +61,14 @@ export default function SearchForm({
           </select>
           <span>{fromCity?.airport}</span>
         </label>
-        <button
+        {/* <button
           className="sb-swap"
           type="button"
           onClick={swap}
           aria-label="Swap cities"
         >
           <i className="bi bi-arrow-left-right" />
-        </button>
+        </button> */}
         <label className="sb-search-field">
           <small>TO</small>
           <select
@@ -115,12 +115,12 @@ export default function SearchForm({
                 const existing = value.segments?.length
                   ? value.segments
                   : [
-                      {
-                        from: value.from,
-                        to: value.to,
-                        date: value.departure,
-                      },
-                    ];
+                    {
+                      from: value.from,
+                      to: value.to,
+                      date: value.departure,
+                    },
+                  ];
                 const nextSegments = Array.from({ length: count }, (_, i) => {
                   const fallbackFrom =
                     i === 0 ? value.from : existing[i - 1]?.to || value.from;
@@ -171,6 +171,9 @@ export default function SearchForm({
             {value.adults} traveller{value.adults > 1 ? "s" : ""}
           </span>
         </label>
+
+      </div>
+      <div className="result-search-box">
         <button className="sb-primary sb-search-button" type="submit">
           <i className="bi bi-search" /> {compact ? "Search" : "Search flights"}
         </button>

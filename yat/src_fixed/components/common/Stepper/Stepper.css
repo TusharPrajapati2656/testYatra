@@ -1,0 +1,68 @@
+.sb-stepper-band {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.sb-stepper {
+  height: 74px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+}
+.sb-stepper > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #96a292;
+  white-space: nowrap;
+}
+.sb-stepper b {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sb-stepper span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #96a292;
+}
+.sb-stepper em {
+  width: 46px;
+  height: 0;
+  border-top: 1.5px dashed var(--line);
+  margin: 0 10px;
+  flex-shrink: 0;
+}
+.sb-stepper .sb-active {
+  color: var(--navy);
+}
+.sb-stepper .sb-active span {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.sb-stepper .sb-active em {
+  border-top-color: var(--navy);
+  border-top-style: solid;
+}
+
+@media (max-width: 720px) {
+  .sb-stepper b {
+    display: none;
+  }
+  .sb-stepper em {
+    width: 20px;
+    margin: 0 6px;
+  }
+}

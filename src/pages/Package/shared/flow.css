@@ -12,6 +12,8 @@
 .sb-lead-dark {
   color: #363c38;
   max-width: 560px;
+  font-weight: 500;
+  font-size: clamp(13px, 2vw, 15px);
 }
 
 .sb-flow-layout {
@@ -39,6 +41,7 @@
   padding: 9px 0;
   border-bottom: 1px dashed var(--line);
   color: #5a675e;
+  font-weight: 500;
 }
 .sb-summary-row.sb-total {
   position: relative;
@@ -84,10 +87,10 @@
   padding: 11px 16px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #6b7669;
+  color: #000;
   border-bottom: 2.5px solid transparent;
   white-space: nowrap;
   cursor: pointer;
@@ -127,6 +130,7 @@
   font-size: 15px;
   margin: 0 0 3px;
   color: var(--ink);
+  font-weight: 700;
 }
 
 .sb-accordion {
@@ -134,7 +138,7 @@
 }
 .sb-accordion summary {
   padding: 14px 2px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   list-style: none;
   display: flex;
@@ -169,6 +173,7 @@
   background: var(--bg);
   border: 1px solid var(--line);
   color: #5a675e;
+  font-weight: 600;
 }
 
 .sb-option-row {
@@ -186,10 +191,12 @@
   font-size: 15px;
   margin: 0 0 3px;
   color: var(--ink);
+  font-weight: 700;
 }
 .sb-option-row p {
   font-size: 12.5px;
   margin: 0;
+  font-weight: 500;
 }
 .sb-option-row b {
   font-size: 14px;
@@ -255,7 +262,7 @@
   border-radius: 999px;
   border: 1px solid var(--line);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: #5a675e;
   cursor: pointer;
 }
@@ -288,6 +295,29 @@
 .sb-addon-card h4 {
   font-size: 15px;
   margin: 0;
+  font-weight: 700;
+}
+
+.sb-country-phone-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  grid-column: 1 / -1;
+}
+
+.sb-country-code {
+  flex: 0;
+  min-width: 80px;
+}
+
+.sb-phone-number {
+  flex: 1;
+}
+
+@media (max-width: 720px) {
+  .sb-country-phone-row {
+    grid-template-columns: 1fr;
+  }
 }
 .sb-addon-foot {
   margin-top: auto;

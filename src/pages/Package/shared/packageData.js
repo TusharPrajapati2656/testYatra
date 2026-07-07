@@ -125,9 +125,9 @@ export const defaultTraveller = {
   idNumber: "",
 };
 
-export const defaultContact = { mobile: "", email: "" };
+export const defaultContact = { countryCode: "+91", mobile: "", email: "" };
 export const defaultGst = { company: "", gstin: "" };
-export const defaultEmergencyContact = { name: "", relation: "", phone: "" };
+export const defaultEmergencyContact = { name: "", relation: "", countryCode: "+91", phone: "" };
 
 export const addonItems = [
   { key: "insurance", icon: "bi-shield-check", title: "Travel Insurance", desc: "Medical, trip delay & baggage cover for 2 travellers.", price: "₹499" },

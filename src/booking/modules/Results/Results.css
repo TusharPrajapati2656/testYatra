@@ -109,6 +109,8 @@
 
 .sb-search-grid{
   display:grid;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
   gap:16px;
 }
@@ -148,17 +150,16 @@
   cursor:pointer;
 }
 
-.sb-primary{
-  background:var(--primary);
-  color:#fff;
-  border:none;
-  border-radius:999px;
-  padding:.9rem 1.5rem;
-  cursor:pointer;
+.result-search-box{
+  display:flex;
+  justify-content:center;
+  margin-top:10px;
 }
 
 .sb-search-button{
-  margin-top:20px;
+  padding: 12px 50px !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
 }
 
 /* =======================
