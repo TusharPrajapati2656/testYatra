@@ -1,5 +1,4 @@
-import { Navigate } from "react-router-dom";
-import Header from "../../../booking/modules/Header/Header";
+import Header from "../../../components/common/Header/Header";
 import Home from "../modules/Home/Home";
 import HotelList from "../modules/HotelList/HotelList";
 import PackageDetails from "../modules/PackageDetails/PackageDetails";
@@ -113,6 +112,5 @@ export const getPackageRoutes = ({
       path: "/package/success",
       element: withHeader(<BookingSuccess confirmation={confirmation} />),
     },
-    { path: "*", element: <Navigate to="/package" replace /> },
   ];
 };

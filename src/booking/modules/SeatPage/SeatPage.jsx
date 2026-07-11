@@ -1,7 +1,7 @@
 import { Navigate, useNavigate } from "react-router-dom";
-import SeatSelection from "../../../NewFiles/AeroPage/page/SeatSelection/SeatSelect";
+import SeatSelection from "../../../pages/AeroPage/page/SeatSelection/SeatSelect";
 import { flights, FLIGHT_STEPS } from "../../shared/bookingData";
-import Header from "../Header/Header";
+import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import "./SeatPage.css";
 

@@ -1,0 +1,588 @@
+/*
+ DestinationCard.css
+ ------------------------------------------------------------------
+ Styles for <DestinationCard />. All sizing uses rem, assuming the
+ html{font-size:62.5%} rule below (1rem = 10px). All colors are pulled
+ from CSS variables so the palette can be re-themed from one place.
+*/
+
+/* =======================
+   BASE / REM SCALING
+   Keep this rule ONCE per app if DestinationCard.css is the only
+   stylesheet loaded; remove it here if another global stylesheet
+   already sets html{font-size:62.5%}.
+======================= */
+
+ html {
+  font-size: 62.5%;
+} 
+
+/* =======================
+   VARIABLES
+======================= */
+
+:root {
+  --dc-radius-card: 2.8rem;
+  --dc-radius-lg: 1.6rem;
+  --dc-radius-md: 1.2rem;
+  --dc-shadow-card: 0 2rem 4rem rgba(15, 23, 42, 0.12);
+  --dc-shadow-cta: 0 0.6rem 1.6rem rgba(13, 148, 136, 0.25);
+  --dc-shadow-cta-hover: 0 0.8rem 2rem rgba(13, 148, 136, 0.35);
+
+  --dc-white: #ffffff;
+  --dc-black: #000000;
+
+  --dc-slate-50: #f8fafc;
+  --dc-slate-100: #f1f5f9;
+  --dc-slate-200: #e2e8f0;
+  --dc-slate-400: #94a3b8;
+  --dc-slate-500: #64748b;
+  --dc-slate-600: #475569;
+  --dc-slate-900: #0f172a;
+
+  --dc-teal-50: #f0fdfa;
+  --dc-teal-600: #0d9488;
+  --dc-teal-700: #0f766e;
+
+  --dc-amber-50: #fffbeb;
+  --dc-amber-400: #fbbf24;
+  --dc-amber-600: #d97706;
+  --dc-yellow-300: #fde047;
+
+  --dc-violet-50: #f5f3ff;
+  --dc-violet-600: #7c3aed;
+
+  --dc-green-50: #f0fdf4;
+  --dc-green-600: #16a34a;
+
+  --dc-overlay-strong: rgba(0, 0, 0, 0.75);
+  --dc-overlay-soft: rgba(0, 0, 0, 0.1);
+  --dc-overlay-btn: rgba(0, 0, 0, 0.4);
+  --dc-overlay-btn-hover: rgba(0, 0, 0, 0.6);
+  --dc-overlay-avatars: rgba(0, 0, 0, 0.6);
+}
+
+/* =======================
+   CARD SHELL
+======================= */
+
+.dc-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 27rem;
+  overflow: hidden;
+  background: var(--dc-white);
+  border-radius: var(--dc-radius-card);
+  box-shadow: var(--dc-shadow-card);
+  transition: 0.2s all linear;
+}
+
+.dc-card:hover{
+  transform: scale(1.02);
+}
+
+/* =======================
+   MEDIA
+======================= */
+
+.dc-media {
+  position: relative;
+  width: 100%;
+  height: 15.36rem; /* Reduced from 19.2rem */
+  overflow: hidden;
+}
+
+.dc-media__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dc-media__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--dc-overlay-strong) 0%,
+    var(--dc-overlay-soft) 40%,
+    transparent 70%
+  );
+}
+
+/* =======================
+   BADGE (best seller / trending)
+======================= */
+
+.dc-badge {
+  position: absolute;
+  top: 0.86rem; /* Reduced from 1.07rem */
+  left: 0.86rem; /* Reduced from 1.07rem */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem; /* Reduced from 0.4rem */
+  padding: 0.32rem 0.74rem; /* Reduced from 0.4rem 0.93rem */
+  font-size: 0.58rem; /* Reduced from 0.73rem */
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--dc-white);
+  background: var(--dc-teal-700);
+  border-radius: 999px;
+}
+
+.dc-badge__icon {
+  width: 0.74rem; /* Reduced from 0.93rem */
+  height: 0.74rem; /* Reduced from 0.93rem */
+  fill: currentColor;
+}
+
+/* =======================
+   ACTIONS (wishlist / share)
+======================= */
+
+.dc-actions {
+  position: absolute;
+  top: 0.86rem; /* Reduced from 1.07rem */
+  right: 0.86rem; /* Reduced from 1.07rem */
+  display: flex;
+  gap: 0.42rem; /* Reduced from 0.53rem */
+}
+
+.dc-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 1.92rem; /* Reduced from 2.4rem */
+  height: 1.92rem; /* Reduced from 2.4rem */
+  color: var(--dc-white);
+  background: var(--dc-overlay-btn);
+  backdrop-filter: blur(4px);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.dc-icon-btn:hover {
+  background: var(--dc-overlay-btn-hover);
+}
+
+.dc-icon-btn:focus-visible {
+  outline: 0.1rem solid var(--dc-white); /* Reduced from 0.13rem */
+  outline-offset: 0.1rem; /* Reduced from 0.13rem */
+}
+
+.dc-icon-btn__icon {
+  width: 0.86rem; /* Reduced from 1.07rem */
+  height: 0.86rem; /* Reduced from 1.07rem */
+}
+
+/* =======================
+   HEADING (name / location / description)
+======================= */
+
+.dc-heading {
+  position: absolute;
+  left: 1.06rem; /* Reduced from 1.33rem */
+  right: 1.06rem; /* Reduced from 1.33rem */
+  bottom: 2.56rem; /* Reduced from 3.2rem */
+  z-index: 10;
+  max-width: 70%;
+  color: var(--dc-white);
+}
+
+.dc-heading__name {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.56rem; /* Reduced from 3.2rem */
+  font-style: italic;
+  line-height: 1;
+  text-shadow: 0 0.1rem 0.32rem rgba(0, 0, 0, 0.35); /* Reduced from 0.13rem 0.4rem */
+}
+
+.dc-heading__location {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem; /* Reduced from 0.4rem */
+  margin: 0.42rem 0 0; /* Reduced from 0.53rem */
+  font-size: 0.74rem; /* Reduced from 0.93rem */
+  font-weight: 600;
+}
+
+.dc-heading__pin {
+  width: 0.86rem; /* Reduced from 1.07rem */
+  height: 0.86rem; /* Reduced from 1.07rem */
+}
+
+.dc-heading__description {
+  margin: 0.42rem 0 0; /* Reduced from 0.53rem */
+  font-size: 0.74rem; /* Reduced from 0.93rem */
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* =======================
+   WAVE DIVIDER
+======================= */
+
+.dc-wave {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.06rem; /* Reduced from -0.07rem */
+  width: 100%;
+  height: 2.14rem; /* Reduced from 2.67rem */
+  color: var(--dc-white);
+}
+
+/* =======================
+   RATING BADGE
+======================= */
+
+.dc-rating {
+  position: absolute;
+  right: 1.06rem; /* Reduced from 1.33rem */
+  bottom: 3.42rem; /* Reduced from 4.27rem */
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem; /* Reduced from 0.53rem */
+  padding: 0.54rem 0.86rem; /* Reduced from 0.67rem 1.07rem */
+  background: linear-gradient(135deg, var(--dc-amber-400), var(--dc-yellow-300));
+  border-radius: var(--dc-radius-lg);
+  box-shadow: 0 0.42rem 0.86rem rgba(217, 119, 6, 0.25); /* Reduced from 0.53rem 1.07rem */
+}
+
+.dc-rating__star {
+  width: 1.06rem; /* Reduced from 1.33rem */
+  height: 1.06rem; /* Reduced from 1.33rem */
+  fill: var(--dc-white);
+  color: var(--dc-white);
+}
+
+.dc-rating__text {
+  line-height: 1.15;
+}
+
+.dc-rating__score {
+  margin: 0;
+  font-size: 1.06rem; /* Reduced from 1.33rem */
+  font-weight: 800;
+  color: var(--dc-slate-900);
+}
+
+.dc-rating__label {
+  margin: 0;
+  font-size: 0.58rem; /* Reduced from 0.73rem */
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.8);
+}
+
+/* =======================
+   AVATAR STACK
+======================= */
+
+.dc-avatars {
+  position: absolute;
+  right: 1.06rem; /* Reduced from 1.33rem */
+  bottom: 0.64rem; /* Reduced from 0.8rem */
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.64rem; /* Reduced from 0.8rem */
+  padding: 0.42rem 0.74rem 0.42rem 0.42rem; /* Reduced from 0.53rem 0.93rem 0.53rem 0.53rem */
+  color: var(--dc-white);
+  background: var(--dc-overlay-avatars);
+  backdrop-filter: blur(4px);
+  border-radius: 999px;
+}
+
+.dc-avatars__list {
+  display: flex;
+}
+
+.dc-avatars__avatar {
+  width: 1.7rem; /* Reduced from 2.13rem */
+  height: 1.7rem; /* Reduced from 2.13rem */
+  object-fit: cover;
+  border: 0.1rem solid var(--dc-white); /* Reduced from 0.13rem */
+  border-radius: 50%;
+  margin-left: -0.64rem; /* Reduced from -0.8rem */
+}
+
+.dc-avatars__avatar:first-child {
+  margin-left: 0;
+}
+
+.dc-avatars__text {
+  line-height: 1.2;
+}
+
+.dc-avatars__count {
+  margin: 0;
+  font-size: 0.64rem; /* Reduced from 0.8rem */
+  font-weight: 600;
+}
+
+.dc-avatars__note {
+  margin: 0;
+  font-size: 0.58rem; /* Reduced from 0.73rem */
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* =======================
+   BODY
+======================= */
+
+.dc-body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem; /* Reduced from 1.87rem */
+}
+
+/* ---- Stats grid ---- */
+
+.dc-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.06rem 0.86rem; /* Reduced from 1.33rem 1.07rem */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dc-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.64rem; /* Reduced from 0.8rem */
+}
+
+.dc-stat__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.34rem; /* Reduced from 2.93rem */
+  height: 2.34rem; /* Reduced from 2.93rem */
+  border-radius: var(--dc-radius-md);
+}
+
+.dc-stat__icon svg {
+  width: 1.06rem; /* Reduced from 1.33rem */
+  height: 1.06rem; /* Reduced from 1.33rem */
+}
+
+.dc-stat__icon--duration {
+  color: var(--dc-teal-600);
+  background: var(--dc-teal-50);
+}
+
+.dc-stat__icon--reviews {
+  color: var(--dc-violet-600);
+  background: var(--dc-violet-50);
+}
+
+.dc-stat__icon--activities {
+  color: var(--dc-amber-600);
+  background: var(--dc-amber-50);
+}
+
+.dc-stat__icon--trusted {
+  color: var(--dc-green-600);
+  background: var(--dc-green-50);
+}
+
+.dc-stat__text {
+  line-height: 1.3;
+}
+
+.dc-stat__label {
+  margin: 0;
+  font-size: 0.8rem; /* Reduced from 1rem */
+  font-weight: 700;
+  color: var(--dc-slate-900);
+}
+
+.dc-stat__sublabel {
+  margin: 0;
+  font-size: 0.64rem; /* Reduced from 0.8rem */
+  color: var(--dc-slate-500);
+}
+
+/* ---- Divider ---- */
+
+.dc-divider {
+  margin: 1.28rem 0; /* Reduced from 1.6rem */
+  border: none;
+  border-top: 0.06rem dashed var(--dc-slate-200); /* Reduced from 0.07rem */
+}
+
+/* ---- Price + CTA ---- */
+
+.dc-price-row {
+  display: flex;
+  gap: 1.06rem; /* Reduced from 1.33rem */
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.dc-price__eyebrow {
+  margin: 0;
+  font-size: 0.64rem; /* Reduced from 0.8rem */
+  color: var(--dc-slate-500);
+}
+
+.dc-price__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.42rem; /* Reduced from 0.53rem */
+  margin-top: 0.22rem; /* Reduced from 0.27rem */
+}
+
+.dc-price__current {
+  font-size: 1.6rem; /* Reduced from 2rem */
+  font-weight: 800;
+  color: var(--dc-slate-900);
+}
+
+.dc-price__original {
+  font-size: 0.74rem; /* Reduced from 0.93rem */
+  color: var(--dc-slate-400);
+  text-decoration: line-through;
+}
+
+.dc-price__discount {
+  padding: 0.22rem 0.54rem; /* Reduced from 0.27rem 0.67rem */
+  font-size: 0.64rem; /* Reduced from 0.8rem */
+  font-weight: 700;
+  color: var(--dc-green-600);
+  background: var(--dc-green-50);
+  border-radius: 999px;
+}
+
+.dc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem; /* Reduced from 0.53rem */
+  padding: 0.74rem 1.28rem; /* Reduced from 0.93rem 1.6rem */
+  font-size: 0.74rem; /* Reduced from 0.93rem */
+  font-weight: 700;
+  color: var(--dc-white);
+  cursor: pointer;
+  background: linear-gradient(to right, var(--dc-teal-600), var(--dc-teal-700));
+  border: none;
+  border-radius: 999px;
+  box-shadow: var(--dc-shadow-cta);
+  transition: box-shadow 0.15s ease;
+}
+
+.dc-cta:hover {
+  box-shadow: var(--dc-shadow-cta-hover);
+}
+
+.dc-cta:focus-visible {
+  outline: 0.1rem solid var(--dc-teal-700); /* Reduced from 0.13rem */
+  outline-offset: 0.1rem; /* Reduced from 0.13rem */
+}
+
+.dc-cta__icon {
+  width: 0.86rem; /* Reduced from 1.07rem */
+  height: 0.86rem; /* Reduced from 1.07rem */
+}
+
+/* ---- Tags ---- */
+
+.dc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem; /* Reduced from 0.53rem */
+  margin: 1.06rem 0 0; /* Reduced from 1.33rem */
+  padding: 0;
+  list-style: none;
+}
+
+.dc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem; /* Reduced from 0.4rem */
+  padding: 0.32rem 0.64rem; /* Reduced from 0.4rem 0.8rem */
+  font-size: 0.64rem; /* Reduced from 0.8rem */
+  font-weight: 500;
+  color: var(--dc-slate-600);
+  background: var(--dc-slate-100);
+  border-radius: 999px;
+}
+
+.dc-tag__icon {
+  width: 0.74rem; /* Reduced from 0.93rem */
+  height: 0.74rem; /* Reduced from 0.93rem */
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+
+/* Tablet and up: stats become a single row with dividers,
+   price row goes horizontal */
+@media (width <= 640px) {
+  .dc-body {
+    padding: 1rem;
+  }
+
+  .dc-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .dc-stat {
+    padding-left: 1.6rem;
+  }
+
+  .dc-stat:first-child {
+    padding-left: 0;
+  }
+
+  .dc-stat:not(:first-child) {
+    border-left: 0.1rem solid var(--dc-slate-200);
+  }
+
+  .dc-price-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+/* Mobile: tighten spacing and shrink the script name so it never
+   collides with the top-right action buttons */
+@media (width <= 400px) {
+  .dc-card{
+    width: 100%;
+    max-width: none;
+  }
+
+  .dc-media {
+    height: 26rem;
+  }
+
+  .dc-heading {
+    max-width: 80%;
+    bottom: 4.4rem;
+  }
+
+  .dc-heading__name {
+    font-size: 3.6rem;
+  }
+
+  .dc-body {
+    padding: 1rem;
+  }
+
+  .dc-rating {
+    right: 1.6rem;
+    bottom: 5.6rem;
+  }
+
+  .dc-avatars {
+    right: 1.6rem;
+  }
+}

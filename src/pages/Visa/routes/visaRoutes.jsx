@@ -1,0 +1,35 @@
+import {
+  VisaApplicant,
+  VisaDocuments,
+  VisaPayment,
+  VisaReview,
+  VisaSuccess,
+} from "../modules/VisaFlow";
+
+export const getVisaRoutes = ({
+  applicant,
+  setApplicant,
+  confirmation,
+  confirm,
+}) => [
+  {
+    path: "/visa",
+    element: <VisaApplicant applicant={applicant} setApplicant={setApplicant} />,
+  },
+  {
+    path: "/visa/documents",
+    element: <VisaDocuments applicant={applicant} />,
+  },
+  {
+    path: "/visa/review",
+    element: <VisaReview applicant={applicant} />,
+  },
+  {
+    path: "/visa/payment",
+    element: <VisaPayment applicant={applicant} onConfirm={confirm} />,
+  },
+  {
+    path: "/visa/success",
+    element: <VisaSuccess applicant={applicant} confirmation={confirmation} />,
+  },
+];

@@ -1,0 +1,28 @@
+import CabSearchBar from "../../../components/SearchBar/CabSearchBar";
+import heroImage from "../../../assets/ui/assets/img/menu/car.jpg";
+import Header from "../../../components/common/Header/Header";
+import { defaultCabSearch } from "../../../pages/Cab/shared/cabData";
+import CabBottom from "./CabBottom";
+import "./CabHome.css";
+
+export default function CabHome({ cabSearch, setCabSearch }) {
+  return (
+    <>
+      <div
+        className="sb-app-bg sb-cab-home-bg"
+        style={{
+          backgroundImage: `linear-gradient(105deg, rgba(10, 35, 31, .88), rgba(151, 91, 34, .48)), url(${heroImage})`,
+        }}
+      >
+        <Header />
+        <main className="sb-cab-search-page">
+          <CabSearchBar
+            initialSearch={cabSearch || defaultCabSearch}
+            onSearch={setCabSearch}
+          />
+        </main>
+      </div>
+      <CabBottom />
+    </>
+  );
+}

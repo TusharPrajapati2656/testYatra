@@ -16,7 +16,7 @@ import {
 } from "react-icons/md";
 
 import { dateLabel, HOTEL_STEPS } from "../../shared/bookingData";
-import Header from "../Header/Header";
+import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 

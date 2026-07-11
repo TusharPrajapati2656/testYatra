@@ -32,6 +32,7 @@ button {
 }
 
 .sb-header {
+  width: 100vw;
   max-width: 1440px;
   margin: 0 auto;
   display: flex;
@@ -2803,18 +2804,6 @@ button {
 }
 
 /* Hotel booking flow */
-
-.sb-home-search {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding-top: 44px;
-}
-.sb-hotel-search-page {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding-top: 44px;
-}
-
 .sb-hotel-hero-copy {
   max-width: 680px;
   margin-bottom: 24px;
@@ -3015,7 +3004,6 @@ button {
 /* Hotel search results - card grid + background image */
 .sb-hotel-bg {
   position: relative;
-  /* background-image: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600"); */
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

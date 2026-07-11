@@ -1,0 +1,385 @@
+.cab-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.cab-hero {
+  min-height: 620px;
+  background-size: cover;
+  background-position: center;
+  padding: 58px 20px 80px;
+}
+
+.cab-search-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.cab-search-card {
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 24px 60px rgba(14, 34, 30, 0.24);
+  overflow: hidden;
+}
+
+.cab-nav-row {
+  display: flex;
+  gap: 4px;
+  padding: 14px 16px 0;
+  overflow-x: auto;
+}
+
+.cab-nav-tab {
+  min-width: 112px;
+  border: 0;
+  background: #f4f7f2;
+  color: #56625a;
+  padding: 12px 14px;
+  border-radius: 8px 8px 0 0;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.cab-nav-active {
+  background: var(--blue);
+  color: #fff;
+}
+
+.cab-trip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 22px 24px 14px;
+}
+
+.cab-trip-row label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #59665f;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.cab-trip-row input {
+  accent-color: var(--blue);
+}
+
+.cab-trip-active {
+  color: var(--blue) !important;
+}
+
+.cab-fields {
+  display: grid;
+  grid-template-columns: 1.3fr 42px 1.3fr 0.8fr 0.7fr;
+  align-items: stretch;
+  gap: 0;
+  padding: 0 24px 22px;
+}
+
+.cab-field {
+  border: 1px solid var(--line);
+  padding: 16px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cab-field:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.cab-field:last-of-type {
+  border-radius: 0 8px 8px 0;
+}
+
+.cab-field span {
+  color: #6a756e;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cab-field input,
+.cab-field select {
+  min-height: 36px;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  background: transparent;
+  width: 100%;
+}
+
+.cab-swap {
+  width: 42px;
+  height: 42px;
+  align-self: center;
+  justify-self: center;
+  margin-inline: -1px;
+  border: 1px solid #d2dfd8;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--blue);
+  z-index: 2;
+}
+
+.cab-search-actions {
+  padding: 18px 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.cab-search-actions div {
+  display: flex;
+  flex-direction: column;
+}
+
+.cab-search-actions b {
+  color: var(--navy);
+}
+
+.cab-search-actions span {
+  color: #627069;
+  font-size: 13px;
+}
+
+.cab-results-page {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.cab-results-layout {
+  max-width: 1220px;
+  margin: 28px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 22px;
+}
+
+.cab-filter-card,
+.cab-result-card,
+.cab-summary-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.cab-filter-card {
+  height: max-content;
+  padding: 18px;
+}
+
+.cab-filter-card h3 {
+  font-size: 17px;
+}
+
+.cab-filter-card label {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  color: #526058;
+  font-size: 13px;
+}
+
+.cab-list {
+  display: grid;
+  gap: 16px;
+}
+
+.cab-result-card {
+  display: grid;
+  grid-template-columns: 190px 1fr 160px;
+  gap: 18px;
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.cab-result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.cab-result-img {
+  min-height: 160px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.cab-result-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  color: var(--blue2);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.cab-result-body {
+  padding: 18px 0;
+}
+
+.cab-result-body h3 {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+.cab-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cab-meta-grid span {
+  background: var(--sky);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: #4c5b53;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cab-result-price {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  text-align: right;
+  border-left: 1px solid var(--line);
+}
+
+.cab-result-price small {
+  color: #65736b;
+}
+
+.cab-result-price b {
+  color: var(--navy);
+  font-size: 22px;
+}
+
+.cab-detail-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.cab-detail-img {
+  min-height: 330px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+}
+
+.cab-policy-list {
+  padding-left: 0;
+  margin: 8px 0 0;
+  list-style: none;
+}
+
+.cab-policy-list li {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+  color: #56635c;
+}
+
+.cab-policy-list i {
+  color: var(--green);
+}
+
+.cab-coupon-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.cab-coupon-row input {
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sb-tnc-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.sb-tnc-row label {
+  color: #5a675e;
+  font-size: 13px;
+}
+
+.cab-success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+@media (max-width: 1024px) {
+  .cab-fields,
+  .cab-results-layout,
+  .cab-detail-hero,
+  .cab-result-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cab-swap {
+    transform: rotate(90deg);
+  }
+
+  .cab-result-price {
+    align-items: flex-start;
+    text-align: left;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .cab-hero {
+    padding: 28px 12px 46px;
+  }
+
+  .cab-trip-row,
+  .cab-fields,
+  .cab-search-actions {
+    padding-inline: 14px;
+  }
+
+  .cab-search-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cab-field,
+  .cab-field:first-child,
+  .cab-field:last-of-type {
+    border-radius: 8px;
+  }
+}

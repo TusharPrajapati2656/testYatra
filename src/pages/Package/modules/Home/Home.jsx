@@ -1,8 +1,8 @@
 import "./Home.css";
-import PackageSearchBar from "../PackageSearchBar";
+import PackageSearchBar from "../../../../components/SearchBar/PackageSearchBar";
 import DealsSection from "./DealsSection";
 import FeaturedPackages from "./FeaturedPackages";
-import Header from "../../../../booking/modules/Header/Header";
+import Header from "../../../../components/common/Header/Header";
 
 export default function Home({ search, setSearch }) {
   return (

@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import "./DealsSection.css";
 
 const DEALS = [
@@ -31,6 +32,7 @@ const DEALS = [
 ];
 
 export default function DealsSection({ deals = DEALS }) {
+  const navigate = useNavigate();
   return (
     <section className="dls-section">
       <div className="dls-header">
@@ -45,7 +47,7 @@ export default function DealsSection({ deals = DEALS }) {
             <span className="dls-badge">{deal.badge}</span>
             <h3>{deal.title}</h3>
             <p>{deal.desc}</p>
-            <button type="button" className="dls-cta">
+            <button type="button" className="dls-cta" onClick={() => navigate("/packages")}>
               {deal.cta}
               <i className="bi bi-arrow-right" aria-hidden="true" />
             </button>

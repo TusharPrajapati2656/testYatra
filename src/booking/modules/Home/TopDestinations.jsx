@@ -1,4 +1,6 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
+import { cities } from "../../shared/bookingData";
 import "./TopDestinations.css";
 
 const destinations = [
@@ -39,7 +41,17 @@ const destinations = [
   },
 ];
 
-const TopDestinations = () => {
+const TopDestinations = ({ search, setSearch }) => {
+  const navigate = useNavigate();
+
+  const goToDestination = (name) => {
+    const match = cities.find((c) => c.city.toLowerCase().includes(name.toLowerCase()));
+    if (match && setSearch) {
+      setSearch({ ...search, to: match.code });
+    }
+    navigate("/flights");
+  };
+
   return (
     <section className="top-destinations-section">
       {/* Top Destinations */}
@@ -52,17 +64,41 @@ const TopDestinations = () => {
             </p>
           </div>
         </div>
-        <a href="#" className="view-all-link">
+        <a
+          href="/flights"
+          className="view-all-link"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("/flights");
+          }}
+        >
           View all destinations →
         </a>
       </div>
 
       <div className="destinations-grid">
         {destinations.map((dest) => (
-          <div key={dest.id} className="destination-card">
+          <div
+            key={dest.id}
+            className="destination-card"
+            role="button"
+            tabIndex={0}
+            onClick={() => goToDestination(dest.name)}
+            onKeyDown={(e) => e.key === "Enter" && goToDestination(dest.name)}
+          >
             <div className="destination-image">
               <img src={dest.image} alt={dest.name} />
-              <button className="arrow-btn">→</button>
+              <button
+                type="button"
+                className="arrow-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToDestination(dest.name);
+                }}
+                aria-label={`Search flights to ${dest.name}`}
+              >
+                →
+              </button>
             </div>
             <div className="destination-info">
               <h3 className="destination-name">{dest.name}</h3>

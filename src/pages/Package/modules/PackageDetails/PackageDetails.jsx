@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import Stepper from "../../../../components/common/Stepper/Stepper";
 import { PACKAGE_STEPS } from "../../shared/packageData";
 import "./PackageDetails.css";
@@ -24,7 +24,14 @@ const ITINERARY = [
 
 export default function PackageDetails({ booking, setBooking }) {
   const navigate = useNavigate();
+  const { id: routeId } = useParams();
+  const location = useLocation();
   const [tab, setTab] = useState("overview");
+
+  const packageId = routeId || "goa-beach-escape";
+  const packageTitle = location.state?.title || "Goa Beach Escape";
+  const packagePrice = location.state?.price || 16499;
+  const isKnownGoaContent = packageId === "goa-beach-escape";
 
   const hotelName = booking?.hotelName || "Sea Pearl Resort";
   const hotelLocation = booking?.hotelLocation || "Calangute, North Goa";
@@ -32,7 +39,7 @@ export default function PackageDetails({ booking, setBooking }) {
   const hotelImage = booking?.hotelImage || "https://picsum.photos/seed/room1/300/200";
 
   const selectPackage = () => {
-    setBooking((b) => ({ ...b, packageId: "goa-beach-escape", title: "Goa Beach Escape" }));
+    setBooking((b) => ({ ...b, packageId, title: packageTitle }));
     navigate("/package/customize");
   };
 
@@ -50,8 +57,13 @@ export default function PackageDetails({ booking, setBooking }) {
       <div className="sb-wrap sb-pd-layout">
         <div>
           <span className="sb-pill">Domestic · Goa</span>
-          <h1 style={{ fontSize: 30, marginTop: 10 }}>Goa Beach Escape — 4N/5D</h1>
+          <h1 style={{ fontSize: 30, marginTop: 10 }}>{packageTitle} — 4N/5D</h1>
           <p className="sb-lead-dark">Flights from Delhi · {hotelStars}★ {hotelName} · Daily Breakfast · Private Transfers</p>
+          {!isKnownGoaContent && (
+            <p className="sb-pill" style={{ background: "#fff3cd", color: "#7a5b00" }}>
+              Full itinerary content for this destination is coming soon — showing a sample itinerary for now.
+            </p>
+          )}
 
           <div className="sb-tabs">
             {TABS.map((t) => (
@@ -137,12 +149,12 @@ export default function PackageDetails({ booking, setBooking }) {
         </div>
 
         <div className="sb-card sb-summary-card">
-          <img src="https://picsum.photos/seed/goasummary/400/200" alt="Goa Beach Escape" />
-          <h3 style={{ fontSize: 17 }}>Goa Beach Escape</h3>
+          <img src="https://picsum.photos/seed/goasummary/400/200" alt={packageTitle} />
+          <h3 style={{ fontSize: 17 }}>{packageTitle}</h3>
           <p className="sb-pkg-meta">4N / 5D · 2 Adults</p>
-          <div className="sb-summary-row"><span>Base price / person</span><span>₹16,499</span></div>
+          <div className="sb-summary-row"><span>Base price / person</span><span>₹{packagePrice.toLocaleString("en-IN")}</span></div>
           <div className="sb-summary-row"><span>Taxes & fees</span><span>₹2,000</span></div>
-          <div className="sb-summary-row sb-total"><span>Total (2 Adults)</span><span>₹36,998</span></div>
+          <div className="sb-summary-row sb-total"><span>Total (2 Adults)</span><span>₹{(packagePrice * 2 + 2000).toLocaleString("en-IN")}</span></div>
           <button className="sb-btn sb-btn-primary sb-btn-block sb-btn-lg" onClick={selectPackage}>Select Package</button>
         </div>
       </div>

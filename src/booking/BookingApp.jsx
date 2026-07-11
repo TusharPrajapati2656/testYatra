@@ -3,6 +3,8 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { defaultSearch, defaultHotelSearch } from "./shared/bookingData";
 import { getBookingRoutes } from "./routes/bookingRoutes";
 import { getPackageRoutes } from "../pages/Package/routes/packageRoutes";
+import { getCabRoutes } from "../pages/Cab/routes/cabRoutes";
+import { getVisaRoutes } from "../pages/Visa/routes/visaRoutes";
 import {
   defaultSearch as defaultPackageSearch,
   defaultCustomize,
@@ -11,7 +13,13 @@ import {
   defaultGst,
   defaultEmergencyContact,
 } from "../pages/Package/shared/packageData";
-import Footer from "../pages/Package/modules/Footer/Footer";
+import {
+  defaultCabSearch,
+  defaultRider,
+} from "../pages/Cab/shared/cabData";
+import { defaultVisaApplicant } from "../pages/Visa/shared/visaData";
+import Footer from "../components/common/Footer/Footer";
+import "../pages/Package/shared/flow.css";
 import "./booking.css";
 
 export default function BookingApp() {
@@ -58,6 +66,13 @@ export default function BookingApp() {
   const [packageEmergencyContact, setPackageEmergencyContact] = useState(defaultEmergencyContact);
   const [packageSelectedAddons, setPackageSelectedAddons] = useState([]);
   const [packageConfirmation, setPackageConfirmation] = useState(null);
+  const [cabSearch, setCabSearch] = useState(defaultCabSearch);
+  const [cabBooking, setCabBooking] = useState({ cab: null, fare: null });
+  const [cabRider, setCabRider] = useState(defaultRider);
+  const [cabPromo, setCabPromo] = useState(false);
+  const [cabConfirmation, setCabConfirmation] = useState(null);
+  const [visaApplicant, setVisaApplicant] = useState(defaultVisaApplicant);
+  const [visaConfirmation, setVisaConfirmation] = useState(null);
   const location = useLocation();
   const updateSearch = (next) => {
     const normalized = {
@@ -167,6 +182,26 @@ export default function BookingApp() {
     confirm: setPackageConfirmation,
   });
 
+  const cabRoutes = getCabRoutes({
+    search: cabSearch,
+    setSearch: setCabSearch,
+    booking: cabBooking,
+    setBooking: setCabBooking,
+    rider: cabRider,
+    setRider: setCabRider,
+    promo: cabPromo,
+    setPromo: setCabPromo,
+    confirmation: cabConfirmation,
+    confirm: setCabConfirmation,
+  });
+
+  const visaRoutes = getVisaRoutes({
+    applicant: visaApplicant,
+    setApplicant: setVisaApplicant,
+    confirmation: visaConfirmation,
+    confirm: setVisaConfirmation,
+  });
+
   const renderWithFooter = (element) => (
     <>
       {element}
@@ -180,6 +215,12 @@ export default function BookingApp() {
         <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
       ))}
       {packageRoutes.map((route) => (
+        <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
+      ))}
+      {cabRoutes.map((route) => (
+        <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
+      ))}
+      {visaRoutes.map((route) => (
         <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
       ))}
     </Routes>

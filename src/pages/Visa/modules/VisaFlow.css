@@ -1,0 +1,67 @@
+.visa-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.visa-hero {
+  min-height: 650px;
+  background-size: cover;
+  background-position: center;
+  padding: 60px 20px 80px;
+}
+
+.visa-card {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(14, 34, 30, 0.24);
+}
+
+.visa-card p {
+  max-width: 620px;
+}
+
+.visa-card .sb-btn {
+  margin-top: 18px;
+}
+
+.visa-doc-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.visa-doc-row:last-of-type {
+  border-bottom: 0;
+}
+
+.visa-doc-row input {
+  accent-color: var(--blue);
+}
+
+.visa-doc-row span {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.visa-doc-row em {
+  color: var(--green);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 720px) {
+  .visa-hero {
+    padding: 28px 12px 46px;
+  }
+
+  .visa-card {
+    padding: 16px;
+  }
+}

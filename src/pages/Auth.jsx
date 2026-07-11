@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
-// import DOMPurify from "../../node_modules/dompurify";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../assets/css/style.css";
 
@@ -304,7 +303,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
 
         closeAuth();
 
-        navigate("/dashboard");
+        navigate("/");
       } else {
         alert(response.data.message);
       }

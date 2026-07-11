@@ -9,10 +9,24 @@ const TABS = ["Lead Traveller", "Adult 1", "Adult 2", "Child", "Infant"];
 export default function TravellerDetails({ traveller, setTraveller, contact, setContact, gst, setGst, emergencyContact, setEmergencyContact }) {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(TABS[0]);
+  const [error, setError] = useState("");
   const t = traveller || defaultTraveller;
   const c = contact || defaultContact;
   const g = gst || defaultGst;
   const e = emergencyContact || defaultEmergencyContact;
+
+  const handleContinue = () => {
+    if (!t.fullName?.trim() || !t.dob || !t.idNumber?.trim()) {
+      setError("Please fill in the lead traveller's full name, date of birth, and ID number before continuing.");
+      return;
+    }
+    if (!c.mobile?.trim() || !c.email?.trim()) {
+      setError("Please provide a contact mobile number and email address before continuing.");
+      return;
+    }
+    setError("");
+    navigate("/package/addons");
+  };
 
   return (
     <>
@@ -79,7 +93,12 @@ export default function TravellerDetails({ traveller, setTraveller, contact, set
           <div className="sb-summary-row"><span>Package total</span><span>₹39,398</span></div>
           <div className="sb-summary-row"><span>Travellers added</span><span>{t.fullName ? "1" : "0"} / 2</span></div>
           <div className="sb-summary-row sb-total"><span>Running Total</span><span>₹39,398</span></div>
-          <button className="sb-btn sb-btn-primary sb-btn-block sb-btn-lg" onClick={() => navigate("/package/addons")}>Continue</button>
+          <button className="sb-btn sb-btn-primary sb-btn-block sb-btn-lg" onClick={handleContinue}>Continue</button>
+          {error && (
+            <p style={{ color: "#c0392b", marginTop: 10, fontSize: 14 }}>
+              <i className="bi bi-exclamation-circle" /> {error}
+            </p>
+          )}
         </div>
       </div>
     </>

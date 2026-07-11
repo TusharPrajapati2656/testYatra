@@ -43,7 +43,7 @@ export default function Payment({ onConfirm }) {
 
           <div className="sb-tnc-row">
             <input type="checkbox" id="tnc" checked={agree} onChange={() => setAgree((a) => !a)} />
-            <label htmlFor="tnc">I agree to the Terms & Conditions and Cancellation Policy of Wanderlust Holidays.</label>
+            <label htmlFor="tnc">I agree to the Terms & Conditions and Cancellation Policy of YatraB2B.</label>
           </div>
 
           <button className="sb-btn sb-btn-primary sb-btn-block sb-btn-lg" disabled={!agree} onClick={payNow}>Pay Now — ₹41,597</button>

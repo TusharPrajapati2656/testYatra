@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { dateLabel, HOTEL_STEPS } from "../../shared/bookingData";
-import Header from "../Header/Header";
+import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 import "./HotelGuestDetails.css";

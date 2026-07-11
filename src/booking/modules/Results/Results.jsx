@@ -1,10 +1,19 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { cities, airlines, flights, fareOptions, money, stopLabel, dateLabel } from "../../shared/bookingData";
-import Header from "../Header/Header";
+import {
+  cities,
+  airlines,
+  flights,
+  fareOptions,
+  money,
+  stopLabel,
+  dateLabel,
+} from "../../shared/bookingData";
+import Header from "../../../components/common/Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
 import FlightLogo from "../FlightLogo/FlightLogo";
 import FareDrawer from "../FareDrawer/FareDrawer";
+import FlightCard from "../../../components/common/commonCards/components/FlightCard";
 import "./Results.css";
 
 export default function Results({ search, setSearch, booking, setBooking }) {
@@ -49,20 +58,14 @@ export default function Results({ search, setSearch, booking, setBooking }) {
   };
   return (
     <div className="sb-app-bg">
-      {/* <Header /> */}
       <Header />
-        {/* <div className="sb-results-top">
-          <button className="sb-outline" onClick={() => setModify(!modify)}>
-            <i className="bi bi-pencil" /> Modify search
-          </button>
-        </div> */}
       {modify && (
         <div className="sb-modify-wrap">
           <SearchForm
             value={search}
             onChange={setSearch}
             compact
-            onSubmit={() => setModify(false)  }
+            onSubmit={() => setModify(false)}
           />
         </div>
       )}
@@ -178,57 +181,69 @@ export default function Results({ search, setSearch, booking, setBooking }) {
             </div>
           </div>
           {shown.length ? (
-            shown.map((f) => (
-              <article className="sb-flight-card" key={f.id}>
-                <div className="sb-flight-tag">{f.tag}</div>
-                <div className="sb-flight-main">
-                  <FlightLogo flight={f} />
-                  <div className="sb-route-time">
-                    <div>
-                      <b>{f.depart}</b>
-                      <small>
-                        {search.from} · {f.depTerminal}
-                      </small>
-                    </div>
-                    <div className="sb-duration">
-                      <small>{f.duration}</small>
-                      <span>
-                        <i className="bi bi-airplane-fill" />
-                      </span>
-                      <small>{stopLabel(f.stops)}</small>
-                    </div>
-                    <div>
-                      <b>{f.arrive}</b>
-                      <small>
-                        {search.to} · {f.arrTerminal}
-                      </small>
-                    </div>
-                  </div>
-                  <div className="sb-flight-price">
-                    <small>per adult</small>
-                    <b>{money(f.price)}</b>
-                    <span>{f.seats} seats left</span>
-                  </div>
-                  <button
-                    className="sb-primary"
-                    onClick={() => setActiveFlight(f)}
-                  >
-                    View fares
-                  </button>
-                </div>
-                <div className="sb-card-foot">
-                  <span>
-                    <i className="bi bi-suitcase2" /> 15 kg check-in
-                  </span>
-                  <span>
-                    <i className="bi bi-cup-hot" /> Meal available
-                  </span>
-                  <button>
-                    Flight details <i className="bi bi-chevron-down" />
-                  </button>
-                </div>
-              </article>
-            ))
+            shown.map((f) => {
+              // Fallback-safe derived fields — align with actual
+              // bookingData.js schema if field names differ.
+              const flightNumber = f.flightNumber ?? f.id;
+              const airlineCode =
+                f.code ?? f.airline?.slice(0, 2).toUpperCase();
+
+              return (
+                <FlightCard
+                  key={f.id}
+                  flight={{
+                    id: f.id,
+
+                    badgeLabel: f.tag,
+
+                    seatsLeft: f.seats,
+
+                    airline: {
+                      name: f.airline,
+                      flightNumber,
+                      code: airlineCode,
+                      colorKey: f.airline.toLowerCase(),
+                    },
+
+                    departure: {
+                      time: f.depart,
+                      airportCode: search.from,
+                      terminal: f.depTerminal,
+                      city: search.from,
+                    },
+
+                    arrival: {
+                      time: f.arrive,
+                      airportCode: search.to,
+                      terminal: f.arrTerminal,
+                      city: search.to,
+                    },
+
+                    durationLabel: f.duration,
+
+                    stopLabel: stopLabel(f.stops),
+
+                    price: f.price,
+
+                    checkinBaggage: "15 kg",
+
+                    mealAvailable: true,
+
+                    legroomLabel: "Good legroom",
+
+                    onTimePercent: 92,
+
+                    baggageIncluded: true,
+
+                    freeCancellation: true,
+                  }}
+                  onViewFares={() => setActiveFlight(f)}
+                  onToggleDetails={() => {
+                    console.log("Details", f);
+                  }}
+                />
+              );
+            })
           ) : (
             <div className="sb-empty">
               <i className="bi bi-search" />

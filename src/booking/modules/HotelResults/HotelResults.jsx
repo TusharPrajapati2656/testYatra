@@ -7,7 +7,7 @@ import {
   hotelList,
 } from "../../shared/bookingData";
 import "./HotelResults.css";
-import Header from "../Header/Header";
+import Header from "../../../components/common/Header/Header";
 
 export default function HotelResults({
   setHotelSearch,

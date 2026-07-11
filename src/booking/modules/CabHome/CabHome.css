@@ -1,0 +1,17 @@
+/* CabHome.css - hero/page wrapper for the cab landing page.
+   Layout classes (.sb-app-bg, .sb-home-search) are shared, app-wide utility
+   classes already defined in booking.css; this file only adds the cab-page
+   specific overrides. */
+
+.sb-cab-home-bg {
+  background-size: 100vw 25rem;
+  background-repeat: no-repeat;
+  background-position: center top;
+}
+
+/* .sb-cab-search-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: 2.75rem;
+  padding-bottom: 2.5rem;
+} */

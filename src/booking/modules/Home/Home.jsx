@@ -1,17 +1,11 @@
-import { useNavigate } from "react-router-dom";
-import FlightSearchBar from "../../../NewFiles/FlightSearchBar";
-import HotelSearchBar from "../../../components/HotelSearchBar";
+import FlightSearchBar from "../../../components/SearchBar/FlightSearchBar";
 import heroImage from "../../../assets/images/plane.jpg";
-import { flights } from "../../shared/bookingData";
-import Brand from "../Brand/Brand";
-import Header from "../Header/Header";
-import SearchForm from "../SearchForm/SearchForm";
+import Header from "../../../components/common/Header/Header";
 import "./Home.css";
 import TopDestinations from "./TopDestinations";
+import DestinationGrid from "../../../components/common/commonCards/components//DestinationsGrid";
 
 export default function Home({ search, setSearch }) {
-  const navigate = useNavigate();
-  const submit = () => navigate("/flights");
   return (
     <div className="sb-page">
       <section
@@ -23,10 +17,29 @@ export default function Home({ search, setSearch }) {
         <Header transparent />
         <div className="sb-home-search">
           <FlightSearchBar initialSearch={search} onSearch={setSearch} />
-          {/* <HotelSearchBar/> */}
+        </div>
+        <div className="destinations-header">
+          <div>
+            <div>
+              <h2 className="section-title">Top Destinations</h2>
+              <p className="section-subtitle">
+                Explore the most loved destinations around the world
+              </p>
+            </div>
+          </div>
+          <a
+            href="/flights"
+            className="view-all-link"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/flights");
+            }}
+          >
+            View all destinations →
+          </a>
         </div>
       </section>
-      <TopDestinations />
+      <DestinationGrid />
     </div>
   );
 }

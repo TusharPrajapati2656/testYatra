@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import "./FeaturedPackages.css";
 
 const FEATURED_PACKAGES = [
@@ -84,6 +85,7 @@ const FEATURED_PACKAGES = [
 const formatPrice = (value) => `₹${value.toLocaleString("en-IN")}`;
 
 export default function FeaturedPackages({ packages = FEATURED_PACKAGES }) {
+  const navigate = useNavigate();
   return (
     <section className="fpk-section">
       <div className="fpk-header">
@@ -134,7 +136,22 @@ export default function FeaturedPackages({ packages = FEATURED_PACKAGES }) {
                     <s>{formatPrice(pkg.oldPrice)}</s>
                   </div>
                 </div>
-                <button type="button" className="fpk-view-btn">
+                <button
+                  type="button"
+                  className="fpk-view-btn"
+                  onClick={() =>
+                    navigate(`/package/${pkg.id}`, {
+                      state: {
+                        title: `${pkg.destination} Package`,
+                        destination: pkg.destination,
+                        country: pkg.country,
+                        nights: pkg.nights,
+                        days: pkg.days,
+                        price: pkg.price,
+                      },
+                    })
+                  }
+                >
                   View Details
                 </button>
               </div>
