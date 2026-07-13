@@ -1,208 +1,145 @@
-import { Heart, Share2, Star, MapPin, ArrowRight } from "lucide-react";
-import { STAT_VISUALS, TAG_ICONS } from "./icon-maps";
-import { formatINR } from "../utils/formatCurrency";
-import "./DestinationCard.css";
+import PropTypes from 'prop-types';
+import { useDestinationCard } from '../hooks/useDestinationCard';
+import './DestinationCard.css';
 
 /**
  * DestinationCard.jsx
- * ------------------------------------------------------------------
- * Presentational-only component: receives a fully-formed destination
- * object and renders it. It has no knowledge of where the data came
- * from (static array, REST call, CMS) — see data/destinations.data.js.
+ * -----------------------------------------------------------------------
+ * Presentational card for a single flight destination on the landing page.
+ * All state/logic lives in useDestinationCard — this component only renders markup.
  *
- * Note: `name` renders as an <h3>, assuming this card sits inside a
- * page that already has its own <h1>/<h2>. Bump the heading level at
- * the call site if the card is used in a different document outline.
- *
- * @param {Object} props
- * @param {import("../data/destinations.data").Destination} props.destination
- * @param {(id: string) => void} [props.onViewDetails]
- * @param {(id: string) => void} [props.onToggleWishlist]
- * @param {(id: string) => void} [props.onShare]
+ * @param {object} props
+ * @param {object} props.destination - destination record (see propTypes below)
+ * @param {(destination: object) => Promise<void>} [props.onExplore] - async handler, called on "Explore flights"
  */
-export default function DestinationCard({
-  destination,
-  onViewDetails,
-  onToggleWishlist,
-  onShare,
-}) {
+function DestinationCard({ destination, onExplore }) {
   const {
-    id,
-    name,
-    country,
-    description,
-    imageUrl,
-    imageAlt,
-    badgeLabel,
-    rating,
-    ratingLabel,
-    travelerCount,
-    travelerNote,
-    avatars,
-    stats,
-    priceCurrent,
-    priceOriginal,
-    discountPercent,
-    tags,
-  } = destination;
+    formattedFare,
+    stopsLabel,
+    hasDiscount,
+    isWishlisted,
+    toggleWishlist,
+    exploreState,
+    error,
+    handleExplore,
+  } = useDestinationCard(destination, { onExplore });
+
+  const isLoading = exploreState === 'loading';
 
   return (
-    <article className="dc-card">
-      {/* ---------------------------------------------------------- */}
-      {/* Media                                                      */}
-      {/* ---------------------------------------------------------- */}
-      <div className="dc-media">
+    <article className="dest-card" aria-labelledby={`dest-name-${destination.id}`}>
+      {/* Media: destination photo, wishlist toggle, trending/discount badges */}
+      <div className="dest-card__media">
         <img
-          src={imageUrl}
-          alt={imageAlt}
-          className="dc-media__image"
+          className="dest-card__image"
+          src={destination.image}
+          alt={`${destination.city}, ${destination.country}`}
           loading="lazy"
         />
-        {/* Legibility gradient over the photo */}
-        <div className="dc-media__overlay" aria-hidden="true" />
 
-        {/* Best seller / trending ribbon */}
-        {badgeLabel && (
-          <span className="dc-badge">
-            <Star className="dc-badge__icon" aria-hidden="true" />
-            {badgeLabel}
-          </span>
-        )}
+        {destination.isTrending && <span className="dest-card__trending">Trending</span>}
 
-        {/* Wishlist + share actions */}
-        <div className="dc-actions">
-          <button
-            type="button"
-            onClick={() => onToggleWishlist?.(id)}
-            aria-label={`Save ${name} to wishlist`}
-            className="dc-icon-btn"
-          >
-            <Heart className="dc-icon-btn__icon" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onShare?.(id)}
-            aria-label={`Share ${name}`}
-            className="dc-icon-btn"
-          >
-            <Share2 className="dc-icon-btn__icon" aria-hidden="true" />
-          </button>
-        </div>
-
-        {/* Destination name + description */}
-        <div className="dc-heading">
-          <h3 className="dc-heading__name">{name}</h3>
-          <p className="dc-heading__location">
-            <MapPin className="dc-heading__pin" aria-hidden="true" />
-            {country}
-          </p>
-          <p className="dc-heading__description">{description}</p>
-        </div>
-
-        {/* Decorative wave separating photo from card body */}
-        <svg
-          className="dc-wave"
-          viewBox="0 0 400 40"
-          preserveAspectRatio="none"
-          aria-hidden="true"
+        <button
+          type="button"
+          className={`dest-card__wishlist${isWishlisted ? ' is-active' : ''}`}
+          aria-pressed={isWishlisted}
+          aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          onClick={toggleWishlist}
         >
-          <path
-            d="M0,40 L0,26 C120,4 260,4 400,22 L400,40 Z"
-            fill="currentColor"
-          />
-        </svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 21s-6.72-4.35-9.33-8.28C.86 9.94 1.62 6.5 4.6 5.2 6.9 4.2 9.2 5 12 7.6c2.8-2.6 5.1-3.4 7.4-2.4 2.98 1.3 3.74 4.74 1.9 7.52C18.72 16.65 12 21 12 21z" />
+          </svg>
+        </button>
 
-        {/* Rating badge */}
-        <div className="dc-rating">
-          <Star className="dc-rating__star" aria-hidden="true" />
-          <div className="dc-rating__text">
-            <p className="dc-rating__score">{rating.toFixed(1)}</p>
-            <p className="dc-rating__label">{ratingLabel}</p>
-          </div>
-        </div>
-
-        {/* Traveler avatar stack */}
-        <div className="dc-avatars">
-          <div className="dc-avatars__list">
-            {avatars.map((avatar) => (
-              <img
-                key={avatar.id}
-                src={avatar.imageUrl}
-                alt={avatar.alt}
-                className="dc-avatars__avatar"
-              />
-            ))}
-          </div>
-          <div className="dc-avatars__text">
-            <p className="dc-avatars__count">{travelerCount} happy travelers</p>
-            <p className="dc-avatars__note">{travelerNote}</p>
-          </div>
+        <div className="dest-card__title-overlay">
+          <h3 id={`dest-name-${destination.id}`} className="dest-card__city">
+            {destination.city}
+          </h3>
+          <p className="dest-card__country">{destination.country}</p>
         </div>
       </div>
 
-      {/* ---------------------------------------------------------- */}
-      {/* Body                                                       */}
-      {/* ---------------------------------------------------------- */}
-      <div className="dc-body">
-        {/* Quick stats — CSS grid keeps all 4 tiles aligned to a shared baseline */}
-        <ul className="dc-stats">
-          {stats.map((stat) => {
-            const visual = STAT_VISUALS[stat.key];
-            const StatIcon = visual.icon;
-            return (
-              <li key={stat.key} className="dc-stat">
-                <span className={`dc-stat__icon ${visual.modifierClass}`}>
-                  <StatIcon aria-hidden="true" />
-                </span>
-                <span className="dc-stat__text">
-                  <p className="dc-stat__label">{stat.label}</p>
-                  <p className="dc-stat__sublabel">{stat.subLabel}</p>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+      <div className="dest-card__body">
+        {/* Route strip — signature "departure board" element */}
+        <div className="dest-card__route" role="group" aria-label="Flight route">
+          <span className="dest-card__code">{destination.originCode}</span>
 
-        <hr className="dc-divider" />
+          <span className="dest-card__path" aria-hidden="true">
+            <svg viewBox="0 0 100 24" className="dest-card__path-svg" preserveAspectRatio="none">
+              <path d="M2 20 Q50 -6 98 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" />
+            </svg>
+            <svg className="dest-card__plane" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L13 19v-5.5z" />
+            </svg>
+          </span>
 
-        {/* Price + CTA */}
-        <div className="dc-price-row">
-          <div className="dc-price">
-            <p className="dc-price__eyebrow">Starting from</p>
-            <div className="dc-price__amounts">
-              <span className="dc-price__current">
-                {formatINR(priceCurrent)}
-              </span>
-              <span className="dc-price__original">
-                {formatINR(priceOriginal)}
-              </span>
-              <span className="dc-price__discount">{discountPercent}% OFF</span>
-            </div>
+          <span className="dest-card__code">{destination.destinationCode}</span>
+        </div>
+
+        <div className="dest-card__flight-meta">
+          <span className="dest-card__stops">{stopsLabel}</span>
+          <span className="dest-card__dot-sep" aria-hidden="true">&middot;</span>
+          <span className="dest-card__duration">{destination.durationLabel}</span>
+        </div>
+
+        <p className="dest-card__best-time">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+            <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 10.5l4.2 2.5-.75 1.25L11 13V6h2z" />
+          </svg>
+          Best time to fly: {destination.bestTimeToFly}
+        </p>
+
+        {/* Footer: fare, discount, CTA */}
+        <footer className="dest-card__footer">
+          <div className="dest-card__fare-block">
+            <span className="dest-card__fare-label">Starting from</span>
+            <span className="dest-card__fare">
+              {formattedFare}
+              {hasDiscount && (
+                <span className="dest-card__discount">{destination.discountPercent}% off</span>
+              )}
+            </span>
           </div>
 
           <button
             type="button"
-            onClick={() => onViewDetails?.(id)}
-            className="dc-cta"
+            className="dest-card__cta"
+            onClick={handleExplore}
+            disabled={isLoading}
           >
-            View Details
-            <ArrowRight className="dc-cta__icon" aria-hidden="true" />
+            {isLoading ? 'Searching…' : 'Explore flights'}
           </button>
-        </div>
+        </footer>
 
-        {/* Amenity tags */}
-        <ul className="dc-tags">
-          {tags.map((tag) => {
-            const TagIcon = TAG_ICONS[tag.key];
-            return (
-              <li key={tag.key} className="dc-tag">
-                <TagIcon className="dc-tag__icon" aria-hidden="true" />
-                {tag.label}
-              </li>
-            );
-          })}
-        </ul>
+        {error && (
+          <p className="dest-card__error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
     </article>
   );
 }
+
+DestinationCard.propTypes = {
+  destination: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+    city: PropTypes.string.isRequired,
+    country: PropTypes.string.isRequired,
+    image: PropTypes.string.isRequired,
+    originCode: PropTypes.string.isRequired,
+    destinationCode: PropTypes.string.isRequired,
+    stops: PropTypes.number.isRequired,
+    durationLabel: PropTypes.string.isRequired,
+    startingFare: PropTypes.shape({
+      amount: PropTypes.number.isRequired,
+      currency: PropTypes.string.isRequired,
+    }).isRequired,
+    discountPercent: PropTypes.number,
+    bestTimeToFly: PropTypes.string.isRequired,
+    isTrending: PropTypes.bool,
+  }).isRequired,
+  onExplore: PropTypes.func,
+};
+
+export default DestinationCard;

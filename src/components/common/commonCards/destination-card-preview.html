@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DestinationCard Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  html { font-size: 62.5%; }
+  body {
+    margin: 0;
+    padding: 5rem 2rem 4rem;
+    background: #f1f5f9;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.4rem;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+  }
+</style>
+<style>
+/* -------------------------------------------------------------------------
+   DestinationCard.css
+   ---------------------------------------------------------------------
+   NOTE: add this once, globally (e.g. in your root index.css):
+
+     html { font-size: 62.5%; }   -> 1rem = 10px, makes rem math trivial
+
+   All sizes below are in rem based on that 10px root.
+------------------------------------------------------------------------- */
+
+:root {
+  /* Color tokens */
+  --dest-ink: #0f172a;              /* deep navy - primary text */
+  --dest-ink-muted: #64748b;
+  --dest-canvas: #ffffff;
+  --dest-canvas-alt: #f1f5f9;
+  --dest-border: #e2e8f0;
+
+  --dest-accent: #ff6b35;           /* aviation-orange signature accent */
+  --dest-accent-deep: #e5502a;
+  --dest-accent-bg: #fff1ea;
+
+  --dest-board-bg: #0f172a;         /* departure-board chip for IATA codes */
+  --dest-board-ink: #fbbf24;        /* split-flap amber */
+
+  --dest-trending-bg: #0f172a;
+  --dest-trending-ink: #fbbf24;
+
+  --dest-danger-bg: #fdeaea;
+  --dest-danger-ink: #b3261e;
+
+  /* Typography */
+  --dest-font-display: 'Manrope', 'Segoe UI', sans-serif;
+  --dest-font-body: 'Inter', 'Segoe UI', sans-serif;
+  --dest-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Layout */
+  --dest-radius-lg: 1.6rem;
+  --dest-radius-sm: 0.6rem;
+  --dest-shadow: 0 0.4rem 1.6rem rgba(15, 23, 42, 0.1);
+  --dest-shadow-hover: 0 0.8rem 2.4rem rgba(15, 23, 42, 0.16);
+}
+
+.dest-card {
+  width: 32rem;
+  max-width: 100%;
+  background: var(--dest-canvas);
+  border: 0.1rem solid var(--dest-border);
+  border-radius: var(--dest-radius-lg);
+  box-shadow: var(--dest-shadow);
+  overflow: hidden;
+  font-family: var(--dest-font-body);
+  color: var(--dest-ink);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dest-card:hover {
+  box-shadow: var(--dest-shadow-hover);
+  transform: translateY(-0.2rem);
+}
+
+/* ---- Media -------------------------------------------------------- */
+
+.dest-card__media {
+  position: relative;
+  width: 100%;
+  height: 19rem;
+}
+
+.dest-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dest-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 45%, rgba(15, 23, 42, 0.75) 100%);
+}
+
+.dest-card__trending {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  z-index: 1;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999rem;
+  background: var(--dest-trending-bg);
+  color: var(--dest-trending-ink);
+  font-family: var(--dest-font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.dest-card__wishlist {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 1;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--dest-ink-muted);
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.dest-card__wishlist svg {
+  fill: currentColor;
+}
+
+.dest-card__wishlist:hover {
+  transform: scale(1.08);
+}
+
+.dest-card__wishlist.is-active {
+  color: var(--dest-accent-deep);
+}
+
+.dest-card__title-overlay {
+  position: absolute;
+  left: 1.6rem;
+  bottom: 1.4rem;
+  z-index: 1;
+  color: #fff;
+}
+
+.dest-card__city {
+  font-family: var(--dest-font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.dest-card__country {
+  font-size: 1.3rem;
+  margin: 0.2rem 0 0;
+  opacity: 0.85;
+}
+
+/* ---- Body ----------------------------------------------------------- */
+
+.dest-card__body {
+  padding: 1.6rem;
+}
+
+/* ---- Route strip (signature departure-board element) ---------------- */
+
+.dest-card__route {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.dest-card__code {
+  padding: 0.6rem 1rem;
+  border-radius: var(--dest-radius-sm);
+  background: var(--dest-board-bg);
+  color: var(--dest-board-ink);
+  font-family: var(--dest-font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.dest-card__path {
+  position: relative;
+  flex: 1;
+  height: 2.4rem;
+  color: var(--dest-border);
+}
+
+.dest-card__path-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dest-card__plane {
+  position: absolute;
+  top: 0.1rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+  fill: var(--dest-accent);
+}
+
+.dest-card__flight-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-size: 1.3rem;
+  color: var(--dest-ink-muted);
+}
+
+.dest-card__stops {
+  font-weight: 600;
+  color: var(--dest-ink);
+}
+
+.dest-card__best-time {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 0.1rem solid var(--dest-border);
+  font-size: 1.2rem;
+  color: var(--dest-ink-muted);
+}
+
+.dest-card__best-time svg {
+  fill: var(--dest-accent-deep);
+  flex-shrink: 0;
+}
+
+/* ---- Footer ----------------------------------------------------------- */
+
+.dest-card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-top: 1.6rem;
+}
+
+.dest-card__fare-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dest-card__fare-label {
+  font-size: 1.1rem;
+  color: var(--dest-ink-muted);
+}
+
+.dest-card__fare {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--dest-font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--dest-ink);
+}
+
+.dest-card__discount {
+  padding: 0.2rem 0.8rem;
+  border-radius: 999rem;
+  background: var(--dest-accent-bg);
+  color: var(--dest-accent-deep);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.dest-card__cta {
+  padding: 1.1rem 1.8rem;
+  border: none;
+  border-radius: var(--dest-radius-sm);
+  background: var(--dest-accent);
+  color: #fff;
+  font-family: var(--dest-font-body);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.dest-card__cta:hover:not(:disabled) {
+  background: var(--dest-accent-deep);
+}
+
+.dest-card__cta:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.dest-card__cta:disabled {
+  background: var(--dest-ink-muted);
+  cursor: not-allowed;
+}
+
+.dest-card__cta:focus-visible {
+  outline: 0.2rem solid var(--dest-accent-deep);
+  outline-offset: 0.2rem;
+}
+
+.dest-card__error {
+  margin: 1.2rem 0 0;
+  padding: 0.8rem 1.2rem;
+  background: var(--dest-danger-bg);
+  color: var(--dest-danger-ink);
+  border-radius: var(--dest-radius-sm);
+  font-size: 1.2rem;
+}
+
+/* ---- Responsive --------------------------------------------------- */
+
+@media (max-width: 380px) {
+  .dest-card {
+    width: 100%;
+  }
+
+  .dest-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dest-card__cta {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+<article class="dest-card" aria-labelledby="dest-name-1">
+  <div class="dest-card__media">
+    <img class="dest-card__image" src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" alt="Goa, India" loading="lazy" />
+    <span class="dest-card__trending">Trending</span>
+    <button type="button" class="dest-card__wishlist" aria-pressed="false" aria-label="Add to wishlist">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.72-4.35-9.33-8.28C.86 9.94 1.62 6.5 4.6 5.2 6.9 4.2 9.2 5 12 7.6c2.8-2.6 5.1-3.4 7.4-2.4 2.98 1.3 3.74 4.74 1.9 7.52C18.72 16.65 12 21 12 21z"/></svg>
+    </button>
+    <div class="dest-card__title-overlay">
+      <h3 id="dest-name-1" class="dest-card__city">Goa</h3>
+      <p class="dest-card__country">India</p>
+    </div>
+  </div>
+  <div class="dest-card__body">
+    <div class="dest-card__route" role="group" aria-label="Flight route">
+      <span class="dest-card__code">DEL</span>
+      <span class="dest-card__path" aria-hidden="true">
+        <svg viewBox="0 0 100 24" class="dest-card__path-svg" preserveAspectRatio="none">
+          <path d="M2 20 Q50 -6 98 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" />
+        </svg>
+        <svg class="dest-card__plane" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L13 19v-5.5z"/></svg>
+      </span>
+      <span class="dest-card__code">GOI</span>
+    </div>
+    <div class="dest-card__flight-meta">
+      <span class="dest-card__stops">Nonstop</span>
+      <span class="dest-card__dot-sep">&middot;</span>
+      <span class="dest-card__duration">2h 15m</span>
+    </div>
+    <p class="dest-card__best-time">
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 10.5l4.2 2.5-.75 1.25L11 13V6h2z"/></svg>
+      Best time to fly: Nov – Feb
+    </p>
+    <footer class="dest-card__footer">
+      <div class="dest-card__fare-block">
+        <span class="dest-card__fare-label">Starting from</span>
+        <span class="dest-card__fare">₹3,499 <span class="dest-card__discount">18% off</span></span>
+      </div>
+      <button type="button" class="dest-card__cta">Explore flights</button>
+    </footer>
+  </div>
+</article>
+
+<article class="dest-card" aria-labelledby="dest-name-2">
+  <div class="dest-card__media">
+    <img class="dest-card__image" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="Dubai, UAE" loading="lazy" />
+    <button type="button" class="dest-card__wishlist is-active" aria-pressed="true" aria-label="Remove from wishlist">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.72-4.35-9.33-8.28C.86 9.94 1.62 6.5 4.6 5.2 6.9 4.2 9.2 5 12 7.6c2.8-2.6 5.1-3.4 7.4-2.4 2.98 1.3 3.74 4.74 1.9 7.52C18.72 16.65 12 21 12 21z"/></svg>
+    </button>
+    <div class="dest-card__title-overlay">
+      <h3 id="dest-name-2" class="dest-card__city">Dubai</h3>
+      <p class="dest-card__country">UAE</p>
+    </div>
+  </div>
+  <div class="dest-card__body">
+    <div class="dest-card__route" role="group" aria-label="Flight route">
+      <span class="dest-card__code">DEL</span>
+      <span class="dest-card__path" aria-hidden="true">
+        <svg viewBox="0 0 100 24" class="dest-card__path-svg" preserveAspectRatio="none">
+          <path d="M2 20 Q50 -6 98 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" />
+        </svg>
+        <svg class="dest-card__plane" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L13 19v-5.5z"/></svg>
+      </span>
+      <span class="dest-card__code">DXB</span>
+    </div>
+    <div class="dest-card__flight-meta">
+      <span class="dest-card__stops">Nonstop</span>
+      <span class="dest-card__dot-sep">&middot;</span>
+      <span class="dest-card__duration">3h 40m</span>
+    </div>
+    <p class="dest-card__best-time">
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 10.5l4.2 2.5-.75 1.25L11 13V6h2z"/></svg>
+      Best time to fly: Oct – Apr
+    </p>
+    <footer class="dest-card__footer">
+      <div class="dest-card__fare-block">
+        <span class="dest-card__fare-label">Starting from</span>
+        <span class="dest-card__fare">₹14,999</span>
+      </div>
+      <button type="button" class="dest-card__cta">Explore flights</button>
+    </footer>
+  </div>
+</article>
+
+<article class="dest-card" aria-labelledby="dest-name-3">
+  <div class="dest-card__media">
+    <img class="dest-card__image" src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80" alt="Bangkok, Thailand" loading="lazy" />
+    <span class="dest-card__trending">Trending</span>
+    <button type="button" class="dest-card__wishlist" aria-pressed="false" aria-label="Add to wishlist">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.72-4.35-9.33-8.28C.86 9.94 1.62 6.5 4.6 5.2 6.9 4.2 9.2 5 12 7.6c2.8-2.6 5.1-3.4 7.4-2.4 2.98 1.3 3.74 4.74 1.9 7.52C18.72 16.65 12 21 12 21z"/></svg>
+    </button>
+    <div class="dest-card__title-overlay">
+      <h3 id="dest-name-3" class="dest-card__city">Bangkok</h3>
+      <p class="dest-card__country">Thailand</p>
+    </div>
+  </div>
+  <div class="dest-card__body">
+    <div class="dest-card__route" role="group" aria-label="Flight route">
+      <span class="dest-card__code">DEL</span>
+      <span class="dest-card__path" aria-hidden="true">
+        <svg viewBox="0 0 100 24" class="dest-card__path-svg" preserveAspectRatio="none">
+          <path d="M2 20 Q50 -6 98 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" />
+        </svg>
+        <svg class="dest-card__plane" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L13 19v-5.5z"/></svg>
+      </span>
+      <span class="dest-card__code">BKK</span>
+    </div>
+    <div class="dest-card__flight-meta">
+      <span class="dest-card__stops">1 stop</span>
+      <span class="dest-card__dot-sep">&middot;</span>
+      <span class="dest-card__duration">6h 50m</span>
+    </div>
+    <p class="dest-card__best-time">
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 10.5l4.2 2.5-.75 1.25L11 13V6h2z"/></svg>
+      Best time to fly: Nov – Mar
+    </p>
+    <footer class="dest-card__footer">
+      <div class="dest-card__fare-block">
+        <span class="dest-card__fare-label">Starting from</span>
+        <span class="dest-card__fare">₹11,250 <span class="dest-card__discount">12% off</span></span>
+      </div>
+      <button type="button" class="dest-card__cta">Explore flights</button>
+    </footer>
+  </div>
+</article>
+</body>
+</html>

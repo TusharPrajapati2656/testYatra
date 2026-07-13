@@ -312,7 +312,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
-  padding: 0.8rem 1.6rem;
+  padding: 0.3rem 1.8rem;
   border-radius: 2rem;
   border: 0.15rem solid var(--color-border);
   background: var(--color-white);

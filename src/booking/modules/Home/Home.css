@@ -5,6 +5,11 @@
    ========================================================================== */
 
 /* Outer structural wrapper matching the background viewport dimensions */
+.flight-card-section{
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
 .modern-home-wrapper {
   min-height: 100vh;
   background-size: cover;

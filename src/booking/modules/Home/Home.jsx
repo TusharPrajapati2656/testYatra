@@ -1,9 +1,9 @@
 import FlightSearchBar from "../../../components/SearchBar/FlightSearchBar";
 import heroImage from "../../../assets/images/plane.jpg";
 import Header from "../../../components/common/Header/Header";
+import DestinationsSection from "../../../components/common/commonCards/components/DestinationsSection";
 import "./Home.css";
-import TopDestinations from "./TopDestinations";
-import DestinationGrid from "../../../components/common/commonCards/components//DestinationsGrid";
+
 
 export default function Home({ search, setSearch }) {
   return (
@@ -18,28 +18,10 @@ export default function Home({ search, setSearch }) {
         <div className="sb-home-search">
           <FlightSearchBar initialSearch={search} onSearch={setSearch} />
         </div>
-        <div className="destinations-header">
-          <div>
-            <div>
-              <h2 className="section-title">Top Destinations</h2>
-              <p className="section-subtitle">
-                Explore the most loved destinations around the world
-              </p>
-            </div>
-          </div>
-          <a
-            href="/flights"
-            className="view-all-link"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/flights");
-            }}
-          >
-            View all destinations →
-          </a>
-        </div>
       </section>
-      <DestinationGrid />
+      <section className="flight-card-section">
+        <DestinationsSection />
+      </section>
     </div>
   );
 }

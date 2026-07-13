@@ -1552,9 +1552,6 @@ button {
   .sb-mytrips {
     display: none;
   }
-  .sb-hero {
-    min-height: 800px;
-  }
   .sb-search-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

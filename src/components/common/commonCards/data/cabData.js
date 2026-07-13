@@ -33,6 +33,40 @@ export const cabOptions = [
     availability: CAB_AVAILABILITY.AVAILABLE,
   },
   {
+    id: "cruiser-luxury",
+    name: "Luxury Cruiser",
+    image:
+      "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80",
+    category: "Luxury",
+    seats: 4,
+    luggage: 3,
+    ac: true,
+    rating: 5.0,
+    etaMinutes: 9,
+    distanceKm: 24.5,
+    fare: { amount: 849, currency: "₹" },
+    pickup: "Salt Lake, Kolkata",
+    drop: "Netaji Subhash Chandra Bose Airport, CCU",
+    availability: CAB_AVAILABILITY.AVAILABLE,
+  },
+  {
+    id: "ev-green",
+    name: "Eco-Friendly EV",
+    image:
+      "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80",
+    category: "EV",
+    seats: 4,
+    luggage: 2,
+    ac: true,
+    rating: 4.7,
+    etaMinutes: 5,
+    distanceKm: 11.1,
+    fare: { amount: 299, currency: "₹" },
+    pickup: "Gachibowli, Hyderabad",
+    drop: "Hi-Tech City, Hyderabad",
+    availability: CAB_AVAILABILITY.AVAILABLE,
+  },
+  {
     id: "hatchback-economy",
     name: "Swift Economy",
     image:
@@ -117,6 +151,6 @@ export const cabOptions = [
     fare: { amount: 219, currency: "₹" },
     pickup: "Sector 21, Faridabad",
     drop: "IGI Airport, T3",
-    availability: CAB_AVAILABILITY.UNAVAILABLE,
+    availability: CAB_AVAILABILITY.AVAILABLE,
   },
 ];
