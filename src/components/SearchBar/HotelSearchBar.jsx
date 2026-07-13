@@ -360,11 +360,11 @@ export default function HotelSearchBar({
       </div>
 
       {/* FIELDS */}
-      <div className="hsb-fields-outer">
+      <div className="common-fields-outer">
         {/* CITY */}
-        <div ref={cityRef} className="hsb-field-cell">
+        <div ref={cityRef} className="common-field-cell">
           <div
-            className="hsb-field-inner"
+            className="common-field-inner"
             onClick={() => {
               setShowCityDropdown(true);
               setCityQuery("");
@@ -411,9 +411,9 @@ export default function HotelSearchBar({
         </div>
 
         {/* CHECK-IN */}
-        <div ref={checkInRef} className="hsb-field-cell hsb-date-cell">
+        <div ref={checkInRef} className="common-field-cell hsb-date-cell">
           <div
-            className="hsb-field-inner hsb-date-label"
+            className="common-field-inner hsb-date-label"
             onClick={() => setShowCheckInCalendar((v) => !v)}
           >
             <div className="hsb-field-label">Check-In</div>
@@ -438,9 +438,9 @@ export default function HotelSearchBar({
         </div>
 
         {/* CHECK-OUT */}
-        <div ref={checkOutRef} className="hsb-field-cell hsb-date-cell">
+        <div ref={checkOutRef} className="common-field-cell hsb-date-cell">
           <div
-            className="hsb-field-inner hsb-date-label"
+            className="common-field-inner hsb-date-label"
             onClick={() => setShowCheckOutCalendar((v) => !v)}
           >
             <div className="hsb-field-label">Check-Out</div>
@@ -465,9 +465,9 @@ export default function HotelSearchBar({
         </div>
 
         {/* ROOMS & GUESTS */}
-        <div ref={roomsGuestsRef} className="hsb-field-cell">
+        <div ref={roomsGuestsRef} className="common-field-cell">
           <div
-            className="hsb-field-inner"
+            className="common-field-inner"
             onClick={() => setShowRoomsGuestsDropdown((v) => !v)}
           >
             <div className="hsb-field-label">Rooms & Guests</div>
@@ -564,9 +564,9 @@ export default function HotelSearchBar({
         </div>
 
         {/* PRICE RANGE */}
-        <div ref={priceRef} className="hsb-field-cell">
+        <div ref={priceRef} className="common-field-cell">
           <div
-            className="hsb-field-inner"
+            className="common-field-inner"
             onClick={() => setShowPriceDropdown((v) => !v)}
           >
             <div className="hsb-field-label">Price Per Night</div>
@@ -608,11 +608,11 @@ export default function HotelSearchBar({
       {/* POPULAR DESTINATIONS + SEARCH */}
       <div className="hsb-popular-row">
         <div className="popular-location">
-          <span className="hsb-section-label">Popular</span>
+          <span className="common-section-label">Popular</span>
           {POPULAR_DESTINATIONS.map((dest, i) => (
             <button
               key={i}
-              className="hsb-popular-btn"
+              className="common-fare-btn"
               onClick={() => {
                 const found = CITIES.find((c) => c.city === dest.city);
                 if (found) setCity(found);

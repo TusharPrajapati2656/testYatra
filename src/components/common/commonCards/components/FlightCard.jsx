@@ -18,7 +18,6 @@ import "./FlightCard.css";
  * @param {(id: string) => void} [props.onToggleDetails]
  */
 export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
-console.log(flight.airline);
   const {
     id,
     badgeLabel,

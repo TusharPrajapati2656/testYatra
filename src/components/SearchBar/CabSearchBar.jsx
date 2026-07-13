@@ -346,11 +346,11 @@ export default function CabSearchBar({
       </div>
 
       {/* FIELDS */}
-      <div className="csb-fields-outer">
+      <div className="common-fields-outer">
         {/* PICKUP */}
-        <div ref={pickupRef} className="csb-field-cell">
+        <div ref={pickupRef} className="common-field-cell">
           <div
-            className="csb-field-inner"
+            className="common-field-inner"
             onClick={() => {
               setShowPickupDropdown(true);
               setPickupQuery("");
@@ -406,8 +406,8 @@ export default function CabSearchBar({
 
         {/* DROP or RENTAL PACKAGE */}
         {isRental ? (
-          <div className="csb-field-cell">
-            <div className="csb-field-inner">
+          <div className="common-field-cell">
+            <div className="common-field-inner">
               <div className="csb-field-label">Rental package</div>
               <select
                 className="csb-native-select"
@@ -426,9 +426,9 @@ export default function CabSearchBar({
             </div>
           </div>
         ) : (
-          <div ref={dropRef} className="csb-field-cell">
+          <div ref={dropRef} className="common-field-cell">
             <div
-              className="csb-field-inner"
+              className="common-field-inner"
               onClick={() => {
                 setShowDropDropdown(true);
                 setDropQuery("");
@@ -475,9 +475,9 @@ export default function CabSearchBar({
         )}
 
         {/* PICKUP DATE */}
-        <div ref={pickupDateRef} className="csb-field-cell csb-date-cell">
+        <div ref={pickupDateRef} className="common-field-cell csb-date-cell">
           <div
-            className="csb-field-inner csb-date-label"
+            className="common-field-inner csb-date-label"
             onClick={() => setShowPickupCalendar((visible) => !visible)}
           >
             <div className="csb-field-label">Pickup date</div>
@@ -500,9 +500,9 @@ export default function CabSearchBar({
         </div>
 
         {/* PICKUP TIME */}
-        <div ref={timeRef} className="csb-field-cell csb-time-cell">
+        <div ref={timeRef} className="common-field-cell csb-time-cell">
           <div
-            className="csb-field-inner csb-date-label"
+            className="common-field-inner csb-date-label"
             onClick={() => setShowTimeDropdown((visible) => !visible)}
           >
             <div className="csb-field-label">Pickup time</div>
@@ -531,9 +531,9 @@ export default function CabSearchBar({
 
         {/* RETURN DATE (round-trip only) */}
         {isRoundTrip && (
-          <div ref={returnDateRef} className="csb-field-cell csb-date-cell">
+          <div ref={returnDateRef} className="common-field-cell csb-date-cell">
             <div
-              className="csb-field-inner csb-date-label"
+              className="common-field-inner csb-date-label"
               onClick={() => setShowReturnCalendar((visible) => !visible)}
             >
               <div className="csb-field-label">Return date</div>
@@ -570,12 +570,12 @@ export default function CabSearchBar({
       {/* POPULAR ROUTES + SEARCH */}
       <div className="csb-popular-row">
         <div className="popular-location">
-          <span className="csb-section-label">Popular</span>
+          <span className="common-section-label">Popular</span>
           {cabPopularRoutes.map((route) => (
             <button
               type="button"
               key={`${route.pickup}-${route.drop}`}
-              className="csb-popular-btn"
+              className="common-fare-btn"
               onClick={() => {
                 setPickup(route.pickup);
                 setDrop(route.drop);

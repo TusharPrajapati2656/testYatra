@@ -467,11 +467,11 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
       </div>
 
       {/* FIELDS */}
-      <div className="psb-fields-outer">
+      <div className="common-fields-outer">
         {/* FROM */}
-        <div ref={fromRef} className="psb-field-cell">
+        <div ref={fromRef} className="common-field-cell">
           <div
-            className="psb-field-inner"
+            className="common-field-inner"
             onClick={() => {
               setShowFromDropdown(true);
               setFromQuery("");
@@ -523,9 +523,9 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
         </button>
 
         {/* TO */}
-        <div ref={toRef} className="psb-field-cell">
+        <div ref={toRef} className="common-field-cell">
           <div
-            className="psb-field-inner"
+            className="common-field-inner"
             onClick={() => {
               setShowToDropdown(true);
               setToQuery("");
@@ -569,9 +569,9 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
         </div>
 
         {/* DEPARTURE DATE */}
-        <div ref={calendarRef} className="psb-field-cell psb-date-cell">
+        <div ref={calendarRef} className="common-field-cell psb-date-cell">
           <div
-            className="psb-field-inner psb-date-label"
+            className="common-field-inner psb-date-label"
             onClick={() => setShowCalendar((v) => !v)}
           >
             <div className="psb-field-label">Departure Date</div>
@@ -594,9 +594,9 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
         </div>
 
         {/* ROOMS & GUESTS */}
-        <div ref={roomsGuestsRef} className="psb-field-cell">
+        <div ref={roomsGuestsRef} className="common-field-cell">
           <div
-            className="psb-field-inner"
+            className="common-field-inner"
             onClick={() => setShowRoomsGuestsDropdown((v) => !v)}
           >
             <div className="psb-field-label">Rooms & Guests</div>
@@ -697,7 +697,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
       <div className="psb-bottom-section">
         <div className="psb-filter-box">
           <div className="psb-budget-row">
-            <span className="psb-section-label">Budget</span>
+            <span className="common-section-label">Budget</span>
             <div ref={budgetRef} className="psb-budget-field">
               <button
                 type="button"
@@ -738,12 +738,12 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
           </div>
 
           <div className="psb-popular-row">
-            <span className="psb-section-label">Popular</span>
+            <span className="common-section-label">Popular</span>
             {POPULAR_PACKAGES.map((dest, i) => (
               <button
                 key={i}
                 type="button"
-                className="psb-popular-btn"
+                className="common-fare-btn"
                 onClick={() => {
                   const found = CITIES.find((c) => c.city === dest.city);
                   if (found) setTo(found);
@@ -766,7 +766,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
       {/* RECENT SEARCHES */}
       {recentSearches.length > 0 && (
         <div className="psb-recent-row">
-          <span className="psb-section-label">Recent</span>
+          <span className="common-section-label">Recent</span>
           <div className="psb-recent-chips">
             {recentSearches.map((entry, idx) => (
               <button

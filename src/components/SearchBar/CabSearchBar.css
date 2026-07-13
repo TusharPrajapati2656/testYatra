@@ -1,79 +1,26 @@
-
-/* FIELDS */
-.csb-fields-outer {
-  display: flex;
-  align-items: stretch;
-  border: 0.125rem solid var(--csb-border);
-  border-radius: 1rem;
-  margin: 0 2.5rem;
-  overflow: visible;
-  position: relative;
-  background: #fff;
-}
-
-.csb-field-cell {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex: 1;
-  position: relative;
-  min-width: 0;
-  border-right: 0.125rem solid var(--csb-line);
-}
-
-.csb-field-cell:last-of-type {
-  border-right: none;
-}
+/* ==========================================================================
+   CAB SEARCH BAR
+   Depends on tokens defined in common.css (--color-*, --radius-*, --shadow-*,
+   --transition-*). Root font-size is 62.5% (1rem = 10px).
+   ========================================================================== */
 
 .csb-field-inner {
-  padding: 1.75rem 2rem;
+  padding: 2.8rem 3.2rem;
   cursor: pointer;
-  min-height: 10rem;
-  transition: background 0.18s;
+  min-height: 16rem;
+  transition: var(--transition-base);
   box-sizing: border-box;
   width: 100%;
   text-align: center;
 }
 
 .csb-field-inner:hover {
-  background: #f5f8ff;
-}
-
-.csb-field-label {
-  font-size: 1.375rem;
-  color: #888;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.038rem;
-}
-
-.csb-big-value {
-  font-size: 2.5rem;
-  font-weight: 630;
-  color: var(--csb-ink);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.csb-sub-value {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-size: 1.375rem;
-  color: #888;
-  margin-top: 0.375rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background: var(--color-hover-bg);
 }
 
 .csb-date-cell .csb-field-inner,
 .csb-time-cell .csb-field-inner {
-  min-height: 10.25rem;
+  min-height: 16.4rem;
 }
 
 .csb-date-label {
@@ -87,37 +34,38 @@
   border: none;
   outline: none;
   background: transparent;
-  font-size: 2.25rem;
+  font-size: 3.6rem;
   font-weight: 630;
-  color: var(--csb-ink);
+  color: var(--color-ink);
   text-align: center;
   text-align-last: center;
   cursor: pointer;
 }
 
-/* SWAP BUTTON */
+/* -------------------- SWAP BUTTON -------------------- */
 .csb-swap {
+  position: absolute;
+  top: 50%;
+  left: calc(2 * 100% / 6.61);
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 5rem;
-  height: 5rem;
-  min-width: 5rem;
-  margin: 0 -2.5rem;
-  z-index: 5;
+  width: 3.2rem;
+  height: 3.2rem;
+  color: var(--color-primary);
+  background: var(--color-white);
+  border: 0.15rem solid var(--color-primary);
   border-radius: 50%;
-  border: 0.125rem solid var(--csb-border);
-  background: #fff;
-  color: var(--csb-accent);
   cursor: pointer;
-  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.12);
-  transition: all 0.18s;
-  flex-shrink: 0;
+  box-shadow: var(--shadow-swap);
+  transform: translate(-50%, -50%);
+  transition: var(--transition-slow);
 }
 
 .csb-swap:hover:not(:disabled) {
-  background: var(--csb-accent);
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-white);
   transform: rotate(180deg);
 }
 
@@ -126,282 +74,242 @@
   cursor: not-allowed;
 }
 
-/* DROPDOWNS */
+/* -------------------- DROPDOWNS -------------------- */
 .csb-dropdown {
   position: absolute;
-  top: calc(100% + 0.5rem);
+  top: calc(100% + 0.8rem);
   left: 0;
-  min-width: 40rem;
-  max-height: 40rem;
-  background: #fff;
-  border-radius: 1.25rem;
-  box-shadow: 0 1rem 4rem rgba(0, 0, 0, 0.14);
+  min-width: 64rem;
+  max-height: 64rem;
+  background: var(--color-white);
+  border-radius: 2rem;
+  box-shadow: 0 1.6rem 6.4rem rgba(0, 0, 0, 0.14);
   z-index: 200;
-  border: 0.125rem solid #eee;
+  border: 0.2rem solid var(--color-border-lighter);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--csb-accent) #f1f1f1;
+  scrollbar-color: var(--color-primary) var(--color-scrollbar-track);
 }
 
 .csb-dropdown::-webkit-scrollbar {
-  width: 0.75rem;
+  width: 1.2rem;
 }
 
 .csb-dropdown::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 1.25rem;
+  background: var(--color-scrollbar-track);
+  border-radius: 2rem;
 }
 
 .csb-dropdown::-webkit-scrollbar-thumb {
-  background: var(--csb-accent);
-  border-radius: 1.25rem;
+  background: var(--color-primary);
+  border-radius: 2rem;
 }
 
 .csb-dropdown-input {
   width: 100%;
   border: none;
-  border-bottom: 0.1875rem solid #eee;
-  padding: 1.5rem 2rem;
-  font-size: 1.75rem;
+  border-bottom: 0.3rem solid var(--color-border-lighter);
+  padding: 2.4rem 3.2rem;
+  font-size: 2.8rem;
   outline: none;
-  background: #f9f9f9;
+  background: var(--color-input-bg);
   box-sizing: border-box;
 }
 
 .csb-dropdown-item {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1.375rem 2rem;
+  gap: 1.6rem;
+  padding: 2.2rem 3.2rem;
   cursor: pointer;
-  transition: background 0.13s;
-  border-bottom: 0.125rem solid #f5f5f5;
+  transition: var(--transition-fast);
+  border-bottom: 0.2rem solid var(--color-divider);
   text-align: left;
-  font-size: 1.75rem;
-  color: var(--csb-ink);
+  font-size: 2.8rem;
+  color: var(--color-ink);
 }
 
 .csb-dropdown-item i {
-  color: var(--csb-accent);
+  color: var(--color-primary);
 }
 
 .csb-dropdown-item:hover {
-  background: #f0f7ff;
+  background: var(--color-item-hover-bg);
 }
 
 .csb-dropdown-item.csb-time-active {
-  background: color-mix(in srgb, var(--csb-accent) 12%, #fff);
-  color: var(--csb-accent);
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-white));
+  color: var(--color-primary);
   font-weight: 700;
 }
 
 .csb-dropdown-empty {
-  padding: 2rem;
-  font-size: 1.625rem;
-  color: var(--csb-muted);
+  padding: 3.2rem;
+  font-size: 2.6rem;
+  color: var(--color-muted);
   text-align: center;
 }
 
 .csb-time-dropdown {
-  min-width: 20rem;
+  min-width: 32rem;
 }
 
-/* CALENDAR */
+/* -------------------- CALENDAR -------------------- */
 .csb-calendar-dropdown {
-  min-width: 37.5rem;
+  min-width: 60rem;
 }
 
 .csb-calendar {
-  padding: 1rem;
+  padding: 1.6rem;
 }
 
 .csb-calendar-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.4rem;
   font-weight: 600;
 }
 
 .csb-calendar-header button {
   background: none;
   border: none;
-  font-size: 2.4rem;
+  font-size: 3.84rem;
   cursor: pointer;
-  padding: 0.5rem 1rem;
-  color: var(--csb-accent);
+  padding: 0.8rem 1.6rem;
+  color: var(--color-primary);
 }
 
 .csb-calendar-header button:hover {
-  color: var(--csb-accent-hover);
+  color: var(--color-primary-hover);
 }
 
 .csb-calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  font-size: 1.7rem;
-  color: #666;
-  margin-bottom: 0.75rem;
+  font-size: 2.72rem;
+  color: var(--color-muted);
+  margin-bottom: 1.2rem;
 }
 
 .csb-calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 0.5rem;
+  gap: 0.8rem;
 }
 
 .csb-calendar-day {
-  padding: 1.25rem;
+  padding: 2rem;
   border: none;
   background: none;
   cursor: pointer;
-  border-radius: 0.75rem;
-  font-size: 2rem;
-  transition: all 0.13s;
+  border-radius: 1.2rem;
+  font-size: 3.2rem;
+  transition: var(--transition-fast);
 }
 
 .csb-calendar-day:hover {
-  background: #f0f8ff;
+  background: var(--color-item-hover-bg);
 }
 
 .csb-calendar-day.csb-selected {
-  background: var(--csb-accent);
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-white);
   font-weight: 600;
 }
 
 .csb-calendar-day.csb-disabled {
   opacity: 0.4;
-  color: #999;
+  color: var(--color-text-lighter);
   cursor: not-allowed;
   pointer-events: none;
 }
 
 .csb-calendar-empty {
-  height: 5rem;
+  height: 8rem;
 }
 
-/* ERROR MESSAGE */
+/* -------------------- ERROR MESSAGE -------------------- */
 .csb-error {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin: 1.5rem 3rem 0;
-  padding: 1rem 1.75rem;
-  border-radius: 1rem;
-  background: #fdecea;
-  color: #b3261e;
-  font-size: 1.625rem;
+  gap: 1.2rem;
+  margin: 2.4rem 4.8rem 0;
+  padding: 1.6rem 2.8rem;
+  border-radius: 1.6rem;
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  font-size: 2.6rem;
   font-weight: 600;
 }
 
-/* POPULAR ROUTES + SEARCH */
-
-.csb-section-label {
-  font-size: 1.625rem;
-  color: #666;
-  font-weight: 600;
-  margin-right: 0.5rem;
-}
-
+/* -------------------- POPULAR ROUTES + SEARCH -------------------- */
 .csb-popular-btn {
-  padding: 0.75rem 2rem;
-  border-radius: 2.5rem;
-  border: 0.1875rem solid var(--csb-border);
-  background: #fff;
-  font-size: 1.625rem;
+  padding: 1.2rem 3.2rem;
+  border-radius: 4rem;
+  border: 0.3rem solid var(--color-border);
+  background: var(--color-white);
+  font-size: 2.6rem;
   font-weight: 600;
-  color: #444;
+  color: var(--color-text-strong);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: var(--transition-medium);
 }
 
 .csb-popular-btn:hover {
-  border-color: var(--csb-accent);
-  color: var(--csb-accent);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
-/* RESPONSIVE */
 
-@media (width <= 1125px) {
-  .csb-fields-outer {
-    margin: 0 2rem;
-  }
-  .csb-fields-outer {
-    flex-direction: column;
-    border-radius: 1.5rem;
-  }
+/* ==========================================================================
+   RESPONSIVE
+   Breakpoints follow the Bootstrap grid scale:
+   xs (<576px) / sm (>=576px) / md (>=768px) / lg (>=992px) / xl (>=1200px)
+   The rules below use max-width queries, so each block targets
+   "below <breakpoint>".
+   ========================================================================== */
 
-  .csb-field-cell {
-    border-right: none;
-    border-bottom: 0.125rem solid var(--csb-line);
-  }
-
-  .csb-field-cell:last-child {
-    border-bottom: none;
-  }
-
-  .csb-swap {
-    margin: -2.5rem auto;
-    transform: rotate(90deg);
-  }
+/* Below xl (was <=1125px) */
+@media (max-width: 1199.98px) {
 
   .csb-swap:hover:not(:disabled) {
     transform: rotate(270deg);
   }
 }
 
-@media (width <= 960px) {
+/* Below lg (was <=960px) */
+@media (max-width: 991.98px) {
   .csb-trip-row {
-    padding: 1.5rem 2rem;
-    gap: 1rem;
+    padding: 2.4rem 3.2rem;
+    gap: 1.6rem;
   }
-
-  .csb-fields-outer {
-    margin: 0 1.5rem;
-  }
-
   .csb-field-inner {
-    padding: 1.5rem 1.75rem;
-    min-height: 9rem;
+    padding: 2.4rem 2.8rem;
+    min-height: 14.4rem;
   }
-
-  .csb-big-value {
-    font-size: 2.25rem;
-  }
-
 }
 
-@media (width <= 600px) {
+/* Below sm (was <=600px) */
+@media (max-width: 575.98px) {
   .csb-trip-row {
-    padding: 1.25rem 1.5rem;
-    gap: 1rem;
+    padding: 2rem 2.4rem;
+    gap: 1.6rem;
   }
 
   .csb-trip-pill {
-    padding: 0.625rem 1.5rem;
-    font-size: 1.625rem;
+    padding: 1rem 2.4rem;
+    font-size: 2.6rem;
   }
-
-  .csb-fields-outer {
-    margin: 0 1rem;
-  }
-
-  .csb-popular-row {
-    padding: 1.5rem 2rem 1rem;
-    gap: 0.75rem;
-  }
-
   .csb-popular-btn {
-    padding: 0.625rem 1.5rem;
-    font-size: 1.5625rem;
+    padding: 1rem 2.4rem;
+    font-size: 2.5rem;
   }
 
   .csb-dropdown {
-    min-width: calc(100% - 2.5rem);
-    left: 1.25rem;
-    right: 1.25rem;
-    max-height: 35rem;
+    min-width: calc(100% - 4rem);
+    left: 2rem;
+    right: 2rem;
+    max-height: 56rem;
   }
-
 }

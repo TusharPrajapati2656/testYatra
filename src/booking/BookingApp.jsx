@@ -21,6 +21,7 @@ import { defaultVisaApplicant } from "../pages/Visa/shared/visaData";
 import Footer from "../components/common/Footer/Footer";
 import "../pages/Package/shared/flow.css";
 import "./booking.css";
+import "../responsive.css";
 
 export default function BookingApp() {
   const [search, setSearch] = useState(defaultSearch);

@@ -581,11 +581,11 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
       </div>
 
       {/* FIELDS */}
-      <div className="fsb-fields-outer">
+      <div className="common-fields-outer">
         {/* FROM */}
-        <div ref={fromRef} className="fsb-field-cell">
+        <div ref={fromRef} className="common-field-cell">
           <div
-            className="fsb-field-inner"
+            className="common-field-inner"
             onClick={() => {
               setShowFromDropdown(true);
               setFromQuery("");
@@ -637,9 +637,9 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
         </button>
 
         {/* TO */}
-        <div ref={toRef} className="fsb-field-cell">
+        <div ref={toRef} className="common-field-cell">
           <div
-            className="fsb-field-inner"
+            className="common-field-inner"
             onClick={() => {
               setShowToDropdown(true);
               setToQuery("");
@@ -683,9 +683,9 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
         </div>
 
         {/* DEPARTURE */}
-        <div ref={departureRef} className="fsb-field-cell fsb-date-cell">
+        <div ref={departureRef} className="common-field-cell fsb-date-cell">
           <div
-            className="fsb-field-inner fsb-date-label"
+            className="common-field-inner fsb-date-label"
             onClick={() => setShowDepartureCalendar((v) => !v)}
           >
             <div className="fsb-field-label">Departure</div>
@@ -708,13 +708,13 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
         {/* RETURN */}
         <div
           ref={returnRef}
-          className={`fsb-field-cell fsb-date-cell ${tripType === "one-way" ? "fsb-return-disabled" : ""}`}
+          className={`common-field-cell fsb-date-cell ${tripType === "one-way" ? "fsb-return-disabled" : ""}`}
           onClick={() => {
             if (tripType === "one-way") handleTripType("round-trip");
             else setShowReturnCalendar((v) => !v);
           }}
         >
-          <div className="fsb-field-inner fsb-date-label">
+          <div className="common-field-inner fsb-date-label">
             <div className="fsb-field-label">Return</div>
             {tripType === "round-trip" ? (
               <>
@@ -742,9 +742,9 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
         </div>
 
         {/* TRAVELLERS */}
-        <div ref={travellerRef} className="fsb-field-cell">
+        <div ref={travellerRef} className="common-field-cell">
           <div
-            className="fsb-field-inner"
+            className="common-field-inner"
             onClick={() => setShowTravellerDropdown((v) => !v)}
           >
             <div className="fsb-field-label">Travellers</div>
@@ -885,12 +885,12 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
       <div className="fsb-bottom-section">
         <div className="fsb-filter-box">
           <div className="fsb-fare-row">
-            <span className="fsb-section-label">Fare Type</span>
+            <span className="common-section-label">Fare Type</span>
 
             {FARE_TYPES.map((ft) => (
               <button
                 key={ft}
-                className={`fsb-fare-btn ${
+                className={`common-fare-btn ${
                   fareType === ft ? "fsb-fare-active" : ""
                 }`}
                 onClick={() => setFareType(ft)}
@@ -901,7 +901,7 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
           </div>
 
           <div className="fsb-popular-row">
-            <span className="fsb-section-label">Popular</span>
+            <span className="common-section-label">Popular</span>
 
             {POPULAR_ROUTES.map((route) => (
               <button

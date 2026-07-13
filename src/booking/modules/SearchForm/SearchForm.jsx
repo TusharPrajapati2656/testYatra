@@ -171,6 +171,8 @@ export default function SearchForm({
             {value.adults} traveller{value.adults > 1 ? "s" : ""}
           </span>
         </label>
+      </div>
+      <div className="result-search-btn">
         <button className="sb-primary sb-search-button" type="submit">
           <i className="bi bi-search" /> {compact ? "Search" : "Search flights"}
         </button>

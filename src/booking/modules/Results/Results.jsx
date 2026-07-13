@@ -18,7 +18,6 @@ import "./Results.css";
 
 export default function Results({ search, setSearch, booking, setBooking }) {
   const navigate = useNavigate();
-  const [modify, setModify] = useState(true);
   const [sort, setSort] = useState("recommended");
   const [airlineFilter, setAirlineFilter] = useState([]);
   const [stopFilters, setStopFilters] = useState([]);
@@ -59,16 +58,13 @@ export default function Results({ search, setSearch, booking, setBooking }) {
   return (
     <div className="sb-app-bg">
       <Header />
-      {modify && (
         <div className="sb-modify-wrap">
           <SearchForm
             value={search}
             onChange={setSearch}
             compact
-            onSubmit={() => setModify(false)}
           />
         </div>
-      )}
       <main className="sb-results-layout">
         <aside className="sb-filters">
           <div className="sb-filter-head">
@@ -238,9 +234,6 @@ export default function Results({ search, setSearch, booking, setBooking }) {
                     freeCancellation: true,
                   }}
                   onViewFares={() => setActiveFlight(f)}
-                  onToggleDetails={() => {
-                    console.log("Details", f);
-                  }}
                 />
               );
             })

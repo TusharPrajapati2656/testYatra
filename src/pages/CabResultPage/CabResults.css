@@ -1169,7 +1169,7 @@ a {
 }
 
 /* Small Viewports (<576px Mobile Environment) */
-@media (max-width: 576px) {
+@media (width <= 576px) {
   .page__main {
     padding: 1.6rem 1.6rem 4rem;
   }
@@ -1186,11 +1186,6 @@ a {
   .hero-banner__content {
     padding: 3.2rem 2rem 2.4rem;
   }
-
-  .trust-badges {
-    grid-template-columns: 1fr;
-  }
-
   .ride-selection__header {
     flex-direction: column;
     align-items: flex-start;
