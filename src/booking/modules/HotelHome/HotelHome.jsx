@@ -2,7 +2,7 @@ import HotelSearchBar from "../../../components/SearchBar/HotelSearchBar";
 import heroImage from "../../../assets/images/hotel-background.jpg";
 import Header from "../../../components/common/Header/Header";
 import "./HotelHome.css";
-import DestinationsGrid from "../../../components/common/commonCards/components/DestinationsGrid";
+import HotelResultsSection from "../../../components/common/commonCards/components/HotelResultsSection";
 
 export default function HotelHome({ hotelSearch, setHotelSearch }) {
   return (
@@ -21,8 +21,8 @@ export default function HotelHome({ hotelSearch, setHotelSearch }) {
           />
         </main>
       </div>
-      <div>
-        <DestinationsGrid />
+      <div className="hotel-card-section">
+        <HotelResultsSection />
       </div>
     </>
   );

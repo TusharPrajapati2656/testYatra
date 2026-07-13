@@ -2,8 +2,8 @@ import CabSearchBar from "../../../components/SearchBar/CabSearchBar";
 import heroImage from "../../../assets/ui/assets/img/menu/car.jpg";
 import Header from "../../../components/common/Header/Header";
 import { defaultCabSearch } from "../../../pages/Cab/shared/cabData";
-import CabBottom from "./CabBottom";
 import "./CabHome.css";
+import CabFleetSection from "../../../components/common/commonCards/components/CabFleetSection";
 
 export default function CabHome({ cabSearch, setCabSearch }) {
   return (
@@ -21,8 +21,10 @@ export default function CabHome({ cabSearch, setCabSearch }) {
             onSearch={setCabSearch}
           />
         </main>
+        <section className="cab-card-section">
+            <CabFleetSection />
+        </section>
       </div>
-      <CabBottom />
     </>
   );
 }

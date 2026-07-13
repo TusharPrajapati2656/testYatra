@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HotelCard Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html { font-size: 62.5%; }
+  body {
+    margin: 0;
+    padding: 5rem 2rem 4rem;
+    background: #faf7f2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.4rem;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+  }
+</style>
+<style>
+/* -------------------------------------------------------------------------
+   HotelCard.css
+   ---------------------------------------------------------------------
+   NOTE: add this once, globally (e.g. in your root index.css):
+
+     html { font-size: 62.5%; }   -> 1rem = 10px, makes rem math trivial
+
+   All sizes below are in rem based on that 10px root.
+------------------------------------------------------------------------- */
+
+:root {
+  /* Color tokens */
+  --hotel-ink: #1f2a24;             /* deep forest ink - primary text */
+  --hotel-ink-muted: #6b7280;       /* secondary text */
+  --hotel-canvas: #ffffff;          /* card surface */
+  --hotel-canvas-alt: #faf7f2;      /* warm cream page/section bg */
+  --hotel-border: #ede7dd;
+
+  --hotel-gold: #c9a227;            /* signature accent */
+  --hotel-gold-deep: #a8841c;
+  --hotel-gold-bg: #fbf3dc;
+  --hotel-gold-ink: #6b5205;        /* text on gold-tinted surfaces */
+
+  --hotel-plaque-bg: #1f2a24;       /* dark rating plaque, like a wax stamp */
+  --hotel-plaque-ink: #ffffff;
+
+  --hotel-excellent: #1a7f3c;
+  --hotel-great: #2f7d5e;
+  --hotel-good: #a8841c;
+  --hotel-fair: #b3261e;
+
+  --hotel-tag-bg: #eaf3ee;
+  --hotel-tag-ink: #1a7f3c;
+
+  --hotel-danger-bg: #fdeaea;
+  --hotel-danger-ink: #b3261e;
+
+  /* Typography */
+  --hotel-font-display: 'Fraunces', 'Georgia', serif;
+  --hotel-font-body: 'Inter', 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --hotel-radius-lg: 1.6rem;
+  --hotel-radius-md: 1rem;
+  --hotel-radius-sm: 0.6rem;
+  --hotel-shadow: 0 0.4rem 1.6rem rgba(31, 42, 36, 0.08);
+  --hotel-shadow-hover: 0 0.8rem 2.4rem rgba(31, 42, 36, 0.14);
+}
+
+.hotel-card {
+  width: 34rem;
+  max-width: 100%;
+  background: var(--hotel-canvas);
+  border: 0.1rem solid var(--hotel-border);
+  border-radius: var(--hotel-radius-lg);
+  box-shadow: var(--hotel-shadow);
+  overflow: hidden;
+  font-family: var(--hotel-font-body);
+  color: var(--hotel-ink);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.hotel-card:hover {
+  box-shadow: var(--hotel-shadow-hover);
+  transform: translateY(-0.2rem);
+}
+
+/* ---- Media -------------------------------------------------------- */
+
+.hotel-card__media {
+  position: relative;
+  width: 100%;
+  height: 20rem;
+}
+
+.hotel-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hotel-card__ribbon {
+  position: absolute;
+  top: 1.2rem;
+  left: 0;
+  padding: 0.5rem 1.2rem 0.5rem 1rem;
+  background: var(--hotel-gold);
+  color: var(--hotel-gold-ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 0 999rem 999rem 0;
+}
+
+.hotel-card__wishlist {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--hotel-ink-muted);
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.hotel-card__wishlist svg {
+  fill: currentColor;
+}
+
+.hotel-card__wishlist:hover {
+  transform: scale(1.08);
+}
+
+.hotel-card__wishlist.is-active {
+  color: var(--hotel-fair);
+}
+
+.hotel-card__photo-count {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999rem;
+  background: rgba(31, 42, 36, 0.72);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.hotel-card__photo-count svg {
+  fill: currentColor;
+}
+
+.hotel-card__rating-plaque {
+  position: absolute;
+  left: 1.2rem;
+  bottom: -1.4rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  border: 0.3rem solid var(--hotel-canvas);
+  background: var(--hotel-plaque-bg);
+  color: var(--hotel-plaque-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotel-card__rating-plaque--excellent { background: var(--hotel-excellent); }
+.hotel-card__rating-plaque--great { background: var(--hotel-great); }
+.hotel-card__rating-plaque--good { background: var(--hotel-good); }
+.hotel-card__rating-plaque--fair { background: var(--hotel-fair); }
+
+.hotel-card__rating-score {
+  font-family: var(--hotel-font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ---- Body ----------------------------------------------------------- */
+
+.hotel-card__body {
+  padding: 2.2rem 1.6rem 1.6rem;
+}
+
+.hotel-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hotel-card__title-block {
+  min-width: 0;
+}
+
+.hotel-card__name {
+  font-family: var(--hotel-font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  line-height: 1.2;
+}
+
+.hotel-card__location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.3rem;
+  color: var(--hotel-ink-muted);
+  margin: 0;
+}
+
+.hotel-card__location svg {
+  fill: var(--hotel-ink-muted);
+  flex-shrink: 0;
+}
+
+.hotel-card__distance {
+  color: var(--hotel-ink-muted);
+}
+
+.hotel-card__review-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.hotel-card__rating-label {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.hotel-card__rating-label--excellent { color: var(--hotel-excellent); }
+.hotel-card__rating-label--great { color: var(--hotel-great); }
+.hotel-card__rating-label--good { color: var(--hotel-good); }
+.hotel-card__rating-label--fair { color: var(--hotel-fair); }
+
+.hotel-card__review-count {
+  font-size: 1.1rem;
+  color: var(--hotel-ink-muted);
+}
+
+/* ---- Tags ------------------------------------------------------------- */
+
+.hotel-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+}
+
+.hotel-card__tag {
+  padding: 0.4rem 1rem;
+  border-radius: 999rem;
+  background: var(--hotel-tag-bg);
+  color: var(--hotel-tag-ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ---- Amenities -------------------------------------------------------- */
+
+.hotel-card__amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 1.2rem 0 0;
+  border-top: 0.1rem solid var(--hotel-border);
+}
+
+.hotel-card__amenity {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--hotel-ink-muted);
+}
+
+.hotel-card__amenity svg {
+  fill: var(--hotel-gold-deep);
+  flex-shrink: 0;
+}
+
+.hotel-card__amenity-label {
+  font-size: 1.1rem;
+}
+
+/* ---- Footer ------------------------------------------------------------ */
+
+.hotel-card__footer {
+  margin-top: 1.6rem;
+}
+
+.hotel-card__urgency {
+  margin: 0 0 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--hotel-fair);
+}
+
+.hotel-card__footer-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.hotel-card__price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hotel-card__original-price {
+  font-size: 1.2rem;
+  color: var(--hotel-ink-muted);
+  text-decoration: line-through;
+}
+
+.hotel-card__price {
+  font-family: var(--hotel-font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--hotel-ink);
+  line-height: 1.2;
+}
+
+.hotel-card__price-suffix {
+  font-size: 1.1rem;
+  color: var(--hotel-ink-muted);
+}
+
+.hotel-card__cta {
+  padding: 1.1rem 2rem;
+  border: none;
+  border-radius: var(--hotel-radius-sm);
+  background: var(--hotel-plaque-bg);
+  color: #fff;
+  font-family: var(--hotel-font-body);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.hotel-card__cta:hover:not(:disabled) {
+  background: var(--hotel-gold-deep);
+}
+
+.hotel-card__cta:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.hotel-card__cta:disabled {
+  background: var(--hotel-ink-muted);
+  cursor: not-allowed;
+}
+
+.hotel-card__cta:focus-visible {
+  outline: 0.2rem solid var(--hotel-gold-deep);
+  outline-offset: 0.2rem;
+}
+
+.hotel-card__error {
+  margin: 1.2rem 0 0;
+  padding: 0.8rem 1.2rem;
+  background: var(--hotel-danger-bg);
+  color: var(--hotel-danger-ink);
+  border-radius: var(--hotel-radius-sm);
+  font-size: 1.2rem;
+}
+
+/* ---- Responsive --------------------------------------------------- */
+
+@media (max-width: 400px) {
+  .hotel-card {
+    width: 100%;
+  }
+
+  .hotel-card__footer-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hotel-card__cta {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+<article class="hotel-card" aria-labelledby="hotel-name-1">
+  <div class="hotel-card__media">
+    <img class="hotel-card__image" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="The Oakwood Residency exterior" loading="lazy" />
+    <span class="hotel-card__ribbon">21% off</span>
+    <button type="button" class="hotel-card__wishlist" aria-pressed="false" aria-label="Add to wishlist">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.72-4.35-9.33-8.28C.86 9.94 1.62 6.5 4.6 5.2 6.9 4.2 9.2 5 12 7.6c2.8-2.6 5.1-3.4 7.4-2.4 2.98 1.3 3.74 4.74 1.9 7.52C18.72 16.65 12 21 12 21z"/></svg>
+    </button>
+    <span class="hotel-card__photo-count">
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4 6h3l1.5-2h7L17 6h3a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zm8 3a5 5 0 100 10 5 5 0 000-10z"/></svg>
+      24
+    </span>
+    <div class="hotel-card__rating-plaque hotel-card__rating-plaque--excellent">
+      <span class="hotel-card__rating-score">4.6</span>
+    </div>
+  </div>
+  <div class="hotel-card__body">
+    <header class="hotel-card__header">
+      <div class="hotel-card__title-block">
+        <h3 id="hotel-name-1" class="hotel-card__name">The Oakwood Residency</h3>
+        <p class="hotel-card__location">
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          Connaught Place, New Delhi
+          <span class="hotel-card__distance"> · 1.2 km from center</span>
+        </p>
+      </div>
+      <div class="hotel-card__review-summary">
+        <span class="hotel-card__rating-label hotel-card__rating-label--excellent">Excellent</span>
+        <span class="hotel-card__review-count">1,284 reviews</span>
+      </div>
+    </header>
+    <ul class="hotel-card__tags">
+      <li class="hotel-card__tag">Free cancellation</li>
+      <li class="hotel-card__tag">Best seller</li>
+    </ul>
+    <ul class="hotel-card__amenities" aria-label="Amenities">
+      <li class="hotel-card__amenity" title="Free WiFi">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 18.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM6.3 14.6a8 8 0 0111.4 0l-1.6 1.6a5.8 5.8 0 00-8.2 0zM3 11.3a12.3 12.3 0 0118 0l-1.6 1.6a10 10 0 00-14.8 0z"/></svg>
+        <span class="hotel-card__amenity-label">Free WiFi</span>
+      </li>
+      <li class="hotel-card__amenity" title="Swimming pool">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 17.5c1.2 0 1.2 1 2.4 1s1.2-1 2.4-1 1.2 1 2.4 1 1.2-1 2.4-1 1.2 1 2.4 1 1.2-1 2.4-1 1.2 1 2.4 1v1.5c-1.2 0-1.2-1-2.4-1s-1.2 1-2.4 1-1.2-1-2.4-1-1.2 1-2.4 1-1.2-1-2.4-1-1.2 1-2.4 1-1.2-1-2.4-1zm8-13.5l4 4-1.1 1.1L11 6.7v6.8H9V6.7L6.1 9.6 5 8.5z"/></svg>
+        <span class="hotel-card__amenity-label">Swimming pool</span>
+      </li>
+      <li class="hotel-card__amenity" title="Breakfast included">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 10h13.5a3.5 3.5 0 010 7H4zm0-6h2v4H4zm4.5 0h2v4h-2zM13 4h2v4h-2z"/></svg>
+        <span class="hotel-card__amenity-label">Breakfast included</span>
+      </li>
+      <li class="hotel-card__amenity" title="Air conditioning">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 8h18v2H3zm2 4h4l-2 2zm5 0h4v6h-2v-4h-2zm7 0h4l-2 2z"/></svg>
+        <span class="hotel-card__amenity-label">Air conditioning</span>
+      </li>
+    </ul>
+    <footer class="hotel-card__footer">
+      <p class="hotel-card__urgency">Only 3 rooms left</p>
+      <div class="hotel-card__footer-row">
+        <div class="hotel-card__price-block">
+          <span class="hotel-card__original-price">₹8,200</span>
+          <span class="hotel-card__price">₹6,499</span>
+          <span class="hotel-card__price-suffix">per night</span>
+        </div>
+        <button type="button" class="hotel-card__cta">View deal</button>
+      </div>
+    </footer>
+  </div>
+</article>
+
+<article class="hotel-card" aria-labelledby="hotel-name-2">
+  <div class="hotel-card__media">
+    <img class="hotel-card__image" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80" alt="Riverside Heritage Inn exterior" loading="lazy" />
+    <button type="button" class="hotel-card__wishlist is-active" aria-pressed="true" aria-label="Remove from wishlist">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.72-4.35-9.33-8.28C.86 9.94 1.62 6.5 4.6 5.2 6.9 4.2 9.2 5 12 7.6c2.8-2.6 5.1-3.4 7.4-2.4 2.98 1.3 3.74 4.74 1.9 7.52C18.72 16.65 12 21 12 21z"/></svg>
+    </button>
+    <span class="hotel-card__photo-count">
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4 6h3l1.5-2h7L17 6h3a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zm8 3a5 5 0 100 10 5 5 0 000-10z"/></svg>
+      16
+    </span>
+    <div class="hotel-card__rating-plaque hotel-card__rating-plaque--great">
+      <span class="hotel-card__rating-score">4.2</span>
+    </div>
+  </div>
+  <div class="hotel-card__body">
+    <header class="hotel-card__header">
+      <div class="hotel-card__title-block">
+        <h3 id="hotel-name-2" class="hotel-card__name">Riverside Heritage Inn</h3>
+        <p class="hotel-card__location">
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          Civil Lines, New Delhi
+          <span class="hotel-card__distance"> · 4.8 km from center</span>
+        </p>
+      </div>
+      <div class="hotel-card__review-summary">
+        <span class="hotel-card__rating-label hotel-card__rating-label--great">Very good</span>
+        <span class="hotel-card__review-count">612 reviews</span>
+      </div>
+    </header>
+    <ul class="hotel-card__tags">
+      <li class="hotel-card__tag">Free cancellation</li>
+    </ul>
+    <ul class="hotel-card__amenities" aria-label="Amenities">
+      <li class="hotel-card__amenity" title="Free WiFi">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 18.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM6.3 14.6a8 8 0 0111.4 0l-1.6 1.6a5.8 5.8 0 00-8.2 0zM3 11.3a12.3 12.3 0 0118 0l-1.6 1.6a10 10 0 00-14.8 0z"/></svg>
+        <span class="hotel-card__amenity-label">Free WiFi</span>
+      </li>
+      <li class="hotel-card__amenity" title="Free parking">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 3h6.5a4.5 4.5 0 010 9H9v6H6zm3 2.5v4h3.5a2 2 0 000-4z"/></svg>
+        <span class="hotel-card__amenity-label">Free parking</span>
+      </li>
+      <li class="hotel-card__amenity" title="Air conditioning">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 8h18v2H3zm2 4h4l-2 2zm5 0h4v6h-2v-4h-2zm7 0h4l-2 2z"/></svg>
+        <span class="hotel-card__amenity-label">Air conditioning</span>
+      </li>
+    </ul>
+    <footer class="hotel-card__footer">
+      <div class="hotel-card__footer-row">
+        <div class="hotel-card__price-block">
+          <span class="hotel-card__price">₹4,299</span>
+          <span class="hotel-card__price-suffix">per night</span>
+        </div>
+        <button type="button" class="hotel-card__cta">View deal</button>
+      </div>
+    </footer>
+  </div>
+</article>
+
+<article class="hotel-card" aria-labelledby="hotel-name-3">
+  <div class="hotel-card__media">
+    <img class="hotel-card__image" src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=900&q=80" alt="Skyline Business Suites exterior" loading="lazy" />
+    <span class="hotel-card__ribbon">14% off</span>
+    <button type="button" class="hotel-card__wishlist" aria-pressed="false" aria-label="Add to wishlist">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.72-4.35-9.33-8.28C.86 9.94 1.62 6.5 4.6 5.2 6.9 4.2 9.2 5 12 7.6c2.8-2.6 5.1-3.4 7.4-2.4 2.98 1.3 3.74 4.74 1.9 7.52C18.72 16.65 12 21 12 21z"/></svg>
+    </button>
+    <span class="hotel-card__photo-count">
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4 6h3l1.5-2h7L17 6h3a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zm8 3a5 5 0 100 10 5 5 0 000-10z"/></svg>
+      31
+    </span>
+    <div class="hotel-card__rating-plaque hotel-card__rating-plaque--excellent">
+      <span class="hotel-card__rating-score">4.8</span>
+    </div>
+  </div>
+  <div class="hotel-card__body">
+    <header class="hotel-card__header">
+      <div class="hotel-card__title-block">
+        <h3 id="hotel-name-3" class="hotel-card__name">Skyline Business Suites</h3>
+        <p class="hotel-card__location">
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          Aerocity, New Delhi
+          <span class="hotel-card__distance"> · 11.5 km from center</span>
+        </p>
+      </div>
+      <div class="hotel-card__review-summary">
+        <span class="hotel-card__rating-label hotel-card__rating-label--excellent">Exceptional</span>
+        <span class="hotel-card__review-count">2,043 reviews</span>
+      </div>
+    </header>
+    <ul class="hotel-card__amenities" aria-label="Amenities" style="margin-top:1.4rem;">
+      <li class="hotel-card__amenity" title="Free WiFi">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 18.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM6.3 14.6a8 8 0 0111.4 0l-1.6 1.6a5.8 5.8 0 00-8.2 0zM3 11.3a12.3 12.3 0 0118 0l-1.6 1.6a10 10 0 00-14.8 0z"/></svg>
+        <span class="hotel-card__amenity-label">Free WiFi</span>
+      </li>
+      <li class="hotel-card__amenity" title="Fitness center">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M2 10h2v4H2zm3-2h2v8H5zm12 0h2v8h-2zm3 2h2v4h-2zM8 11h8v2H8z"/></svg>
+        <span class="hotel-card__amenity-label">Fitness center</span>
+      </li>
+      <li class="hotel-card__amenity" title="Breakfast included">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 10h13.5a3.5 3.5 0 010 7H4zm0-6h2v4H4zm4.5 0h2v4h-2zM13 4h2v4h-2z"/></svg>
+        <span class="hotel-card__amenity-label">Breakfast included</span>
+      </li>
+    </ul>
+    <footer class="hotel-card__footer">
+      <p class="hotel-card__urgency">Only 1 room left</p>
+      <div class="hotel-card__footer-row">
+        <div class="hotel-card__price-block">
+          <span class="hotel-card__original-price">₹11,500</span>
+          <span class="hotel-card__price">₹9,899</span>
+          <span class="hotel-card__price-suffix">per night</span>
+        </div>
+        <button type="button" class="hotel-card__cta">View deal</button>
+      </div>
+    </footer>
+  </div>
+</article>
+</body>
+</html>

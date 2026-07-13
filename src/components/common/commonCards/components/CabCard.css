@@ -1,0 +1,383 @@
+/* -------------------------------------------------------------------------
+   CabCard.css
+   ---------------------------------------------------------------------
+   NOTE: add this once, globally (e.g. in your root index.css):
+
+     html { font-size: 62.5%; }   -> 1rem = 10px, makes rem math trivial
+
+   All sizes below are in rem based on that 10px root.
+------------------------------------------------------------------------- */
+
+:root {
+  /* Color tokens */
+  --cab-ink: #14171f;               /* primary text */
+  --cab-ink-muted: #6b7280;         /* secondary text */
+  --cab-canvas: #ffffff;            /* card surface */
+  --cab-canvas-alt: #f6f7f9;        /* subtle fills */
+  --cab-border: #e7e8ec;
+
+  --cab-accent: #ffc53d;            /* taxi-yellow signature accent */
+  --cab-accent-deep: #e0a621;       /* accent hover/active */
+  --cab-accent-ink: #4a3400;        /* text on accent (AA contrast) */
+
+  --cab-success-bg: #e7f6ec;
+  --cab-success-ink: #1a7f3c;
+  --cab-warning-bg: #fff4e0;
+  --cab-warning-ink: #9a5b00;
+  --cab-danger-bg: #fdeaea;
+  --cab-danger-ink: #b3261e;
+
+  --cab-pickup: #16a34a;
+  --cab-drop: #dc2626;
+
+  /* Typography */
+  --cab-font-display: 'Sora', 'Segoe UI', sans-serif;
+  --cab-font-body: 'Inter', 'Segoe UI', sans-serif;
+  --cab-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Layout */
+  --cab-radius-lg: 1.6rem;
+  --cab-radius-md: 1rem;
+  --cab-radius-sm: 0.6rem;
+  --cab-shadow: 0 0.4rem 1.6rem rgba(20, 23, 31, 0.08);
+  --cab-shadow-hover: 0 0.8rem 2.4rem rgba(20, 23, 31, 0.14);
+}
+
+.cab-cards {
+  width: 34rem;
+  max-width: 100%;
+  background: var(--cab-canvas);
+  border: 0.1rem solid var(--cab-border);
+  border-radius: var(--cab-radius-lg);
+  box-shadow: var(--cab-shadow);
+  overflow: hidden;
+  font-family: var(--cab-font-body);
+  color: var(--cab-ink);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.cab-cards:hover {
+  box-shadow: var(--cab-shadow-hover);
+  transform: translateY(-0.2rem);
+}
+
+/* ---- Media -------------------------------------------------------- */
+
+.cab-cards__media {
+  position: relative;
+  width: 100%;
+  height: 18rem;
+}
+
+.cab-cards__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cab-cards__favorite {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--cab-ink-muted);
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.cab-cards__favorite svg {
+  fill: currentColor;
+}
+
+.cab-cards__favorite:hover {
+  transform: scale(1.08);
+}
+
+.cab-cards__favorite.is-active {
+  color: var(--cab-drop);
+}
+
+.cab-cards__badge {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1.2rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-family: var(--cab-font-mono);
+  letter-spacing: 0.02em;
+}
+
+.cab-cards__badge--success {
+  background: var(--cab-success-bg);
+  color: var(--cab-success-ink);
+}
+
+.cab-cards__badge--warning {
+  background: var(--cab-warning-bg);
+  color: var(--cab-warning-ink);
+}
+
+.cab-cards__badge--danger {
+  background: var(--cab-danger-bg);
+  color: var(--cab-danger-ink);
+}
+
+/* ---- Header --------------------------------------------------------- */
+
+.cab-cards__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.6rem 1.6rem 0;
+}
+
+.cab-cards__name {
+  font-family: var(--cab-font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.cab-cards__subtitle {
+  font-size: 1.3rem;
+  color: var(--cab-ink-muted);
+  margin: 0;
+}
+
+.cab-cards__rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.cab-cards__stars {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.cab-cards__star {
+  fill: var(--cab-border);
+}
+
+.cab-cards__star.is-filled {
+  fill: var(--cab-accent-deep);
+}
+
+.cab-cards__rating-value {
+  font-family: var(--cab-font-mono);
+  font-size: 1.2rem;
+  color: var(--cab-ink-muted);
+}
+
+/* ---- Route strip (signature element) -------------------------------- */
+
+.cab-cards__route {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.6rem;
+}
+
+.cab-cards__route-point {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.cab-cards__route-point:first-child {
+  align-items: flex-start;
+}
+
+.cab-cards__route-point:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.cab-cards__dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+}
+
+.cab-cards__dot--pickup {
+  background: var(--cab-pickup);
+}
+
+.cab-cards__dot--drop {
+  background: var(--cab-drop);
+}
+
+.cab-cards__route-label {
+  font-size: 1.2rem;
+  color: var(--cab-ink-muted);
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cab-cards__route-line {
+  position: relative;
+  flex: 1;
+  height: 0.2rem;
+  background: repeating-linear-gradient(
+    to right,
+    var(--cab-border) 0,
+    var(--cab-border) 0.4rem,
+    transparent 0.4rem,
+    transparent 0.8rem
+  );
+}
+
+.cab-cards__route-progress {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--cab-accent-deep);
+  transform: translate(-50%, -50%);
+  animation: cab-route-travel 3.2s ease-in-out infinite;
+}
+
+@keyframes cab-route-travel {
+  0%, 100% { left: 6%; }
+  50% { left: 94%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-cards__route-progress {
+    animation: none;
+    left: 50%;
+  }
+}
+
+/* ---- Footer ----------------------------------------------------------- */
+
+.cab-cards__footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0 1.6rem 1.6rem;
+  border-top: 0.1rem solid var(--cab-border);
+  padding-top: 1.4rem;
+  margin: 0 1.6rem;
+}
+
+.cab-cards__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cab-cards__eta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--cab-ink);
+}
+
+.cab-cards__eta svg {
+  fill: var(--cab-ink-muted);
+}
+
+.cab-cards__distance {
+  font-size: 1.2rem;
+  color: var(--cab-ink-muted);
+}
+
+.cab-cards__fare-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cab-cards__fare-label {
+  font-size: 1.1rem;
+  color: var(--cab-ink-muted);
+}
+
+.cab-cards__fare {
+  font-family: var(--cab-font-mono);
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cab-ink);
+}
+
+.cab-cards__book-btn {
+  padding: 1.1rem 2rem;
+  border: none;
+  border-radius: var(--cab-radius-sm);
+  background: var(--cab-accent);
+  color: var(--cab-accent-ink);
+  font-family: var(--cab-font-body);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.cab-cards__book-btn:hover:not(:disabled) {
+  background: var(--cab-accent-deep);
+}
+
+.cab-cards__book-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cab-cards__book-btn:disabled {
+  background: var(--cab-canvas-alt);
+  color: var(--cab-ink-muted);
+  cursor: not-allowed;
+}
+
+.cab-cards__book-btn:focus-visible {
+  outline: 0.2rem solid var(--cab-accent-deep);
+  outline-offset: 0.2rem;
+}
+
+.cab-cards__error {
+  margin: 0 1.6rem 1.6rem;
+  padding: 0.8rem 1.2rem;
+  background: var(--cab-danger-bg);
+  color: var(--cab-danger-ink);
+  border-radius: var(--cab-radius-sm);
+  font-size: 1.2rem;
+}
+
+/* ---- Responsive --------------------------------------------------- */
+
+@media (max-width: 400px) {
+  .cab-cards {
+    width: 100%;
+  }
+
+  .cab-cards__footer {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .cab-cards__book-btn {
+    width: 100%;
+  }
+}

@@ -9,9 +9,7 @@
   background-position: center top;
 }
 
-/* .sb-cab-search-page {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding-top: 2.75rem;
-  padding-bottom: 2.5rem;
-} */
+.cab-card-section{
+  max-width: 1400px;
+  margin: 20px auto;
+}

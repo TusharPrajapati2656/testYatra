@@ -29,7 +29,6 @@ input, select, textarea, button { max-width: 100%; }
   .sb-offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sb-confidence > div { padding-inline: 16px; }
   .sb-flight-main { grid-template-columns: 130px minmax(0, 1fr) 90px 100px; gap: 14px; }
-  .main-grid { gap: 36px; }
   .navigation-links-wrapper, .destination-hub-section { gap: 28px; }
 }
 
@@ -48,8 +47,6 @@ input, select, textarea, button { max-width: 100%; }
   .sb-flight-main { grid-template-columns: 130px minmax(0, 1fr) auto; }
   .sb-flight-price { grid-column: 3; grid-row: 1; }
   .sb-sector-time { grid-column: 2; }
-  .main-grid { grid-template-columns: 1fr 1fr; }
-  .main-grid > :last-child { grid-column: 1 / -1; }
   .destination-hub-section { grid-template-columns: 1fr; }
   .sb-flow-layout, .content-grid { grid-template-columns: 1fr; }
   .sb-summary-card, .booking-summary { position: static; }
@@ -74,8 +71,7 @@ input, select, textarea, button { max-width: 100%; }
   .sb-sector-time { grid-column: 1 / -1; grid-row: 2; }
   .sb-flight-price { grid-column: 2; grid-row: 1; }
   .sb-confidence > div { padding: 14px; }
-  .main-grid { gap: 30px; }
-  .navigation-links-wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .main-grid { gap: 30px;}
   .sb-page-band { padding-inline: 20px; }
   .sb-option-row { align-items: flex-start; flex-wrap: wrap; }
   .sb-addon-foot { gap: 10px; flex-wrap: wrap; }
@@ -102,7 +98,7 @@ input, select, textarea, button { max-width: 100%; }
   .sb-flight-price, .sb-sector-time { grid-column: auto; grid-row: auto; align-items: flex-start; text-align: left; }
   .sb-route-time b, .sb-itinerary b { font-size: 17px; }
   .sb-card-foot { height: auto; min-height: 37px; flex-wrap: wrap; }
-  .main-grid, .navigation-links-wrapper { grid-template-columns: 1fr; }
+  .main-grid{ grid-template-columns: 1fr; }
   .main-grid > :last-child { grid-column: auto; }
   .footnote-flex-container { align-items: flex-start; flex-direction: column; gap: 12px; }
   .legal-nav-links { flex-wrap: wrap; gap: 8px 12px; }

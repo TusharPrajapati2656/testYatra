@@ -1,0 +1,20 @@
+/* html { font-size: 62.5%; } is expected to be set globally (1rem = 10px) */
+
+.cab-fleet {
+  background: var(--cab-canvas-alt, #f6f7f9);
+}
+
+.cab-fleet__heading {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--cab-ink, #14171f);
+  margin: 0 0 3.2rem;
+  padding-left: 50px;
+}
+
+.cab-fleet__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(35rem, 1fr));
+  gap: 1rem;
+  justify-items: center;
+}
