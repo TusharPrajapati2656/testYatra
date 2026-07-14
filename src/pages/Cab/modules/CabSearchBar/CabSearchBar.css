@@ -4,45 +4,45 @@
 }
 
 .cab-hero {
-  min-height: 620px;
+  min-height: 527px;
   background-size: cover;
   background-position: center;
-  padding: 58px 20px 80px;
+  padding: 49px 17px 68px;
 }
 
 .cab-search-shell {
-  max-width: 1220px;
+  max-width: 1037px;
   margin: 0 auto;
 }
 
 .cab-search-card {
   background: #fff;
-  border-radius: 8px;
+  border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 24px 60px rgba(14, 34, 30, 0.24);
+  box-shadow: 0 20px 51px rgba(14, 34, 30, 0.24);
   overflow: hidden;
 }
 
 .cab-nav-row {
   display: flex;
-  gap: 4px;
-  padding: 14px 16px 0;
+  gap: 3px;
+  padding: 12px 14px 0;
   overflow-x: auto;
 }
 
 .cab-nav-tab {
-  min-width: 112px;
+  min-width: 95px;
   border: 0;
   background: #f4f7f2;
   color: #56625a;
-  padding: 12px 14px;
-  border-radius: 8px 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 7px 7px 0 0;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 11px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   white-space: nowrap;
 }
 
@@ -54,17 +54,17 @@
 .cab-trip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 22px;
-  padding: 22px 24px 14px;
+  gap: 19px;
+  padding: 19px 20px 12px;
 }
 
 .cab-trip-row label {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   color: #59665f;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .cab-trip-row input {
@@ -77,51 +77,51 @@
 
 .cab-fields {
   display: grid;
-  grid-template-columns: 1.3fr 42px 1.3fr 0.8fr 0.7fr;
+  grid-template-columns: 1.3fr 36px 1.3fr 0.68fr 0.6fr;
   align-items: stretch;
   gap: 0;
-  padding: 0 24px 22px;
+  padding: 0 20px 19px;
 }
 
 .cab-field {
   border: 1px solid var(--line);
-  padding: 16px;
+  padding: 14px;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .cab-field:first-child {
-  border-radius: 8px 0 0 8px;
+  border-radius: 7px 0 0 7px;
 }
 
 .cab-field:last-of-type {
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 7px 7px 0;
 }
 
 .cab-field span {
   color: #6a756e;
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .cab-field input,
 .cab-field select {
-  min-height: 36px;
+  min-height: 31px;
   border: 0;
   outline: 0;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   background: transparent;
   width: 100%;
 }
 
 .cab-swap {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   align-self: center;
   justify-self: center;
   margin-inline: -1px;
@@ -133,11 +133,11 @@
 }
 
 .cab-search-actions {
-  padding: 18px 24px 24px;
+  padding: 15px 20px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 15px;
   border-top: 1px solid var(--line);
 }
 
@@ -152,7 +152,7 @@
 
 .cab-search-actions span {
   color: #627069;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .cab-results-page {
@@ -161,12 +161,12 @@
 }
 
 .cab-results-layout {
-  max-width: 1220px;
-  margin: 28px auto 60px;
-  padding: 0 20px;
+  max-width: 1037px;
+  margin: 24px auto 51px;
+  padding: 0 17px;
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 22px;
+  grid-template-columns: 204px 1fr;
+  gap: 19px;
 }
 
 .cab-filter-card,
@@ -174,35 +174,35 @@
 .cab-summary-panel {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 7px;
 }
 
 .cab-filter-card {
   height: max-content;
-  padding: 18px;
+  padding: 15px;
 }
 
 .cab-filter-card h3 {
-  font-size: 17px;
+  font-size: 14px;
 }
 
 .cab-filter-card label {
   display: flex;
-  gap: 8px;
-  margin: 12px 0;
+  gap: 7px;
+  margin: 10px 0;
   color: #526058;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .cab-list {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .cab-result-card {
   display: grid;
-  grid-template-columns: 190px 1fr 160px;
-  gap: 18px;
+  grid-template-columns: 162px 1fr 136px;
+  gap: 15px;
   overflow: hidden;
   transition: 0.2s;
 }
@@ -213,7 +213,7 @@
 }
 
 .cab-result-img {
-  min-height: 160px;
+  min-height: 136px;
   background-size: cover;
   background-position: center;
   position: relative;
@@ -221,49 +221,49 @@
 
 .cab-result-tag {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 10px;
+  left: 10px;
   background: #fff;
   border-radius: 999px;
-  padding: 5px 10px;
+  padding: 4px 8px;
   color: var(--blue2);
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 800;
 }
 
 .cab-result-body {
-  padding: 18px 0;
+  padding: 15px 0;
 }
 
 .cab-result-body h3 {
-  font-size: 20px;
+  font-size: 17px;
   margin-bottom: 2px;
 }
 
 .cab-meta-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 7px;
+  margin-top: 12px;
 }
 
 .cab-meta-grid span {
   background: var(--sky);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 10px;
+  padding: 5px 8px;
   color: #4c5b53;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
 }
 
 .cab-result-price {
-  padding: 18px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   text-align: right;
   border-left: 1px solid var(--line);
 }
@@ -274,33 +274,33 @@
 
 .cab-result-price b {
   color: var(--navy);
-  font-size: 22px;
+  font-size: 19px;
 }
 
 .cab-detail-hero {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 22px;
+  gap: 19px;
   align-items: stretch;
 }
 
 .cab-detail-img {
-  min-height: 330px;
-  border-radius: 8px;
+  min-height: 281px;
+  border-radius: 7px;
   background-size: cover;
   background-position: center;
 }
 
 .cab-policy-list {
   padding-left: 0;
-  margin: 8px 0 0;
+  margin: 7px 0 0;
   list-style: none;
 }
 
 .cab-policy-list li {
   display: flex;
-  gap: 8px;
-  padding: 8px 0;
+  gap: 7px;
+  padding: 7px 0;
   color: #56635c;
 }
 
@@ -311,37 +311,413 @@
 .cab-coupon-row {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 10px;
+  gap: 8px;
 }
 
 .cab-coupon-row input {
   min-width: 0;
-  padding: 11px 13px;
+  padding: 9px 11px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 7px;
 }
 
 .sb-tnc-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin: 16px 0;
+  gap: 8px;
+  margin: 14px 0;
 }
 
 .sb-tnc-row label {
   color: #5a675e;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .cab-success-actions {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 0.85rem;
   flex-wrap: wrap;
-  margin-top: 24px;
+  margin-block: 0.85rem;
 }
 
-@media (max-width: 1024px) {
+/* =========================================================
+   Cab Confirmation Page — Scaled Design
+   ========================================================= */
+
+/* ---------- Hero ---------- */
+.cab-confirm-hero {
+  display: grid;
+  grid-template-columns: 19rem 1fr;
+  gap: 2.7rem;
+  margin-block: 1.7rem 0.85rem;
+  align-items: center;
+}
+
+.cab-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.cab-success-icon-wrap {
+  width: 10.2rem;
+  height: 10.2rem;
+  border-radius: 50%;
+  background: var(--green-light, #e6f7ec);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cab-success-icon {
+  font-size: 4.8rem;
+  color: var(--green);
+}
+
+.cab-booking-id-card {
+  width: 100%;
+  background: var(--green-light, #e6f7ec);
+  border: 0.1rem solid var(--green-border, #bfe8cf);
+  border-radius: 1rem;
+  padding: 1rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.cab-booking-id-label {
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.cab-booking-id-value {
+  font-size: 1.53rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.cab-hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cab-confirm-title {
+  font-size: 2.9rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+}
+
+.cab-confirm-subtitle {
+  font-size: 1.36rem;
+  color: #627069;
+  margin: 0;
+}
+
+.cab-notice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  background: var(--green-light, #e6f7ec);
+  border: 0.1rem solid var(--green-border, #bfe8cf);
+  border-radius: 1rem;
+  padding: 1.4rem 1.7rem;
+  margin-top: 0.7rem;
+}
+
+.cab-notice-card p {
+  margin: 0;
+  color: #3c5147;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.cab-notice-icon {
+  flex-shrink: 0;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+/* ---------- Main confirmation card ---------- */
+.cab-confirm-card {
+  border-radius: 1.53rem;
+  box-shadow: var(--shadow, 0 1rem 2.7rem rgba(14, 34, 30, 0.08));
+  padding: 2.7rem;
+  margin-bottom: 2.7rem;
+}
+
+.cab-confirm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.7rem;
+}
+
+.cab-detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding-inline: 2rem;
+  border-left: 0.1rem solid var(--line);
+}
+
+.cab-detail-col:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.cab-col-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 1.36rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+}
+
+.cab-col-icon {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--blue2, var(--blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* Trip timeline */
+.cab-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.cab-timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.4rem;
+  position: relative;
+}
+
+.cab-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.cab-timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.38rem;
+  top: 1.2rem;
+  bottom: -0.2rem;
+  width: 0.17rem;
+  background: var(--line);
+}
+
+.cab-timeline-dot {
+  width: 0.94rem;
+  height: 0.94rem;
+  border-radius: 50%;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.cab-timeline-dot-start {
+  border: 0.17rem solid var(--green);
+  background: #fff;
+}
+
+.cab-timeline-dot-end {
+  background: var(--danger, #e14b4b);
+}
+
+.cab-timeline-text {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cab-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.cab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--sky);
+  border: 0.1rem solid var(--line);
+  border-radius: 999rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4c5b53;
+}
+
+/* Cab details */
+.cab-detail-media {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.cab-detail-img-sm {
+  width: 10em;
+  height: auto;
+  object-fit: contain;
+}
+
+.cab-detail-icon-fallback {
+  font-size: 3.7rem;
+  color: var(--blue2, var(--blue));
+  width: 6.8rem;
+  text-align: center;
+}
+
+.cab-detail-name {
+  font-size: 1.53rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 0.17rem;
+}
+
+.cab-detail-model {
+  font-size: 1.1rem;
+  color: #65736b;
+  margin: 0;
+}
+
+.cab-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  border-top: 0.1rem solid var(--line);
+  padding-top: 1.2rem;
+}
+
+.cab-spec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4c5b53;
+}
+
+.cab-spec-item i {
+  color: var(--blue2, var(--blue));
+}
+
+/* Rider details */
+.cab-rider-info p {
+  margin: 0.17rem 0 0;
+  font-size: 1.2rem;
+  color: #56635c;
+}
+
+.cab-divider {
+  border: none;
+  border-top: 0.1rem solid var(--line);
+  margin: 0.34rem 0;
+}
+
+.cab-fare-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+
+.cab-fare-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #65736b;
+}
+
+.cab-fare-amount {
+  font-size: 1.87rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.cab-paid-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ---------- Trust row ---------- */
+.cab-trust-row {
+  list-style: none;
+  margin: 0.85rem;
+  padding: 1rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  background: var(--green-light, #eef7f0);
+  border-radius: 1.36rem;
+}
+
+.cab-trust-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cab-trust-card strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+
+.cab-trust-card p {
+  margin: 0.17rem 0 0;
+  font-size: 1rem;
+  color: #56635c;
+}
+
+.cab-trust-icon {
+  width: 3.74rem;
+  height: 3.74rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.53rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (width <= 1024px) {
   .cab-fields,
   .cab-results-layout,
   .cab-detail-hero,
@@ -361,15 +737,25 @@
   }
 }
 
+@media (max-width: 1200px) {
+  html{
+    font-size: 56.25% !important;
+  }
+}
+
 @media (max-width: 640px) {
   .cab-hero {
-    padding: 28px 12px 46px;
+    padding: 24px 10px 39px;
+  }
+
+  .cab-confirm-hero{
+    grid-template-columns: 1fr;
   }
 
   .cab-trip-row,
   .cab-fields,
   .cab-search-actions {
-    padding-inline: 14px;
+    padding-inline: 12px;
   }
 
   .cab-search-actions {
@@ -380,6 +766,38 @@
   .cab-field,
   .cab-field:first-child,
   .cab-field:last-of-type {
-    border-radius: 8px;
+    border-radius: 7px;
+  }
+
+  .cab-confirm-title, 
+  .cab-confirm-subtitle {
+    text-align: center;
+  }
+
+  .cab-confirm-title{
+    font-size: 2.2rem;
+  }
+
+  .cab-confirm-card {
+    padding: 1.7rem;
+  }
+  .cab-notice-card{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .cab-trust-row {
+    grid-template-columns: 1fr;
+    padding: 1.36rem;
+  }
+
+  .cab-success-actions {
+    flex-direction: column;
+  }
+
+  .cab-success-actions .sb-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
