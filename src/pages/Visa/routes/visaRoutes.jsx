@@ -1,10 +1,6 @@
-import {
-  VisaApplicant,
-  VisaDocuments,
-  VisaPayment,
-  VisaReview,
-  VisaSuccess,
-} from "../modules/VisaFlow";
+import VisaLanding from "../modules/VisaLanding";
+import VisaDetails from "../modules/VisaDetails";
+import { VisaDocuments, VisaInformation, VisaPayment, VisaReview, VisaSuccess } from "../modules/VisaFlow";
 
 export const getVisaRoutes = ({
   applicant,
@@ -14,11 +10,19 @@ export const getVisaRoutes = ({
 }) => [
   {
     path: "/visa",
-    element: <VisaApplicant applicant={applicant} setApplicant={setApplicant} />,
+    element: <VisaLanding />,
+  },
+  {
+    path: "/visa/details/:countryId",
+    element: <VisaDetails />,
   },
   {
     path: "/visa/documents",
     element: <VisaDocuments applicant={applicant} />,
+  },
+  {
+    path: "/visa/information",
+    element: <VisaInformation applicant={applicant} setApplicant={setApplicant} />,
   },
   {
     path: "/visa/review",

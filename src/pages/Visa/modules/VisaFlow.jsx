@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import visaHero from "../../../assets/ui/assets/img/menu/visa.jpg";
@@ -108,24 +108,36 @@ export function VisaApplicant({ applicant, setApplicant }) {
   );
 }
 
+export function VisaInformation({ applicant, setApplicant }) {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const data = applicant || defaultVisaApplicant;
+  const update = (key, value) => setApplicant?.((current) => ({ ...current, [key]: value }));
+  return (
+    <><PageBand step={2} label="Traveller information" title="Tell us about your trip">Share your travel and passport details before uploading documents.</PageBand>
+      <div className="sb-wrap sb-flow-layout"><form className="sb-card visa-information-form" onSubmit={(event) => { event.preventDefault(); setApplicant?.((current) => ({ ...current, destination: searchParams.get("country") || current.destination, visaType: searchParams.get("type") || current.visaType })); navigate("/visa/documents"); }}><h4><i className="bi bi-person-vcard" /> Applicant information</h4>
+        <div className="sb-form-grid"><div className="sb-field-block"><label>Full name</label><input required value={data.fullName} onChange={(event) => update("fullName", event.target.value)} placeholder="As shown on passport" /></div><div className="sb-field-block"><label>Selected visa type</label><input readOnly value={searchParams.get("type") || data.visaType} /></div><div className="sb-field-block"><label>Email address</label><input required type="email" value={data.email} onChange={(event) => update("email", event.target.value)} placeholder="name@example.com" /></div><div className="sb-field-block"><label>Mobile number</label><input required type="tel" value={data.phone} onChange={(event) => update("phone", event.target.value)} placeholder="+91 90000 00000" /></div><div className="sb-field-block"><label>Passport number</label><input required value={data.passport} onChange={(event) => update("passport", event.target.value)} placeholder="Passport number" /></div><div className="sb-field-block"><label>Travel date</label><input required type="date" value={data.travelDate} onChange={(event) => update("travelDate", event.target.value)} /></div><div className="sb-field-block"><label>Purpose of travel</label><select value={data.purpose || "Tourism"} onChange={(event) => update("purpose", event.target.value)}><option>Tourism</option><option>Business</option><option>Study</option><option>Transit</option><option>Visit family or friends</option></select></div></div>
+        <button className="sb-btn sb-btn-primary sb-btn-lg" type="submit">Continue to documents <i className="bi bi-arrow-right" /></button></form><VisaSummary applicant={data} /></div></>
+  );
+}
+
 export function VisaDocuments({ applicant }) {
   const navigate = useNavigate();
+  const [files, setFiles] = useState({});
+  const uploadFile = (document, file) => setFiles((current) => ({ ...current, [document]: file }));
+  const complete = visaDocuments.every((document) => files[document]);
   return (
     <>
-      <PageBand step={2} label="Documents" title="Upload documents">
-        Mark required documents as ready to continue.
+      <PageBand step={3} label="Documents" title="Upload your documents">
+        Upload clear PDF, JPG, or PNG files. Your files stay on this device until submission.
       </PageBand>
       <div className="sb-wrap sb-flow-layout">
         <div className="sb-card">
           <h4><i className="bi bi-files" /> Required documents</h4>
           {visaDocuments.map((doc) => (
-            <label className="visa-doc-row" key={doc}>
-              <input type="checkbox" defaultChecked />
-              <span>{doc}</span>
-              <em>Ready</em>
-            </label>
+            <div className={`visa-doc-row ${files[doc] ? "visa-doc-uploaded" : ""}`} key={doc}><div><i className={`bi ${files[doc] ? "bi-check-circle-fill" : "bi-file-earmark-arrow-up"}`} /></div><span><strong>{doc}</strong><small>{files[doc] ? files[doc].name : "PDF, JPG or PNG · Max 5 MB"}</small></span><label className="visa-upload-button">{files[doc] ? "Replace" : "Upload"}<input type="file" accept=".pdf,image/png,image/jpeg" onChange={(event) => uploadFile(doc, event.target.files?.[0])} /></label></div>
           ))}
-          <button className="sb-btn sb-btn-primary sb-btn-lg" onClick={() => navigate("/visa/review")}>
+          <button className="sb-btn sb-btn-primary sb-btn-lg" disabled={!complete} onClick={() => navigate("/visa/review")}>
             Review Application
           </button>
         </div>
@@ -140,7 +152,7 @@ export function VisaReview({ applicant }) {
   const data = applicant || defaultVisaApplicant;
   return (
     <>
-      <PageBand step={3} label="Review" title="Review visa application">
+      <PageBand step={4} label="Review" title="Review visa application">
         Confirm application and document details before payment.
       </PageBand>
       <div className="sb-wrap sb-flow-layout">
@@ -168,7 +180,7 @@ export function VisaPayment({ applicant, onConfirm }) {
 
   return (
     <>
-      <PageBand step={4} label="Payment" title="Pay visa fee">
+      <PageBand step={5} label="Payment" title="Pay visa fee">
         Your application will move to processing after payment.
       </PageBand>
       <div className="sb-wrap sb-flow-layout">
@@ -197,7 +209,7 @@ export function VisaSuccess({ applicant, confirmation }) {
   return (
     <>
       <Header />
-      <Stepper steps={VISA_STEPS} currentStep={5} variant="banded" />
+      <Stepper steps={VISA_STEPS} currentStep={6} variant="banded" />
       <div className="sb-wrap sb-success-hero">
         <div className="sb-success-check"><i className="bi bi-check-lg" /></div>
         <h1>Visa Application Submitted!</h1>

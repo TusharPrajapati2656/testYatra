@@ -8,7 +8,7 @@ export const defaultVisaApplicant = {
   passport: "",
 };
 
-export const VISA_STEPS = ["Applicant", "Documents", "Review", "Payment", "Confirmed"];
+export const VISA_STEPS = ["Select visa", "Information", "Documents", "Review", "Payment", "Confirmed"];
 
 export const visaDocuments = [
   "Passport front and back copy",
