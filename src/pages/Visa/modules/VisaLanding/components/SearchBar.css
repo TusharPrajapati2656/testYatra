@@ -1,0 +1,195 @@
+/* ==========================================================
+   SEARCH BAR VARIABLES
+   ========================================================== */
+
+:root {
+  --vl-blue: #1469f5;
+  --vl-blue-hover: #0a52cc;
+  --vl-navy: #091a3b;
+  --vl-muted: #5f6b82;
+  --vl-border: #edf0f5;
+  --vl-border-focus: #a9c8ff;
+  --vl-bg-surface: #ffffff;
+  
+  /* Modern shadows & configurations */
+  --vl-shadow-sm: 0 0.4rem 1.2rem rgba(9, 26, 59, 0.03);
+  --vl-shadow-md: 0 1.2rem 3.2rem rgba(19, 42, 83, 0.08);
+  --vl-radius-lg: 1.6rem;
+  --vl-radius-md: 1rem;
+  --vl-transition: 0.25s ease;
+}
+
+/* ==========================================================
+   SECTION WRAPPER & CONTAINER
+   ========================================================== */
+
+.vl-search {
+  position: relative;
+  z-index: 10;
+  margin-top: -2.4rem; /* Elegant overlap layout onto hero section */
+  padding: 0 2rem;
+}
+
+.vl-search__container {
+  width: min(140rem, 100%);
+  margin: 0 auto;
+  padding: 2.8rem 3.2rem;
+  border: 0.1rem solid var(--vl-border);
+  border-radius: var(--vl-radius-lg);
+  background: var(--vl-bg-surface);
+  box-shadow: var(--vl-shadow-md);
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   LABEL TYPOGRAPHY
+   ========================================================== */
+
+.vl-search__label {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.03rem;
+  color: var(--vl-muted);
+  text-transform: uppercase;
+}
+
+/* ==========================================================
+   FORM INTERACTIVE CONTAINER
+   ========================================================== */
+
+.vl-search__form-row {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.vl-search__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: 5.4rem;
+  border: 0.15rem solid var(--vl-border);
+  border-radius: var(--vl-radius-md);
+  background: var(--vl-bg-surface);
+  transition: border-color var(--vl-transition), box-shadow var(--vl-transition);
+}
+
+.vl-search__input-wrapper:focus-within {
+  border-color: var(--vl-blue);
+  box-shadow: 0 0 0 0.4rem rgba(20, 105, 245, 0.12);
+}
+
+/* ==========================================================
+   INPUT ELEMENTS & DECORATIONS
+   ========================================================== */
+
+.vl-search__icon {
+  margin-left: 1.8rem;
+  color: #8593ac;
+  font-size: 1.8rem;
+  pointer-events: none;
+}
+
+.vl-search__input {
+  flex: 1;
+  height: 100%;
+  padding: 1.4rem 1.6rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--vl-navy);
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.vl-search__input::placeholder {
+  color: #8b96aa;
+  font-weight: 400;
+}
+
+/* ==========================================================
+   ACTION BUTTONS
+   ========================================================== */
+
+.vl-search__btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: 0 3.2rem;
+  border: 0;
+  border-radius: var(--vl-radius-md);
+  background: var(--vl-blue);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--vl-transition), transform var(--vl-transition);
+}
+
+.vl-search__btn-submit:hover {
+  background: var(--vl-blue-hover);
+}
+
+.vl-search__btn-submit:active {
+  transform: scale(0.98);
+}
+
+.vl-search__btn-clear {
+  margin-right: 1.2rem;
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--vl-transition), color var(--vl-transition);
+}
+
+.vl-search__btn-clear:hover {
+  background: #e2e8f0;
+  color: var(--vl-navy);
+}
+
+/* ==========================================================
+   SUGGESTIONS DROPDOWN PORTAL
+   ========================================================== */
+
+.vl-search__suggestions-portal {
+  position: relative;
+  width: 100%;
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .vl-search {
+    margin-top: -1.6rem;
+  }
+  
+  .vl-search__container {
+    padding: 2.2rem 2rem;
+  }
+
+  .vl-search__form-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+  }
+
+  .vl-search__input-wrapper {
+    width: 100%;
+  }
+
+  .vl-search__btn-submit {
+    min-height: 5rem;
+    width: 100%;
+  }
+}

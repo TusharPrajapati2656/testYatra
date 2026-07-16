@@ -1,9 +1,14 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import RideOptionList from "./RideOptionList";
-import Footer from '../../../../components/common/Footer/Footer';
-import Header from '../../../../components/common/Header/Header';
+import Footer from "../../../../components/common/Footer/Footer";
+import Header from "../../../../components/common/Header/Header";
+import ModifySearchBar from "./ModifySearchBar";
 import { CAB_CATALOG } from "./cabCards";
+import InternalLinkSection from "../../../../components/common/InternalLinks/InternalLinkSection";
+import PopularRoutes from "../../../../components/common/PopularRoutes/PopularRoutes";
+import { useInternalLinks } from "../../../../hooks/useInternalLinks";
+import { INTERNAL_LINK_SECTIONS } from "../../../../constants/internalLinkSections";
 import "./CabResults.css";
 
 /* ------------------------------------------------------------------ */
@@ -471,24 +476,9 @@ function SearchSummaryBar({ trip, onEditSearch }) {
   );
 }
 
-function HeroBanner({ trip, onEditSearch }) {
-  return (
-    <section className="hero-banner" aria-label="Ride booking overview">
-      <div className="hero-banner__content">
-        <h1 className="hero-banner__title">Book your ride, your way</h1>
-        <p className="hero-banner__subtitle">
-          Choose from a wide range of cabs and enjoy a comfortable journey at
-          the best prices.
-        </p>
-        <SearchSummaryBar trip={trip} onEditSearch={onEditSearch} />
-      </div>
-    </section>
-  );
-}
-
 function TrustBadgeList({ badges }) {
   return (
-    <ul className="trust-badges">
+    <ul className="modify-search__container trust-badges">
       {badges.map((badge) => {
         const Icon = ICON_MAP[badge.icon];
         return (
@@ -668,9 +658,15 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
   const navigate = useNavigate();
   const [cabs, setCabs] = useState([]);
   const [status, setStatus] = useState("loading"); // 'loading' | 'success' | 'error'
+  const popularCabRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.CAB_ROUTES, { limit: 8 });
   const [selectedCabId, setSelectedCabId] = useState(null);
   const [sortBy, setSortBy] = useState("recommended");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [searchData, setSearchData] = useState({
+    from: TRIP_DETAILS.from.city,
+    to: TRIP_DETAILS.to.city,
+    journeyDate: "2026-08-12",
+  });
 
   const fetchCabs = useCallback(() => {
     setStatus("loading");
@@ -742,19 +738,44 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
     navigate("/cab/rider-details");
   }, [navigate, selectedCab, setCabBooking]);
 
+  const handleModifySearch = useCallback(
+    (values) => {
+      setSearchData(values);
+
+      if (setCabSearch) {
+        setCabSearch((previous) => ({
+          ...previous,
+          from: values.from,
+          to: values.to,
+          journeyDate: values.journeyDate,
+        }));
+      }
+
+      /**
+       * If your cab search API is called from this page,
+       * trigger it here.
+       *
+       * Existing RideOptionList and BookingSummary
+       * remain unchanged.
+       */
+    },
+    [setCabSearch],
+  );
+
   return (
     <div className="page">
       <Header />
-
       <main className="page__main">
-        <ProgressSteps steps={BOOKING_STEPS} currentStepId={CURRENT_STEP_ID} />
-
-        <HeroBanner trip={TRIP_DETAILS} onEditSearch={handleEditSearch} />
-
-        <TrustBadgeList badges={TRUST_BADGES} />
+        {/* <HeroBanner trip={TRIP_DETAILS} onEditSearch={handleEditSearch} /> */}
+        <ModifySearchBar
+          initialValues={searchData}
+          onSearch={handleModifySearch}
+        />
 
         <div className="content-grid">
           <section className="ride-selection" aria-label="Choose a ride">
+            <TrustBadgeList badges={TRUST_BADGES} />
+
             <div className="ride-selection__header">
               <div className="ride-selection__heading">
                 <IconCarSide className="ride-selection__heading-icon" />
@@ -788,17 +809,6 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
                   selectedCabId={selectedCabId}
                   onSelect={handleSelectCab}
                 />
-
-                {hasMoreCabs && (
-                  <button
-                    type="button"
-                    className="btn btn--show-more"
-                    onClick={handleShowMore}
-                  >
-                    Show more rides
-                    <IconChevronDown className="btn--show-more__icon" />
-                  </button>
-                )}
               </>
             )}
           </section>
@@ -810,6 +820,10 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
           />
         </div>
       </main>
+
+      <InternalLinkSection title={popularCabRoutes.title} description={popularCabRoutes.description}>
+        <PopularRoutes routes={popularCabRoutes.links} ariaLabel={popularCabRoutes.title} />
+      </InternalLinkSection>
     </div>
   );
 }

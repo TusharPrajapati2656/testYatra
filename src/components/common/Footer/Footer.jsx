@@ -16,22 +16,23 @@ import {
 
 // Logo placeholder - replace with your actual asset path
 import logo from "../../../assets/images/logo/logo-white.png";
+import { productLinks, aboutLinks, supportLinks, hotelCities } from "../../../data/internalLinks";
+import FooterLinks from "../FooterLinks/FooterLinks";
+import PopularLinks from "../PopularLinks/PopularLinks";
 import "./Footer.css";
 
-const footerSections = [
-  {
-    title: "Products",
-    links: ["Flights", "Hotels", "Holiday Packages", "Cruises", "Bus", "Visa Services"],
-  },
-  {
-    title: "Company",
-    links: ["About Us", "Careers", "Our Partners", "Travel Blog", "Press", "Investor Relations"],
-  },
-  {
-    title: "Support",
-    links: ["Help Centre", "Contact Us", "Cancellation", "Refund Status", "FAQs", "Travel Guidelines"],
-  },
+// Footer nav columns are now data-driven — each links straight into a
+// real route (existing routes for Products, new InfoPage routes for
+// Company) instead of the previous non-functional "#" anchors.
+const footerNavGroups = [
+  { title: "Products", links: productLinks },
+  { title: "Company", links: aboutLinks },
+  { title: "Support", links: supportLinks },
 ];
+
+// Replaces the previously-unused domesticDestinations/internationalDestinations
+// string arrays with real, routable hotel-city links.
+const popularDestinationLinks = hotelCities;
 
 const socialLinks = [
   { icon: FaFacebookF, url: "#", label: "Facebook" },
@@ -73,14 +74,6 @@ const trustItems = [
     subtitle: "Highly Rated National Network",
     accent: "blue"
   },
-];
-
-const domesticDestinations = [
-  "Goa", "Manali", "Shimla", "Kashmir", "Kerala", "Leh", "Andaman", "Jaipur", "Rishikesh", "Darjeeling", "Udaipur", "Ooty"
-];
-
-const internationalDestinations = [
-  "Dubai", "Bali", "Thailand", "Singapore", "Maldives", "Vietnam", "Japan", "Europe", "Turkey", "Malaysia", "Mauritius", "Sri Lanka"
 ];
 
 export default function Footer() {
@@ -127,17 +120,8 @@ export default function Footer() {
 
         {/* Dynamic Navigation Columns */}
         <div className="navigation-links-wrapper">
-          {footerSections.map((section) => (
-            <div className="nav-column" key={section.title}>
-              <h3 className="section-heading">{section.title}</h3>
-              <ul className="link-list">
-                {section.links.map((link) => (
-                  <li key={link} className="link-item">
-                    <a href="#" className="footer-nav-anchor">{link}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {footerNavGroups.map((group) => (
+            <FooterLinks key={group.title} title={group.title} links={group.links} />
           ))}
         </div>
 
@@ -170,6 +154,16 @@ export default function Footer() {
         </div>
       </div>
 
+
+      {/* Popular Destinations — internal-linking strip for SEO/crawlability */}
+      <div className="footer-container popular-destinations-section">
+        <h3 className="section-heading">Popular Destinations</h3>
+        <PopularLinks
+          links={popularDestinationLinks}
+          ariaLabel="Popular hotel destinations"
+          className="footer-popular-links"
+        />
+      </div>
 
       {/* 5. LEGAL & COPYRIGHT FOOTNOTE */}
       <div className="legal-footnote-bar">

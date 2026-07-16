@@ -16,7 +16,7 @@
 
 .destinations__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(33rem, 1fr));
   gap: 2.4rem;
   margin: 0 auto;
   justify-items: center;

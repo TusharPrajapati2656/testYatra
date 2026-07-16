@@ -1,0 +1,92 @@
+/* ==========================================================================
+   BOOKING LAYOUT (Prefix: .booking-layout)
+   Reusable two-column shell: main content (left) + sticky sidebar (right).
+   Assumes root font-size: 62.5% (1rem = 10px) as set globally.
+   ========================================================================== */
+
+.booking-layout {
+  /* Column ratios centralised as custom properties so breakpoints below
+     only need to override the ratio, not re-declare the whole rule. */
+  --booking-layout-main-col: 70%;
+  --booking-layout-sidebar-col: 30%;
+  --booking-layout-gap: 1rem;
+  --booking-layout-sidebar-top-offset: 2rem;
+
+  display: grid;
+  grid-template-columns: var(--booking-layout-main-col) var(
+      --booking-layout-sidebar-col
+    );
+  /* align-items: stretch (the default — left unset intentionally) makes
+     the sidebar grid cell match the row height of the taller main
+     column. That extra vertical "room" inside the cell is what lets the
+     sticky child below actually travel/stick while scrolling; switching
+     this to `start` would shrink the cell to content height and the
+     sidebar would unstick almost immediately. */
+  gap: var(--booking-layout-gap);
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Main content column
+-------------------------------------------------------------------------- */
+.booking-layout__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--booking-layout-gap);
+  min-width: 0; /* prevents grid blowout from long/unbreakable content */
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar column (grid cell)
+   Stretches to the row height by default (see note above) so its sticky
+   child has room to travel as the page scrolls.
+-------------------------------------------------------------------------- */
+.booking-layout__sidebar {
+  min-width: 0;
+}
+
+/* The sidebar's direct child (the actual card/content passed in) is the
+   element that visually sticks. Applying `position: sticky` here — with
+   higher specificity than a single-class rule like `.sb-rider-summary-card`
+   — guarantees consistent sticky behavior regardless of stylesheet import
+   order, without needing to touch the original component's CSS. */
+.booking-layout__sidebar > * {
+  position: sticky;
+  top: var(--booking-layout-sidebar-top-offset);
+  width: 100%;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   Desktop  : > 1024px -> 70% / 30%, sidebar sticky
+   Tablet   : 768px–1024px -> 65% / 35%, sidebar sticky
+   Mobile   : < 768px -> single column, sidebar stacks below main content
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .booking-layout {
+    --booking-layout-main-col: 65%;
+    --booking-layout-sidebar-col: 35%;
+    --booking-layout-gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+    --booking-layout-gap: 2rem;
+  }
+
+  .booking-layout__main {
+    order: 1;
+  }
+
+  .booking-layout__sidebar {
+    order: 2;
+  }
+
+  .booking-layout__sidebar > * {
+    position: static;
+    top: unset;
+  }
+}

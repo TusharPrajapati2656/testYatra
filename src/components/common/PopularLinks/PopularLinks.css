@@ -1,0 +1,54 @@
+/* -------------------------------------------------------------------------
+   PopularLinks.css
+   ---------------------------------------------------------------------
+   Assumes the global 1rem = 10px root already set by Footer.css (see
+   InternalLinkSection.css for the full note).
+------------------------------------------------------------------------- */
+
+.popular-links__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.popular-links__item {
+  flex: 0 0 auto;
+}
+
+.popular-links__pill {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999rem;
+  border: 0.1rem solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.popular-links__pill:hover,
+.popular-links__pill:focus-visible {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.popular-links__pill:focus-visible {
+  outline: 0.2rem solid var(--blue2);
+  outline-offset: 0.2rem;
+}
+
+@media (max-width: 768px) {
+  .popular-links__list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.4rem;
+  }
+}

@@ -1,7 +1,7 @@
-import VisaLanding from "../modules/VisaLanding";
-import VisaDetails from "../modules/VisaDetails";
+import VisaLanding from "../modules/VisaLanding/VisaLanding";
+import VisaDetails from "../modules/VisaDetails/VisaDetails";
 import { VisaDocuments, VisaInformation, VisaPayment, VisaReview, VisaSuccess } from "../modules/VisaFlow";
-
+  
 export const getVisaRoutes = ({
   applicant,
   setApplicant,

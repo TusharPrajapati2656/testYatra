@@ -8,6 +8,10 @@ import {
 } from "../../shared/bookingData";
 import "./HotelResults.css";
 import Header from "../../../components/common/Header/Header";
+import InternalLinkSection from "../../../components/common/InternalLinks/InternalLinkSection";
+import PopularLinks from "../../../components/common/PopularLinks/PopularLinks";
+import { useInternalLinks } from "../../../hooks/useInternalLinks";
+import { INTERNAL_LINK_SECTIONS } from "../../../constants/internalLinkSections";
 
 export default function HotelResults({
   setHotelSearch,
@@ -21,6 +25,7 @@ export default function HotelResults({
   const [maxPrice, setMaxPrice] = useState(9000);
   const [starFilters, setStarFilters] = useState([]);
   const [freeBreakfast, setFreeBreakfast] = useState(false);
+  const popularCities = useInternalLinks(INTERNAL_LINK_SECTIONS.HOTEL_CITIES, { limit: 10 });
 
   // Browsing results means the guest is choosing a (new) hotel, so any
   // hotel left over from a previous booking attempt should not carry
@@ -204,6 +209,10 @@ export default function HotelResults({
           </div>
         </section>
       </main>
+
+      <InternalLinkSection title={popularCities.title} description={popularCities.description}>
+        <PopularLinks links={popularCities.links} ariaLabel={popularCities.title} />
+      </InternalLinkSection>
     </div>
   );
 }

@@ -1,6 +1,20 @@
 /* ==========================================================================
    RIDER DETAILS PAGE STYLES (Prefix: .sb-rider-)
    ========================================================================== */
+/* Review Booking Part */
+
+.review-header-box {
+  display: flex;
+  align-items: center;
+}
+
+.review-header-box .review-heading {
+  background-color: #334155;
+  width: 100%;
+  padding: 1.6rem 4.8rem;
+  border-radius: 1rem;
+  color: var(--white);
+}
 
 /* Rider Card & Form Elements */
 .sb-rider-card {
@@ -8,7 +22,7 @@
 }
 
 .sb-rider-card-header {
-  margin-bottom: 1rem; 
+  margin-bottom: 1rem;
   display: flex;
   justify-content: start;
   align-items: center;
@@ -21,6 +35,12 @@
   gap: 1rem;
 }
 
+.sb-rider-required {
+  color: #ef4444;
+  margin-left: 0.3rem;
+}
+
+/* Gender */
 .sb-rider-field-block label {
   display: block;
   font-size: 1.25rem;
@@ -36,7 +56,8 @@
 }
 
 .sb-rider-field-block input,
-.sb-rider-field-block textarea {
+.sb-rider-field-block textarea,
+.sb-rider-field-block select {
   width: 100%;
   padding: 0.8rem 1.6rem;
   border: 0.15rem solid #e2e8f0;
@@ -51,10 +72,105 @@
 }
 
 .sb-rider-field-block input:focus,
-.sb-rider-field-block textarea:focus {
+.sb-rider-field-block textarea:focus,
+.sb-rider-field-block select:focus {
   outline: none;
   border-color: #2563eb;
   box-shadow: 0 0 0 0.4rem rgba(37, 99, 235, 0.08);
+}
+
+.sb-rider-field-block select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%2364758b' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5L8 12l6.5-6.5' stroke='%2364758b' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.6rem center;
+  background-size: 1.4rem;
+  padding-right: 4rem;
+}
+
+/* Dropdown */
+
+.sb-rider-dropdown {
+  position: relative;
+}
+
+.sb-rider-dropdown-btn {
+  width: 100%;
+  height: 4.8rem;
+  padding: 0 1.6rem;
+  border: 0.15rem solid #e2e8f0;
+  border-radius: 1.2rem;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 1.4rem;
+  color: #334155;
+}
+
+.sb-rider-dropdown-btn:hover {
+  border-color: #2563eb;
+}
+
+.sb-rider-dropdown-btn.active {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.4rem rgba(37, 99, 235, 0.08);
+}
+
+.sb-rider-dropdown-arrow {
+  transition: 0.25s;
+  color: #64748b;
+  font-size: 1.2rem;
+}
+
+.sb-rider-dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+.sb-rider-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 0;
+  right: 0;
+
+  background: #fff;
+  border: 0.1rem solid #e2e8f0;
+  border-radius: 1.2rem;
+
+  padding: 0.8rem;
+
+  list-style: none;
+
+  margin: 0;
+
+  box-shadow: 0 0.8rem 2rem rgba(15, 23, 42, 0.12);
+
+  z-index: 100;
+}
+
+.sb-rider-dropdown-item {
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.8rem;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #334155;
+}
+
+.sb-rider-dropdown-item:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.sb-rider-dropdown-item.selected {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
 }
 
 .sb-rider-field-block.sb-rider-full {
@@ -88,7 +204,8 @@
   align-items: center;
 }
 
-.sb-rider-prefix-wrapper input {
+.sb-rider-prefix-wrapper input,
+.sb-rider-prefix-wrapper select {
   border: none !important;
   box-shadow: none !important;
 }
@@ -114,7 +231,6 @@
 .sb-rider-instruction-tags {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
   gap: 1rem;
   margin-top: 1.8rem;
@@ -182,7 +298,7 @@
 
 /* Rider Right Side Panel Specific classes */
 .sb-rider-summary-card {
-  padding: 2.8rem;
+  padding: 1.5rem 2rem;
   border-radius: 2rem;
 }
 
@@ -331,61 +447,6 @@
   color: #64748b;
 }
 
-/* Rider-specific hero overrides */
-.sb-rider-hero-banner {
-  position: relative;
-  width: 100vw;
-  height: 26rem;
-  margin-top: 2rem;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  overflow: hidden;
-  background: url("../../../assets/images/cabresult.jpg") center center / cover
-    no-repeat;
-  animation: sbFadeIn 0.4s ease-out;
-  box-shadow: 0 0.8rem 3rem rgba(0, 0, 0, 0.04);
-}
-
-@media (max-width: 768px) {
-  .sb-rider-hero-banner {
-    height: auto;
-    min-height: 28rem;
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(255, 255, 255, 0.9) 65%,
-        rgba(255, 255, 255, 0.6) 100%
-      ),
-      url("../../../assets/images/cabresult.jpg");
-  }
-  .sb-rider-hero-overlay {
-    padding: 3.2rem 2.4rem;
-  }
-  .sb-rider-feature-cards {
-    flex-direction: column;
-    gap: 1.2rem;
-    width: 100%;
-  }
-  .sb-rider-glass-card {
-    min-width: 100%;
-  }
-  .sb-rider-form-grid {
-    grid-template-columns: 1fr;
-  }
-  .sb-rider-car-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .sb-rider-car-image {
-    width: 100%;
-    height: 11rem;
-  }
-  .sb-rider-car-image img {
-    width: 15rem;
-  }
-}
-
 @media (max-width: 576px) {
   .sb-rider-form-actions {
     flex-direction: column;
@@ -394,5 +455,1633 @@
   }
   .sb-rider-continue-btn {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   TRIP TYPE SECTION
+   ========================================================================== */
+
+.sb-rider-trip-section {
+  margin-block: 1rem;
+}
+
+.sb-rider-trip-header {
+  margin-bottom: 1.6rem;
+}
+
+.sb-rider-trip-header h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.sb-rider-trip-header p {
+  margin-top: 0.4rem;
+  font-size: 1.35rem;
+  color: #64748b;
+}
+
+.sb-rider-trip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.sb-rider-trip-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  border: 0.15rem solid #e2e8f0;
+  border-radius: 1.6rem;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.sb-rider-trip-card:hover {
+  transform: translateY(-0.3rem);
+
+  border-color: #2563eb;
+
+  box-shadow: 0 1rem 2.4rem rgba(15, 23, 42, 0.08);
+}
+
+.sb-rider-trip-card.active {
+  background: #eff6ff;
+
+  border-color: #2563eb;
+
+  box-shadow: 0 0.8rem 2rem rgba(37, 99, 235, 0.15);
+}
+
+.sb-rider-trip-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2rem;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: #f8fafc;
+
+  font-size: 2.2rem;
+
+  color: #2563eb;
+
+  transition: 0.25s;
+}
+
+.sb-rider-trip-card.active .sb-rider-trip-icon {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.sb-rider-trip-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-align: center;
+  color: #334155;
+}
+
+/* ==========================================================================
+   DRIVER & CAB DETAILS
+   ========================================================================== */
+
+.sb-rider-driver-card {
+  padding: 2rem;
+}
+
+.sb-rider-driver-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 2.4rem;
+}
+
+.sb-rider-driver-header h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: #0f172a;
+}
+
+.sb-rider-driver-header p {
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+  color: #64748b;
+}
+
+.sb-rider-driver-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0.8rem 1.4rem;
+
+  border-radius: 999rem;
+
+  background: #ecfdf5;
+
+  color: #059669;
+
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.sb-rider-driver-layout {
+  display: grid;
+  grid-template-columns: 28rem 1fr;
+  gap: 2.8rem;
+}
+
+.sb-rider-cab-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 2rem;
+
+  border: 0.1rem solid #e2e8f0;
+
+  border-radius: 2rem;
+
+  background: #f8fafc;
+}
+
+.sb-rider-cab-preview img {
+  width: 100%;
+  max-width: 20rem;
+  object-fit: contain;
+}
+
+.sb-rider-cab-preview h3 {
+  margin: 1.6rem 0 0.4rem;
+
+  font-size: 1.8rem;
+
+  color: #0f172a;
+}
+
+.sb-rider-cab-preview span {
+  color: #64748b;
+  font-size: 1.35rem;
+}
+
+.sb-rider-driver-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   SPEC GRID
+   ========================================================================== */
+
+.sb-rider-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.sb-rider-spec-card {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+
+  padding: 0.8rem 2rem;
+
+  border: 0.1rem solid #e2e8f0;
+
+  border-radius: 1.4rem;
+
+  background: #ffffff;
+
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+
+.sb-rider-spec-card:hover {
+  transform: translateY(-0.2rem);
+
+  border-color: #2563eb;
+
+  box-shadow: 0 0.8rem 2rem rgba(15, 23, 42, 0.08);
+}
+
+.sb-rider-spec-card svg {
+  font-size: 2.4rem;
+  color: #2563eb;
+}
+
+.sb-rider-spec-card small {
+  display: block;
+  color: #64748b;
+  font-size: 1.2rem;
+}
+
+.sb-rider-spec-card strong {
+  font-size: 1.4rem;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   DRIVER PROFILE
+   ========================================================================== */
+
+.sb-rider-driver-profile {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  padding: 1rem 2rem;
+
+  background: #f8fafc;
+
+  border-radius: 2rem;
+
+  border: 0.1rem solid #e2e8f0;
+}
+
+.sb-rider-driver-avatar {
+  width: 7rem;
+  height: 7rem;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+
+  font-size: 3.2rem;
+
+  flex-shrink: 0;
+}
+
+.sb-rider-driver-info {
+  flex: 1;
+}
+
+.sb-rider-driver-name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sb-rider-driver-name h4 {
+  margin: 0;
+
+  font-size: 1.8rem;
+
+  color: #0f172a;
+}
+
+.sb-rider-driver-name span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.4rem 0.9rem;
+
+  background: #ecfdf5;
+
+  border-radius: 0.8rem;
+
+  color: #059669;
+
+  font-size: 1.15rem;
+
+  font-weight: 600;
+}
+
+.sb-rider-driver-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+
+  margin: 1.2rem 0;
+}
+
+.sb-rider-driver-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  font-size: 1.3rem;
+
+  color: #475569;
+}
+
+.sb-rider-driver-meta svg {
+  color: #2563eb;
+}
+
+.sb-rider-driver-note {
+  margin: 0;
+
+  font-size: 1.25rem;
+
+  color: #64748b;
+}
+
+.sb-rider-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  padding: 1.2rem 2rem;
+
+  border: none;
+
+  border-radius: 1.2rem;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  font-size: 1.4rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+
+.sb-rider-contact-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-0.2rem);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .sb-rider-trip-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sb-rider-driver-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-rider-spec-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .sb-rider-driver-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+
+  .sb-rider-driver-profile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sb-rider-contact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .sb-rider-trip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sb-rider-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================================================
+   INCLUSIONS & EXCLUSIONS
+   ========================================================================== */
+
+.sb-rider-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.sb-rider-list-card {
+  padding: 2.4rem;
+}
+
+.sb-rider-section-heading {
+  margin-bottom: 2rem;
+}
+
+.sb-rider-section-heading h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.sb-rider-section-heading p {
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+  color: #64748b;
+}
+
+.sb-rider-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.sb-rider-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 0.8rem 1.6rem;
+
+  border: 0.1rem solid #edf2f7;
+  border-radius: 1.2rem;
+
+  background: #ffffff;
+
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.sb-rider-feature-list li:hover {
+  transform: translateX(0.4rem);
+
+  border-color: #dbeafe;
+
+  box-shadow: 0 0.8rem 2rem rgba(15, 23, 42, 0.06);
+}
+
+.sb-rider-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 3.4rem;
+  height: 3.4rem;
+
+  border-radius: 50%;
+
+  flex-shrink: 0;
+
+  font-size: 1.6rem;
+
+  font-weight: 700;
+}
+
+.sb-rider-feature-icon--success {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.sb-rider-feature-icon--danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.sb-rider-feature-list span:last-child {
+  font-size: 1.4rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   IMPORTANT INFORMATION
+   ========================================================================== */
+
+.sb-rider-important-card {
+  padding: 2.8rem;
+}
+
+.sb-rider-important-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.sb-rider-important-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6rem;
+
+  padding: 0.8rem 2rem;
+
+  border: 0.1rem solid #e2e8f0;
+  border-radius: 1.6rem;
+
+  background: #ffffff;
+
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.sb-rider-important-item:hover {
+  transform: translateY(-0.3rem);
+
+  border-color: #2563eb;
+
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.08);
+}
+
+.sb-rider-important-icon {
+  width: 4rem;
+  aspect-ratio: 1;
+
+  border-radius: 1.4rem;
+
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.sb-rider-important-icon svg {
+  font-size: 2.4rem;
+  color: #2563eb;
+}
+
+.sb-rider-important-item h4 {
+  margin: 0;
+
+  font-size: 1.6rem;
+  color: #0f172a;
+}
+
+.sb-rider-important-item p {
+  margin: 0;
+
+  font-size: 1.3rem;
+
+  line-height: 1.7;
+
+  color: #64748b;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .sb-rider-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-rider-important-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sb-rider-list-card,
+  .sb-rider-important-card {
+    padding: 2rem;
+  }
+
+  .sb-rider-important-item {
+    padding: 1.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .sb-rider-feature-list li {
+    padding: 1rem 1.2rem;
+  }
+
+  .sb-rider-important-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sb-rider-important-icon {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+
+  .sb-rider-important-icon svg {
+    font-size: 2rem;
+  }
+}
+
+/* ==========================================================================
+   CANCELLATION POLICY
+   ========================================================================== */
+
+.sb-rider-cancel-card {
+  padding: 2.8rem;
+}
+
+.sb-rider-cancel-timeline {
+  position: relative;
+  margin-top: 2rem;
+  padding-left: 2rem;
+}
+
+.sb-rider-cancel-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 0;
+  bottom: 0;
+  width: 0.2rem;
+  background: #dbe4ee;
+}
+
+.sb-rider-cancel-item {
+  position: relative;
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.4rem;
+}
+
+.sb-rider-cancel-item:last-child {
+  margin-bottom: 0;
+}
+
+.sb-rider-cancel-dot {
+  position: absolute;
+  left: -2rem;
+  top: 0.6rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 0.3rem solid #fff;
+}
+
+.sb-rider-cancel-item.success .sb-rider-cancel-dot {
+  background: #10b981;
+  box-shadow: 0 0 0 0.3rem rgba(16, 185, 129, 0.15);
+}
+
+.sb-rider-cancel-item.warning .sb-rider-cancel-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 0.3rem rgba(245, 158, 11, 0.15);
+}
+
+.sb-rider-cancel-item.danger .sb-rider-cancel-dot {
+  background: #ef4444;
+  box-shadow: 0 0 0 0.3rem rgba(239, 68, 68, 0.15);
+}
+
+.sb-rider-cancel-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0.8rem 1.6rem;
+
+  border: 0.1rem solid #e2e8f0;
+  border-radius: 1.4rem;
+  background: #fff;
+}
+
+.sb-rider-cancel-content h4 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #0f172a;
+}
+
+.sb-rider-cancel-content span {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   CUSTOMER REVIEWS
+   ========================================================================== */
+
+.sb-rider-review-card {
+  padding: 1rem 2.5rem;
+}
+
+.sb-rider-review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.sb-rider-review-header h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.sb-rider-review-header p {
+  margin-top: 0.4rem;
+  color: #64748b;
+  font-size: 1.3rem;
+}
+
+.sb-rider-overall-rating {
+  text-align: center;
+}
+
+.sb-rider-overall-rating h1 {
+  margin: 0;
+  font-size: 4rem;
+  color: #2563eb;
+}
+
+.sb-rider-overall-rating span {
+  color: #f59e0b;
+  font-size: 1.8rem;
+  letter-spacing: 0.2rem;
+}
+
+/* ==========================================================================
+   RATING BARS
+   ========================================================================== */
+
+.sb-rider-rating-grid {
+  margin-bottom: 3rem;
+}
+
+.sb-rider-rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.sb-rider-rating-row {
+  display: grid;
+  grid-template-columns: 16rem 1fr 5rem;
+  gap: 1.6rem;
+  align-items: center;
+}
+
+.sb-rider-rating-row span {
+  font-size: 1.35rem;
+  color: #334155;
+}
+
+.sb-rider-rating-row strong {
+  text-align: right;
+  color: #2563eb;
+}
+
+.sb-rider-progress {
+  height: 1rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: #edf2f7;
+}
+
+.sb-rider-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+
+/* ==========================================================================
+   REVIEW GRID
+   ========================================================================== */
+
+.sb-rider-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.sb-rider-review-item {
+  padding: 2rem;
+  border: 0.1rem solid #e2e8f0;
+  border-radius: 1.8rem;
+  background: #fff;
+
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+
+.sb-rider-review-item:hover {
+  transform: translateY(-0.3rem);
+  border-color: #2563eb;
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   REVIEW HEADER
+   ========================================================================== */
+
+.sb-rider-review-top {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.sb-rider-avatar {
+  width: 5.6rem;
+  height: 5.6rem;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+
+  flex-shrink: 0;
+}
+
+.sb-rider-review-top h4 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sb-rider-review-top small {
+  color: #64748b;
+}
+
+.sb-rider-review-badge {
+  margin-left: auto;
+
+  padding: 0.5rem 1rem;
+
+  border-radius: 0.8rem;
+
+  background: #ecfdf5;
+  color: #059669;
+
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.sb-rider-review-stars {
+  color: #f59e0b;
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+}
+
+.sb-rider-review-text {
+  margin: 0;
+  color: #475569;
+  font-size: 1.35rem;
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   REVIEW ACTIONS
+   ========================================================================== */
+
+.sb-rider-review-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+
+  border-top: 0.1rem solid #edf2f7;
+}
+
+.sb-rider-helpful-btn,
+.sb-rider-readmore-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  font-size: 1.3rem;
+  font-weight: 600;
+
+  transition: 0.25s;
+}
+
+.sb-rider-helpful-btn {
+  color: #2563eb;
+}
+
+.sb-rider-helpful-btn:hover {
+  color: #1d4ed8;
+}
+
+.sb-rider-readmore-btn {
+  color: #64748b;
+}
+
+.sb-rider-readmore-btn:hover {
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   FINAL RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .sb-rider-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-rider-review-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sb-rider-rating-row {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .sb-rider-rating-row strong {
+    text-align: left;
+  }
+
+  .sb-rider-cancel-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .sb-rider-review-top {
+    flex-wrap: wrap;
+  }
+
+  .sb-rider-review-badge {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .sb-rider-review-card,
+  .sb-rider-cancel-card {
+    padding: 2rem;
+  }
+
+  .sb-rider-review-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .sb-rider-overall-rating h1 {
+    font-size: 3.2rem;
+  }
+}
+
+/* ==========================================================================
+   PREMIUM STICKY SIDEBAR
+   ========================================================================== */
+
+.sb-rider-summary-card {
+  position: sticky;
+  top: 2rem; 
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: fit-content; /* Important */
+  min-height: 0; /* Helps in flex contexts */
+  background: #ffffff;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2rem;
+  box-shadow: 0 0.8rem 2.4rem rgba(15, 23, 42, 0.08);
+  overflow-y: auto; /* Allows internal scroll if content is very long */
+  max-height: calc(100vh - 4rem);
+}
+
+/* ==========================================================================
+   SECTION TITLES
+   ========================================================================== */
+
+.sb-rider-sidebar-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 1.4rem;
+}
+
+.sb-rider-sidebar-title h4 {
+  margin: 0;
+
+  font-size: 1.7rem;
+
+  color: #0f172a;
+}
+
+.sb-rider-fare-toggle {
+  border: none;
+
+  background: transparent;
+
+  color: #2563eb;
+
+  cursor: pointer;
+
+  font-size: 1.25rem;
+
+  font-weight: 600;
+
+  transition: 0.25s;
+}
+
+.sb-rider-fare-toggle:hover {
+  color: #1d4ed8;
+}
+
+/* ==========================================================================
+   FARE SUMMARY
+   ========================================================================== */
+
+.sb-rider-fare-summary {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.4rem;
+}
+
+.sb-rider-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1.4rem 1.6rem;
+
+  border-radius: 1.2rem;
+
+  background: #eff6ff;
+}
+
+.sb-rider-total-row span {
+  font-size: 1.4rem;
+
+  color: #475569;
+}
+
+.sb-rider-total-row strong {
+  font-size: 2rem;
+
+  color: #2563eb;
+}
+
+.sb-rider-fare-breakup {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1rem;
+
+  animation: fadeFare 0.28s ease;
+}
+
+@keyframes fadeFare {
+  from {
+    opacity: 0;
+
+    transform: translateY(-0.4rem);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+.sb-rider-fare-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  font-size: 1.35rem;
+
+  color: #475569;
+}
+
+.sb-rider-discount-row {
+  color: #10b981;
+
+  font-weight: 700;
+}
+
+.sb-rider-grand-total {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding-top: 0.6rem;
+}
+
+.sb-rider-grand-total span {
+  font-size: 1.5rem;
+
+  font-weight: 600;
+
+  color: #0f172a;
+}
+
+.sb-rider-grand-total strong {
+  font-size: 2rem;
+
+  color: #2563eb;
+}
+
+/* ==========================================================================
+   COUPON
+   ========================================================================== */
+
+.sb-rider-coupon-card {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1.4rem;
+}
+
+.sb-rider-coupon-input-group {
+  display: flex;
+
+  gap: 1rem;
+}
+
+.sb-rider-coupon-input-group input {
+  flex: 1;
+
+  height: 4.4rem;
+
+  padding: 0 1.4rem;
+
+  border: 0.1rem solid #dbe4ee;
+
+  border-radius: 1rem;
+
+  font-size: 1.35rem;
+
+  outline: none;
+
+  transition: 0.25s;
+}
+
+.sb-rider-coupon-input-group input:focus {
+  border-color: #2563eb;
+}
+
+.sb-rider-coupon-input-group button {
+  min-width: 8rem;
+
+  border: none;
+
+  border-radius: 1rem;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 1.3rem;
+
+  font-weight: 600;
+
+  transition: 0.25s;
+}
+
+.sb-rider-coupon-input-group button:hover {
+  background: #1d4ed8;
+}
+
+.sb-rider-coupon-card small {
+  color: #64748b;
+
+  font-size: 1.2rem;
+}
+
+.sb-rider-coupon-success {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 1.4rem;
+
+  border-radius: 1.2rem;
+
+  background: #ecfdf5;
+}
+
+.sb-rider-coupon-success strong {
+  display: block;
+
+  color: #059669;
+}
+
+.sb-rider-coupon-success p {
+  margin: 0.3rem 0 0;
+
+  font-size: 1.2rem;
+
+  color: #059669;
+}
+
+.sb-rider-coupon-success span {
+  font-size: 1.6rem;
+
+  font-weight: 700;
+
+  color: #10b981;
+}
+
+/* ==========================================================================
+   PAYMENT
+   ========================================================================== */
+
+.sb-rider-payment-card {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1.8rem;
+}
+
+.sb-rider-payment-security {
+  display: flex;
+
+  gap: 1.4rem;
+
+  align-items: center;
+
+  padding: 1.6rem;
+
+  border-radius: 1.4rem;
+
+  background: #f8fafc;
+}
+
+.sb-rider-payment-security svg {
+  font-size: 2.8rem;
+
+  color: #10b981;
+}
+
+.sb-rider-payment-security h5 {
+  margin: 0;
+
+  font-size: 1.45rem;
+}
+
+.sb-rider-payment-security p {
+  margin: 0.4rem 0 0;
+
+  font-size: 1.2rem;
+
+  color: #64748b;
+}
+
+.sb-rider-payment-total {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+.sb-rider-payment-total span {
+  font-size: 1.45rem;
+
+  color: #475569;
+}
+
+.sb-rider-payment-total strong {
+  font-size: 2.2rem;
+
+  color: #0f172a;
+}
+
+.sb-rider-payment-btn {
+  width: 100%;
+
+  height: 5rem;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  border: none;
+
+  border-radius: 1.2rem;
+
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+
+  color: #ffffff;
+
+  font-size: 1.5rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.sb-rider-payment-btn:hover {
+  transform: translateY(-0.2rem);
+
+  box-shadow: 0 1rem 2rem rgba(37, 99, 235, 0.28);
+}
+
+/* ==========================================================================
+   PREMIUM SIDEBAR ENHANCEMENTS
+   ========================================================================== */
+
+.sb-rider-summary-card {
+  overflow: hidden;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.sb-rider-summary-card:hover {
+  box-shadow: 0 2rem 4rem rgba(15, 23, 42, 0.12);
+}
+
+/* ==========================================================================
+   CAB CARD
+   ========================================================================== */
+
+.sb-rider-cab-product-info {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.sb-rider-cab-product-info:hover {
+  transform: translateY(-0.2rem);
+
+  box-shadow: 0 0.8rem 2rem rgba(15, 23, 42, 0.08);
+}
+
+.sb-rider-cab-img-placeholder {
+  overflow: hidden;
+}
+
+.sb-rider-cab-img-placeholder img {
+  width: 100%;
+  transition: transform 0.35s ease;
+}
+
+.sb-rider-cab-product-info:hover img {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   SUMMARY ROWS
+   ========================================================================== */
+
+.sb-rider-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0.8rem 0;
+}
+
+.sb-row-label {
+  color: #64748b;
+  font-size: 1.35rem;
+}
+
+.sb-row-value {
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 1.45rem;
+}
+
+/* ==========================================================================
+   ROUTE TIMELINE
+   ========================================================================== */
+
+.sb-rider-route-timeline {
+  margin-top: 0.6rem;
+}
+
+.sb-rider-timeline-item {
+  transition: transform 0.25s ease;
+}
+
+.sb-rider-timeline-item:hover {
+  transform: translateX(0.4rem);
+}
+
+/* ==========================================================================
+   PAYMENT BUTTON
+   ========================================================================== */
+
+.sb-rider-payment-btn:active {
+  transform: scale(0.98);
+}
+
+.sb-rider-payment-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.sb-rider-payment-btn:hover svg {
+  transform: translateX(0.4rem);
+}
+
+/* ==========================================================================
+   COUPON
+   ========================================================================== */
+
+.sb-rider-coupon-success {
+  animation: couponSuccess 0.35s ease;
+}
+
+@keyframes couponSuccess {
+  from {
+    opacity: 0;
+
+    transform: translateY(0.6rem);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   FARE TOGGLE
+   ========================================================================== */
+
+.sb-rider-fare-toggle {
+  position: relative;
+}
+
+.sb-rider-fare-toggle::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: -0.2rem;
+
+  width: 0;
+
+  height: 0.15rem;
+
+  background: #2563eb;
+
+  transition: width 0.25s;
+}
+
+.sb-rider-fare-toggle:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   GRAND TOTAL
+   ========================================================================== */
+
+.sb-rider-grand-total {
+  margin-top: 0.8rem;
+  padding-top: 1.4rem;
+
+  border-top: 0.1rem dashed #dbe4ee;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .sb-rider-summary-card {
+    top: 1.6rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .sb-rider-summary-card {
+    position: static;
+
+    width: 100%;
+
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sb-rider-summary-card {
+    padding: 2rem;
+
+    border-radius: 1.6rem;
+  }
+
+  .sb-rider-payment-security {
+    padding: 1.4rem;
+  }
+
+  .sb-rider-payment-total {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 0.6rem;
+  }
+
+  .sb-rider-total-row {
+    padding: 1.2rem;
+  }
+
+  .sb-rider-coupon-input-group {
+    flex-direction: column;
+  }
+
+  .sb-rider-coupon-input-group button {
+    width: 100%;
+
+    height: 4.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .sb-rider-summary-card {
+    gap: 1.6rem;
+  }
+
+  .sb-rider-sidebar-title h4 {
+    font-size: 1.55rem;
+  }
+
+  .sb-rider-payment-btn {
+    height: 4.8rem;
+
+    font-size: 1.4rem;
+  }
+
+  .sb-rider-payment-total strong {
+    font-size: 2rem;
+  }
+
+  .sb-rider-grand-total strong {
+    font-size: 1.8rem;
+  }
+
+  .sb-rider-cab-product-info {
+    flex-direction: column;
+
+    text-align: center;
+  }
+
+  .sb-rider-cab-meta-specs {
+    justify-content: center;
+
+    flex-wrap: wrap;
   }
 }

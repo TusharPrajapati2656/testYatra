@@ -14,6 +14,10 @@ import SearchForm from "../SearchForm/SearchForm";
 import FlightLogo from "../FlightLogo/FlightLogo";
 import FareDrawer from "../FareDrawer/FareDrawer";
 import FlightCard from "../../../components/common/commonCards/components/FlightCard";
+import InternalLinkSection from "../../../components/common/InternalLinks/InternalLinkSection";
+import PopularRoutes from "../../../components/common/PopularRoutes/PopularRoutes";
+import { useInternalLinks } from "../../../hooks/useInternalLinks";
+import { INTERNAL_LINK_SECTIONS } from "../../../constants/internalLinkSections";
 import "./Results.css";
 
 export default function Results({ search, setSearch, booking, setBooking }) {
@@ -24,6 +28,7 @@ export default function Results({ search, setSearch, booking, setBooking }) {
   const [maxPrice, setMaxPrice] = useState(7000);
   const [activeFlight, setActiveFlight] = useState(null);
   const [fare, setFare] = useState("flex");
+  const popularRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.FLIGHT_ROUTES, { limit: 12 });
   const shown = useMemo(() => {
     let list = flights.filter(
       (f) =>
@@ -246,6 +251,11 @@ export default function Results({ search, setSearch, booking, setBooking }) {
           )}
         </section>
       </main>
+
+      <InternalLinkSection title={popularRoutes.title} description={popularRoutes.description}>
+        <PopularRoutes routes={popularRoutes.links} ariaLabel={popularRoutes.title} />
+      </InternalLinkSection>
+
       <FareDrawer
         flight={activeFlight}
         selectedFare={fare}

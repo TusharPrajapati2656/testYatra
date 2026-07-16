@@ -1,0 +1,429 @@
+/* ==========================================================
+   TESTIMONIALS SECTION
+========================================================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+
+  --success: #16a34a;
+
+  --heading: #0f172a;
+  --text: #64748b;
+
+  --white: #ffffff;
+  --light: #f8fafc;
+
+  --border: #e2e8f0;
+
+  --star: #fbbf24;
+
+  --shadow-sm: 0 1rem 3rem rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 2rem 5rem rgba(15, 23, 42, 0.12);
+
+  --transition: 0.35s ease;
+
+  --radius-lg: 2rem;
+  --radius-md: 1.4rem;
+}
+
+/* ==========================================================
+   SECTION
+========================================================== */
+
+.testimonials {
+  padding: 2rem;
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #f7fbff
+  );
+}
+
+.testimonials__container {
+  width: min(140rem, 100%);
+  margin: 0 auto;
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.testimonials__header {
+  max-width: 72rem;
+  margin: 0 auto 6rem;
+  text-align: center;
+}
+
+.testimonials__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: .8rem 1.8rem;
+
+  border-radius: 999rem;
+
+  background: rgba(37, 99, 235, .08);
+
+  color: var(--primary);
+
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  margin-bottom: 1.8rem;
+}
+
+.testimonials__heading {
+  font-size: 3.8rem;
+  font-weight: 800;
+
+  color: var(--heading);
+
+  margin-bottom: 1.8rem;
+}
+
+.testimonials__subtitle {
+  font-size: 1.7rem;
+  line-height: 1.8;
+
+  color: var(--text);
+}
+
+/* ==========================================================
+   GRID
+========================================================== */
+
+.testimonials__grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 2.5rem;
+}
+
+/* ==========================================================
+   CARD
+========================================================== */
+
+.testimonial-card {
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+
+  padding: 3rem;
+
+  background: var(--white);
+
+  border: .1rem solid var(--border);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+
+  transition: all var(--transition);
+
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: .45rem;
+
+  background: var(--primary);
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition: transform .4s ease;
+}
+
+.testimonial-card:hover {
+
+  transform: translateY(-.8rem);
+
+  box-shadow: var(--shadow-lg);
+}
+
+.testimonial-card:hover::before {
+
+  transform: scaleX(1);
+
+}
+
+/* ==========================================================
+   QUOTE ICON
+========================================================== */
+
+.testimonial-card__quote {
+
+  position: absolute;
+
+  right: 2rem;
+  top: 2rem;
+
+  font-size: 4rem;
+
+  color: rgba(37, 99, 235, .08);
+}
+
+/* ==========================================================
+   USER
+========================================================== */
+
+.testimonial-card__header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 1.5rem;
+
+  margin-bottom: 2rem;
+}
+
+.testimonial-card__avatar {
+
+  width: 6.5rem;
+  height: 6.5rem;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: .3rem solid #eff6ff;
+}
+
+.testimonial-card__user {
+
+  flex: 1;
+}
+
+.testimonial-card__name-row {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: .8rem;
+
+  margin-bottom: .5rem;
+}
+
+.testimonial-card__name {
+
+  font-size: 1.8rem;
+
+  font-weight: 700;
+
+  color: var(--heading);
+}
+
+.testimonial-card__verified {
+
+  color: var(--primary);
+
+  font-size: 1.5rem;
+}
+
+.testimonial-card__country {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: .6rem;
+
+  font-size: 1.4rem;
+
+  color: var(--text);
+}
+
+/* ==========================================================
+   STARS
+========================================================== */
+
+.testimonial-card__rating {
+
+  display: flex;
+
+  gap: .4rem;
+
+  margin-bottom: 1.8rem;
+
+  color: var(--star);
+
+  font-size: 1.5rem;
+}
+
+/* ==========================================================
+   REVIEW
+========================================================== */
+
+.testimonial-card__review {
+
+  flex: 1;
+
+  font-size: 1.5rem;
+
+  line-height: 1.9;
+
+  color: var(--text);
+
+  margin-bottom: 2.4rem;
+}
+
+/* ==========================================================
+   APPROVED BADGE
+========================================================== */
+
+.testimonial-card__badge {
+
+  align-self: flex-start;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: .7rem;
+
+  padding: .8rem 1.6rem;
+
+  border-radius: 999rem;
+
+  background: rgba(22, 163, 74, .12);
+
+  color: var(--success);
+
+  font-size: 1.3rem;
+
+  font-weight: 700;
+}
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media (max-width: 992px) {
+
+  .testimonials {
+
+    padding: 6rem 2rem;
+
+  }
+
+  .testimonials__grid {
+
+    grid-template-columns: repeat(2,1fr);
+
+  }
+
+  .testimonials__heading {
+
+    font-size: 3.2rem;
+
+  }
+
+  .testimonial-card {
+
+    padding: 2.6rem;
+
+  }
+
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width:768px){
+
+  .testimonials__grid{
+
+    grid-template-columns:1fr;
+
+  }
+
+  .testimonials__heading{
+
+    font-size:2.8rem;
+
+  }
+
+  .testimonials__subtitle{
+
+    font-size:1.6rem;
+
+  }
+
+  .testimonial-card{
+
+    padding:2.4rem;
+
+  }
+
+}
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width:480px){
+
+  .testimonials{
+
+    padding:5rem 1.6rem;
+
+  }
+
+  .testimonials__heading{
+
+    font-size:2.4rem;
+
+  }
+
+  .testimonial-card__avatar{
+
+    width:5.8rem;
+    height:5.8rem;
+
+  }
+
+  .testimonial-card__name{
+
+    font-size:1.7rem;
+
+  }
+
+  .testimonial-card__review{
+
+    font-size:1.4rem;
+
+  }
+
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+.testimonial-card:focus-within{
+
+  outline:.2rem solid var(--primary);
+
+  outline-offset:.4rem;
+
+}

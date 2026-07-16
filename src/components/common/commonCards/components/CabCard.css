@@ -44,8 +44,7 @@
 }
 
 .cab-cards {
-  width: 27.2rem;                   /* 34rem * 0.8 */
-  max-width: 100%;
+  width: 90%;                   /* 34rem * 0.8 */
   background: var(--cab-canvas);
   border: 0.1rem solid var(--cab-border);
   border-radius: var(--cab-radius-lg);

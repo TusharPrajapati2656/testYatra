@@ -5,6 +5,7 @@ import { getBookingRoutes } from "./routes/bookingRoutes";
 import { getPackageRoutes } from "../pages/Package/routes/packageRoutes";
 import { getCabRoutes } from "../pages/Cab/routes/cabRoutes";
 import { getVisaRoutes } from "../pages/Visa/routes/visaRoutes";
+import { getInternalLinksRoutes } from "../pages/InternalLinks/routes/internalLinksRoutes";
 import {
   defaultSearch as defaultPackageSearch,
   defaultCustomize,
@@ -203,6 +204,10 @@ export default function BookingApp() {
     confirm: setVisaConfirmation,
   });
 
+  // Static SEO/internal-linking routes (About, Support, Corporate, Travel
+  // Guides) — no booking state required, so the factory takes no args.
+  const internalLinksRoutes = getInternalLinksRoutes();
+
   const renderWithFooter = (element) => (
     <>
       {element}
@@ -222,6 +227,9 @@ export default function BookingApp() {
         <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
       ))}
       {visaRoutes.map((route) => (
+        <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
+      ))}
+      {internalLinksRoutes.map((route) => (
         <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
       ))}
     </Routes>

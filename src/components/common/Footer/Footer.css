@@ -303,6 +303,34 @@ html{
 }
 
 /* ==========================================================================
+   SECTION 4.5: POPULAR DESTINATIONS (internal-linking strip)
+   ========================================================================== */
+
+.popular-destinations-section {
+  padding: 2.4rem 3rem;
+  border-top: 0.1rem solid var(--pb-border-subtle);
+}
+
+.popular-destinations-section .section-heading {
+  margin-bottom: 1.6rem;
+}
+
+/* Override PopularLinks' default light-theme pill colors to sit correctly
+   on the footer's dark navy background — layout/spacing is untouched. */
+.footer-popular-links .popular-links__pill {
+  background-color: var(--pb-bg-surface);
+  border-color: var(--pb-border-subtle);
+  color: var(--pb-text-secondary);
+}
+
+.footer-popular-links .popular-links__pill:hover,
+.footer-popular-links .popular-links__pill:focus-visible {
+  background-color: var(--pb-accent-blue);
+  border-color: var(--pb-accent-blue);
+  color: var(--pb-text-primary);
+}
+
+/* ==========================================================================
    SECTION 5: LEGAL FOOTER NOTE BAR
    ========================================================================== */
 

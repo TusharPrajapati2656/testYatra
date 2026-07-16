@@ -15,7 +15,7 @@
 .cab-fleet__grid {
   display: grid;
   /* Card width dynamic execution logic ke liye minmax scaling updated */
-  grid-template-columns: repeat(auto-fit, minmax(27.2rem, 1fr)); /* 30rem * 0.8 = 24rem, but kept 27.2rem to seamlessly fit scaled card width */
+  grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); /* 30rem * 0.8 = 24rem, but kept 27.2rem to seamlessly fit scaled card width */
   gap: 0.8rem;                      /* 1rem * 0.8 */
   justify-items: center;
 }

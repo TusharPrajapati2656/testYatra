@@ -1,0 +1,108 @@
+/* -------------------------------------------------------------------------
+   InternalLinkSection.css
+   ---------------------------------------------------------------------
+   Root font-size (html { font-size: 62.5%; } -> 1rem = 10px) is already
+   set globally by Footer.css, which renders on every route. All sizes
+   below are rem, based on that 10px root. Colors reuse the global brand
+   tokens defined in src/index.css.
+------------------------------------------------------------------------- */
+
+.ils-section {
+  --ils-gap: 1.6rem;
+  --ils-radius: 1rem;
+
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.ils-section__header {
+  margin-bottom: 2.4rem;
+}
+
+.ils-section__title {
+  font-size: 2.2rem;
+  color: var(--navy);
+  margin: 0 0 0.6rem;
+}
+
+.ils-section__description {
+  font-size: 1.4rem;
+  color: var(--muted);
+  margin: 0;
+  max-width: 64rem;
+}
+
+.ils-section__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ils-gap);
+}
+
+.ils-section__item {
+  flex: 0 0 auto;
+}
+
+.ils-section__link {
+  display: inline-block;
+  padding: 0.9rem 1.6rem;
+  border-radius: var(--ils-radius);
+  border: 0.1rem solid var(--line);
+  background: var(--sky);
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.ils-section__link:hover,
+.ils-section__link:focus-visible {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  transform: translateY(-0.2rem);
+}
+
+.ils-section__link:focus-visible {
+  outline: 0.2rem solid var(--blue2);
+  outline-offset: 0.2rem;
+}
+
+.ils-section__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.ils-section__view-all:hover,
+.ils-section__view-all:focus-visible {
+  text-decoration: underline;
+}
+
+.ils-section__view-all-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.ils-section__view-all:hover .ils-section__view-all-arrow {
+  transform: translateX(0.3rem);
+}
+
+@media (max-width: 768px) {
+  .ils-section {
+    padding: 3rem 1.6rem;
+  }
+
+  .ils-section__title {
+    font-size: 1.9rem;
+  }
+}
