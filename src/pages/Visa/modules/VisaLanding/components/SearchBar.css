@@ -2,23 +2,6 @@
    SEARCH BAR VARIABLES
    ========================================================== */
 
-:root {
-  --vl-blue: #1469f5;
-  --vl-blue-hover: #0a52cc;
-  --vl-navy: #091a3b;
-  --vl-muted: #5f6b82;
-  --vl-border: #edf0f5;
-  --vl-border-focus: #a9c8ff;
-  --vl-bg-surface: #ffffff;
-  
-  /* Modern shadows & configurations */
-  --vl-shadow-sm: 0 0.4rem 1.2rem rgba(9, 26, 59, 0.03);
-  --vl-shadow-md: 0 1.2rem 3.2rem rgba(19, 42, 83, 0.08);
-  --vl-radius-lg: 1.6rem;
-  --vl-radius-md: 1rem;
-  --vl-transition: 0.25s ease;
-}
-
 /* ==========================================================
    SECTION WRAPPER & CONTAINER
    ========================================================== */
@@ -123,7 +106,7 @@
   border: 0;
   border-radius: var(--vl-radius-md);
   background: var(--vl-blue);
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 1.5rem;
   font-weight: 700;
   cursor: pointer;
@@ -142,7 +125,7 @@
   margin-right: 1.2rem;
   padding: 0.6rem 1.2rem;
   border: 0;
-  border-radius: 0.6rem;
+  border-radius: var(--radius-sm);
   background: #f1f5f9;
   color: #475569;
   font-size: 1.2rem;

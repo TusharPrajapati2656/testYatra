@@ -3,6 +3,8 @@ import heroImage from "../../../assets/images/hotel-background.jpg";
 import Header from "../../../components/common/Header/Header";
 import "./HotelHome.css";
 import HotelResultsSection from "../../../components/common/commonCards/components/HotelResultsSection";
+import OffersSection from "../../../components/offers/OffersSection/OffersSection";
+import WhyChooseUs from "../../../pages/Visa/modules/VisaLanding/components/WhyChooseUs";
 
 export default function HotelHome({ hotelSearch, setHotelSearch }) {
   return (
@@ -21,9 +23,18 @@ export default function HotelHome({ hotelSearch, setHotelSearch }) {
           />
         </main>
       </div>
-      <div className="hotel-card-section">
+
+      <section className="home-offer-section">
+        <OffersSection />
+      </section>
+
+      <section className="hotel-card-section">
         <HotelResultsSection />
-      </div>
+      </section>
+
+      <section className="why-choose--us">
+        <WhyChooseUs pageType="hotels" />
+      </section>
     </>
   );
 }

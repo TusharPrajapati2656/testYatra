@@ -4,12 +4,12 @@
    These overrides keep the section spacing and summary card comfortable. */
 
 .sb-flow-layout {
-  padding-top: 14px;
-  padding-bottom: 64px;
+  padding-top: 1.4rem;
+  padding-bottom: 6.4rem;
 }
 
 .sb-summary-card {
-  padding: 24px;
+  padding: 2.4rem;
 }
 
 @media (max-width: 720px) {

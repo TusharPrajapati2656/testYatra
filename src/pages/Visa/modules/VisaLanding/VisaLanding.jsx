@@ -81,7 +81,7 @@ export default function VisaLanding() {
       </main>
 
       <section className="why-choose--us">
-        <WhyChooseUs />
+        <WhyChooseUs pageType="visa" />
       </section>
       <section className="testimonials">
         <Testimonials />

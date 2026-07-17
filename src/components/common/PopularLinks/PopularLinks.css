@@ -1,7 +1,7 @@
 /* -------------------------------------------------------------------------
    PopularLinks.css
    ---------------------------------------------------------------------
-   Assumes the global 1rem = 10px root already set by Footer.css (see
+   Assumes the global 1rem = 1rem root already set by Footer.css (see
    InternalLinkSection.css for the full note).
 ------------------------------------------------------------------------- */
 
@@ -21,9 +21,9 @@
 .popular-links__pill {
   display: inline-block;
   padding: 0.7rem 1.4rem;
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
   border: 0.1rem solid var(--line);
-  background: #fff;
+  background: var(--color-white);
   color: var(--ink);
   font-size: 1.2rem;
   font-weight: 600;
@@ -36,7 +36,7 @@
 .popular-links__pill:focus-visible {
   background: var(--navy);
   border-color: var(--navy);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .popular-links__pill:focus-visible {

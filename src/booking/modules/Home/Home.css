@@ -6,7 +6,7 @@
 
 /* Outer structural wrapper matching the background viewport dimensions */
 .flight-card-section{
-  max-width: 1440px;
+  max-width: 144rem;
   margin: 0 auto;
 }
 
@@ -34,8 +34,8 @@
   width: 100%;
   max-width: 120rem; /* Secure width limits corresponding to standard desktop frames */
   margin: 0 auto;
-  background: var(--color-bg-card, #ffffff);
-  border-radius: 1.6rem;
+  background: var(--color-bg-card, var(--color-white));
+  border-radius: var(--radius-lg);
   box-shadow: 0 1.2rem 4rem rgba(20, 52, 81, 0.15);
   padding: 2rem;
   animation: fadeInForm 0.4s ease-out;

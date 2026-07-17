@@ -2,33 +2,6 @@
    PREMIUM CORPORATE FOOTER DESIGN SYSTEM
    ========================================================================== */
 
-html{
-  font-size: 62.5%;
-}
-
-:root {
-  /* Color Palette (Matching Travel Website Theme) */
-  --pb-bg-main: #102a43;        /* Deep navy from website brand */
-  --pb-bg-surface: #0f1f2e;     /* Slightly lighter navy surface */
-  --pb-bg-card-hover: #1a3550;  /* Card hover state with brand blue tint */
-  
-  --pb-accent-blue: #087dd1;    /* Primary brand blue from website */
-  --pb-accent-red: #ff5b4d;     /* Coral accent matching website */
-  
-  --pb-text-primary: #ffffff;   /* Pure clean titles */
-  --pb-text-secondary: #e2e8f0; /* Clear body readability */
-  --pb-text-muted: #8a9ba8;     /* Secondary placeholder/descriptions */
-  
-  --pb-border-subtle: rgba(255, 255, 255, 0.06);
-  --pb-border-focus: rgba(8, 125, 209, 0.3);
-  
-  /* Layout Adjustments */
-  --pb-radius-sm: 0.6rem;
-  --pb-radius-md: 1.2rem;
-  --pb-radius-lg: 2rem;
-  --pb-transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
 /* Master wrapper */
 .premium-footer {
   background-color: var(--pb-bg-main);
@@ -120,7 +93,7 @@ html{
 .social-circular-btn {
   width: 4rem;
   height: 4rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background-color: var(--pb-bg-surface);
   border: 0.1rem solid var(--pb-border-subtle);
   color: var(--pb-text-secondary);

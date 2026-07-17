@@ -48,7 +48,7 @@
   align-items: center;
   padding: .7rem 1.5rem;
   border-radius: 10rem;
-  background: #fff;
+  background: var(--color-white);
   color: #2563eb;
   font-size: 1.2rem;
   font-weight: 700;
@@ -58,7 +58,7 @@
   margin: 2rem 0 1rem;
   font-size: 5.2rem;
   line-height: 1.05;
-  color: #fff;
+  color: var(--color-white);
   font-weight: 800;
 }
 
@@ -82,9 +82,9 @@
   gap: 1.4rem;
   min-width: 21rem;
   padding: 1.5rem 2rem;
-  border-radius: 1.6rem;
+  border-radius: var(--radius-lg);
   background: rgba(255,255,255,.97);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(1.2rem);
   box-shadow: 0 .8rem 2rem rgba(0,0,0,.12);
 }
 
@@ -94,7 +94,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: #eef4ff;
   font-size: 2rem;
 }
@@ -123,7 +123,7 @@
 
 .sb-review-btn-outline-action {
   width: 12rem;
-  background: #ffffff;
+  background: var(--color-white);
   border: 0.1rem solid #cbd5e1;
   color: #2563eb;
   padding: 0.8rem 1.6rem;
@@ -159,7 +159,7 @@
 .sb-review-dot-indicator {
   width: 1.2rem;
   height: 1.2rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   display: inline-block;
 }
 
@@ -296,7 +296,7 @@
   margin-top: 1.4rem;
   background: #f8fafc;
   border: 0.1rem solid #e2e8f0;
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   padding: 1.2rem 1.6rem;
   font-size: 1.3rem;
   color: #475569;
@@ -319,7 +319,7 @@
   border: 0.15rem solid #e2e8f0;
   border-radius: 1.2rem;
   font-size: 1.4rem;
-  background: #ffffff;
+  background: var(--color-white);
   color: #0f172a;
   box-sizing: border-box;
   text-transform: uppercase;
@@ -335,7 +335,7 @@
 }
 
 .sb-review-coupon-apply-btn {
-  background: #ffffff;
+  background: var(--color-white);
   border: 0.15rem solid #2563eb;
   color: #2563eb;
   padding: 0 3.2rem;
@@ -349,13 +349,13 @@
 
 .sb-review-coupon-apply-btn:hover {
   background-color: #2563eb;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 /* Review Side Price Summary Panel */
 .sb-review-summary-card {
   padding: 2.8rem;
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
 }
 
 .sb-review-price-rows-stack {
@@ -406,9 +406,9 @@
   justify-content: center;
   width: 2.8rem;
   height: 2.8rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: #10b981;
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 1.4rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -508,7 +508,7 @@
 .sb-rider-hero-title {
   font-size: clamp(2.8rem, 4vw, 3.8rem);
   font-weight: 800;
-  color: #fff;
+  color: var(--color-white);
   margin: 0 0 0.8rem 0;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -554,7 +554,7 @@
   justify-content: center;
   width: 3.8rem;
   height: 3.8rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: #f0f4ff;
   color: #2563eb;
 }

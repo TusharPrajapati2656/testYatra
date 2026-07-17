@@ -1,7 +1,7 @@
 /* -------------------------------------------------------------------------
    PopularRoutes.css
    ---------------------------------------------------------------------
-   Assumes the global 1rem = 10px root already set by Footer.css (see
+   Assumes the global 1rem = 1rem root already set by Footer.css (see
    InternalLinkSection.css for the full note).
 ------------------------------------------------------------------------- */
 
@@ -22,7 +22,7 @@
   padding: 1.2rem 1.6rem;
   border-radius: 0.8rem;
   border: 0.1rem solid var(--line);
-  background: #fff;
+  background: var(--color-white);
   color: var(--ink);
   font-size: 1.3rem;
   font-weight: 600;

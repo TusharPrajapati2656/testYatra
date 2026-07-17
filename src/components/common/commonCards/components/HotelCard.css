@@ -1,54 +1,5 @@
-/* -------------------------------------------------------------------------
-   HotelCard.css (Scaled to 80% of original size)
-   ---------------------------------------------------------------------
-   NOTE: add this once, globally (e.g. in your root index.css):
-
-     html { font-size: 62.5%; }   -> 1rem = 10px, makes rem math trivial
-
-   All sizes below are in rem based on that 10px root.
-------------------------------------------------------------------------- */
-
-:root {
-  /* Color tokens (Unchanged) */
-  --hotel-ink: #1f2a24;             /* deep forest ink - primary text */
-  --hotel-ink-muted: #6b7280;       /* secondary text */
-  --hotel-canvas: #ffffff;          /* card surface */
-  --hotel-canvas-alt: #faf7f2;      /* warm cream page/section bg */
-  --hotel-border: #ede7dd;
-
-  --hotel-gold: #c9a227;            /* signature accent */
-  --hotel-gold-deep: #a8841c;
-  --hotel-gold-bg: #fbf3dc;
-  --hotel-gold-ink: #6b5205;        /* text on gold-tinted surfaces */
-
-  --hotel-plaque-bg: #1f2a24;       /* dark rating plaque, like a wax stamp */
-  --hotel-plaque-ink: #ffffff;
-
-  --hotel-excellent: #1a7f3c;
-  --hotel-great: #2f7d5e;
-  --hotel-good: #a8841c;
-  --hotel-fair: #b3261e;
-
-  --hotel-tag-bg: #eaf3ee;
-  --hotel-tag-ink: #1a7f3c;
-
-  --hotel-danger-bg: #fdeaea;
-  --hotel-danger-ink: #b3261e;
-
-  /* Typography */
-  --hotel-font-display: 'Fraunces', 'Georgia', serif;
-  --hotel-font-body: 'Inter', 'Segoe UI', sans-serif;
-
-  /* Layout Tokens (Scaled to 80%) */
-  --hotel-radius-lg: 1.28rem;       /* 1.6rem * 0.8 */
-  --hotel-radius-md: 0.8rem;        /* 1rem * 0.8 */
-  --hotel-radius-sm: 0.48rem;       /* 0.6rem * 0.8 */
-  --hotel-shadow: 0 0.32rem 1.28rem rgba(31, 42, 36, 0.08);
-  --hotel-shadow-hover: 0 0.64rem 1.92rem rgba(31, 42, 36, 0.14);
-}
-
 .hotel-card {
-  width: 25.6rem;                   /* 32rem * 0.8 */
+  width: 100%;                   /* 32rem * 0.8 */
   max-width: 100%;
   background: var(--hotel-canvas);
   border: 0.1rem solid var(--hotel-border);
@@ -99,7 +50,7 @@
   width: 2.56rem;                   /* 3.2rem * 0.8 */
   height: 2.56rem;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: rgba(255, 255, 255, 0.92);
   display: flex;
   align-items: center;
@@ -129,9 +80,9 @@
   align-items: center;
   gap: 0.32rem;
   padding: 0.28rem 0.64rem;
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
   background: rgba(31, 42, 36, 0.72);
-  color: #fff;
+  color: var(--color-white);
   font-size: 0.8rem;                /* 1rem * 0.8 */
   font-weight: 600;
 }
@@ -146,7 +97,7 @@
   bottom: -0.96rem;                 /* -1.2rem * 0.8 */
   width: 3.2rem;                    /* 4rem * 0.8 */
   height: 3.2rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   border: 0.24rem solid var(--hotel-canvas);
   background: var(--hotel-plaque-bg);
   color: var(--hotel-plaque-ink);
@@ -244,7 +195,7 @@
 
 .hotel-card__tag {
   padding: 0.24rem 0.64rem;         /* 0.3rem, 0.8rem * 0.8 */
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
   background: var(--hotel-tag-bg);
   color: var(--hotel-tag-ink);
   font-size: 0.8rem;                /* 1rem * 0.8 */
@@ -328,7 +279,7 @@
   border: none;
   border-radius: var(--hotel-radius-sm);
   background: var(--hotel-plaque-bg);
-  color: #fff;
+  color: var(--color-white);
   font-size: 1.04rem;               /* 1.3rem * 0.8 */
   font-weight: 700;
   cursor: pointer;

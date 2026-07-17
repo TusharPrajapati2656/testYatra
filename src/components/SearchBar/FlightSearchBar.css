@@ -1,7 +1,7 @@
 /* =====================================================
    FLIGHT SEARCH CARD
    Depends on shared tokens in common.css (--color-*, --radius-*,
-   --shadow-*, --transition-*). Root font-size is 62.5% (1rem = 10px).
+   --shadow-*, --transition-*). Root font-size is 62.5% (1rem = 1rem).
 ===================================================== */
 
 /* =========================
@@ -11,9 +11,9 @@
 ========================= */
 
 .fsb-card {
-  --fsb-fare-border: #d6e3ef;
-  --fsb-fare-text: #334155;
-  --fsb-fare-label: #64748b;
+  --sb-fare-border: #d6e3ef;
+  --sb-fare-text: #334155;
+  --sb-fare-label: #64748b;
   --fsb-popular-bg: #eef6ff;
 
   --fsb-cal-heading: #102a43;
@@ -45,37 +45,37 @@
   justify-content: center;
   border: none;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
 }
 
 .fsb-field-inner:hover {
-  background: var(--color-hover-bg);
+  background: var(--sb-color-hover-bg);
 }
 
 /* ==========================
    BOTTOM SECTION
 ========================== */
 .fsb-fare-active {
-  background: var(--color-primary);
-  color: var(--color-white);
-  border-color: var(--color-primary);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
+  border-color: var(--sb-color-primary);
 }
 
 .fsb-popular-btn {
   padding: 0.3rem 1.8rem;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--sb-radius-pill);
   background: var(--fsb-popular-bg);
-  color: var(--color-primary);
+  color: var(--sb-color-primary);
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-slow);
+  transition: var(--sb-transition-slow);
 }
 
 .fsb-popular-btn:hover {
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
 }
 
 /* ==========================
@@ -99,7 +99,7 @@
 }
 
 .fsb-add-date {
-  color: var(--color-primary);
+  color: var(--sb-color-primary);
   font-size: 1.8rem;
   font-weight: 800;
 }
@@ -118,19 +118,19 @@
   justify-content: center;
   width: 3.2rem;
   height: 3.2rem;
-  color: var(--color-primary);
-  background: var(--color-white);
-  border: 0.15rem solid var(--color-primary);
-  border-radius: 50%;
+  color: var(--sb-color-primary);
+  background: var(--sb-color-white);
+  border: 0.15rem solid var(--sb-color-primary);
+  border-radius: var(--radius-circle);
   cursor: pointer;
-  box-shadow: var(--shadow-swap);
+  box-shadow: var(--sb-shadow-swap);
   transform: translate(-50%, -50%);
-  transition: var(--transition-slow);
+  transition: var(--sb-transition-slow);
 }
 
 .fsb-swap-btn:hover {
-  color: var(--color-white);
-  background: var(--color-primary-hover);
+  color: var(--sb-color-white);
+  background: var(--sb-color-primary-hover);
   transform: translate(-50%, -50%) rotate(180deg);
 }
 
@@ -146,7 +146,7 @@
 }
 
 .fsb-person-label {
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -165,7 +165,7 @@
 .fsb-traveller-section,
 .fsb-class-section {
   padding: 1.4rem 1.6rem;
-  border-bottom: 0.1rem solid var(--color-border-lighter);
+  border-bottom: 0.1rem solid var(--sb-color-border-lighter);
 }
 
 .fsb-class-section:last-child {
@@ -177,7 +177,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 0;
-  border-top: 0.1rem solid var(--color-divider);
+  border-top: 0.1rem solid var(--sb-color-divider);
 }
 
 .fsb-traveller-row:first-child {
@@ -185,14 +185,14 @@
 }
 
 .fsb-tr-label {
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
   font-size: 1.3rem;
   font-weight: 700;
 }
 
 .fsb-tr-sub {
   margin-top: 0.2rem;
-  color: var(--color-text-lighter);
+  color: var(--sb-color-text-lighter);
   font-size: 1.1rem;
 }
 
@@ -208,17 +208,17 @@
   justify-content: center;
   width: 2.8rem;
   height: 2.8rem;
-  color: var(--color-primary);
-  background: var(--color-white);
-  border: 0.15rem solid var(--color-primary);
-  border-radius: 50%;
+  color: var(--sb-color-primary);
+  background: var(--sb-color-white);
+  border: 0.15rem solid var(--sb-color-primary);
+  border-radius: var(--radius-circle);
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
 }
 
 .fsb-counter-btn:hover {
-  color: var(--color-white);
-  background: var(--color-primary);
+  color: var(--sb-color-white);
+  background: var(--sb-color-primary);
 }
 
 .fsb-counter-btn:disabled {
@@ -229,7 +229,7 @@
 .fsb-counter-val {
   min-width: 2rem;
   text-align: center;
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
   font-size: 1.6rem;
   font-weight: 700;
 }
@@ -240,7 +240,7 @@
 
 .fsb-class-title {
   margin-bottom: 1rem;
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
   font-size: 1.3rem;
   font-weight: 700;
 }
@@ -253,41 +253,41 @@
 
 .fsb-class-btn {
   padding: 0.8rem;
-  color: var(--color-text);
-  background: var(--color-white);
-  border: 0.1rem solid var(--color-border);
+  color: var(--sb-color-text);
+  background: var(--sb-color-white);
+  border: 0.1rem solid var(--sb-color-border);
   border-radius: 0.7rem;
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
 }
 
 .fsb-class-btn:hover {
-  color: var(--color-primary);
-  border-color: var(--color-primary);
+  color: var(--sb-color-primary);
+  border-color: var(--sb-color-primary);
 }
 
 .fsb-class-active {
-  color: var(--color-white);
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  color: var(--sb-color-white);
+  background: var(--sb-color-primary);
+  border-color: var(--sb-color-primary);
 }
 
 .fsb-apply-btn {
   width: 100%;
   padding: 1.1rem;
-  color: var(--color-white);
-  background: var(--color-primary);
+  color: var(--sb-color-white);
+  background: var(--sb-color-primary);
   border: none;
   font-size: 1.3rem;
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
 }
 
 .fsb-apply-btn:hover {
-  background: var(--color-primary-hover);
+  background: var(--sb-color-primary-hover);
 }
 
 /* =====================================================
@@ -302,12 +302,12 @@
   min-width: 32rem;
   max-height: 32rem;
   overflow-y: auto;
-  background: var(--color-white);
-  border: 0.1rem solid var(--color-border-lighter);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-dropdown);
+  background: var(--sb-color-white);
+  border: 0.1rem solid var(--sb-color-border-lighter);
+  border-radius: var(--radius-md);
+  box-shadow: var(--sb-shadow-dropdown);
   scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) var(--color-scrollbar-track);
+  scrollbar-color: var(--sb-color-primary) var(--sb-color-scrollbar-track);
 }
 
 .fsb-dropdown::-webkit-scrollbar {
@@ -315,11 +315,11 @@
 }
 
 .fsb-dropdown::-webkit-scrollbar-track {
-  background: var(--color-scrollbar-track);
+  background: var(--sb-color-scrollbar-track);
 }
 
 .fsb-dropdown::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
+  background: var(--sb-color-primary);
   border-radius: 0.8rem;
 }
 
@@ -331,15 +331,15 @@
   width: 100%;
   padding: 1.2rem 1.6rem;
   border: none;
-  border-bottom: 0.1rem solid var(--color-border-lighter);
-  background: var(--color-input-bg);
+  border-bottom: 0.1rem solid var(--sb-color-border-lighter);
+  background: var(--sb-color-input-bg);
   font-size: 1.4rem;
   outline: none;
 }
 
 .fsb-dropdown-input:focus {
-  background: var(--color-white);
-  border-bottom-color: var(--color-primary);
+  background: var(--sb-color-white);
+  border-bottom-color: var(--sb-color-primary);
 }
 
 /* =========================
@@ -349,8 +349,8 @@
 .fsb-dropdown-item {
   padding: 1.2rem 1.6rem;
   cursor: pointer;
-  border-bottom: 0.1rem solid var(--color-divider);
-  transition: var(--transition-fast);
+  border-bottom: 0.1rem solid var(--sb-color-divider);
+  transition: var(--sb-transition-fast);
 }
 
 .fsb-dropdown-item:last-child {
@@ -379,18 +379,18 @@
 .fsb-drop-city {
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
 }
 
 .fsb-drop-airport {
   margin-top: 0.2rem;
-  color: var(--color-text-lighter);
+  color: var(--sb-color-text-lighter);
   font-size: 1.1rem;
 }
 
 .fsb-drop-code {
   min-width: 4.4rem;
-  color: var(--color-primary);
+  color: var(--sb-color-primary);
   font-size: 1.7rem;
   font-weight: 800;
   text-align: right;
@@ -409,7 +409,7 @@
 .fsb-calendar {
   border-radius: 1.2rem;
   padding: 1.8rem;
-  background: var(--color-white);
+  background: var(--sb-color-white);
 }
 
 .fsb-calendar-header {
@@ -429,14 +429,14 @@
   border: 0.1rem solid var(--fsb-cal-btn-border);
   border-radius: 0.9rem;
   background: var(--fsb-cal-btn-bg);
-  color: var(--color-primary);
+  color: var(--sb-color-primary);
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
 }
 
 .fsb-calendar-header button:hover {
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
 }
 
 .fsb-calendar-months {
@@ -451,7 +451,7 @@
 
 .fsb-calendar-title {
   margin-bottom: 1rem;
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
   font-size: 1.3rem;
   font-weight: 800;
 }
@@ -479,32 +479,32 @@
   min-height: 3.6rem;
   border: none;
   border-radius: 0.8rem;
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: var(--sb-color-white);
+  color: var(--sb-color-ink);
   font-size: 1.3rem;
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-fast);
+  transition: var(--sb-transition-fast);
 }
 
 .fsb-calendar-day:hover:not(.fsb-disabled):not(.fsb-selected) {
   background: var(--fsb-cal-btn-bg);
-  color: var(--color-primary);
+  color: var(--sb-color-primary);
 }
 
 .fsb-calendar-day.fsb-selected {
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
 }
 
 .fsb-calendar-day.fsb-today:not(.fsb-selected) {
-  color: var(--color-primary);
+  color: var(--sb-color-primary);
   box-shadow: inset 0 0 0 0.1rem var(--fsb-cal-today-ring);
 }
 
 .fsb-calendar-day.fsb-disabled {
   opacity: 0.4;
-  color: var(--color-text-lighter);
+  color: var(--sb-color-text-lighter);
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -528,18 +528,18 @@
 
 .fsb-calendar-footer button {
   padding: 0.7rem 1.4rem;
-  border: 0.1rem solid var(--color-primary);
+  border: 0.1rem solid var(--sb-color-primary);
   border-radius: 1.8rem;
-  background: var(--color-white);
-  color: var(--color-primary);
+  background: var(--sb-color-white);
+  color: var(--sb-color-primary);
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
 }
 
 .fsb-calendar-footer button:hover {
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
 }
 
 /* =====================================================
@@ -551,7 +551,7 @@
   padding: 1.4rem;
   background: var(--fsb-multi-bg);
   border: 0.1rem solid var(--fsb-multi-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
 }
 
 .fsb-multi-head,
@@ -575,14 +575,14 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border: 0.1rem solid var(--color-primary);
+  border: 0.1rem solid var(--sb-color-primary);
   border-radius: 1.8rem;
-  background: var(--color-white);
-  color: var(--color-primary);
+  background: var(--sb-color-white);
+  color: var(--sb-color-primary);
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
 }
 
 .fsb-multi-head button {
@@ -590,8 +590,8 @@
 }
 
 .fsb-multi-head button:hover {
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
 }
 
 .fsb-multi-row {
@@ -618,17 +618,17 @@
   padding: 0 1rem;
   border: 0.1rem solid var(--fsb-input-border);
   border-radius: 0.8rem;
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: var(--sb-color-white);
+  color: var(--sb-color-ink);
   font-size: 1.2rem;
   font-weight: 600;
   outline: none;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
 }
 
 .fsb-multi-row input:focus,
 .fsb-multi-row select:focus {
-  border-color: var(--color-primary);
+  border-color: var(--sb-color-primary);
 }
 
 .fsb-multi-row input {
@@ -662,10 +662,10 @@
 /* =====================================================
    RESPONSIVE
    Breakpoints follow the Bootstrap grid scale:
-   xs (<576px) / sm (>=576px) / md (>=768px) / lg (>=992px) / xl (>=1200px)
+   xs (<57.6rem) / sm (>=57.6rem) / md (>=76.8rem) / lg (>=99.2rem) / xl (>=120rem)
 ===================================================== */
 
-/* Below lg (was max-width: 900px) */
+/* Below lg (was max-width: 90rem) */
 @media (max-width: 991.98px) {
   .fsb-swap-btn {
     left: 50%;
@@ -677,7 +677,7 @@
   }
 }
 
-/* Below md (was max-width: 768px) */
+/* Below md (was max-width: 76.8rem) */
 @media (max-width: 767.98px) {
   .fsb-nav-tab {
     padding: 1rem 1.4rem;
@@ -720,7 +720,7 @@
   }
 }
 
-/* Below sm (was max-width: 480px) */
+/* Below sm (was max-width: 48rem) */
 @media (max-width: 575.98px) {
   .fsb-fare-btn,
   .fsb-popular-btn {

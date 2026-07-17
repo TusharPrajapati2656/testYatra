@@ -5,11 +5,11 @@
    the existing ".nav-column" grid slot defined in Footer.css without any
    layout changes. Falls back to sensible defaults if used outside the
    Footer's dark theme, where --pb-text-secondary would be undefined.
-   1rem = 10px (see InternalLinkSection.css note).
+   1rem = 1rem (see InternalLinkSection.css note).
 ------------------------------------------------------------------------- */
 
 .footer-links__title {
-  color: var(--pb-text-primary, #ffffff);
+  color: var(--pb-text-primary, var(--color-white));
   font-size: 1.65rem;
   font-weight: 600;
   margin: 0 0 2.7rem;
@@ -36,6 +36,6 @@
 
 .footer-links__link:hover,
 .footer-links__link:focus-visible {
-  color: var(--pb-text-primary, #ffffff);
+  color: var(--pb-text-primary, var(--color-white));
   transform: translateX(0.4rem);
 }

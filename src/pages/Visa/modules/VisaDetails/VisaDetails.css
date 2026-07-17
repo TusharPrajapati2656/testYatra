@@ -3,99 +3,95 @@
   --vd-navy: #091a3b;
   --vd-muted: #5f6b82;
   --vd-line: #e7ecf3;
-  background: #fff;
+  background: var(--color-white);
   min-height: 100vh;
   color: var(--vd-navy);
 }
 .vd-container {
-  width: min(1400px, calc(100% - 64px));
+  width: min(140rem, calc(100% - 6.4rem));
   margin: 0 auto;
-  padding: 18px 0 50px;
+  padding: 1.8rem 0 5rem;
 }
 .vd-breadcrumb {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 15px;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
   color: #6d7890;
-  font-size: 13px;
+  font-size: 1.3rem;
 }
 .vd-breadcrumb a {
   color: var(--vd-blue);
   font-weight: 700;
 }
 .vd-breadcrumb i {
-  font-size: 10px;
+  font-size: 1rem;
 }
 .vd-hero {
   overflow: hidden;
-  min-height: 298px;
-  border-radius: 12px;
+  min-height: 29.8rem;
+  border-radius: 1.2rem;
   background-position: center;
   background-size: cover;
-  color: #fff;
+  color: var(--color-white);
 }
 .vd-hero-content {
-  padding: 30px 34px 20px;
-  max-width: 650px;
+  padding: 3rem 3.4rem 2rem;
+  max-width: 65rem;
 }
 .vd-country-flag {
   display: inline-grid;
-  width: 44px;
-  height: 31px;
+  width: 4.4rem;
+  height: 3.1rem;
   place-items: center;
-  margin: 0 12px 12px 0;
-  border-radius: 4px;
-  background: #fff;
+  margin: 0 1.2rem 1.2rem 0;
+  border-radius: 0.4rem;
+  background: var(--color-white);
   color: #000;
-  font-size: 23px;
+  font-size: 2.3rem;
   vertical-align: middle;
 }
 .vd-hero h1 {
   display: inline-block;
-  margin: 0;
-  color: #fff;
-  font-size: clamp(28px, 3vw, 37px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  color: var(--color-white);  
   vertical-align: middle;
 }
 .vd-visa-badge {
   display: inline-block;
-  margin: 8px 0 0 57px;
-  padding: 4px 9px;
-  border-radius: 4px;
+  margin: 0.8rem 0 0 5.7rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.4rem;
   background: #d9f8e6;
   color: #137644;
-  font-size: 11px;
+  font-size: 1.1rem;
   font-weight: 800;
 }
 .vd-hero p {
-  margin: 14px 0 0;
+  margin: 1.4rem 0 0;
   color: #f2f7ff;
-  max-width: 500px;
-  font-size: 13px;
+  max-width: 50rem;
+  font-size: 1.3rem;
   line-height: 1.7;
 }
 .vd-stat-grid {
   max-width: 94%;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 1px;
+  gap: 0.1rem;
   margin: 0 auto;
   background: rgba(255, 255, 255, 0.25);
 }
 .vd-stat {
-  min-height: 78px;
-  padding: 13px 14px;
+  min-height: 7.8rem;
+  padding: 1.3rem 1.4rem;
   background: rgba(250, 253, 255, 0.92);
   color: var(--vd-navy);
 }
 .vd-stat span {
   float: left;
-  margin: 2px 10px 20px 0;
+  margin: 0.2rem 1rem 2rem 0;
   color: var(--vd-blue);
-  font-size: 18px;
+  font-size: 1.8rem;
 }
 .vd-stat small,
 .vd-stat strong {
@@ -103,32 +99,32 @@
 }
 .vd-stat small {
   color: #71809a;
-  font-size: 10px;
+  font-size: 1rem;
 }
 .vd-stat strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 1.1rem;
   font-weight: 800;
 }
 .vd-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 28px;
-  margin-top: 22px;
+  grid-template-columns: minmax(0, 1fr) 28rem;
+  gap: 2.8rem;
+  margin-top: 2.2rem;
 }
 .vd-tabs {
   display: flex;
-  gap: 31px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--vd-line);
+  gap: 3.1rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 0.1rem solid var(--vd-line);
 }
 .vd-tabs a {
   position: relative;
-  padding: 11px 0;
+  padding: 1.1rem 0;
   color: #526078;
-  font-size: 13px;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 .vd-tabs a:first-child {
@@ -137,95 +133,95 @@
 .vd-tabs a:first-child:after {
   position: absolute;
   right: 0;
-  bottom: -1px;
+  bottom: -0.1rem;
   left: 0;
-  height: 2px;
+  height: 0.2rem;
   background: var(--vd-blue);
   content: "";
 }
 .vd-section {
-  margin-bottom: 12px;
-  padding: 19px 20px;
-  border: 1px solid var(--vd-line);
-  border-radius: 10px;
+  margin-bottom: 1.2rem;
+  padding: 1.9rem 2rem;
+  border: 0.1rem solid var(--vd-line);
+  border-radius: var(--radius-md);
 }
 .vd-section h2 {
-  margin: 0 0 10px;
+  margin: 0 0 1rem;
   color: var(--vd-navy);
-  font-size: 15px;
+  font-size: 1.5rem;
   font-weight: 800;
 }
 .vd-section h2 > i {
-  margin-right: 10px;
+  margin-right: 1rem;
   color: var(--vd-blue);
 }
 .vd-section > p {
   margin: 0;
   color: #59667c;
-  font-size: 13px;
+  font-size: 1.3rem;
   line-height: 1.7;
 }
 .vd-check-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 0.8rem;
 }
 .vd-check-grid p {
   margin: 0;
   color: #556278;
-  font-size: 12px;
+  font-size: 1.2rem;
 }
 .vd-check-grid i {
-  margin-right: 6px;
+  margin-right: 0.6rem;
   color: #158652;
-  font-size: 17px;
+  font-size: 1.7rem;
 }
 .vd-documents {
   margin: 0;
-  padding-left: 20px;
+  padding-left: 2rem;
   color: #46546b;
-  font-size: 12px;
+  font-size: 1.2rem;
   line-height: 1.8;
 }
 .vd-timeline {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 0.4rem;
 }
 .vd-step {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.7rem;
   color: #35435e;
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 .vd-step span {
   display: grid;
-  width: 29px;
-  height: 29px;
+  width: 2.9rem;
+  height: 2.9rem;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: #eaf2ff;
   color: var(--vd-blue);
   font-weight: 800;
 }
 .vd-step > i {
-  margin-left: 5px;
+  margin-left: 0.5rem;
   color: #b8c4d7;
 }
 .vd-fees {
   overflow: hidden;
-  border: 1px solid #edf0f5;
-  border-radius: 7px;
+  border: 0.1rem solid #edf0f5;
+  border-radius: 0.7rem;
 }
 .vd-fees > div {
   display: flex;
   justify-content: space-between;
-  padding: 9px 12px;
-  border-bottom: 1px solid #edf0f5;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 0.1rem solid #edf0f5;
   color: #5f6c82;
-  font-size: 12px;
+  font-size: 1.2rem;
 }
 .vd-fees > div:last-child {
   border: 0;
@@ -238,7 +234,7 @@
   font-weight: 800;
 }
 .vd-faq {
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 0.1rem solid #edf0f5;
 }
 .vd-faq:last-child {
   border-bottom: 0;
@@ -247,11 +243,11 @@
   display: flex;
   width: 100%;
   justify-content: space-between;
-  padding: 12px 0;
+  padding: 1.2rem 0;
   border: 0;
   background: none;
   color: #293852;
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 700;
   text-align: left;
 }
@@ -264,28 +260,28 @@
   overflow: hidden;
   margin: 0;
   color: #64718a;
-  font-size: 12px;
+  font-size: 1.2rem;
   line-height: 1.65;
 }
 .vd-faq.is-open .vd-faq-answer {
   grid-template-rows: 1fr;
 }
 .vd-faq.is-open .vd-faq-answer p {
-  padding-bottom: 12px;
+  padding-bottom: 1.2rem;
 }
 .vd-related {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 1rem;
 }
 .vd-related a {
   display: flex;
   justify-content: space-between;
-  padding: 10px;
-  border: 1px solid #e4ebf7;
-  border-radius: 6px;
+  padding: 1rem;
+  border: 0.1rem solid #e4ebf7;
+  border-radius: var(--radius-sm);
   color: #2d3e5c;
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 .vd-related i {
@@ -293,55 +289,55 @@
 }
 .vd-apply-card {
   position: sticky;
-  top: 18px;
+  top: 1.8rem;
   align-self: start;
-  padding: 22px;
-  border: 1px solid #dae7fb;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #f0f6ff, #fff);
-  box-shadow: 0 12px 26px rgba(25, 55, 104, 0.08);
+  padding: 2.2rem;
+  border: 0.1rem solid #dae7fb;
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, #f0f6ff, var(--color-white));
+  box-shadow: 0 1.2rem 2.6rem rgba(25, 55, 104, 0.08);
 }
 .vd-overline {
   color: var(--vd-blue);
-  font-size: 10px;
+  font-size: 1rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 .vd-apply-card h2 {
-  margin: 4px 0 7px;
+  margin: 0.4rem 0 0.7rem;
   color: var(--vd-navy);
-  font-size: 18px;
+  font-size: 1.8rem;
   font-weight: 800;
 }
 .vd-apply-card p {
-  margin: 0 0 17px;
+  margin: 0 0 1.7rem;
   color: #65728a;
-  font-size: 12px;
+  font-size: 1.2rem;
   line-height: 1.6;
 }
 .vd-apply-card > div {
   display: flex;
   justify-content: space-between;
-  padding: 12px 0;
-  border-top: 1px solid #dfe9f7;
-  border-bottom: 1px solid #dfe9f7;
+  padding: 1.2rem 0;
+  border-top: 0.1rem solid #dfe9f7;
+  border-bottom: 0.1rem solid #dfe9f7;
   color: #63708a;
-  font-size: 12px;
+  font-size: 1.2rem;
 }
 .vd-apply-card > div strong {
   color: var(--vd-navy);
-  font-size: 17px;
+  font-size: 1.7rem;
 }
 .vd-apply-card button {
   width: 100%;
-  margin: 17px 0 12px;
-  padding: 12px;
+  margin: 1.7rem 0 1.2rem;
+  padding: 1.2rem;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--vd-blue);
-  color: #fff;
-  font-size: 13px;
+  color: var(--color-white);
+  font-size: 1.3rem;
   font-weight: 800;
 }
 .vd-apply-card button:hover {
@@ -350,7 +346,7 @@
 .vd-apply-card small {
   display: block;
   color: #70809a;
-  font-size: 10px;
+  font-size: 1rem;
   text-align: center;
 }
 .vd-apply-card small i {
@@ -366,7 +362,7 @@
   .vd-apply-card {
     position: relative;
     top: 0;
-    max-width: 500px;
+    max-width: 50rem;
   }
   .vd-timeline {
     flex-wrap: wrap;
@@ -378,17 +374,17 @@
 }
 @media (max-width: 650px) {
   .vd-container {
-    width: min(100% - 32px, 1400px);
-    padding-top: 12px;
+    width: min(100% - 3.2rem, 140rem);
+    padding-top: 1.2rem;
   }
   .vd-hero-content {
-    padding: 22px 19px 15px;
+    padding: 2.2rem 1.9rem 1.5rem;
   }
   .vd-hero h1 {
-    font-size: 26px;
+    font-size: 2.6rem;
   }
   .vd-hero p {
-    font-size: 12px;
+    font-size: 1.2rem;
   }
   .vd-visa-badge {
     margin-left: 0;
@@ -397,19 +393,19 @@
     grid-template-columns: repeat(2, 1fr);
   }
   .vd-stat {
-    min-height: 69px;
-    padding: 10px;
+    min-height: 6.9rem;
+    padding: 1rem;
   }
   .vd-tabs {
-    gap: 17px;
+    gap: 1.7rem;
     overflow: auto;
   }
   .vd-tabs a {
-    font-size: 11px;
+    font-size: 1.1rem;
     white-space: nowrap;
   }
   .vd-section {
-    padding: 15px;
+    padding: 1.5rem;
   }
   .vd-check-grid,
   .vd-related {
@@ -418,10 +414,10 @@
   .vd-timeline {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 1.2rem;
   }
   .vd-step {
-    font-size: 10px;
+    font-size: 1rem;
   }
 }
 
@@ -452,18 +448,18 @@
 }
 .vd-visa-types {
   display: grid;
-  gap: 7px;
-  margin: 13px 0 16px;
+  gap: 0.7rem;
+  margin: 1.3rem 0 1.6rem;
   padding: 0 !important;
   border: 0 !important;
 }
 .vd-visa-types label {
   display: flex;
-  gap: 8px;
+  gap: 0.8rem;
   align-items: flex-start;
-  padding: 8px;
-  border: 1px solid #dbe5f3;
-  border-radius: 6px;
+  padding: 0.8rem;
+  border: 0.1rem solid #dbe5f3;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 .vd-visa-types label.is-selected {
@@ -471,7 +467,7 @@
   background: #edf5ff;
 }
 .vd-visa-types input {
-  margin-top: 3px;
+  margin-top: 0.3rem;
   accent-color: var(--vd-blue);
 }
 .vd-visa-types strong,
@@ -480,31 +476,31 @@
 }
 .vd-visa-types strong {
   color: var(--vd-navy);
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 .vd-visa-types small {
   color: #6b7890;
-  font-size: 9px;
+  font-size: 0.9rem;
 }
 .vd-type-select {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.7rem;
   margin-left: auto;
   color: #60708b;
-  font-size: 10px;
+  font-size: 1rem;
   font-weight: 800;
   white-space: nowrap;
 }
 .vd-type-select select {
-  min-height: 31px;
-  padding: 5px 24px 5px 8px;
-  border: 1px solid #9fc1ff;
-  border-radius: 5px;
+  min-height: 3.1rem;
+  padding: 0.5rem 2.4rem 0.5rem 0.8rem;
+  border: 0.1rem solid #9fc1ff;
+  border-radius: 0.5rem;
   outline: 0;
   color: var(--vd-blue);
   background: #f6f9ff;
-  font-size: 11px;
+  font-size: 1.1rem;
   font-weight: 800;
 }
 @media (max-width: 650px) {
@@ -514,7 +510,7 @@
   .vd-type-select {
     order: -1;
     width: 100%;
-    margin: 0 0 4px;
+    margin: 0 0 0.4rem;
   }
   .vd-type-select select {
     flex: 1;

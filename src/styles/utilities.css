@@ -1,0 +1,215 @@
+/* ==========================================================================
+   UTILITIES
+   Small, composable, reusable helper classes. Only utilities that are
+   actually consumed across the codebase live here.
+   ========================================================================== */
+
+.container {
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+.section {
+  padding-block: var(--space-12);
+}
+
+.grid {
+  display: grid;
+}
+
+.flex {
+  display: flex;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.radius-md {
+  border-radius: var(--radius-md);
+}
+
+.radius-lg {
+  border-radius: var(--radius-lg);
+}
+
+.transition {
+  transition: var(--transition-base);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   SHARED UI PRIMITIVES ("sb-" prefix)
+   Cross-module building blocks (buttons, cards, pills, toggles) reused
+   across SearchBar, Booking, Cab, Visa and Package flows. Preserved verbatim
+   from the previous global index.css so no markup or class name changes are
+   required in any component.
+   ========================================================================== */
+
+.sb-wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+.sb-mono {
+  font-family: var(--font-family-base);
+  font-weight: var(--fw-semibold);
+}
+
+.sb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 1.3rem 2.4rem;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-small);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  transition: var(--transition-base);
+}
+
+.sb-btn-primary {
+  background: var(--blue);
+  color: var(--color-white);
+}
+
+.sb-btn-primary:hover {
+  background: var(--blue2);
+}
+
+.sb-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sb-btn-outline {
+  background: transparent;
+  color: var(--navy);
+  border: var(--border-width-md) solid var(--navy);
+}
+
+.sb-btn-outline:hover {
+  background: var(--navy);
+  color: var(--color-white);
+}
+
+.sb-btn-block {
+  width: 100%;
+}
+
+.sb-btn-lg {
+  padding: 1.5rem 2.8rem;
+  font-size: 1.35rem;
+}
+
+.sb-btn-sm {
+  padding: 0.8rem 1.6rem;
+  font-size: 1.15rem;
+}
+
+.sb-pill {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--sky);
+  color: var(--blue2);
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+}
+
+/* Cards read like printed stock — sharp corners, hairline rule, no glossy
+   shadow. Deliberately contrasts with the fully-rounded pill buttons. */
+.sb-card {
+  background: var(--color-white);
+  padding: 1.5rem 1.6rem;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.24);
+  transition: var(--transition-base);
+}
+
+.sb-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.sb-toggle {
+  position: relative;
+  width: 4.4rem;
+  height: 2.4rem;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sb-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.sb-toggle span {
+  position: absolute;
+  inset: 0;
+  background: var(--line);
+  border-radius: var(--radius-pill);
+  transition: var(--transition-base);
+  cursor: pointer;
+}
+
+.sb-toggle span::before {
+  content: "";
+  position: absolute;
+  width: 1.8rem;
+  height: 1.8rem;
+  left: 0.3rem;
+  top: 0.3rem;
+  background: var(--color-white);
+  border-radius: var(--radius-circle);
+  transition: var(--transition-base);
+}
+
+.sb-toggle input:checked + span {
+  background: var(--blue);
+}
+
+.sb-toggle input:checked + span::before {
+  transform: translateX(2rem);
+}
+
+.sb-toggle input:disabled + span {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

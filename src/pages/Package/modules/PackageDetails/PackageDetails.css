@@ -1,38 +1,38 @@
 .sb-pd-gallery {
-  padding-top: 26px;
+  padding-top: 2.6rem;
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 10px;
+  gap: 1rem;
 }
 .sb-pd-main {
-  height: 360px;
-  border-radius: 10px;
+  height: 36rem;
+  border-radius: var(--radius-md);
   background-size: cover;
   background-position: center;
 }
 .sb-pd-side {
   display: grid;
   grid-template-rows: 1fr 1fr;
-  gap: 10px;
+  gap: 1rem;
 }
 .sb-pd-side div {
-  border-radius: 20px;
+  border-radius: var(--radius-xl);
   background-size: cover;
   background-position: center;
 }
 .sb-pd-layout {
   display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 26px;
+  grid-template-columns: 1fr 36rem;
+  gap: 2.6rem;
   align-items: start;
-  padding: 30px 0 60px;
+  padding: 3rem 0 6rem;
 }
 .sb-pd-panel {
-  margin-bottom: 20px;
+  margin-bottom: 2rem;
 }
 .sb-room-img {
-  height: 105px;
-  border-radius: 3px;
+  height: 10.5rem;
+  border-radius: 0.3rem;
   background-size: cover;
   background-position: center;
 }

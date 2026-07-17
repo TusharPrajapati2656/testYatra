@@ -1,17 +1,13 @@
 /* ==========================================
    HOTEL REVIEW PAGE
 ========================================== */
-html {
-  font-size: 62.5%;
-}
-
 .hr-page {
   background: #f5f8fc;
 }
 
 .hr-layout {
-  max-width: 1440px;
-  margin: 0 auto 20px;
+  max-width: 144rem;
+  margin: 0 auto 2rem;
   padding: 0 1rem;
 
   display: grid;
@@ -66,9 +62,9 @@ html {
 ========================================== */
 
 .hr-card {
-  background: #ffffff;
+  background: var(--color-white);
 
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
   padding: 2rem;
   border: 0.1rem solid #e7edf5;
 
@@ -97,7 +93,7 @@ html {
 
   height: 18rem;
 
-  border-radius: 1.6rem;
+  border-radius: var(--radius-lg);
 
   overflow: hidden;
 }
@@ -125,7 +121,7 @@ html {
 
   border: none;
 
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
 
   background: rgba(0, 0, 0, 0.65);
 
@@ -182,7 +178,7 @@ html {
   margin: 0;
   gap: 0.6rem;
   font-size: 1.5rem !important;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 1.3rem;
 }
@@ -192,7 +188,7 @@ html {
 
   padding: 0.6rem 1rem;
 
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
 
   background: #edf5ff;
 
@@ -272,7 +268,7 @@ html {
 
   padding: 0.9rem 1.5rem;
 
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
 
   background: #f4f7fb;
 
@@ -326,9 +322,9 @@ html {
 
   border: 0.1rem solid #1d4ed8;
 
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
 
-  background: #ffffff;
+  background: var(--color-white);
 
   color: #1d4ed8;
 
@@ -342,7 +338,7 @@ html {
 
 .hr-edit-btn:hover {
   background: #1d4ed8;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .hr-info {
@@ -365,7 +361,7 @@ html {
 }
 
 .hr-row span {
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 1.3rem;
 }
@@ -398,7 +394,7 @@ html {
   align-items: center;
   justify-content: center;
 
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 
   background: #edf5ff;
 
@@ -457,7 +453,7 @@ html {
 
   border: 0.1rem solid #d7dde6;
 
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
 
   outline: none;
 
@@ -473,11 +469,11 @@ html {
 
   border: none;
 
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
 
   background: #1d4ed8;
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 1.4rem;
 
@@ -530,7 +526,7 @@ html {
 
   background: linear-gradient(135deg, #1677ff, #0d5bdd);
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 1.55rem;
 

@@ -1,31 +1,31 @@
 /* ==========================================================================
    HOTEL SEARCH BAR
    Depends on tokens defined in common.css (--color-*, --radius-*, --shadow-*,
-   --transition-*). Root font-size is 62.5% (1rem = 10px).
+   --transition-*). Root font-size is 62.5% (1rem = 1rem).
    ========================================================================== */
 /* -------------------- HOTEL OPTIONS -------------------- */
 .hsb-option-circle {
   width: 1.6rem;
   height: 1.6rem;
-  border-radius: 50%;
-  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-circle);
+  border: 0.1rem solid var(--sb-color-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
   flex-shrink: 0;
 }
 
 .hsb-option-label.hsb-option-active .hsb-option-circle {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  box-shadow: inset 0 0 0 0.2rem var(--color-white);
+  border-color: var(--sb-color-primary);
+  background: var(--sb-color-primary);
+  box-shadow: inset 0 0 0 0.2rem var(--sb-color-white);
 }
 
 .hsb-new-badge {
   font-size: 1rem;
-  background: var(--color-badge-red);
-  color: var(--color-white);
+  background: var(--sb-color-badge-red);
+  color: var(--sb-color-white);
   padding: 0.2rem 0.6rem;
   border-radius: 1.2rem;
   font-weight: 700;
@@ -41,14 +41,14 @@
   padding: 1.4rem 1.6rem;
   cursor: pointer;
   min-height: 8rem;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
   box-sizing: border-box;
   width: 100%;
   text-align: center;
 }
 
 .hsb-field-inner:hover {
-  background: var(--color-hover-bg);
+  background: var(--sb-color-hover-bg);
 }
 /* -------------------- DATE CELL -------------------- */
 .hsb-date-cell .hsb-field-inner {
@@ -72,7 +72,7 @@
 .hsb-room-label {
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
 }
 
 /* -------------------- DROPDOWNS -------------------- */
@@ -82,15 +82,15 @@
   left: 0;
   min-width: 32rem;
   max-height: 32rem;
-  background: var(--color-white);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-dropdown);
+  background: var(--sb-color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--sb-shadow-dropdown);
   z-index: 200;
   overflow: hidden;
-  border: 0.1rem solid var(--color-border-lighter);
+  border: 0.1rem solid var(--sb-color-border-lighter);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) var(--color-scrollbar-track);
+  scrollbar-color: var(--sb-color-primary) var(--sb-color-scrollbar-track);
 }
 
 .hsb-dropdown::-webkit-scrollbar {
@@ -98,34 +98,34 @@
 }
 
 .hsb-dropdown::-webkit-scrollbar-track {
-  background: var(--color-scrollbar-track);
-  border-radius: 1rem;
+  background: var(--sb-color-scrollbar-track);
+  border-radius: var(--radius-md);
 }
 
 .hsb-dropdown::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
-  border-radius: 1rem;
+  background: var(--sb-color-primary);
+  border-radius: var(--radius-md);
 }
 
 .hsb-dropdown-input {
   width: 100%;
   border: none;
-  border-bottom: 0.15rem solid var(--color-border-lighter);
+  border-bottom: 0.15rem solid var(--sb-color-border-lighter);
   padding: 1.2rem 1.6rem;
   font-size: 1.4rem;
   outline: none;
-  background: var(--color-input-bg);
+  background: var(--sb-color-input-bg);
 }
 
 .hsb-dropdown-item {
   padding: 1.1rem 1.6rem;
   cursor: pointer;
-  transition: var(--transition-fast);
-  border-bottom: 0.1rem solid var(--color-divider);
+  transition: var(--sb-transition-fast);
+  border-bottom: 0.1rem solid var(--sb-color-divider);
 }
 
 .hsb-dropdown-item:hover {
-  background: var(--color-item-hover-bg);
+  background: var(--sb-color-item-hover-bg);
 }
 
 .hsb-drop-row {
@@ -137,12 +137,12 @@
 .hsb-drop-city {
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
 }
 
 .hsb-drop-sub {
   font-size: 1.1rem;
-  color: var(--color-text-lighter);
+  color: var(--sb-color-text-lighter);
   margin-top: 0.2rem;
 }
 
@@ -156,7 +156,7 @@
 
 .hsb-rooms-section {
   padding: 1.4rem 1.6rem;
-  border-bottom: 0.15rem solid var(--color-border-lighter);
+  border-bottom: 0.15rem solid var(--sb-color-border-lighter);
 }
 
 .hsb-counter-row {
@@ -164,7 +164,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.9rem 0;
-  border-top: 0.1rem solid var(--color-divider);
+  border-top: 0.1rem solid var(--sb-color-divider);
 }
 
 .hsb-counter-row:first-child {
@@ -174,12 +174,12 @@
 .hsb-counter-label {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
 }
 
 .hsb-counter-sub {
   font-size: 1.1rem;
-  color: var(--color-text-lighter);
+  color: var(--sb-color-text-lighter);
   margin-top: 0.1rem;
 }
 
@@ -192,27 +192,27 @@
 .hsb-counter-btn {
   width: 2.8rem;
   height: 2.8rem;
-  border-radius: 50%;
-  border: 0.15rem solid var(--color-primary);
-  background: var(--color-white);
-  color: var(--color-primary);
+  border-radius: var(--radius-circle);
+  border: 0.15rem solid var(--sb-color-primary);
+  background: var(--sb-color-white);
+  color: var(--sb-color-primary);
   font-size: 1.7rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: var(--transition-fast);
+  transition: var(--sb-transition-fast);
 }
 
 .hsb-counter-btn:hover {
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
 }
 
 .hsb-counter-val {
   font-size: 1.6rem;
   font-weight: 800;
-  color: var(--color-ink);
+  color: var(--sb-color-ink);
   min-width: 1.8rem;
   text-align: center;
 }
@@ -234,61 +234,61 @@
 
 .hsb-price-option {
   padding: 1rem 1.4rem;
-  border-radius: 0.6rem;
-  border: 0.15rem solid var(--color-border);
-  background: var(--color-white);
+  border-radius: var(--radius-sm);
+  border: 0.15rem solid var(--sb-color-border);
+  background: var(--sb-color-white);
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--sb-color-text);
   cursor: pointer;
-  transition: var(--transition-fast);
+  transition: var(--sb-transition-fast);
   text-align: left;
 }
 
 .hsb-price-option:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--sb-color-primary);
+  color: var(--sb-color-primary);
 }
 
 .hsb-price-active {
-  background: var(--color-primary) !important;
-  border-color: var(--color-primary) !important;
-  color: var(--color-white) !important;
+  background: var(--sb-color-primary) !important;
+  border-color: var(--sb-color-primary) !important;
+  color: var(--sb-color-white) !important;
 }
 
 .hsb-apply-btn {
   width: 100%;
   padding: 1.1rem;
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
   border: none;
   font-size: 1.3rem;
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--sb-transition-base);
   margin-top: 0.8rem;
 }
 
 .hsb-apply-btn:hover {
-  background: var(--color-primary-hover);
+  background: var(--sb-color-primary-hover);
 }
 
 /* -------------------- POPULAR DESTINATIONS -------------------- */
 .hsb-popular-btn {
   padding: 0.6rem 1.6rem;
-  border-radius: 2rem;
-  border: 0.15rem solid var(--color-border);
-  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 0.15rem solid var(--sb-color-border);
+  background: var(--sb-color-white);
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--color-text-strong);
+  color: var(--sb-color-text-strong);
   cursor: pointer;
-  transition: var(--transition-medium);
+  transition: var(--sb-transition-medium);
 }
 
 .hsb-popular-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--sb-color-primary);
+  color: var(--sb-color-primary);
 }
 
 /* -------------------- CALENDAR -------------------- */
@@ -314,11 +314,11 @@
   font-size: 1.2rem;
   cursor: pointer;
   padding: 0.4rem 0.8rem;
-  color: var(--color-primary);
+  color: var(--sb-color-primary);
 }
 
 .hsb-calendar-header button:hover {
-  color: var(--color-primary-hover);
+  color: var(--sb-color-primary-hover);
 }
 
 .hsb-calendar-weekdays {
@@ -326,7 +326,7 @@
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
   font-size: 0.85rem;
-  color: var(--color-muted);
+  color: var(--sb-color-muted);
   margin-bottom: 0.6rem;
 }
 
@@ -341,24 +341,24 @@
   border: none;
   background: none;
   cursor: pointer;
-  border-radius: 0.6rem;
+  border-radius: var(--radius-sm);
   font-size: 1rem;
-  transition: var(--transition-fast);
+  transition: var(--sb-transition-fast);
 }
 
 .hsb-calendar-day:hover {
-  background: var(--color-item-hover-bg);
+  background: var(--sb-color-item-hover-bg);
 }
 
 .hsb-calendar-day.hsb-selected {
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
   font-weight: 600;
 }
 
 .hsb-calendar-day.hsb-disabled {
   opacity: 0.4;
-  color: var(--color-text-lighter);
+  color: var(--sb-color-text-lighter);
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -374,10 +374,10 @@
 /* ==========================================================================
    RESPONSIVE
    Breakpoints follow the Bootstrap grid scale:
-   xs (<576px) / sm (>=576px) / md (>=768px) / lg (>=992px) / xl (>=1200px)
+   xs (<57.6rem) / sm (>=57.6rem) / md (>=76.8rem) / lg (>=99.2rem) / xl (>=120rem)
    ========================================================================== */
 
-/* Below md (was max-width: 768px) */
+/* Below md (was max-width: 76.8rem) */
 @media (max-width: 767.98px) {
   .hsb-field-inner {
     padding: 1.2rem 1.4rem;
@@ -389,7 +389,7 @@
   }
 }
 
-/* Below sm (was max-width: 480px) */
+/* Below sm (was max-width: 48rem) */
 @media (max-width: 575.98px) {
   .hsb-popular-btn {
     padding: 0.5rem 1.2rem;

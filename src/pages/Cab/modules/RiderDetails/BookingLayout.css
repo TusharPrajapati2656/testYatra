@@ -1,9 +1,3 @@
-/* ==========================================================================
-   BOOKING LAYOUT (Prefix: .booking-layout)
-   Reusable two-column shell: main content (left) + sticky sidebar (right).
-   Assumes root font-size: 62.5% (1rem = 10px) as set globally.
-   ========================================================================== */
-
 .booking-layout {
   /* Column ratios centralised as custom properties so breakpoints below
      only need to override the ratio, not re-declare the whole rule. */
@@ -58,9 +52,9 @@
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
-   Desktop  : > 1024px -> 70% / 30%, sidebar sticky
-   Tablet   : 768px–1024px -> 65% / 35%, sidebar sticky
-   Mobile   : < 768px -> single column, sidebar stacks below main content
+   Desktop  : > 102.4rem -> 70% / 30%, sidebar sticky
+   Tablet   : 76.8rem–102.4rem -> 65% / 35%, sidebar sticky
+   Mobile   : < 76.8rem -> single column, sidebar stacks below main content
    ========================================================================== */
 
 @media (max-width: 1024px) {

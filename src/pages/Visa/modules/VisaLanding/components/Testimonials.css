@@ -2,31 +2,6 @@
    TESTIMONIALS SECTION
 ========================================================== */
 
-:root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-
-  --success: #16a34a;
-
-  --heading: #0f172a;
-  --text: #64748b;
-
-  --white: #ffffff;
-  --light: #f8fafc;
-
-  --border: #e2e8f0;
-
-  --star: #fbbf24;
-
-  --shadow-sm: 0 1rem 3rem rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 2rem 5rem rgba(15, 23, 42, 0.12);
-
-  --transition: 0.35s ease;
-
-  --radius-lg: 2rem;
-  --radius-md: 1.4rem;
-}
-
 /* ==========================================================
    SECTION
 ========================================================== */
@@ -35,7 +10,7 @@
   padding: 2rem;
   background: linear-gradient(
     180deg,
-    #ffffff,
+    var(--color-white),
     #f7fbff
   );
 }
@@ -62,11 +37,11 @@
 
   padding: .8rem 1.8rem;
 
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
 
   background: rgba(37, 99, 235, .08);
 
-  color: var(--primary);
+  color: var(--visa-testi-primary);
 
   font-size: 1.4rem;
   font-weight: 700;
@@ -78,7 +53,7 @@
   font-size: 3.8rem;
   font-weight: 800;
 
-  color: var(--heading);
+  color: var(--visa-testi-heading);
 
   margin-bottom: 1.8rem;
 }
@@ -87,7 +62,7 @@
   font-size: 1.7rem;
   line-height: 1.8;
 
-  color: var(--text);
+  color: var(--visa-testi-text);
 }
 
 /* ==========================================================
@@ -117,15 +92,15 @@
 
   padding: 3rem;
 
-  background: var(--white);
+  background: var(--visa-testi-white);
 
-  border: .1rem solid var(--border);
+  border: .1rem solid var(--visa-testi-border);
 
-  border-radius: var(--radius-lg);
+  border-radius: var(--visa-testi-radius-lg);
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--visa-testi-shadow-sm);
 
-  transition: all var(--transition);
+  transition: all var(--visa-testi-transition);
 
   overflow: hidden;
 }
@@ -142,7 +117,7 @@
   width: 100%;
   height: .45rem;
 
-  background: var(--primary);
+  background: var(--visa-testi-primary);
 
   transform: scaleX(0);
 
@@ -155,7 +130,7 @@
 
   transform: translateY(-.8rem);
 
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--visa-testi-shadow-lg);
 }
 
 .testimonial-card:hover::before {
@@ -200,7 +175,7 @@
   width: 6.5rem;
   height: 6.5rem;
 
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 
   object-fit: cover;
 
@@ -229,12 +204,12 @@
 
   font-weight: 700;
 
-  color: var(--heading);
+  color: var(--visa-testi-heading);
 }
 
 .testimonial-card__verified {
 
-  color: var(--primary);
+  color: var(--visa-testi-primary);
 
   font-size: 1.5rem;
 }
@@ -249,7 +224,7 @@
 
   font-size: 1.4rem;
 
-  color: var(--text);
+  color: var(--visa-testi-text);
 }
 
 /* ==========================================================
@@ -264,7 +239,7 @@
 
   margin-bottom: 1.8rem;
 
-  color: var(--star);
+  color: var(--visa-testi-star);
 
   font-size: 1.5rem;
 }
@@ -281,7 +256,7 @@
 
   line-height: 1.9;
 
-  color: var(--text);
+  color: var(--visa-testi-text);
 
   margin-bottom: 2.4rem;
 }
@@ -302,11 +277,11 @@
 
   padding: .8rem 1.6rem;
 
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
 
   background: rgba(22, 163, 74, .12);
 
-  color: var(--success);
+  color: var(--visa-testi-success);
 
   font-size: 1.3rem;
 
@@ -422,7 +397,7 @@
 
 .testimonial-card:focus-within{
 
-  outline:.2rem solid var(--primary);
+  outline:.2rem solid var(--visa-testi-primary);
 
   outline-offset:.4rem;
 

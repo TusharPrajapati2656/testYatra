@@ -1,5 +1,3 @@
-/* html { font-size: 62.5%; } is expected to be set globally (1rem = 10px) */
-
 .destinations {
   padding: 4rem 2rem;
   background: var(--dest-canvas-alt, #f1f5f9);
@@ -16,8 +14,8 @@
 
 .destinations__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(33rem, 1fr));
-  gap: 2.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(28rem , 1fr));
+  gap: 2rem;
   margin: 0 auto;
   justify-items: center;
 }

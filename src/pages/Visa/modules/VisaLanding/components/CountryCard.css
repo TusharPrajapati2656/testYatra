@@ -1,20 +1,20 @@
 .vl-country-card {
   overflow: hidden;
-  border: 1px solid #edf0f5;
-  border-radius: 13px;
-  background: #fff;
-  box-shadow: 0 4px 15px rgba(25, 45, 84, 0.06);
+  border: 0.1rem solid #edf0f5;
+  border-radius: 1.3rem;
+  background: var(--color-white);
+  box-shadow: 0 0.4rem 1.5rem rgba(25, 45, 84, 0.06);
   transition:
     transform 0.25s,
     box-shadow 0.25s;
 }
 .vl-country-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 17px 32px rgba(21, 45, 88, 0.14);
+  transform: translateY(-0.5rem);
+  box-shadow: 0 1.7rem 3.2rem rgba(21, 45, 88, 0.14);
 }
 .vl-country-image {
   position: relative;
-  height: 151px;
+  height: 15.1rem;
   overflow: hidden;
   background: #e6eef9;
 }
@@ -29,64 +29,64 @@
 }
 .vl-flag {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 3px 7px;
-  border-radius: 5px;
+  top: 1.2rem;
+  left: 1.2rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 2px 5px #0002;
-  font-size: 22px;
+  box-shadow: 0 0.2rem 0.5rem #0002;
+  font-size: 2.2rem;
   line-height: 1;
 }
 .vl-evisa {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 4px 8px;
-  border-radius: 99px;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9.9rem;
   background: #d9f7e5;
   color: #168148;
-  font-size: 10px;
+  font-size: 1rem;
   font-weight: 800;
 }
 .vl-card-body {
-  padding: 15px 16px 16px;
+  padding: 1.5rem 1.6rem 1.6rem;
 }
 .vl-card-body h3 {
   margin: 0;
   color: var(--vl-navy);
-  font-size: 16px;
+  font-size: 1.6rem;
   font-weight: 800;
 }
 .vl-card-body p {
-  margin: 8px 0;
+  margin: 0.8rem 0;
   color: #55627b;
-  font-size: 12.5px;
+  font-size: 1.25rem;
 }
 .vl-card-body p i {
-  margin-right: 7px;
+  margin-right: 0.7rem;
   color: var(--vl-blue);
-  font-size: 15px;
+  font-size: 1.5rem;
 }
 .vl-card-body .vl-card-type {
-  min-height: 20px;
-  margin-top: 4px;
+  min-height: 2rem;
+  margin-top: 0.4rem;
   color: #66738c;
 }
 .vl-card-actions {
   display: flex;
-  gap: 10px;
+  gap: 1rem;
   align-items: center;
-  margin-top: 15px;
+  margin-top: 1.5rem;
 }
 .vl-save {
-  width: 38px;
-  height: 38px;
+  width: 3.8rem;
+  height: 3.8rem;
   flex: none;
   border: 0;
   color: var(--vl-navy);
-  background: #fff;
-  font-size: 21px;
+  background: var(--color-white);
+  font-size: 2.1rem;
 }
 .vl-save:hover,
 .vl-save.is-saved {
@@ -95,6 +95,6 @@
 
 @media (max-width: 720px) {
   .vl-country-image {
-    height: 135px;
+    height: 13.5rem;
   }
 }

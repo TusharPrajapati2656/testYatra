@@ -1,144 +1,144 @@
 .cab-page {
   min-height: 100vh;
-  background: var(--bg);
+  background: var(--booking-bg);
 }
 
 .cab-hero {
-  min-height: 527px;
+  min-height: 52.7rem;
   background-size: cover;
   background-position: center;
-  padding: 49px 17px 68px;
+  padding: 4.9rem 1.7rem 6.8rem;
 }
 
 .cab-search-shell {
-  max-width: 1037px;
+  max-width: 103.7rem;
   margin: 0 auto;
 }
 
 .cab-search-card {
-  background: #fff;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 20px 51px rgba(14, 34, 30, 0.24);
+  background: var(--color-white);
+  border-radius: 0.7rem;
+  border: 0.1rem solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2rem 5.1rem rgba(14, 34, 30, 0.24);
   overflow: hidden;
 }
 
 .cab-nav-row {
   display: flex;
-  gap: 3px;
-  padding: 12px 14px 0;
+  gap: 0.3rem;
+  padding: 1.2rem 1.4rem 0;
   overflow-x: auto;
 }
 
 .cab-nav-tab {
-  min-width: 95px;
+  min-width: 9.5rem;
   border: 0;
   background: #f4f7f2;
   color: #56625a;
-  padding: 10px 12px;
-  border-radius: 7px 7px 0 0;
+  padding: 1rem 1.2rem;
+  border-radius: 0.7rem 0.7rem 0 0;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 1.1rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 0.7rem;
   white-space: nowrap;
 }
 
 .cab-nav-active {
-  background: var(--blue);
-  color: #fff;
+  background: var(--booking-blue);
+  color: var(--color-white);
 }
 
 .cab-trip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 19px;
-  padding: 19px 20px 12px;
+  gap: 1.9rem;
+  padding: 1.9rem 2rem 1.2rem;
 }
 
 .cab-trip-row label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.6rem;
   color: #59665f;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 .cab-trip-row input {
-  accent-color: var(--blue);
+  accent-color: var(--booking-blue);
 }
 
 .cab-trip-active {
-  color: var(--blue) !important;
+  color: var(--booking-blue) !important;
 }
 
 .cab-fields {
   display: grid;
-  grid-template-columns: 1.3fr 36px 1.3fr 0.68fr 0.6fr;
+  grid-template-columns: 1.3fr 3.6rem 1.3fr 0.68fr 0.6fr;
   align-items: stretch;
   gap: 0;
-  padding: 0 20px 19px;
+  padding: 0 2rem 1.9rem;
 }
 
 .cab-field {
-  border: 1px solid var(--line);
-  padding: 14px;
+  border: 0.1rem solid var(--booking-line);
+  padding: 1.4rem;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 0.5rem;
 }
 
 .cab-field:first-child {
-  border-radius: 7px 0 0 7px;
+  border-radius: 0.7rem 0 0 0.7rem;
 }
 
 .cab-field:last-of-type {
-  border-radius: 0 7px 7px 0;
+  border-radius: 0 0.7rem 0.7rem 0;
 }
 
 .cab-field span {
   color: #6a756e;
-  font-size: 9px;
+  font-size: 0.9rem;
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .cab-field input,
 .cab-field select {
-  min-height: 31px;
+  min-height: 3.1rem;
   border: 0;
   outline: 0;
-  color: var(--ink);
-  font-size: 14px;
+  color: var(--booking-ink);
+  font-size: 1.4rem;
   font-weight: 800;
   background: transparent;
   width: 100%;
 }
 
 .cab-swap {
-  width: 36px;
-  height: 36px;
+  width: 3.6rem;
+  height: 3.6rem;
   align-self: center;
   justify-self: center;
-  margin-inline: -1px;
-  border: 1px solid #d2dfd8;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--blue);
+  margin-inline: -0.1rem;
+  border: 0.1rem solid #d2dfd8;
+  border-radius: var(--radius-circle);
+  background: var(--color-white);
+  color: var(--booking-blue);
   z-index: 2;
 }
 
 .cab-search-actions {
-  padding: 15px 20px 20px;
+  padding: 1.5rem 2rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  border-top: 1px solid var(--line);
+  gap: 1.5rem;
+  border-top: 0.1rem solid var(--booking-line);
 }
 
 .cab-search-actions div {
@@ -147,73 +147,73 @@
 }
 
 .cab-search-actions b {
-  color: var(--navy);
+  color: var(--booking-navy);
 }
 
 .cab-search-actions span {
   color: #627069;
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 .cab-results-page {
-  background: var(--bg);
+  background: var(--booking-bg);
   min-height: 100vh;
 }
 
 .cab-results-layout {
-  max-width: 1037px;
-  margin: 24px auto 51px;
-  padding: 0 17px;
+  max-width: 103.7rem;
+  margin: 2.4rem auto 5.1rem;
+  padding: 0 1.7rem;
   display: grid;
-  grid-template-columns: 204px 1fr;
-  gap: 19px;
+  grid-template-columns: 20.4rem 1fr;
+  gap: 1.9rem;
 }
 
 .cab-filter-card,
 .cab-result-card,
 .cab-summary-panel {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 7px;
+  background: var(--color-white);
+  border: 0.1rem solid var(--booking-line);
+  border-radius: 0.7rem;
 }
 
 .cab-filter-card {
   height: max-content;
-  padding: 15px;
+  padding: 1.5rem;
 }
 
 .cab-filter-card h3 {
-  font-size: 14px;
+  font-size: 1.4rem;
 }
 
 .cab-filter-card label {
   display: flex;
-  gap: 7px;
-  margin: 10px 0;
+  gap: 0.7rem;
+  margin: 1rem 0;
   color: #526058;
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 .cab-list {
   display: grid;
-  gap: 14px;
+  gap: 1.4rem;
 }
 
 .cab-result-card {
   display: grid;
-  grid-template-columns: 162px 1fr 136px;
-  gap: 15px;
+  grid-template-columns: 16.2rem 1fr 13.6rem;
+  gap: 1.5rem;
   overflow: hidden;
-  transition: 0.2s;
+  transition: var(--transition-base);
 }
 
 .cab-result-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+  transform: translateY(-0.2rem);
+  box-shadow: var(--booking-shadow);
 }
 
 .cab-result-img {
-  min-height: 136px;
+  min-height: 13.6rem;
   background-size: cover;
   background-position: center;
   position: relative;
@@ -221,51 +221,51 @@
 
 .cab-result-tag {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  background: #fff;
-  border-radius: 999px;
-  padding: 4px 8px;
-  color: var(--blue2);
-  font-size: 9px;
+  top: 1rem;
+  left: 1rem;
+  background: var(--color-white);
+  border-radius: 99.9rem;
+  padding: 0.4rem 0.8rem;
+  color: var(--booking-blue2);
+  font-size: 0.9rem;
   font-weight: 800;
 }
 
 .cab-result-body {
-  padding: 15px 0;
+  padding: 1.5rem 0;
 }
 
 .cab-result-body h3 {
-  font-size: 17px;
-  margin-bottom: 2px;
+  font-size: 1.7rem;
+  margin-bottom: 0.2rem;
 }
 
 .cab-meta-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 12px;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
 }
 
 .cab-meta-grid span {
-  background: var(--sky);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 5px 8px;
+  background: var(--booking-sky);
+  border: 0.1rem solid var(--booking-line);
+  border-radius: 99.9rem;
+  padding: 0.5rem 0.8rem;
   color: #4c5b53;
-  font-size: 10px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .cab-result-price {
-  padding: 15px;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
-  gap: 7px;
+  gap: 0.7rem;
   text-align: right;
-  border-left: 1px solid var(--line);
+  border-left: 0.1rem solid var(--booking-line);
 }
 
 .cab-result-price small {
@@ -273,64 +273,64 @@
 }
 
 .cab-result-price b {
-  color: var(--navy);
-  font-size: 19px;
+  color: var(--booking-navy);
+  font-size: 1.9rem;
 }
 
 .cab-detail-hero {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 19px;
+  gap: 1.9rem;
   align-items: stretch;
 }
 
 .cab-detail-img {
-  min-height: 281px;
-  border-radius: 7px;
+  min-height: 28.1rem;
+  border-radius: 0.7rem;
   background-size: cover;
   background-position: center;
 }
 
 .cab-policy-list {
   padding-left: 0;
-  margin: 7px 0 0;
+  margin: 0.7rem 0 0;
   list-style: none;
 }
 
 .cab-policy-list li {
   display: flex;
-  gap: 7px;
-  padding: 7px 0;
+  gap: 0.7rem;
+  padding: 0.7rem 0;
   color: #56635c;
 }
 
 .cab-policy-list i {
-  color: var(--green);
+  color: var(--booking-green);
 }
 
 .cab-coupon-row {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 8px;
+  gap: 0.8rem;
 }
 
 .cab-coupon-row input {
   min-width: 0;
-  padding: 9px 11px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
+  padding: 0.9rem 1.1rem;
+  border: 0.1rem solid var(--booking-line);
+  border-radius: 0.7rem;
 }
 
 .sb-tnc-row {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  margin: 14px 0;
+  gap: 0.8rem;
+  margin: 1.4rem 0;
 }
 
 .sb-tnc-row label {
   color: #5a675e;
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 .cab-success-actions {
@@ -364,8 +364,8 @@
 .cab-success-icon-wrap {
   width: 10.2rem;
   height: 10.2rem;
-  border-radius: 50%;
-  background: var(--green-light, #e6f7ec);
+  border-radius: var(--radius-circle);
+  background: var(--booking-green-light, #e6f7ec);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -373,14 +373,14 @@
 
 .cab-success-icon {
   font-size: 4.8rem;
-  color: var(--green);
+  color: var(--booking-green);
 }
 
 .cab-booking-id-card {
   width: 100%;
-  background: var(--green-light, #e6f7ec);
-  border: 0.1rem solid var(--green-border, #bfe8cf);
-  border-radius: 1rem;
+  background: var(--booking-green-light, #e6f7ec);
+  border: 0.1rem solid var(--booking-green-border, #bfe8cf);
+  border-radius: var(--radius-md);
   padding: 1rem 1.4rem;
   display: flex;
   flex-direction: column;
@@ -394,13 +394,13 @@
   font-weight: 800;
   letter-spacing: 0.04rem;
   text-transform: uppercase;
-  color: var(--navy);
+  color: var(--booking-navy);
 }
 
 .cab-booking-id-value {
   font-size: 1.53rem;
   font-weight: 800;
-  color: var(--green);
+  color: var(--booking-green);
 }
 
 .cab-hero-right {
@@ -412,7 +412,7 @@
 .cab-confirm-title {
   font-size: 2.9rem;
   font-weight: 800;
-  color: var(--navy);
+  color: var(--booking-navy);
   margin: 0;
 }
 
@@ -426,9 +426,9 @@
   display: flex;
   align-items: flex-start;
   gap: 1.2rem;
-  background: var(--green-light, #e6f7ec);
-  border: 0.1rem solid var(--green-border, #bfe8cf);
-  border-radius: 1rem;
+  background: var(--booking-green-light, #e6f7ec);
+  border: 0.1rem solid var(--booking-green-border, #bfe8cf);
+  border-radius: var(--radius-md);
   padding: 1.4rem 1.7rem;
   margin-top: 0.7rem;
 }
@@ -444,9 +444,9 @@
   flex-shrink: 0;
   width: 3.1rem;
   height: 3.1rem;
-  border-radius: 50%;
-  background: var(--green);
-  color: #fff;
+  border-radius: var(--radius-circle);
+  background: var(--booking-green);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -456,7 +456,7 @@
 /* ---------- Main confirmation card ---------- */
 .cab-confirm-card {
   border-radius: 1.53rem;
-  box-shadow: var(--shadow, 0 1rem 2.7rem rgba(14, 34, 30, 0.08));
+  box-shadow: var(--booking-shadow, 0 1rem 2.7rem rgba(14, 34, 30, 0.08));
   padding: 2.7rem;
   margin-bottom: 2.7rem;
 }
@@ -472,7 +472,7 @@
   flex-direction: column;
   gap: 1.4rem;
   padding-inline: 2rem;
-  border-left: 0.1rem solid var(--line);
+  border-left: 0.1rem solid var(--booking-line);
 }
 
 .cab-detail-col:first-child {
@@ -486,16 +486,16 @@
   gap: 0.85rem;
   font-size: 1.36rem;
   font-weight: 800;
-  color: var(--navy);
+  color: var(--booking-navy);
   margin: 0;
 }
 
 .cab-col-icon {
   width: 3.1rem;
   height: 3.1rem;
-  border-radius: 50%;
-  background: var(--sky);
-  color: var(--blue2, var(--blue));
+  border-radius: var(--radius-circle);
+  background: var(--booking-sky);
+  color: var(--booking-blue2, var(--booking-blue));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -533,30 +533,30 @@
   top: 1.2rem;
   bottom: -0.2rem;
   width: 0.17rem;
-  background: var(--line);
+  background: var(--booking-line);
 }
 
 .cab-timeline-dot {
   width: 0.94rem;
   height: 0.94rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   margin-top: 0.25rem;
   flex-shrink: 0;
 }
 
 .cab-timeline-dot-start {
-  border: 0.17rem solid var(--green);
-  background: #fff;
+  border: 0.17rem solid var(--booking-green);
+  background: var(--color-white);
 }
 
 .cab-timeline-dot-end {
-  background: var(--danger, #e14b4b);
+  background: var(--booking-danger, #e14b4b);
 }
 
 .cab-timeline-text {
   font-size: 1.28rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--booking-ink);
 }
 
 .cab-chip-row {
@@ -569,9 +569,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--sky);
-  border: 0.1rem solid var(--line);
-  border-radius: 999rem;
+  background: var(--booking-sky);
+  border: 0.1rem solid var(--booking-line);
+  border-radius: var(--radius-pill);
   padding: 0.5rem 1rem;
   font-size: 1rem;
   font-weight: 700;
@@ -594,7 +594,7 @@
 
 .cab-detail-icon-fallback {
   font-size: 3.7rem;
-  color: var(--blue2, var(--blue));
+  color: var(--booking-blue2, var(--booking-blue));
   width: 6.8rem;
   text-align: center;
 }
@@ -602,7 +602,7 @@
 .cab-detail-name {
   font-size: 1.53rem;
   font-weight: 800;
-  color: var(--navy);
+  color: var(--booking-navy);
   margin: 0 0 0.17rem;
 }
 
@@ -616,7 +616,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1.2rem;
-  border-top: 0.1rem solid var(--line);
+  border-top: 0.1rem solid var(--booking-line);
   padding-top: 1.2rem;
 }
 
@@ -630,7 +630,7 @@
 }
 
 .cab-spec-item i {
-  color: var(--blue2, var(--blue));
+  color: var(--booking-blue2, var(--booking-blue));
 }
 
 /* Rider details */
@@ -642,7 +642,7 @@
 
 .cab-divider {
   border: none;
-  border-top: 0.1rem solid var(--line);
+  border-top: 0.1rem solid var(--booking-line);
   margin: 0.34rem 0;
 }
 
@@ -661,7 +661,7 @@
 .cab-fare-amount {
   font-size: 1.87rem;
   font-weight: 800;
-  color: var(--green);
+  color: var(--booking-green);
 }
 
 .cab-paid-status {
@@ -670,7 +670,7 @@
   gap: 0.4rem;
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--green);
+  color: var(--booking-green);
 }
 
 /* ---------- Trust row ---------- */
@@ -681,7 +681,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.85rem;
-  background: var(--green-light, #eef7f0);
+  background: var(--booking-green-light, #eef7f0);
   border-radius: 1.36rem;
 }
 
@@ -694,7 +694,7 @@
 .cab-trust-card strong {
   display: block;
   font-size: 1.2rem;
-  color: var(--navy);
+  color: var(--booking-navy);
 }
 
 .cab-trust-card p {
@@ -706,9 +706,9 @@
 .cab-trust-icon {
   width: 3.74rem;
   height: 3.74rem;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--green);
+  border-radius: var(--radius-circle);
+  background: var(--color-white);
+  color: var(--booking-green);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -733,7 +733,7 @@
     align-items: flex-start;
     text-align: left;
     border-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: 0.1rem solid var(--booking-line);
   }
 }
 
@@ -745,7 +745,7 @@
 
 @media (max-width: 640px) {
   .cab-hero {
-    padding: 24px 10px 39px;
+    padding: 2.4rem 1rem 3.9rem;
   }
 
   .cab-confirm-hero{
@@ -755,7 +755,7 @@
   .cab-trip-row,
   .cab-fields,
   .cab-search-actions {
-    padding-inline: 12px;
+    padding-inline: 1.2rem;
   }
 
   .cab-search-actions {
@@ -766,7 +766,7 @@
   .cab-field,
   .cab-field:first-child,
   .cab-field:last-of-type {
-    border-radius: 7px;
+    border-radius: 0.7rem;
   }
 
   .cab-confirm-title, 

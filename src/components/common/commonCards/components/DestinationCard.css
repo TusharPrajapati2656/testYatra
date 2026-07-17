@@ -1,49 +1,5 @@
-/* -------------------------------------------------------------------------
-   DestinationCard.css
-   ---------------------------------------------------------------------
-   NOTE: add this once, globally (e.g. in your root index.css):
-
-     html { font-size: 62.5%; }   -> 1rem = 10px, makes rem math trivial
-
-   All sizes below are in rem based on that 10px root.
-------------------------------------------------------------------------- */
-
-:root {
-  /* Color tokens */
-  --dest-ink: #0f172a;              /* deep navy - primary text */
-  --dest-ink-muted: #64748b;
-  --dest-canvas: #ffffff;
-  --dest-canvas-alt: #f1f5f9;
-  --dest-border: #e2e8f0;
-
-  --dest-accent: #ff6b35;           /* aviation-orange signature accent */
-  --dest-accent-deep: #e5502a;
-  --dest-accent-bg: #fff1ea;
-
-  --dest-board-bg: #0f172a;         /* departure-board chip for IATA codes */
-  --dest-board-ink: #fbbf24;        /* split-flap amber */
-
-  --dest-trending-bg: #0f172a;
-  --dest-trending-ink: #fbbf24;
-
-  --dest-danger-bg: #fdeaea;
-  --dest-danger-ink: #b3261e;
-
-  /* Typography */
-  --dest-font-display: 'Manrope', 'Segoe UI', sans-serif;
-  --dest-font-body: 'Inter', 'Segoe UI', sans-serif;
-  --dest-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-
-  /* Layout */
-  --dest-radius-lg: 1.6rem;
-  --dest-radius-sm: 0.6rem;
-  --dest-shadow: 0 0.4rem 1.6rem rgba(15, 23, 42, 0.1);
-  --dest-shadow-hover: 0 0.8rem 2.4rem rgba(15, 23, 42, 0.16);
-}
-
 .dest-card {
-  width: 32rem;
-  max-width: 100%;
+  width: 100%;
   background: var(--dest-canvas);
   border: 0.1rem solid var(--dest-border);
   border-radius: var(--dest-radius-lg);
@@ -87,7 +43,7 @@
   left: 1.2rem;
   z-index: 1;
   padding: 0.5rem 1.1rem;
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
   background: var(--dest-trending-bg);
   color: var(--dest-trending-ink);
   font-family: var(--dest-font-mono);
@@ -104,7 +60,7 @@
   width: 3.6rem;
   height: 3.6rem;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: rgba(255, 255, 255, 0.92);
   display: flex;
   align-items: center;
@@ -131,7 +87,7 @@
   left: 1.6rem;
   bottom: 1.4rem;
   z-index: 1;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .dest-card__city {
@@ -259,7 +215,7 @@
 
 .dest-card__discount {
   padding: 0.2rem 0.8rem;
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
   background: var(--dest-accent-bg);
   color: var(--dest-accent-deep);
   font-size: 1.1rem;
@@ -271,7 +227,7 @@
   border: none;
   border-radius: var(--dest-radius-sm);
   background: var(--dest-accent);
-  color: #fff;
+  color: var(--color-white);
   font-family: var(--dest-font-body);
   font-size: 1.4rem;
   font-weight: 700;

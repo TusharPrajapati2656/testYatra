@@ -2,12 +2,12 @@
   display: flex;
   align-items: end;
   justify-content: space-between;
-  margin-bottom: 18px;
+  margin-bottom: 1.8rem;
 }
 .vl-section-heading h2 {
-  margin: 2px 0 0;
+  margin: 0.2rem 0 0;
   color: var(--vl-navy);
-  font-size: 22px;
+  font-size: 2.2rem;
   font-weight: 800;
 }
 .vl-section-heading > button {
@@ -17,7 +17,7 @@
   font-weight: 700;
 }
 .vl-section-heading button i {
-  margin-left: 7px;
+  margin-left: 0.7rem;
 }
 
 @media (max-width: 720px) {
@@ -25,6 +25,6 @@
     align-items: center;
   }
   .vl-section-heading > button {
-    font-size: 12px;
+    font-size: 1.2rem;
   }
 }

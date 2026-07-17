@@ -1,58 +1,13 @@
-/* ==================================================================
-   RideOptionList.css
-   Flat, divider-separated ride-option rows (matches reference design).
-   Base: html font-size = 62.5% -> 1rem = 10px.
-   ================================================================== */
-
-html {
-  font-size: 62.5%;
-}
-
-:root {
-  /* Neutrals */
-  --color-white: #ffffff;
-  --color-bg-subtle: #f5f6f9;
-  --color-border: #ebedf2;
-
-  /* Text */
-  --color-text-primary: #16192b;
-  --color-text-secondary: #5b6072;
-  --color-text-muted: #9599a8;
-
-  /* Brand */
-  --color-brand-blue: #2547d0;
-  --color-brand-blue-dark: #1c37a8;
-  --color-success: #1b8a5a;
-
-  /* Type */
-  --font-family-base:
-    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
-
-  /* Radii */
-  --radius-sm: 0.6rem;
-  --radius-pill: 999rem;
-
-  /* Motion */
-  --transition-fast: 150ms ease;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 .ride-list,
 .ride-list * {
-  font-family: var(--font-family-base);
+  font-family: var(--ride-font-family-base);
 }
 
 .ride-list {
   margin: 0;
   padding: 0;
   list-style: none;
-  background-color: var(--color-white);
+  background-color: var(--ride-white);
 }
 
 /* ---------------------------------------------------------------- */
@@ -67,23 +22,23 @@ html {
   align-items: center;
   gap: 1.6rem;
   padding: 1.6rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   margin-bottom: 0.8rem;
-  box-shadow: rgba(0, 0, 0, 0.05) 0px 0.6rem 2.4rem 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 0.1rem;
-  transition: background-color var(--transition-fast);
+  box-shadow: rgba(0, 0, 0, 0.05) 0rem 0.6rem 2.4rem 0rem, rgba(0, 0, 0, 0.08) 0rem 0rem 0rem 0.1rem;
+  transition: background-color var(--ride-transition-fast);
 }
 
 .ride-card--selected {
-  background-color: var(--color-bg-subtle);
-  box-shadow: 0 0 0 0.2rem var(--color-brand-blue);
+  background-color: var(--ride-bg-subtle);
+  box-shadow: 0 0 0 0.2rem var(--ride-brand-blue);
 }
 
 .ride-list > .ride-card:first-child {
-  border-top: 0.1rem solid var(--color-border);
+  border-top: 0.1rem solid var(--ride-border);
 }
 
 .ride-card:hover {
-  background-color: var(--color-bg-subtle);
+  background-color: var(--ride-bg-subtle);
 }
 
 /* Recommended badge, pinned to the top-left corner of the row */
@@ -91,14 +46,14 @@ html {
   position: absolute;
   top: -0.8rem;
   left: 1.6rem;
-  background-color: var(--color-success);
-  color: var(--color-white);
+  background-color: var(--ride-success);
+  color: var(--ride-white);
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.05rem;
   text-transform: uppercase;
   padding: 0.4rem 1rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--ride-radius-sm);
 }
 
 /* ---------------------------------------------------------------- */
@@ -112,7 +67,7 @@ html {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: var(--ride-radius-sm);
 }
 
 .ride-card__image-img {
@@ -146,7 +101,7 @@ html {
 .ride-card__name {
   font-size: 1.8rem;
   font-weight: 800;
-  color: var(--color-text-primary);
+  color: var(--ride-text-primary);
   letter-spacing: -0.02rem;
 }
 
@@ -156,18 +111,18 @@ html {
   gap: 0.3rem;
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--color-text-secondary);
+  color: var(--ride-text-secondary);
 }
 
 .ride-card__inline-icon {
   width: 1.4rem;
   height: 1.4rem;
-  color: var(--color-text-muted);
+  color: var(--ride-text-muted);
 }
 
 .ride-card__models {
   font-size: 1.3rem;
-  color: var(--color-text-secondary);
+  color: var(--ride-text-secondary);
   line-height: 1.4;
 }
 
@@ -198,20 +153,20 @@ html {
   gap: 0.4rem;
   font-size: 1.35rem;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: var(--ride-text-primary);
   white-space: nowrap;
 }
 
 .ride-card__spec-icon {
   width: 1.5rem;
   height: 1.5rem;
-  color: var(--color-text-muted);
+  color: var(--ride-text-muted);
   flex-shrink: 0;
 }
 
 .ride-card__tagline {
   font-size: 1.3rem;
-  color: var(--color-text-secondary);
+  color: var(--ride-text-secondary);
 }
 
 /* ---------------------------------------------------------------- */
@@ -227,13 +182,13 @@ html {
 .ride-card__price {
   font-size: 2rem;
   font-weight: 800;
-  color: var(--color-text-primary);
+  color: var(--ride-text-primary);
   letter-spacing: -0.02rem;
 }
 
 .ride-card__price-caption {
   font-size: 1.2rem;
-  color: var(--color-text-muted);
+  color: var(--ride-text-muted);
 }
 
 /* ---------------------------------------------------------------- */
@@ -252,11 +207,11 @@ html {
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--ride-radius-pill);
   cursor: pointer;
   transition:
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
+    background-color var(--ride-transition-fast),
+    transform var(--ride-transition-fast);
 }
 
 .btn:active {
@@ -265,15 +220,15 @@ html {
 
 .btn--select-cab {
   width: 100%;
-  background-color: var(--color-brand-blue);
-  color: var(--color-white);
+  background-color: var(--ride-brand-blue);
+  color: var(--ride-white);
   font-size: 1.4rem;
   font-weight: 700;
   padding: 1rem 1.6rem;
 }
 
 .btn--select-cab:hover {
-  background-color: var(--color-brand-blue-dark);
+  background-color: var(--ride-brand-blue-dark);
 }
 
 .ride-card__details-toggle {
@@ -284,7 +239,7 @@ html {
   background: none;
   border: none;
   padding: 0.4rem 0;
-  color: var(--color-brand-blue);
+  color: var(--ride-brand-blue);
   font-size: 1.3rem;
   font-weight: 600;
   cursor: pointer;
@@ -293,7 +248,7 @@ html {
 .ride-card__details-icon {
   width: 1.4rem;
   height: 1.4rem;
-  transition: transform var(--transition-fast);
+  transition: transform var(--ride-transition-fast);
 }
 
 .ride-card__details-icon--open {
@@ -308,7 +263,7 @@ html {
   grid-column: 1 / -1;
   margin-top: 1.2rem;
   padding-top: 1.6rem;
-  border-top: 0.1rem dashed var(--color-border);
+  border-top: 0.1rem dashed var(--ride-border);
 }
 
 .ride-card__details-grid {
@@ -326,14 +281,14 @@ html {
 
 .ride-card__details-row dt {
   font-size: 1.15rem;
-  color: var(--color-text-muted);
+  color: var(--ride-text-muted);
 }
 
 .ride-card__details-row dd {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--color-text-primary);
+  color: var(--ride-text-primary);
 }
 
 /* ---------------------------------------------------------------- */
@@ -344,7 +299,7 @@ html {
   padding: 4rem 2rem;
   text-align: center;
   font-size: 1.4rem;
-  color: var(--color-text-muted);
+  color: var(--ride-text-muted);
 }
 
 /* ---------------------------------------------------------------- */
@@ -353,7 +308,7 @@ html {
 
 .btn:focus-visible,
 .ride-card__details-toggle:focus-visible {
-  outline: 0.2rem solid var(--color-brand-blue);
+  outline: 0.2rem solid var(--ride-brand-blue);
   outline-offset: 0.2rem;
 }
 
@@ -361,7 +316,7 @@ html {
 /* Responsive Layout Adaptation Matrix                              */
 /* ---------------------------------------------------------------- */
 
-/* Medium Layout Transition Area (Approx under 992px window width) */
+/* Medium Layout Transition Area (Approx under 99.2rem window width) */
 @media (max-width: 992px) {
   .ride-card {
     grid-template-columns: 12rem 1fr auto;
@@ -385,7 +340,7 @@ html {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    border-top: 0.1rem solid var(--color-border);
+    border-top: 0.1rem solid var(--ride-border);
     padding-top: 1rem;
     margin-top: 0.4rem;
   }
@@ -401,7 +356,7 @@ html {
   }
 }
 
-/* Small / Mobile Viewports (< 576px) */
+/* Small / Mobile Viewports (< 57.6rem) */
 @media (max-width: 576px) {
   .ride-card {
     grid-template-columns: 8rem 1fr;
@@ -416,9 +371,9 @@ html {
   .ride-card__fare {
     align-items: flex-start;
     text-align: left;
-    background-color: var(--color-bg-subtle);
+    background-color: var(--ride-bg-subtle);
     padding: 0.8rem;
-    border-radius: var(--radius-sm);
+    border-radius: var(--ride-radius-sm);
   }
 
   .ride-card__actions {

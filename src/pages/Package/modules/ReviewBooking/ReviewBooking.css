@@ -1,10 +1,10 @@
 .sb-coupon-row {
   display: flex;
-  gap: 10px;
+  gap: 1rem;
 }
 .sb-coupon-row input {
   flex: 1;
-  padding: 11px 13px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  border: 0.1rem solid var(--booking-line);
+  border-radius: var(--radius-md);
 }

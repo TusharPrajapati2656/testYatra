@@ -1,0 +1,540 @@
+/* ==========================================================================
+   DESIGN SYSTEM — GLOBAL TOKENS
+   Single source of truth for every color, type, spacing, radius, shadow,
+   border, transition, z-index and layout value used across the app.
+   All other stylesheets MUST consume these tokens via var(--token-name)
+   instead of hardcoding raw values.
+
+   Base unit: 1rem = 10px (html font-size: 62.5%, set once in reset.css).
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------ *
+   * 1. BRAND / CORE PALETTE
+   * ------------------------------------------------------------------ */
+  --color-primary: #005bbf;
+  --color-primary-hover: #00499a;
+  --color-primary-active: #003b7d;
+  --color-primary-light: #e5f0fb;
+  --color-primary-soft: #eef5fc;
+
+  --color-bg: #ebeef4;             /* app/page background */
+  --color-surface: #ffffff;        /* card / panel surface */
+  --color-surface-alt: #f5f7fa;    /* secondary surface / subtle fill */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* ------------------------------------------------------------------ *
+   * 2. NEUTRAL / TEXT SCALE
+   * ------------------------------------------------------------------ */
+  --color-ink-900: #0f172a;   /* headings / high-emphasis text */
+  --color-ink-800: #1e293b;
+  --color-ink-700: #334155;
+  --color-ink-600: #475569;   /* body text */
+  --color-ink-500: #64748b;   /* secondary / muted text */
+  --color-ink-400: #94a3b8;   /* placeholder / disabled text */
+  --color-text-primary: var(--color-ink-900);
+  --color-text-secondary: var(--color-ink-500);
+
+  --color-border: #e2e8f0;
+  --color-border-light: #edf0f5;
+  --color-border-strong: #cfd4e0;
+  --color-divider: #f1f5f9;
+
+  /* ------------------------------------------------------------------ *
+   * 3. SEMANTIC / STATUS COLORS
+   * ------------------------------------------------------------------ */
+  --color-success: #16a34a;
+  --color-success-bg: #e7f6ec;
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fff4e0;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fdecea;
+  --color-info: #2563eb;
+  --color-info-bg: #eaf2fe;
+  --color-accent: var(--color-primary);
+  --color-accent-gold: #c9a227;
+  --color-bg-card: var(--color-surface);
+
+  /* ------------------------------------------------------------------ *
+   * 4. TYPOGRAPHY
+   * ------------------------------------------------------------------ */
+  --font-family-base: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-family-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+
+  /* Sizes (rem, base 10px) — fluid clamps for headings */
+  --fs-h1: clamp(2.6rem, 2vw + 1.6rem, 3.6rem);
+  --fs-h2: clamp(2.2rem, 1.6vw + 1.4rem, 3rem);
+  --fs-h3: clamp(1.9rem, 1vw + 1.4rem, 2.4rem);
+  --fs-h4: 2rem;
+  --fs-h5: 1.7rem;
+  --fs-h6: 1.5rem;
+  --fs-body: 1.6rem;
+  --fs-small: 1.4rem;
+  --fs-caption: 1.2rem;
+  --fs-label: 1.3rem;
+  --fs-button: 1.4rem;
+  --fs-input: 1.5rem;
+
+  /* Line heights */
+  --lh-heading: 1.25;
+  --lh-body: 1.6;
+  --lh-tight: 1.35;
+
+  /* Letter spacing */
+  --ls-tight: -0.01em;
+  --ls-wide: 0.05em;
+
+  /* ------------------------------------------------------------------ *
+   * 5. SPACING SCALE (rem, base 10px)
+   * ------------------------------------------------------------------ */
+  --space-1: 0.4rem;
+  --space-2: 0.8rem;
+  --space-3: 1.2rem;
+  --space-4: 1.6rem;
+  --space-5: 2rem;
+  --space-6: 2.4rem;
+  --space-8: 3.2rem;
+  --space-10: 4rem;
+  --space-12: 4.8rem;
+  --space-16: 6.4rem;
+
+  /* ------------------------------------------------------------------ *
+   * 6. BORDER RADIUS
+   * ------------------------------------------------------------------ */
+  --radius-sm: 0.6rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.6rem;
+  --radius-xl: 2rem;
+  --radius-2xl: 2.4rem;
+  --radius-pill: 999rem;
+  --radius-circle: 50%;
+
+  /* ------------------------------------------------------------------ *
+   * 7. SHADOWS
+   * ------------------------------------------------------------------ */
+  --shadow-xs: 0 0.1rem 0.3rem rgba(16, 24, 40, 0.06);
+  --shadow-sm: 0 0.4rem 1.2rem rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 0.8rem 2.4rem rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 1.6rem 4rem rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 2rem 5rem rgba(15, 23, 42, 0.16);
+
+  /* ------------------------------------------------------------------ *
+   * 8. BORDERS
+   * ------------------------------------------------------------------ */
+  --border-width-sm: 0.1rem;
+  --border-width-md: 0.15rem;
+  --border-width-lg: 0.2rem;
+  --border-default: var(--border-width-sm) solid var(--color-border);
+
+  /* ------------------------------------------------------------------ *
+   * 9. TRANSITIONS
+   * ------------------------------------------------------------------ */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-medium: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* ------------------------------------------------------------------ *
+   * 10. Z-INDEX SCALE
+   * ------------------------------------------------------------------ */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-header: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+
+  /* ------------------------------------------------------------------ *
+   * 11. CONTAINER WIDTHS
+   * ------------------------------------------------------------------ */
+  --container-max: 144rem;   /* 1440px */
+  --container-lg: 128rem;    /* 1280px */
+  --container-md: 102.4rem;  /* 1024px */
+  --container-sm: 76.8rem;   /* 768px */
+  --container-gap: 2.4rem;
+
+  /* ------------------------------------------------------------------ *
+   * 12. BREAKPOINTS (reference only — CSS cannot interpolate custom
+   * properties into @media conditions; kept here as the documented
+   * source of truth so every @media rule in the app stays aligned)
+   * 1440 / 1280 / 1024 / 992 / 768 / 576 / 478
+   * ------------------------------------------------------------------ */
+
+  /* ==================================================================
+   * LEGACY GLOBAL THEME
+   * Site-wide palette consumed by shared/common components (Header,
+   * Footer, PopularLinks, PopularRoutes, Stepper, InternalLinks...).
+   * Names preserved exactly as-is: many components depend on them.
+   * ================================================================== */
+  --navy: #0f3f38;
+  --blue: #b5722e;
+  --blue2: #93591f;
+  --sky: #e9efe6;
+  --coral: #b5432a;
+  --ink: #1b2420;
+  --muted: #3d4a43;
+  --line: #dbe2d5;
+  --bg: #eff2ea;
+  --green: #2e6e49;
+  --shadow: 0 0.1rem 0.3rem rgba(15, 40, 30, 0.09);
+
+  /* ==================================================================
+   * BOOKING FLOW THEME
+   * Consumed by the booking app shell and its nested modules (booking/,
+   * pages/Cab, pages/Package, pages/InternalLinks).
+   * ================================================================== */
+  --booking-navy: #102a43;
+  --booking-blue: #087dd1;
+  --booking-blue2: #055fa5;
+  --booking-sky: #eaf6ff;
+  --booking-coral: #ff5b4d;
+  --booking-ink: #152536;
+  --booking-muted: #21262b;
+  --booking-line: #dfe7ef;
+  --booking-bg: #f4f7fa;
+  --booking-green: #14865c;
+  --booking-green-light: #e7f6ec;
+  --booking-green-border: #b7e4d1;
+  --booking-danger: #dc2626;
+  --booking-shadow: 0 1.2rem 4rem rgba(20, 52, 81, 0.12);
+
+  /* ==================================================================
+   * COMPONENT-SCOPED ACCENT PALETTES
+   * Distinct per-surface brand accents that intentionally differ from
+   * the core palette (kept to avoid any visual regression). Prefixed
+   * uniquely so no component can silently override another's tokens.
+   * ================================================================== */
+
+  /* SearchBar family (Flight/Hotel/Cab/Package search bars) */
+  --sb-color-primary: #087dd1;
+  --sb-color-primary-hover: #055fa5;
+  --sb-color-white: #ffffff;
+  --sb-color-ink: #1a1a2e;
+  --sb-color-text: #555555;
+  --sb-color-text-strong: #444444;
+  --sb-color-muted: #666666;
+  --sb-color-text-light: #888888;
+  --sb-color-text-lighter: #999999;
+  --sb-color-border: #dddddd;
+  --sb-color-border-light: #e8e8e8;
+  --sb-color-border-lighter: #eeeeee;
+  --sb-color-divider: #f5f5f5;
+  --sb-color-hover-bg: #f5f8ff;
+  --sb-color-item-hover-bg: #f0f7ff;
+  --sb-color-input-bg: #f9f9f9;
+  --sb-color-scrollbar-track: #f1f1f1;
+  --sb-fare-text: #334155;
+  --sb-fare-border: #d6e3ef;
+  --sb-fare-label: #64748b;
+  --sb-color-danger-bg: #fdecea;
+  --sb-color-danger-text: #b3261e;
+  --sb-color-badge-red: #ff4757;
+  --sb-radius-sm: 0.8rem;
+  --sb-radius-md: 1.2rem;
+  --sb-radius-lg: 1.6rem;
+  --sb-radius-xl: 2rem;
+  --sb-radius-pill: 999rem;
+  --sb-shadow-card: 0 0.25rem 3rem rgba(0, 0, 0, 0.1);
+  --sb-shadow-nav: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.16);
+  --sb-shadow-dropdown: 0 0.8rem 3.2rem rgba(0, 0, 0, 0.14);
+  --sb-shadow-swap: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.12);
+  --sb-shadow-btn: 0 0.4rem 1.2rem rgba(8, 125, 209, 0.25);
+  --sb-shadow-btn-hover: 0 0.6rem 1.6rem rgba(8, 125, 209, 0.32);
+  --sb-transition-fast: 150ms ease;
+  --sb-transition-base: 200ms ease;
+  --sb-transition-medium: 250ms ease;
+  --sb-transition-slow: 350ms ease;
+
+  /* Hotel Card */
+  --hotel-ink: #1f2a24;
+  --hotel-ink-muted: #6b7280;
+  --hotel-canvas: #ffffff;
+  --hotel-canvas-alt: #faf7f2;
+  --hotel-border: #ede7dd;
+  --hotel-gold: #c9a227;
+  --hotel-gold-deep: #a8841c;
+  --hotel-gold-bg: #fbf3dc;
+  --hotel-gold-ink: #6b5205;
+  --hotel-plaque-bg: #1f2a24;
+  --hotel-plaque-ink: #ffffff;
+  --hotel-excellent: #1a7f3c;
+  --hotel-great: #2f7d5e;
+  --hotel-good: #a8841c;
+  --hotel-fair: #b3261e;
+  --hotel-tag-bg: #eaf3ee;
+  --hotel-tag-ink: #1a7f3c;
+  --hotel-danger-bg: #fdeaea;
+  --hotel-danger-ink: #b3261e;
+  --hotel-font-display: "Fraunces", "Georgia", serif;
+  --hotel-font-body: "Inter", "Segoe UI", sans-serif;
+  --hotel-radius-lg: 1.28rem;
+  --hotel-radius-md: 0.8rem;
+  --hotel-radius-sm: 0.48rem;
+  --hotel-shadow: 0 0.32rem 1.28rem rgba(31, 42, 36, 0.08);
+  --hotel-shadow-hover: 0 0.64rem 1.92rem rgba(31, 42, 36, 0.14);
+
+  /* Destination Card */
+  --dest-ink: #0f172a;
+  --dest-ink-muted: #64748b;
+  --dest-canvas: #ffffff;
+  --dest-canvas-alt: #f1f5f9;
+  --dest-border: #e2e8f0;
+  --dest-accent: #ff6b35;
+  --dest-accent-deep: #e5502a;
+  --dest-accent-bg: #fff1ea;
+  --dest-board-bg: #0f172a;
+  --dest-board-ink: #fbbf24;
+  --dest-trending-bg: #0f172a;
+  --dest-trending-ink: #fbbf24;
+  --dest-danger-bg: #fdeaea;
+  --dest-danger-ink: #b3261e;
+  --dest-font-display: "Manrope", "Segoe UI", sans-serif;
+  --dest-font-body: "Inter", "Segoe UI", sans-serif;
+  --dest-font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --dest-radius-lg: 1.6rem;
+  --dest-radius-sm: 0.6rem;
+  --dest-shadow: 0 0.4rem 1.6rem rgba(15, 23, 42, 0.1);
+  --dest-shadow-hover: 0 0.8rem 2.4rem rgba(15, 23, 42, 0.16);
+
+  /* Flight Card */
+  --fl-radius-card: 1.6rem;
+  --fl-shadow-card: 0 2rem 4rem rgba(15, 23, 42, 0.1);
+  --fl-shadow-cta: 0 0.8rem 1.6rem rgba(79, 70, 229, 0.3);
+  --fl-shadow-cta-hover: 0 1.2rem 2rem rgba(79, 70, 229, 0.35);
+  --fl-white: #ffffff;
+  --fl-text: #172b4d;
+  --fl-muted: #6b7280;
+  --fl-border: #e5e7eb;
+  --fl-teal-icon: #2563eb;
+  --fl-badge-green-bg: #dcfce7;
+  --fl-badge-green-text: #16a34a;
+  --fl-badge-purple-bg: #ede9fe;
+  --fl-danger: #ef4444;
+  --fl-primary: #087dd1;
+  --fl-gradient-start: #4f46e5;
+  --fl-gradient-end: #7c3aed;
+  --fl-amenity-bg: #f8fafc;
+
+  /* Cab Card */
+  --cab-ink: #14171f;
+  --cab-ink-muted: #6b7280;
+  --cab-canvas: #ffffff;
+  --cab-canvas-alt: #f6f7f9;
+  --cab-border: #e7e8ec;
+  --cab-accent: #ffc53d;
+  --cab-accent-deep: #e0a621;
+  --cab-accent-ink: #4a3400;
+  --cab-success-bg: #e7f6ec;
+  --cab-success-ink: #1a7f3c;
+  --cab-warning-bg: #fff4e0;
+  --cab-warning-ink: #9a5b00;
+  --cab-danger-bg: #fdeaea;
+  --cab-danger-ink: #b3261e;
+  --cab-pickup: #16a34a;
+  --cab-drop: #dc2626;
+  --cab-font-display: "Sora", "Segoe UI", sans-serif;
+  --cab-font-body: "Inter", "Segoe UI", sans-serif;
+  --cab-font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --cab-radius-lg: 1.28rem;
+  --cab-radius-md: 0.8rem;
+  --cab-radius-sm: 0.48rem;
+  --cab-shadow: 0 0.32rem 1.28rem rgba(20, 23, 31, 0.08);
+  --cab-shadow-hover: 0 0.64rem 1.92rem rgba(20, 23, 31, 0.14);
+
+  /* Footer */
+  --pb-bg-main: #102a43;
+  --pb-bg-surface: #0f1f2e;
+  --pb-bg-card-hover: #1a3550;
+  --pb-accent-blue: #087dd1;
+  --pb-accent-red: #ff5b4d;
+  --pb-text-primary: #ffffff;
+  --pb-text-secondary: #e2e8f0;
+  --pb-text-muted: #8a9ba8;
+  --pb-border-subtle: rgba(255, 255, 255, 0.06);
+  --pb-border-focus: rgba(8, 125, 209, 0.3);
+  --pb-radius-sm: 0.6rem;
+  --pb-radius-md: 1.2rem;
+  --pb-radius-lg: 2rem;
+  --pb-transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* Results (Flight results list) */
+  --results-primary: #087dd1;
+  --results-primary-dark: #055fa5;
+  --results-bg: #f5f7fb;
+  --results-surface: #ffffff;
+  --results-text: #172b4d;
+  --results-muted: #6b7280;
+  --results-border: #e5e7eb;
+  --results-success: #22c55e;
+  --results-danger: #ef4444;
+  --results-radius: 1.4rem;
+  --results-shadow: 0 1rem 3rem rgba(15, 23, 42, 0.08);
+  --results-navy: #1e2a5e;
+  --results-icon-blue: #2563eb;
+  --results-badge-green-bg: #dcfce7;
+  --results-badge-green-text: #16a34a;
+  --results-badge-purple-bg: #ede9fe;
+  --results-gradient-start: #4f46e5;
+  --results-gradient-end: #7c3aed;
+  --results-amenity-bg: #f8fafc;
+
+  /* Hotel Ticket */
+  --ticket-primary: #0b5ed7;
+  --ticket-primary-light: #eef5ff;
+  --ticket-success: #1bb55c;
+  --ticket-warning: #ffb020;
+  --ticket-text: #172b4d;
+  --ticket-muted: #667085;
+  --ticket-border: #dbe5f0;
+  --ticket-bg: #f5f8fc;
+  --ticket-white: #ffffff;
+  --ticket-shadow: 0 1rem 3rem rgba(15, 23, 42, 0.08);
+  --ticket-radius: 1.8rem;
+
+  /* Cab Results (pages/Cab/modules/CabResults) */
+  --cabresults-brand-red: #e31c23;
+  --cabresults-brand-blue: #1a56db;
+  --cabresults-brand-blue-dark: #1442ad;
+  --cabresults-white: #ffffff;
+  --cabresults-bg-page: #f5f6f9;
+  --cabresults-bg-card: #ffffff;
+  --cabresults-bg-subtle: #f0f2f7;
+  --cabresults-border: #e2e5ec;
+  --cabresults-border-strong: #cfd4e0;
+  --cabresults-text-primary: #16192b;
+  --cabresults-text-secondary: #5b6072;
+  --cabresults-text-muted: #8a8fa3;
+  --cabresults-text-inverse: #ffffff;
+  --cabresults-success: #1b8a5a;
+  --cabresults-success-bg: #e6f6ee;
+  --cabresults-danger: #d92d20;
+  --cabresults-danger-bg: #fdecea;
+  --cabresults-badge-bg: #1b8a5a;
+  --cabresults-radius-sm: 10rem;
+  --cabresults-radius-md: 1rem;
+  --cabresults-radius-lg: 1.6rem;
+  --cabresults-radius-pill: 999rem;
+  --cabresults-shadow-sm: 0 0.1rem 0.3rem rgba(16, 24, 40, 0.06);
+  --cabresults-shadow-md: 0 0.4rem 1.2rem rgba(16, 24, 40, 0.08);
+  --cabresults-shadow-lg: 0 0.8rem 2.4rem rgba(16, 24, 40, 0.12);
+  --cabresults-page-max-width: 144rem;
+  --cabresults-content-gap: 2.4rem;
+  --cabresults-transition-fast: 150ms ease;
+  --cabresults-transition-base: 220ms ease;
+  --cabresults-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Ride Option List (shared by both CabResults route variants) */
+  --ride-white: #ffffff;
+  --ride-bg-subtle: #f5f6f9;
+  --ride-border: #ebedf2;
+  --ride-text-primary: #16192b;
+  --ride-text-secondary: #5b6072;
+  --ride-text-muted: #9599a8;
+  --ride-brand-blue: #2547d0;
+  --ride-brand-blue-dark: #1c37a8;
+  --ride-success: #1b8a5a;
+  --ride-radius-sm: 0.6rem;
+  --ride-radius-pill: 999rem;
+  --ride-transition-fast: 150ms ease;
+  --ride-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Cab Payment */
+  --cp-primary: #2563eb;
+  --cp-primary-dark: #1d4ed8;
+  --cp-bg: #f8fafc;
+  --cp-card: #ffffff;
+  --cp-border: #e2e8f0;
+  --cp-text: #0f172a;
+  --cp-muted: #64748b;
+  --cp-success: #16a34a;
+  --cp-error: #dc2626;
+  --cp-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.05);
+  --cp-radius: 1.6rem;
+  --cp-transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ==================================================================
+   * SAFETY-NET ALIASES
+   * A handful of files referenced bare tokens (--white, --danger, etc.)
+   * without ever defining them locally in the pre-refactor codebase.
+   * Aliased to their nearest semantic equivalent so nothing renders as
+   * an unset/broken value.
+   * ================================================================== */
+  --white: #ffffff;
+  --color-primary-dark: var(--color-primary-active);
+
+  /* Visa — search bar / hero / country cards */
+  --vl-blue: #1469f5;
+  --vl-blue-hover: #0a52cc;
+  --vl-navy: #091a3b;
+  --vl-muted: #5f6b82;
+  --vl-border: #edf0f5;
+  --vl-border-focus: #a9c8ff;
+  --vl-bg-surface: #ffffff;
+  --vl-line: #edf0f5;
+  --vl-shadow-sm: 0 0.4rem 1.2rem rgba(9, 26, 59, 0.03);
+  --vl-shadow-md: 0 1.2rem 3.2rem rgba(19, 42, 83, 0.08);
+  --vl-radius-lg: 1.6rem;
+  --vl-radius-md: 1rem;
+  --vl-transition: 0.25s ease;
+
+  /* Visa — Why Choose Us */
+  --visa-why-primary: #2563eb;
+  --visa-why-primary-dark: #1d4ed8;
+  --visa-why-secondary: #0f172a;
+  --visa-why-text-primary: #1e293b;
+  --visa-why-text-secondary: #64748b;
+  --visa-why-border: #e2e8f0;
+  --visa-why-surface: #ffffff;
+  --visa-why-surface-light: #f8fafc;
+  --visa-why-shadow-sm: 0 0.8rem 2.4rem rgba(15, 23, 42, 0.06);
+  --visa-why-shadow-md: 0 1.6rem 4rem rgba(15, 23, 42, 0.1);
+  --visa-why-radius-lg: 2rem;
+  --visa-why-radius-md: 1.4rem;
+  --visa-why-transition: 0.35s ease;
+
+  /* Visa — Testimonials */
+  --visa-testi-primary: #2563eb;
+  --visa-testi-primary-dark: #1d4ed8;
+  --visa-testi-success: #16a34a;
+  --visa-testi-heading: #0f172a;
+  --visa-testi-text: #64748b;
+  --visa-testi-white: #ffffff;
+  --visa-testi-light: #f8fafc;
+  --visa-testi-border: #e2e8f0;
+  --visa-testi-star: #fbbf24;
+  --visa-testi-shadow-sm: 0 1rem 3rem rgba(15, 23, 42, 0.06);
+  --visa-testi-shadow-lg: 0 2rem 5rem rgba(15, 23, 42, 0.12);
+  --visa-testi-transition: 0.35s ease;
+  --visa-testi-radius-lg: 2rem;
+  --visa-testi-radius-md: 1.4rem;
+
+  /* Visa Flow (multi-step visa application) */
+  --visaflow-blue: #1469f5;
+  --visaflow-blue-hover: #0a52cc;
+  --visaflow-navy: #091a3b;
+  --visaflow-ink: #1e293b;
+  --visaflow-muted: #5f6b82;
+  --visaflow-line: #edf0f5;
+  --visaflow-bg: #f8fafc;
+  --visaflow-green: #16a34a;
+  --visaflow-shadow-sm: 0 0.4rem 1.2rem rgba(9, 26, 59, 0.03);
+  --visaflow-shadow-md: 0 1.6rem 4rem rgba(9, 26, 59, 0.06);
+  --visaflow-shadow-lg: 0 2.4rem 6rem rgba(9, 26, 59, 0.12);
+  --visaflow-radius-lg: 1.6rem;
+  --visaflow-radius-md: 1rem;
+  --visaflow-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Seat selection (already scoped locally, mirrored here for discoverability) */
+  --seat-primary: #ff4b2b;
+  --seat-primary-dark: #e83817;
+}

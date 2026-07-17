@@ -1,50 +1,5 @@
-/* -------------------------------------------------------------------------
-   CabCard.css (Scaled to 80% of original size)
-   ---------------------------------------------------------------------
-   NOTE: add this once, globally (e.g. in your root index.css):
-
-     html { font-size: 62.5%; }   -> 1rem = 10px, makes rem math trivial
-
-   All sizes below are in rem based on that 10px root.
-------------------------------------------------------------------------- */
-
-:root {
-  /* Color tokens (Unchanged) */
-  --cab-ink: #14171f;               /* primary text */
-  --cab-ink-muted: #6b7280;         /* secondary text */
-  --cab-canvas: #ffffff;            /* card surface */
-  --cab-canvas-alt: #f6f7f9;        /* subtle fills */
-  --cab-border: #e7e8ec;
-
-  --cab-accent: #ffc53d;            /* taxi-yellow signature accent */
-  --cab-accent-deep: #e0a621;       /* accent hover/active */
-  --cab-accent-ink: #4a3400;        /* text on accent (AA contrast) */
-
-  --cab-success-bg: #e7f6ec;
-  --cab-success-ink: #1a7f3c;
-  --cab-warning-bg: #fff4e0;
-  --cab-warning-ink: #9a5b00;
-  --cab-danger-bg: #fdeaea;
-  --cab-danger-ink: #b3261e;
-
-  --cab-pickup: #16a34a;
-  --cab-drop: #dc2626;
-
-  /* Typography */
-  --cab-font-display: 'Sora', 'Segoe UI', sans-serif;
-  --cab-font-body: 'Inter', 'Segoe UI', sans-serif;
-  --cab-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-
-  /* Layout Tokens (Scaled to 80%) */
-  --cab-radius-lg: 1.28rem;         /* 1.6rem * 0.8 */
-  --cab-radius-md: 0.8rem;          /* 1rem * 0.8 */
-  --cab-radius-sm: 0.48rem;         /* 0.6rem * 0.8 */
-  --cab-shadow: 0 0.32rem 1.28rem rgba(20, 23, 31, 0.08);
-  --cab-shadow-hover: 0 0.64rem 1.92rem rgba(20, 23, 31, 0.14);
-}
-
 .cab-cards {
-  width: 90%;                   /* 34rem * 0.8 */
+  width: 100%;                   /* 34rem * 0.8 */
   background: var(--cab-canvas);
   border: 0.1rem solid var(--cab-border);
   border-radius: var(--cab-radius-lg);
@@ -82,7 +37,7 @@
   width: 2.88rem;                   /* 3.6rem * 0.8 */
   height: 2.88rem;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: rgba(255, 255, 255, 0.92);
   display: flex;
   align-items: center;
@@ -109,7 +64,7 @@
   left: 0.96rem;
   bottom: 0.96rem;
   padding: 0.4rem 0.96rem;          /* 0.5rem, 1.2rem * 0.8 */
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
   font-size: 0.96rem;               /* 1.2rem * 0.8 */
   font-weight: 600;
   font-family: var(--cab-font-mono);
@@ -209,7 +164,7 @@
 .cab-cards__dot {
   width: 0.72rem;                   /* 0.9rem * 0.8 */
   height: 0.72rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 }
 
 .cab-cards__dot--pickup {
@@ -248,7 +203,7 @@
   left: 0;
   width: 0.64rem;                   /* 0.8rem * 0.8 */
   height: 0.64rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: var(--cab-accent-deep);
   transform: translate(-50%, -50%);
   animation: cab-route-travel 3.2s ease-in-out infinite;

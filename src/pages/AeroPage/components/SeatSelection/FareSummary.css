@@ -1,20 +1,20 @@
 .fare-summary {
-  padding: 16px;
-  border-radius: 4px;
+  padding: 1.6rem;
+  border-radius: 0.4rem;
 }
 
 .fare-header {
-  margin-bottom: 16px;
+  margin-bottom: 1.6rem;
 }
 
 .fare-header h2 {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 1rem;
 
   margin: 0;
 
-  font-size: 18px;
+  font-size: 1.8rem;
   color: #1b1f28;
 }
 
@@ -25,14 +25,14 @@
 .summary-section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 1rem;
 
-  margin-bottom: 18px;
+  margin-bottom: 1.8rem;
 }
 
 .summary-section h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1.6rem;
   color: #4b5563;
 }
 
@@ -41,10 +41,10 @@
   justify-content: space-between;
   align-items: center;
 
-  padding: 10px;
+  padding: 1rem;
 
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 0.1rem solid #e2e8f0;
+  border-radius: var(--radius-md);
 
   background: #fafbfc;
 }
@@ -52,7 +52,7 @@
 .summary-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 1.2rem;
 }
 
 .summary-left svg {
@@ -66,29 +66,29 @@
 }
 
 .passenger-type {
-  font-size: 13px;
+  font-size: 1.3rem;
   color: #7c8696;
 }
 
 .summary-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 1.2rem;
 }
 
 .seat-tag {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.6rem;
 
   background: #ff4b2b;
   color: white;
 
-  padding: 6px 12px;
+  padding: 0.6rem 1.2rem;
 
-  border-radius: 20px;
+  border-radius: var(--radius-xl);
 
-  font-size: 13px;
+  font-size: 1.3rem;
   font-weight: 600;
 }
 
@@ -102,27 +102,27 @@
 }
 
 .price-breakup {
-  border-top: 1px solid #e2e8f0;
-  padding-top: 14px;
+  border-top: 0.1rem solid #e2e8f0;
+  padding-top: 1.4rem;
 }
 
 .price-row {
   display: flex;
   justify-content: space-between;
 
-  margin-bottom: 10px;
+  margin-bottom: 1rem;
 
   color: #374151;
 }
 
 .divider {
-  height: 1px;
+  height: 0.1rem;
   background: #e2e8f0;
-  margin: 18px 0;
+  margin: 1.8rem 0;
 }
 
 .total-row {
-  font-size: 15px;
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
@@ -131,10 +131,10 @@
 }
 
 .final-row {
-  padding-top: 12px;
-  margin-top: 6px;
-  border-top: 1px dashed #cdd8e1;
-  font-size: 18px;
+  padding-top: 1.2rem;
+  margin-top: 0.6rem;
+  border-top: 0.1rem dashed #cdd8e1;
+  font-size: 1.8rem;
 }
 
 .total-row strong {
@@ -142,21 +142,21 @@
 }
 
 .summary-footer {
-  margin-top: 16px;
+  margin-top: 1.6rem;
 
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 1rem;
 
-  padding: 12px;
+  padding: 1.2rem;
 
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 
   background: #e8f5e9;
 
   color: #2e7d32;
 
-  font-size: 14px;
+  font-size: 1.4rem;
 }
 
 .summary-footer svg {
@@ -168,7 +168,7 @@
   .summary-passenger {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 1.2rem;
   }
 
   .summary-right {
@@ -181,7 +181,7 @@
 @media (max-width: 480px) {
 
   .fare-summary {
-    padding: 18px;
+    padding: 1.8rem;
   }
 
 }

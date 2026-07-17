@@ -1,16 +1,16 @@
 .sb-tnc-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin: 16px 0;
+  gap: 1rem;
+  margin: 1.6rem 0;
 }
 .sb-tnc-row label {
-  font-size: 13px;
+  font-size: 1.3rem;
   color: #5a675e;
 }
 .sb-secure-note {
   text-align: center;
-  font-size: 12px;
+  font-size: 1.2rem;
   color: #6b7669;
-  margin-top: 12px;
+  margin-top: 1.2rem;
 }

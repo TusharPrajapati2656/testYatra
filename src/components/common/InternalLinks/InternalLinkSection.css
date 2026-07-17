@@ -1,17 +1,8 @@
-/* -------------------------------------------------------------------------
-   InternalLinkSection.css
-   ---------------------------------------------------------------------
-   Root font-size (html { font-size: 62.5%; } -> 1rem = 10px) is already
-   set globally by Footer.css, which renders on every route. All sizes
-   below are rem, based on that 10px root. Colors reuse the global brand
-   tokens defined in src/index.css.
-------------------------------------------------------------------------- */
-
 .ils-section {
   --ils-gap: 1.6rem;
   --ils-radius: 1rem;
 
-  max-width: 120rem;
+  max-width: 140rem;
   margin: 0 auto;
   padding: 4rem 2rem;
 }
@@ -63,7 +54,7 @@
 .ils-section__link:focus-visible {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--color-white);
   transform: translateY(-0.2rem);
 }
 

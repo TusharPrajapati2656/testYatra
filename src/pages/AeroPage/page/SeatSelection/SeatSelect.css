@@ -13,7 +13,7 @@
   --green: #159947;
   --border: #d9d9d9;
   --border-strong: #dfe3e9;
-  --surface: #ffffff;
+  --surface: var(--color-white);
   --surface-soft: #fff7f5;
   --surface-muted: #f7f8fb;
   --surface-soft-alt: #fff8f8;
@@ -23,32 +23,32 @@
 
   width: 100%;
   min-height: 100vh;
-  padding: 14px 10px 32px;
+  padding: 1.4rem 1rem 3.2rem;
   background: var(--surface);
   color: var(--text);
 }
 
 .seat-selection-container {
-  width: min(1260px, 100%);
+  width: min(126rem, 100%);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
-  gap: 30px;
+  grid-template-columns: minmax(0, 1fr) 31rem;
+  gap: 3rem;
   align-items: flex-start;
 }
 
 .seat-left {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 1.8rem;
 }
 
 .seat-right {
   position: sticky;
-  top: 14px;
+  top: 1.4rem;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 1.8rem;
 }
 
 /* ---------------- COMMON CARDS ---------------- */
@@ -58,28 +58,28 @@
 .accordion-strip,
 .comfort-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  border: 0.1rem solid var(--border);
+  border-radius: 0.4rem;
   box-shadow: none;
 }
 
 /* ---------------- ADDON SUMMARY ---------------- */
 
 .addon-summary {
-  margin-top: 18px;
-  padding: 18px;
+  margin-top: 1.8rem;
+  padding: 1.8rem;
 }
 
 .addon-summary h3 {
-  margin-bottom: 14px;
-  font-size: 16px;
+  margin-bottom: 1.4rem;
+  font-size: 1.6rem;
 }
 
 .addon-summary-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 1rem;
 }
 
 .addon-summary-item:last-child {
@@ -98,21 +98,21 @@
 
 .trip-card {
   display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 10px;
-  padding: 14px 16px;
+  grid-template-columns: 2.8rem 1fr;
+  gap: 1rem;
+  padding: 1.4rem 1.6rem;
 }
 
 .trip-status,
 .accordion-strip i:first-child {
-  width: 18px;
-  height: 18px;
+  width: 1.8rem;
+  height: 1.8rem;
   display: inline-grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: var(--success);
   color: var(--surface);
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 .trip-title-row,
@@ -125,45 +125,45 @@
 
 .trip-title-row {
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 1.2rem;
+  margin-bottom: 1.6rem;
 }
 
 .trip-title-row h2,
 .comfort-heading h2,
 .promo-card h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 1.2;
 }
 
 .fare-pill {
-  border: 1px solid var(--primary);
+  border: 0.1rem solid var(--primary);
   color: var(--primary);
   background: var(--surface);
-  border-radius: 18px;
-  padding: 7px 12px;
+  border-radius: 1.8rem;
+  padding: 0.7rem 1.2rem;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 1.2rem;
 }
 
 .trip-flight-row {
   display: grid;
-  grid-template-columns: 34px 120px 1fr auto;
-  gap: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-strong);
+  grid-template-columns: 3.4rem 12rem 1fr auto;
+  gap: 1.8rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 0.1rem solid var(--border-strong);
 }
 
 .airline-mark {
-  width: 28px;
-  height: 28px;
+  width: 2.8rem;
+  height: 2.8rem;
   display: grid;
   place-items: center;
-  border-radius: 4px;
+  border-radius: 0.4rem;
   background: var(--primary);
   color: var(--surface);
-  font-size: 11px;
+  font-size: 1.1rem;
   font-weight: 800;
 }
 
@@ -172,8 +172,8 @@
 .trip-time {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
+  gap: 0.3rem;
+  font-size: 1.2rem;
 }
 
 .airline-copy span,
@@ -183,76 +183,76 @@
 .accordion-strip span,
 .accordion-strip small {
   color: var(--text);
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 .baggage-line {
-  gap: 14px;
-  margin-top: 9px;
-  font-size: 12px;
+  gap: 1.4rem;
+  margin-top: 0.9rem;
+  font-size: 1.2rem;
 }
 
 /* ---------------- ACCORDION ---------------- */
 
 .accordion-strip {
-  min-height: 58px;
+  min-height: 5.8rem;
   justify-content: space-between;
-  gap: 14px;
-  padding: 12px 16px;
+  gap: 1.4rem;
+  padding: 1.2rem 1.6rem;
 }
 
 .accordion-strip > div {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 0.9rem;
   flex-wrap: wrap;
 }
 
 .accordion-strip > div span {
   flex-basis: 100%;
-  margin-left: 27px;
+  margin-left: 2.7rem;
 }
 
 /* ---------------- COMFORT ---------------- */
 
 .comfort-card {
   border: 0;
-  padding-top: 10px;
+  padding-top: 1rem;
 }
 
 .comfort-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: 1.2rem;
+  margin-bottom: 0.8rem;
 }
 
 .comfort-tabs {
   display: flex;
-  gap: 26px;
-  border-bottom: 1px solid var(--border-strong);
-  margin-bottom: 12px;
+  gap: 2.6rem;
+  border-bottom: 0.1rem solid var(--border-strong);
+  margin-bottom: 1.2rem;
 }
 
 .comfort-tabs button {
   border: 0;
   background: var(--surface);
-  padding: 10px 0;
-  font-size: 13px;
+  padding: 1rem 0;
+  font-size: 1.3rem;
   color: var(--text);
   cursor: pointer;
 }
 
 .comfort-tabs button i {
-  margin-right: 6px;
+  margin-right: 0.6rem;
   color: var(--primary);
 }
 
 .comfort-tabs button.active {
   color: var(--text);
   font-weight: 800;
-  border-bottom: 3px solid var(--primary);
+  border-bottom: 0.3rem solid var(--primary);
 }
 
 /* Only one definition kept */
@@ -260,7 +260,7 @@
 .comfort-content {
   display: block;
   width: 100%;
-  margin-top: 15px;
+  margin-top: 1.5rem;
 }
 
 /* ---------------- COMMON BUTTONS ---------------- */
@@ -272,7 +272,7 @@
   border: none;
   background: transparent;
   color: var(--primary);
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -285,7 +285,7 @@
 .compulsory-dot {
   color: var(--primary);
   font-weight: bold;
-  margin-left: 2px;
+  margin-left: 0.2rem;
 }
 
 /* =========================
@@ -302,36 +302,36 @@
 .meal-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
+  gap: 2rem;
 }
 
 /* ---------- CARD ---------- */
 
 .meal-card {
-  width: 120px;
-  height: 120px;
+  width: 12rem;
+  height: 12rem;
 
   display: flex;
   flex-direction: column;
 
   overflow: hidden;
 
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 0.8rem;
 
-  background: #fff;
+  background: var(--color-white);
 
-  transition: 0.2s;
+  transition: var(--transition-base);
 }
 
 .meal-card:hover {
   border-color: #ff4b2b;
-  transform: translateY(-2px);
+  transform: translateY(-0.2rem);
 }
 
 .meal-card.selected {
   border-color: #ff4b2b;
-  box-shadow: 0 3px 8px rgba(255, 75, 43, 0.15);
+  box-shadow: 0 0.3rem 0.8rem rgba(255, 75, 43, 0.15);
 }
 
 /* ---------- IMAGE ---------- */
@@ -361,13 +361,13 @@
 .meal-type {
   position: absolute;
 
-  top: 4px;
-  right: 4px;
+  top: 0.4rem;
+  right: 0.4rem;
 
-  width: 10px;
-  height: 10px;
+  width: 1rem;
+  height: 1rem;
 
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 }
 
 .meal-type.veg {
@@ -381,15 +381,15 @@
 /* ---------- DETAILS ---------- */
 
 .meal-card-details {
-  padding: 5px;
+  padding: 0.5rem;
 
-  border-top: 1px solid #eee;
+  border-top: 0.1rem solid #eee;
 }
 
 .meal-card-details h4 {
   margin: 0;
 
-  font-size: 10px;
+  font-size: 1rem;
   font-weight: 600;
 
   white-space: nowrap;
@@ -398,7 +398,7 @@
 }
 
 .meal-bottom {
-  margin-top: 4px;
+  margin-top: 0.4rem;
 
   display: flex;
   justify-content: space-between;
@@ -406,23 +406,23 @@
 }
 
 .meal-price {
-  font-size: 10px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 /* ---------- ADD ---------- */
 
 .meal-add-btn {
-  width: 20px;
-  height: 20px;
+  width: 2rem;
+  height: 2rem;
 
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 
   background: #ff4b2b;
-  color: #fff;
+  color: var(--color-white);
 
-  font-size: 14px;
+  font-size: 1.4rem;
   font-weight: bold;
 
   cursor: pointer;
@@ -436,34 +436,34 @@
 
   background: #ff4b2b;
 
-  border-radius: 20px;
+  border-radius: var(--radius-xl);
 
   overflow: hidden;
 }
 
 .meal-qty button {
-  width: 18px;
-  height: 20px;
+  width: 1.8rem;
+  height: 2rem;
 
   border: none;
 
   background: transparent;
 
-  color: #fff;
+  color: var(--color-white);
 
   cursor: pointer;
 
-  font-size: 12px;
+  font-size: 1.2rem;
 }
 
 .meal-qty span {
-  width: 18px;
+  width: 1.8rem;
 
-  color: #fff;
+  color: var(--color-white);
 
   text-align: center;
 
-  font-size: 9px;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 /* ==========================================================
@@ -499,10 +499,10 @@
   border: 0.0625rem solid #e5e7eb;
   border-radius: 0.5rem;
 
-  background: #fff;
+  background: var(--color-white);
 
   cursor: pointer;
-  transition: 0.2s;
+  transition: var(--transition-base);
 }
 
 .baggage-card:hover {
@@ -592,15 +592,15 @@
 /* ---------- Disabled State ---------- */
 
 .addon-disabled-hint {
-  padding: 18px;
+  padding: 1.8rem;
 
-  border: 1px dashed var(--border);
-  border-radius: 12px;
+  border: 0.1rem dashed var(--border);
+  border-radius: 1.2rem;
 
   background: var(--surface-muted);
 
   color: var(--muted);
-  font-size: 13px;
+  font-size: 1.3rem;
 }
 
 /* ==========================================================
@@ -614,21 +614,21 @@
 
 .route-tabs {
   display: flex;
-  gap: 8px;
+  gap: 0.8rem;
   margin-bottom: 0;
 }
 
 .route-tabs button {
-  min-width: 78px;
-  padding: 10px 12px;
+  min-width: 7.8rem;
+  padding: 1rem 1.2rem;
 
-  border: 1px solid var(--text);
-  border-radius: 4px 4px 0 0;
+  border: 0.1rem solid var(--text);
+  border-radius: 0.4rem 0.4rem 0 0;
 
   background: var(--surface);
   color: var(--text);
 
-  font-size: 13px;
+  font-size: 1.3rem;
   font-weight: 800;
 
   cursor: pointer;
@@ -644,11 +644,11 @@
 
 .seat-workspace {
   display: grid;
-  grid-template-columns: 178px minmax(0, 1fr);
+  grid-template-columns: 17.8rem minmax(0, 1fr);
 
-  min-height: 510px;
+  min-height: 51rem;
 
-  border: 1px solid var(--border-strong);
+  border: 0.1rem solid var(--border-strong);
 }
 
 .seat-stage {
@@ -659,8 +659,8 @@
     90deg,
     #fbeeee 0%,
     #fff8f8 38%,
-    #ffffff 38%,
-    #ffffff 62%,
+    var(--color-white) 38%,
+    var(--color-white) 62%,
     #fff8f8 62%,
     #fbeeee 100%
   );
@@ -671,26 +671,26 @@
 .bottom-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 1.4rem;
 }
 
 .continue-btn {
-  min-width: 198px;
-  height: 48px;
+  min-width: 19.8rem;
+  height: 4.8rem;
 
-  padding: 0 18px;
+  padding: 0 1.8rem;
 
   border: none;
-  border-radius: 4px;
+  border-radius: 0.4rem;
 
   background: var(--primary);
-  color: #fff;
+  color: var(--color-white);
 
-  font-size: 13px;
+  font-size: 1.3rem;
   font-weight: 800;
 
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: var(--transition-base);
 }
 
 .continue-btn:hover:not(:disabled) {
@@ -706,13 +706,13 @@
 
 .seat-addons,
 .promo-card {
-  padding: 14px;
+  padding: 1.4rem;
 }
 
 .seat-addons-head span {
   color: var(--primary);
 
-  font-size: 10px;
+  font-size: 1rem;
   font-weight: 800;
 
   text-transform: uppercase;
@@ -720,35 +720,35 @@
 }
 
 .seat-addons-head h2 {
-  margin: 3px 0 14px;
-  font-size: 16px;
+  margin: 0.3rem 0 1.4rem;
+  font-size: 1.6rem;
 }
 
 .seat-addon-group + .seat-addon-group {
-  margin-top: 14px;
+  margin-top: 1.4rem;
 }
 
 .seat-addon-group h3 {
-  margin: 0 0 8px;
+  margin: 0 0 0.8rem;
 
   color: var(--muted);
 
-  font-size: 13px;
+  font-size: 1.3rem;
 }
 
 .seat-addon-option {
   width: 100%;
 
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 2.8rem 1fr auto;
   align-items: center;
-  gap: 10px;
+  gap: 1rem;
 
-  margin-top: 8px;
-  padding: 10px;
+  margin-top: 0.8rem;
+  padding: 1rem;
 
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border: 0.1rem solid var(--border-strong);
+  border-radius: 0.4rem;
 
   background: var(--surface);
   color: var(--text);
@@ -758,13 +758,13 @@
 }
 
 .seat-addon-option i {
-  width: 28px;
-  height: 28px;
+  width: 2.8rem;
+  height: 2.8rem;
 
   display: grid;
   place-items: center;
 
-  border-radius: 4px;
+  border-radius: 0.4rem;
 
   background: var(--surface-soft);
   color: var(--primary);
@@ -778,18 +778,18 @@
 }
 
 .seat-addon-option b {
-  font-size: 12px;
+  font-size: 1.2rem;
 }
 
 .seat-addon-option small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 1rem;
 }
 
 .seat-addon-option strong {
   color: var(--primary);
 
-  font-size: 11px;
+  font-size: 1.1rem;
   white-space: nowrap;
 }
 
@@ -801,7 +801,7 @@
 /* ---------------- Promo ---------------- */
 
 .promo-card h2 {
-  margin-bottom: 12px;
+  margin-bottom: 1.2rem;
 }
 
 .applied-promo {
@@ -809,32 +809,32 @@
   justify-content: space-between;
   align-items: center;
 
-  padding: 12px;
+  padding: 1.2rem;
 
-  border-radius: 4px;
+  border-radius: 0.4rem;
 
   background: var(--surface-muted);
 
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
 .promo-tabs {
   display: flex;
-  margin: 12px 0;
+  margin: 1.2rem 0;
 
-  border-bottom: 1px solid #dce1e8;
+  border-bottom: 0.1rem solid #dce1e8;
 }
 
 .promo-tabs button {
   flex: 1;
 
-  padding: 8px;
+  padding: 0.8rem;
 
   border: none;
   background: var(--surface);
 
-  font-size: 12px;
+  font-size: 1.2rem;
 
   cursor: pointer;
 }
@@ -842,7 +842,7 @@
 .promo-tabs button.active {
   color: var(--primary);
 
-  border-bottom: 2px solid var(--primary);
+  border-bottom: 0.2rem solid var(--primary);
 
   font-weight: 800;
 }
@@ -850,11 +850,11 @@
 .promo-offer {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 4px 8px;
+  gap: 0.4rem 0.8rem;
 
-  padding: 12px 0;
+  padding: 1.2rem 0;
 
-  border-bottom: 1px solid #e3e6eb;
+  border-bottom: 0.1rem solid #e3e6eb;
 }
 
 .promo-offer.selected {
@@ -864,13 +864,13 @@
 .promo-offer b {
   width: fit-content;
 
-  padding: 2px 6px;
+  padding: 0.2rem 0.6rem;
 
-  border: 1px dashed var(--primary);
+  border: 0.1rem dashed var(--primary);
 
   color: var(--primary);
 
-  font-size: 12px;
+  font-size: 1.2rem;
 }
 
 .promo-offer span {
@@ -878,26 +878,26 @@
 
   color: var(--muted);
 
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 /* ---------------- Reset Button ---------------- */
 
 .reset-btn {
   width: 100%;
-  height: 42px;
+  height: 4.2rem;
 
-  border: 1px solid var(--primary);
-  border-radius: 4px;
+  border: 0.1rem solid var(--primary);
+  border-radius: 0.4rem;
 
-  background: #fff;
+  background: var(--color-white);
   color: var(--primary);
 
-  font-size: 14px;
+  font-size: 1.4rem;
   font-weight: 800;
 
   cursor: pointer;
-  transition: 0.2s;
+  transition: var(--transition-base);
 }
 
 .reset-btn:hover {
@@ -908,30 +908,30 @@
 
 .summary-meals-list {
   width: 100%;
-  margin-top: 4px;
-  padding-left: 6px;
+  margin-top: 0.4rem;
+  padding-left: 0.6rem;
 }
 
 .summary-meal-row {
   display: flex;
   justify-content: space-between;
 
-  margin-bottom: 3px;
+  margin-bottom: 0.3rem;
 
   color: #475569;
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 /* ---------------- Scrollbar ---------------- */
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 0.8rem;
+  height: 0.8rem;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #8e8e8e;
-  border-radius: 50px;
+  border-radius: 5rem;
 }
 
 ::-webkit-scrollbar-track {

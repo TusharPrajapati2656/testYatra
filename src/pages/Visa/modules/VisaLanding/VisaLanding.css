@@ -6,30 +6,30 @@
   --vl-muted: #5d6881;
   --vl-line: #e6ebf3;
   min-height: 100vh;
-  background: #fff;
+  background: var(--color-white);
   color: var(--vl-navy);
 }
 
 .vl-container {
-  width: min(1400px, calc(100% - 64px));
+  width: min(140rem, calc(100% - 6.4rem));
   margin: 0 auto;
 }
 
 /* Shared small uppercase label used by Hero and SectionHeader */
 .vl-overline {
   color: var(--vl-blue);
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
 .vl-countries {
-  padding: 30px 0 22px;
+  padding: 3rem 0 2.2rem;
 }
 
 @media (max-width: 720px) {
   .vl-container {
-    width: min(100% - 32px, 1400px);
+    width: min(100% - 3.2rem, 140rem);
   }
 }

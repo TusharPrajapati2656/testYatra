@@ -19,9 +19,9 @@
 
 /* Common Card Base */
 .sb-card {
-  background: #ffffff;
+  background: var(--color-white);
   border: 0.1rem solid #e2e8f0;
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
   box-shadow: 0 0.4rem 2.5rem rgba(0, 0, 0, 0.015);
   box-sizing: border-box;
   margin-bottom: 0 !important;
@@ -47,7 +47,7 @@
   justify-content: center;
   width: 4.2rem;
   height: 4.2rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: #eff6ff;
   color: #2563eb;
   flex-shrink: 0;
@@ -81,7 +81,7 @@
   align-items: center;
   justify-content: center;
   background: #2563eb;
-  color: #ffffff;
+  color: var(--color-white);
   border: none;
   border-radius: 1.2rem;
   cursor: pointer;
@@ -101,9 +101,9 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
-  background: #ffffff;
+  background: var(--color-white);
   border: 0.1rem solid #e2e8f0;
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
   padding: 1rem 2rem;
   margin-block: 1rem;
   box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.01);
@@ -122,7 +122,7 @@
   justify-content: center;
   width: 4.4rem;
   height: 4.4rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   border: 0.15rem solid #dbeafe;
   color: #2563eb;
   background: #f8fafc;

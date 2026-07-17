@@ -12,8 +12,8 @@
   background-color: #334155;
   width: 100%;
   padding: 1.6rem 4.8rem;
-  border-radius: 1rem;
-  color: var(--white);
+  border-radius: var(--radius-md);
+  color: var(--color-white);
 }
 
 /* Rider Card & Form Elements */
@@ -63,7 +63,7 @@
   border: 0.15rem solid #e2e8f0;
   border-radius: 1.2rem;
   font-size: 1.4rem;
-  background: #ffffff;
+  background: var(--color-white);
   color: #0f172a;
   box-sizing: border-box;
   transition:
@@ -103,7 +103,7 @@
   padding: 0 1.6rem;
   border: 0.15rem solid #e2e8f0;
   border-radius: 1.2rem;
-  background: #fff;
+  background: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -138,7 +138,7 @@
   left: 0;
   right: 0;
 
-  background: #fff;
+  background: var(--color-white);
   border: 0.1rem solid #e2e8f0;
   border-radius: 1.2rem;
 
@@ -158,7 +158,7 @@
   border-radius: 0.8rem;
   font-size: 1.4rem;
   cursor: pointer;
-  transition: 0.2s;
+  transition: var(--transition-base);
   color: #334155;
 }
 
@@ -169,7 +169,7 @@
 
 .sb-rider-dropdown-item.selected {
   background: #2563eb;
-  color: #fff;
+  color: var(--color-white);
   font-weight: 600;
 }
 
@@ -182,7 +182,7 @@
   align-items: center;
   border: 0.15rem solid #e2e8f0;
   border-radius: 1.2rem;
-  background: #ffffff;
+  background: var(--color-white);
   overflow: hidden;
   transition:
     border-color 0.2s ease,
@@ -299,7 +299,7 @@
 /* Rider Right Side Panel Specific classes */
 .sb-rider-summary-card {
   padding: 1.5rem 2rem;
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
 }
 
 .sb-rider-summary-recommended-badge {
@@ -308,7 +308,7 @@
   font-size: 1.1rem;
   font-weight: 600;
   padding: 0.4rem 1rem;
-  border-radius: 0.6rem;
+  border-radius: var(--radius-sm);
 }
 
 .sb-rider-cab-product-info {
@@ -329,7 +329,7 @@
   width: 10rem;
   height: auto;
   background: #e2e8f0;
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   color: #94a3b8;
 }
 
@@ -396,14 +396,14 @@
 .sb-rider-node {
   width: 1rem;
   height: 1rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   margin-top: 0.4rem;
   flex-shrink: 0;
 }
 
 .sb-rider-node-start {
   background: #10b981;
-  border: 0.2rem solid #ffffff;
+  border: 0.2rem solid var(--color-white);
   box-shadow: 0 0 0 0.2rem #10b981;
 }
 
@@ -416,12 +416,12 @@
   height: 1.4rem;
   margin-left: -0.2rem;
   margin-top: 0.2rem;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 }
 
 .sb-rider-node-marker {
   font-size: 1.1rem;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .sb-rider-timeline-connector {
@@ -495,9 +495,9 @@
   justify-content: center;
   gap: 1rem;
   padding: 1rem;
-  background: #ffffff;
+  background: var(--color-white);
   border: 0.15rem solid #e2e8f0;
-  border-radius: 1.6rem;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition:
     transform 0.25s ease,
@@ -530,7 +530,7 @@
   width: 2rem;
   aspect-ratio: 1;
 
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 
   background: #f8fafc;
 
@@ -543,7 +543,7 @@
 
 .sb-rider-trip-card.active .sb-rider-trip-icon {
   background: #2563eb;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .sb-rider-trip-title {
@@ -587,7 +587,7 @@
 
   padding: 0.8rem 1.4rem;
 
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
 
   background: #ecfdf5;
 
@@ -612,7 +612,7 @@
 
   border: 0.1rem solid #e2e8f0;
 
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
 
   background: #f8fafc;
 }
@@ -663,7 +663,7 @@
 
   border-radius: 1.4rem;
 
-  background: #ffffff;
+  background: var(--color-white);
 
   transition:
     transform 0.25s,
@@ -708,7 +708,7 @@
 
   background: #f8fafc;
 
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
 
   border: 0.1rem solid #e2e8f0;
 }
@@ -717,7 +717,7 @@
   width: 7rem;
   height: 7rem;
 
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 
   background: linear-gradient(135deg, #2563eb, #60a5fa);
 
@@ -725,7 +725,7 @@
   align-items: center;
   justify-content: center;
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 3.2rem;
 
@@ -812,7 +812,7 @@
 
   background: #2563eb;
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 1.4rem;
 
@@ -926,7 +926,7 @@
   border: 0.1rem solid #edf2f7;
   border-radius: 1.2rem;
 
-  background: #ffffff;
+  background: var(--color-white);
 
   transition:
     transform 0.25s,
@@ -950,7 +950,7 @@
   width: 3.4rem;
   height: 3.4rem;
 
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 
   flex-shrink: 0;
 
@@ -997,9 +997,9 @@
   padding: 0.8rem 2rem;
 
   border: 0.1rem solid #e2e8f0;
-  border-radius: 1.6rem;
+  border-radius: var(--radius-lg);
 
-  background: #ffffff;
+  background: var(--color-white);
 
   transition:
     transform 0.25s,
@@ -1138,8 +1138,8 @@
   top: 0.6rem;
   width: 1.6rem;
   height: 1.6rem;
-  border-radius: 50%;
-  border: 0.3rem solid #fff;
+  border-radius: var(--radius-circle);
+  border: 0.3rem solid var(--color-white);
 }
 
 .sb-rider-cancel-item.success .sb-rider-cancel-dot {
@@ -1167,7 +1167,7 @@
 
   border: 0.1rem solid #e2e8f0;
   border-radius: 1.4rem;
-  background: #fff;
+  background: var(--color-white);
 }
 
 .sb-rider-cancel-content h4 {
@@ -1257,7 +1257,7 @@
 .sb-rider-progress {
   height: 1rem;
   overflow: hidden;
-  border-radius: 999rem;
+  border-radius: var(--radius-pill);
   background: #edf2f7;
 }
 
@@ -1281,7 +1281,7 @@
   padding: 2rem;
   border: 0.1rem solid #e2e8f0;
   border-radius: 1.8rem;
-  background: #fff;
+  background: var(--color-white);
 
   transition:
     transform 0.25s,
@@ -1310,7 +1310,7 @@
   width: 5.6rem;
   height: 5.6rem;
 
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 
   background: linear-gradient(135deg, #2563eb, #60a5fa);
 
@@ -1318,7 +1318,7 @@
   align-items: center;
   justify-content: center;
 
-  color: #fff;
+  color: var(--color-white);
   font-size: 2rem;
   font-weight: 700;
 
@@ -1475,9 +1475,9 @@
   gap: 1rem;
   height: fit-content; /* Important */
   min-height: 0; /* Helps in flex contexts */
-  background: #ffffff;
+  background: var(--color-white);
   border: 0.1rem solid #e5e7eb;
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
   box-shadow: 0 0.8rem 2.4rem rgba(15, 23, 42, 0.08);
   overflow-y: auto; /* Allows internal scroll if content is very long */
   max-height: calc(100vh - 4rem);
@@ -1651,7 +1651,7 @@
 
   border: 0.1rem solid #dbe4ee;
 
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
 
   font-size: 1.35rem;
 
@@ -1669,11 +1669,11 @@
 
   border: none;
 
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
 
   background: #2563eb;
 
-  color: #ffffff;
+  color: var(--color-white);
 
   cursor: pointer;
 
@@ -1815,7 +1815,7 @@
 
   background: linear-gradient(135deg, #2563eb, #1d4ed8);
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 1.5rem;
 
@@ -2020,7 +2020,7 @@
   .sb-rider-summary-card {
     padding: 2rem;
 
-    border-radius: 1.6rem;
+    border-radius: var(--radius-lg);
   }
 
   .sb-rider-payment-security {

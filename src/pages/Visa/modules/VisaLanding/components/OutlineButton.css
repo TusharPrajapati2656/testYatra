@@ -3,16 +3,16 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 39px;
-  padding: 8px 14px;
-  border: 1.5px solid #79aaff;
-  border-radius: 6px;
+  gap: 0.9rem;
+  min-height: 3.9rem;
+  padding: 0.8rem 1.4rem;
+  border: 0.15rem solid #79aaff;
+  border-radius: var(--radius-sm);
   color: var(--vl-blue);
-  background: #fff;
-  font-size: 12px;
+  background: var(--color-white);
+  font-size: 1.2rem;
   font-weight: 800;
-  transition: 0.2s;
+  transition: var(--transition-base);
 }
 .vl-outline-button:hover {
   border-color: var(--vl-blue);

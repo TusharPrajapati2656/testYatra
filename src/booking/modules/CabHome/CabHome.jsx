@@ -4,6 +4,8 @@ import Header from "../../../components/common/Header/Header";
 import { defaultCabSearch } from "../../../pages/Cab/shared/cabData";
 import "./CabHome.css";
 import CabFleetSection from "../../../components/common/commonCards/components/CabFleetSection";
+import OffersSection from "../../../components/offers/OffersSection/OffersSection";
+import WhyChooseUs from "../../../pages/Visa/modules/VisaLanding/components/WhyChooseUs";
 
 export default function CabHome({ cabSearch, setCabSearch }) {
   return (
@@ -21,8 +23,17 @@ export default function CabHome({ cabSearch, setCabSearch }) {
             onSearch={setCabSearch}
           />
         </main>
+
+        <section className="home-offer-section">
+          <OffersSection />
+        </section>
+
         <section className="cab-card-section">
-            <CabFleetSection />
+          <CabFleetSection />
+        </section>
+
+        <section className="why-choose-us">
+          <WhyChooseUs pageType="cabs" />
         </section>
       </div>
     </>
