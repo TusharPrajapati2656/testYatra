@@ -604,6 +604,7 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
                 className="fsb-dropdown-input"
                 placeholder="Search city or airport..."
                 value={fromQuery}
+                
                 onChange={(e) => setFromQuery(e.target.value)}
               />
               {filteredFrom.map((c) => (

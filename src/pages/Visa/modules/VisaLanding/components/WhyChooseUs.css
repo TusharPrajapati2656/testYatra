@@ -8,11 +8,7 @@
 
 .why-choose-us {
   padding: 2rem;
-  background: linear-gradient(
-    180deg,
-    var(--color-white) 0%,
-    #f8fbff 100%
-  );
+  background: linear-gradient(180deg, var(--color-white) 0%, #f8fbff 100%);
 }
 
 .why-choose-us__container {
@@ -26,50 +22,30 @@
 
 .why-choose-us__header {
   max-width: 72rem;
-  margin: 0 auto 6rem;
+  margin: 0 auto 1.2rem;
   text-align: center;
 }
 
-.why-choose-us__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  .why-choose-us__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-  padding: 0.8rem 1.8rem;
+    padding: 0.8rem 1.8rem;
 
-  border-radius: var(--radius-pill);
+    border-radius: var(--radius-pill);
 
-  background: rgba(37, 99, 235, 0.08);
+    background: rgba(37, 99, 235, 0.08);
 
-  color: var(--visa-why-primary);
+    color: var(--visa-why-primary);
 
-  font-size: 1.4rem;
-  font-weight: 700;
+    font-size: 1.4rem;
+    font-weight: 700;
 
-  letter-spacing: 0.05rem;
+    letter-spacing: 0.05rem;
 
-  margin-bottom: 1.8rem;
-}
-
-.why-choose-us__heading {
-  color: var(--visa-why-secondary);
-
-  font-size: 3.8rem;
-
-  font-weight: 800;
-
-  line-height: 1.25;
-
-  margin-bottom: 2rem;
-}
-
-.why-choose-us__subtitle {
-  color: var(--visa-why-text-secondary);
-
-  font-size: 1.7rem;
-
-  line-height: 1.8;
-}
+    margin-bottom: 1.8rem;
+  }
 
 /* ==========================================================
    GRID
@@ -127,11 +103,10 @@
   transform: scaleX(1);
 }
 
-.why-card__icon-wrapper{
+.why-card__icon-wrapper {
   display: flex;
   gap: 1rem;
 }
-
 
 /* ==========================================================
    ICON
@@ -166,7 +141,7 @@
 }
 
 .why-card__title {
- align-content: center;
+  align-content: center;
   font-size: 2rem;
   color: var(--visa-why-text-primary);
   line-height: 1.4;
@@ -179,10 +154,6 @@
 @media (max-width: 992px) {
   .why-choose-us {
     padding: 6rem 2rem;
-  }
-
-  .why-choose-us__heading {
-    font-size: 3.2rem;
   }
 
   .why-choose-us__grid {
@@ -203,14 +174,6 @@
     grid-template-columns: 1fr;
   }
 
-  .why-choose-us__heading {
-    font-size: 2.8rem;
-  }
-
-  .why-choose-us__subtitle {
-    font-size: 1.6rem;
-  }
-
   .why-card {
     padding: 2.4rem;
   }
@@ -225,7 +188,6 @@
   .why-card__title {
     font-size: 1.8rem;
   }
-
 }
 
 /* ==========================================================
@@ -235,14 +197,6 @@
 @media (max-width: 480px) {
   .why-choose-us {
     padding: 5rem 1.6rem;
-  }
-
-  .why-choose-us__heading {
-    font-size: 2.4rem;
-  }
-
-  .why-choose-us__subtitle {
-    font-size: 1.5rem;
   }
 
   .why-card {

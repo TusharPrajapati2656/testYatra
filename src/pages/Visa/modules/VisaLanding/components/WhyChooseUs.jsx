@@ -31,17 +31,7 @@ export default function WhyChooseUs({ pageType = "visa" }) {
     <section className="why-choose-us">
       <div className="why-choose-us__container">
         <header className="why-choose-us__header">
-          <span className="why-choose-us__badge">
-            {currentPageData.badge}
-          </span>
-
-          <h2 className="why-choose-us__heading">
-            {currentPageData.heading}
-          </h2>
-
-          <p className="why-choose-us__subtitle">
-            {currentPageData.subtitle}
-          </p>
+          <span className="why-choose-us__badge">{currentPageData.badge}</span>
         </header>
 
         <div className="why-choose-us__grid">

@@ -158,16 +158,6 @@ export default function Testimonials() {
           <span className="testimonials__badge">
             Testimonials
           </span>
-
-          <h2 className="testimonials__heading">
-            What Our Customers Say
-          </h2>
-
-          <p className="testimonials__subtitle">
-            Thousands of travellers trust our visa experts for a smooth,
-            transparent and hassle-free visa application experience.
-          </p>
-
         </header>
 
         <div className="testimonials__grid">

@@ -37,23 +37,12 @@
 }
 .vd-hero-content {
   padding: 3rem 3.4rem 2rem;
-  max-width: 65rem;
 }
-.vd-country-flag {
-  display: inline-grid;
-  width: 4.4rem;
-  height: 3.1rem;
-  place-items: center;
-  margin: 0 1.2rem 1.2rem 0;
-  border-radius: 0.4rem;
-  background: var(--color-white);
-  color: #000;
-  font-size: 2.3rem;
-  vertical-align: middle;
-}
+
 .vd-hero h1 {
+  font-size: 4.8rem;
   display: inline-block;
-  color: var(--color-white);  
+  color: var(--color-white);
   vertical-align: middle;
 }
 .vd-visa-badge {
@@ -63,50 +52,53 @@
   border-radius: 0.4rem;
   background: #d9f8e6;
   color: #137644;
-  font-size: 1.1rem;
   font-weight: 800;
 }
 .vd-hero p {
+  font-size: 1.7rem;
   margin: 1.4rem 0 0;
   color: #f2f7ff;
   max-width: 50rem;
-  font-size: 1.3rem;
-  line-height: 1.7;
 }
 .vd-stat-grid {
-  max-width: 94%;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.1rem;
+  gap: 2rem;
+  max-width: 95%;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
 }
 .vd-stat {
-  min-height: 7.8rem;
-  padding: 1.3rem 1.4rem;
-  background: rgba(250, 253, 255, 0.92);
-  color: var(--vd-navy);
+  background-color: #0000009e;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0.8rem 1.5rem;
 }
 .vd-stat span {
-  float: left;
-  margin: 0.2rem 1rem 2rem 0;
-  color: var(--vd-blue);
+  /* Removed float and large margins to avoid misalignment */
+  margin-bottom: 0.8rem;
+  color: var(--color-white);
   font-size: 1.8rem;
 }
 .vd-stat small,
 .vd-stat strong {
   display: block;
 }
+
 .vd-stat small {
-  color: #71809a;
-  font-size: 1rem;
+  font-size: 1.5rem;
+  color: var(--color-white);
+  font-weight: 500;
+  margin-bottom: 0.4rem; /* Optional clean spacing between text lines */
 }
+
 .vd-stat strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-size: 1.7rem;
+  color: var(--color-white);
 }
 .vd-layout {
   display: grid;
@@ -124,8 +116,6 @@
   position: relative;
   padding: 1.1rem 0;
   color: #526078;
-  font-size: 1.3rem;
-  font-weight: 700;
 }
 .vd-tabs a:first-child {
   color: var(--vd-blue);
@@ -146,10 +136,9 @@
   border-radius: var(--radius-md);
 }
 .vd-section h2 {
+  font-size: 2rem;
   margin: 0 0 1rem;
   color: var(--vd-navy);
-  font-size: 1.5rem;
-  font-weight: 800;
 }
 .vd-section h2 > i {
   margin-right: 1rem;
@@ -158,7 +147,7 @@
 .vd-section > p {
   margin: 0;
   color: #59667c;
-  font-size: 1.3rem;
+  font-size: 1.7rem;
   line-height: 1.7;
 }
 .vd-check-grid {
@@ -169,7 +158,7 @@
 .vd-check-grid p {
   margin: 0;
   color: #556278;
-  font-size: 1.2rem;
+  font-size: 1.7rem;
 }
 .vd-check-grid i {
   margin-right: 0.6rem;
@@ -183,6 +172,10 @@
   font-size: 1.2rem;
   line-height: 1.8;
 }
+
+.vd-documents li {
+  font-size: 1.7rem;
+}
 .vd-timeline {
   display: flex;
   align-items: center;
@@ -194,7 +187,7 @@
   align-items: center;
   gap: 0.7rem;
   color: #35435e;
-  font-size: 1.1rem;
+  font-size: 1.7rem;
 }
 .vd-step span {
   display: grid;
@@ -221,7 +214,7 @@
   padding: 0.9rem 1.2rem;
   border-bottom: 0.1rem solid #edf0f5;
   color: #5f6c82;
-  font-size: 1.2rem;
+  font-size: 1.7rem;
 }
 .vd-fees > div:last-child {
   border: 0;
@@ -247,8 +240,7 @@
   border: 0;
   background: none;
   color: #293852;
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.7rem;
   text-align: left;
 }
 .vd-faq-answer {
@@ -260,7 +252,7 @@
   overflow: hidden;
   margin: 0;
   color: #64718a;
-  font-size: 1.2rem;
+  font-size: 1.7rem;
   line-height: 1.65;
 }
 .vd-faq.is-open .vd-faq-answer {
@@ -281,7 +273,7 @@
   border: 0.1rem solid #e4ebf7;
   border-radius: var(--radius-sm);
   color: #2d3e5c;
-  font-size: 1.2rem;
+  font-size: 1.7rem;
   font-weight: 700;
 }
 .vd-related i {
@@ -331,7 +323,6 @@
 }
 .vd-apply-card button {
   width: 100%;
-  margin: 1.7rem 0 1.2rem;
   padding: 1.2rem;
   border: 0;
   border-radius: var(--radius-sm);
@@ -488,7 +479,7 @@
   gap: 0.7rem;
   margin-left: auto;
   color: #60708b;
-  font-size: 1rem;
+  font-size: 1.7rem;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -500,7 +491,7 @@
   outline: 0;
   color: var(--vd-blue);
   background: #f6f9ff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 800;
 }
 @media (max-width: 650px) {
@@ -526,7 +517,4 @@
 }
 .vd-tabs a:first-child {
   color: #0d5fe8;
-}
-.visa-details {
-  background: linear-gradient(180deg, #f8fbff 0%, #f2f6fc 100%);
 }

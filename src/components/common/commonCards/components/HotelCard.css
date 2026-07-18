@@ -145,7 +145,7 @@
   display: flex;
   align-items: center;
   gap: 0.32rem;
-  font-size: 0.96rem;               /* 1.2rem * 0.8 */
+  font-size: 1.2rem;
   color: var(--hotel-ink-muted);
   margin: 0;
 }
@@ -166,19 +166,13 @@
   gap: 0.16rem;
   flex-shrink: 0;
 }
-
-.hotel-card__rating-label {
-  font-size: 0.96rem;               /* 1.2rem * 0.8 */
-  font-weight: 700;
-}
-
 .hotel-card__rating-label--excellent { color: var(--hotel-excellent); }
 .hotel-card__rating-label--great { color: var(--hotel-great); }
 .hotel-card__rating-label--good { color: var(--hotel-good); }
 .hotel-card__rating-label--fair { color: var(--hotel-fair); }
 
 .hotel-card__review-count {
-  font-size: 0.8rem;                /* 1rem * 0.8 */
+  font-size: 1.8rem;                /* 1rem * 0.8 */
   color: var(--hotel-ink-muted);
 }
 
@@ -198,7 +192,7 @@
   border-radius: var(--radius-pill);
   background: var(--hotel-tag-bg);
   color: var(--hotel-tag-ink);
-  font-size: 0.8rem;                /* 1rem * 0.8 */
+  font-size: 1.2rem;                /* 1rem * 0.8 */
   font-weight: 600;
 }
 
@@ -207,7 +201,8 @@
 .hotel-card__amenities {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;                      /* 1rem * 0.8 */
+  gap: 0.8rem;          
+  font-size: 1.2rem;            /* 1rem * 0.8 */
   list-style: none;
   margin: 0.96rem 0 0;              /* 1.2rem * 0.8 */
   padding: 0.8rem 0 0;              /* Fixed syntax error: 1.rem to 0.8rem */
@@ -227,7 +222,7 @@
 }
 
 .hotel-card__amenity-label {
-  font-size: 0.8rem;                /* 1rem * 0.8 */
+  font-size: 1.2rem;                /* 1rem * 0.8 */
 }
 
 /* ---- Footer ------------------------------------------------------------ */
@@ -238,7 +233,7 @@
 
 .hotel-card__urgency {
   margin: 0 0 0.48rem;              /* 0.6rem * 0.8 */
-  font-size: 0.88rem;               /* 1.1rem * 0.8 */
+  font-size: 1.3rem;               /* 1.1rem * 0.8 */
   font-weight: 600;
   color: var(--hotel-fair);
 }
@@ -257,7 +252,7 @@
 }
 
 .hotel-card__original-price {
-  font-size: 0.8rem;                /* 1rem * 0.8 */
+  font-size: 1.2rem;                /* 1rem * 0.8 */
   color: var(--hotel-ink-muted);
   text-decoration: line-through;
 }
@@ -270,7 +265,7 @@
 }
 
 .hotel-card__price-suffix {
-  font-size: 0.8rem;                /* 1rem * 0.8 */
+  font-size: 1.2rem;                /* 1rem * 0.8 */
   color: var(--hotel-ink-muted);
 }
 
@@ -280,10 +275,8 @@
   border-radius: var(--hotel-radius-sm);
   background: var(--hotel-plaque-bg);
   color: var(--color-white);
-  font-size: 1.04rem;               /* 1.3rem * 0.8 */
-  font-weight: 700;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: nowrap;.hotel-card__rating-label
   transition: background 0.2s ease, transform 0.15s ease;
 }
 

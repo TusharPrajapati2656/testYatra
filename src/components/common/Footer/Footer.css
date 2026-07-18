@@ -48,7 +48,7 @@
 
 .brand-desc {
   color: var(--pb-text-muted);
-  font-size: 1.425rem; /* Original 0.95rem * 10 * 1.5x */
+  font-size: 1.7rem; /* Original 0.95rem * 10 * 1.5x */
   line-height: 1.65;
   margin: 0 0 3rem 0; /* Original 2rem * 10 * 1.5x */
 }
@@ -64,7 +64,7 @@
   display: flex;
   align-items: center;
   gap: 1.2rem; /* Original 0.8rem * 10 * 1.5x */
-  font-size: 1.425rem; /* Original 0.95rem * 10 * 1.5x */
+  font-size: 1.7rem; /* Original 0.95rem * 10 * 1.5x */
   color: var(--pb-text-secondary);
 }
 
@@ -120,8 +120,6 @@
 
 .section-heading {
   color: var(--pb-text-primary);
-  font-size: 1.65rem; /* Original 1.1rem * 10 * 1.5x */
-  font-weight: 600;
   margin: 0 0 2.7rem 0; /* Original 1.8rem * 10 * 1.5x */
   position: relative;
   text-transform: uppercase;
@@ -153,7 +151,7 @@
 /* Payments and App Cards Wrapper */
 .payment-info-text {
   color: var(--pb-text-muted);
-  font-size: 1.35rem; /* Original 0.9rem * 10 * 1.5x */
+  font-size: 1.7rem; /* Original 0.9rem * 10 * 1.5x */
   line-height: 1.5;
   margin: 0 0 1.8rem 0; /* Original 1.2rem * 10 * 1.5x */
 }
@@ -322,7 +320,7 @@
 
 .copyright-text {
   color: var(--pb-text-muted);
-  font-size: 1.275rem; /* Original 0.85rem * 10 * 1.5x */
+  font-size: 1.7rem; /* Original 0.85rem * 10 * 1.5x */
   margin: 0;
 }
 
@@ -335,7 +333,7 @@
 .legal-nav-links a {
   text-decoration: none;
   color: var(--pb-text-muted);
-  font-size: 1.275rem; /* Original 0.85rem * 10 * 1.5x */
+  font-size: 1.7rem; /* Original 0.85rem * 10 * 1.5x */
   transition: var(--pb-transition-smooth);
 }
 

@@ -7,7 +7,6 @@ export const countries = [
     id: "united-states",
     name: "United States",
     flag: "🇺🇸",
-    type: "Tourist Visa (B1/B2)",
     processing: "5 - 7 days",
     price: "₹8,160",
     image:
@@ -17,7 +16,6 @@ export const countries = [
     id: "united-kingdom",
     name: "United Kingdom",
     flag: "🇬🇧",
-    type: "Standard Visitor Visa",
     processing: "15 - 20 days",
     price: "₹10,538",
     image:
@@ -27,7 +25,6 @@ export const countries = [
     id: "canada",
     name: "Canada",
     flag: "🇨🇦",
-    type: "Visitor Visa",
     processing: "10 - 15 days",
     price: "₹9,743",
     image:
@@ -37,7 +34,6 @@ export const countries = [
     id: "australia",
     name: "Australia",
     flag: "🇦🇺",
-    type: "Visitor Visa",
     processing: "7 - 10 days",
     price: "₹7,620",
     image:
@@ -47,7 +43,6 @@ export const countries = [
     id: "schengen",
     name: "Schengen (Europe)",
     flag: "🇪🇺",
-    type: "Short Stay Visa",
     processing: "15 - 30 days",
     price: "₹6,180",
     image:
@@ -57,7 +52,6 @@ export const countries = [
     id: "germany",
     name: "Germany",
     flag: "🇩🇪",
-    type: "Schengen Visa",
     processing: "15 - 20 days",
     price: "₹6,180",
     image:
@@ -67,7 +61,6 @@ export const countries = [
     id: "france",
     name: "France",
     flag: "🇫🇷",
-    type: "Schengen Visa",
     processing: "15 - 30 days",
     price: "₹6,180",
     image:
@@ -77,7 +70,6 @@ export const countries = [
     id: "italy",
     name: "Italy",
     flag: "🇮🇹",
-    type: "Schengen Visa",
     processing: "15 - 30 days",
     price: "₹6,180",
     image:
@@ -87,7 +79,6 @@ export const countries = [
     id: "japan",
     name: "Japan",
     flag: "🇯🇵",
-    type: "Tourist Visa",
     processing: "5 - 7 days",
     price: "₹1,950",
     image:
@@ -97,7 +88,6 @@ export const countries = [
     id: "singapore",
     name: "Singapore",
     flag: "🇸🇬",
-    type: "Tourist eVisa",
     processing: "3 - 5 days",
     price: "₹2,600",
     image:
@@ -107,7 +97,6 @@ export const countries = [
     id: "thailand",
     name: "Thailand",
     flag: "🇹🇭",
-    type: "Tourist Visa",
     processing: "5 - 7 days",
     price: "₹2,500",
     image:
@@ -117,7 +106,6 @@ export const countries = [
     id: "uae",
     name: "United Arab Emirates",
     flag: "🇦🇪",
-    type: "Tourist eVisa",
     processing: "3 - 5 days",
     price: "₹3,499",
     image:

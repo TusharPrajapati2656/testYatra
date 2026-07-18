@@ -68,11 +68,6 @@
   color: var(--vl-blue);
   font-size: 1.5rem;
 }
-.vl-card-body .vl-card-type {
-  min-height: 2rem;
-  margin-top: 0.4rem;
-  color: #66738c;
-}
 .vl-card-actions {
   display: flex;
   gap: 1rem;

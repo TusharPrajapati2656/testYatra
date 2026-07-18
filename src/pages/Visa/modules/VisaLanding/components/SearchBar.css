@@ -6,85 +6,47 @@
    SECTION WRAPPER & CONTAINER
    ========================================================== */
 
-.vl-search {
-  position: relative;
-  z-index: 10;
-  margin-top: -2.4rem; /* Elegant overlap layout onto hero section */
-  padding: 0 2rem;
-}
-
 .vl-search__container {
-  width: min(140rem, 100%);
-  margin: 0 auto;
+  position: absolute;
+  top: calc(50% - 6.5rem);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60rem;
+  transform: translateX(-50%);
   padding: 2.8rem 3.2rem;
-  border: 0.1rem solid var(--vl-border);
-  border-radius: var(--vl-radius-lg);
-  background: var(--vl-bg-surface);
-  box-shadow: var(--vl-shadow-md);
-  box-sizing: border-box;
-}
-
-/* ==========================================================
-   LABEL TYPOGRAPHY
-   ========================================================== */
-
-.vl-search__label {
-  display: block;
-  margin-bottom: 1rem;
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: 0.03rem;
-  color: var(--vl-muted);
-  text-transform: uppercase;
+  z-index: 2;
 }
 
 /* ==========================================================
    FORM INTERACTIVE CONTAINER
    ========================================================== */
-
-.vl-search__form-row {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-}
-
 .vl-search__input-wrapper {
-  position: relative;
   display: flex;
   align-items: center;
-  flex: 1;
-  min-height: 5.4rem;
-  border: 0.15rem solid var(--vl-border);
-  border-radius: var(--vl-radius-md);
+  border-radius: 99rem;
   background: var(--vl-bg-surface);
+  padding-inline: 1rem;
   transition: border-color var(--vl-transition), box-shadow var(--vl-transition);
 }
-
-.vl-search__input-wrapper:focus-within {
-  border-color: var(--vl-blue);
-  box-shadow: 0 0 0 0.4rem rgba(20, 105, 245, 0.12);
-}
-
 /* ==========================================================
    INPUT ELEMENTS & DECORATIONS
    ========================================================== */
 
 .vl-search__icon {
   margin-left: 1.8rem;
-  color: #8593ac;
+  color: var(--vl-navy);
   font-size: 1.8rem;
   pointer-events: none;
 }
 
 .vl-search__input {
   flex: 1;
-  height: 100%;
   padding: 1.4rem 1.6rem;
   border: 0;
   outline: 0;
   background: transparent;
   color: var(--vl-navy);
-  font-size: 1.6rem;
+  font-size: 2rem;
   font-weight: 500;
 }
 
@@ -96,49 +58,14 @@
 /* ==========================================================
    ACTION BUTTONS
    ========================================================== */
-
-.vl-search__btn-submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: stretch;
-  padding: 0 3.2rem;
-  border: 0;
-  border-radius: var(--vl-radius-md);
-  background: var(--vl-blue);
+.vl-search__btn-submit{
+  font-size: 1.6rem;
   color: var(--color-white);
-  font-size: 1.5rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color var(--vl-transition), transform var(--vl-transition);
-}
+  padding: 1rem 5rem;
+  background-color: var(--vl-blue);
+  border-radius: 99rem;
 
-.vl-search__btn-submit:hover {
-  background: var(--vl-blue-hover);
 }
-
-.vl-search__btn-submit:active {
-  transform: scale(0.98);
-}
-
-.vl-search__btn-clear {
-  margin-right: 1.2rem;
-  padding: 0.6rem 1.2rem;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 1.2rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--vl-transition), color var(--vl-transition);
-}
-
-.vl-search__btn-clear:hover {
-  background: #e2e8f0;
-  color: var(--vl-navy);
-}
-
 /* ==========================================================
    SUGGESTIONS DROPDOWN PORTAL
    ========================================================== */

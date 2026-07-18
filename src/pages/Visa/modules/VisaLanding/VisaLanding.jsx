@@ -45,10 +45,7 @@ export default function VisaLanding() {
   return (
     <div className="visa-landing">
       <Header />
-
-      <main>
-        <Hero />
-
+        <main className="visa-hero--section">
         <SearchBar
           inputRef={inputRef}
           query={query}
@@ -59,8 +56,8 @@ export default function VisaLanding() {
           onKeyDown={handleKeyDown}
           onClear={clearQuery}
           onSearch={handleSearch}
-          onSelectCountry={selectCountry}
         />
+        </main>      
 
         <section className="vl-container vl-countries">
           <SectionHeader
@@ -78,7 +75,6 @@ export default function VisaLanding() {
         </section>
 
         <VisaAssistant onFocusSearch={focusSearchInput} />
-      </main>
 
       <section className="why-choose--us">
         <WhyChooseUs pageType="visa" />

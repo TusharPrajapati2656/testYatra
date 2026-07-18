@@ -11,6 +11,7 @@ import VisaTimeline from "./components/VisaTimeline";
 import FeesBreakdown from "./components/FeesBreakdown";
 import VisaApplyCard from "./components/VisaApplyCard";
 import Accordion from "./components/Accordion";
+import WhyChooseUs from "../VisaLanding/components/WhyChooseUs";
 
 // Data & Helpers
 import { visaCountries, fallbackVisa, visaFaqsList, relatedCountries } from "./data/visaData";
@@ -112,6 +113,9 @@ export default function VisaDetails() {
                   </Link>
                 ))}
               </div>
+            </section>
+            <section className="why-choose--us">
+              <WhyChooseUs />
             </section>
           </div>
 

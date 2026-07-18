@@ -10,8 +10,6 @@
 
 .footer-links__title {
   color: var(--pb-text-primary, var(--color-white));
-  font-size: 1.65rem;
-  font-weight: 600;
   margin: 0 0 2.7rem;
   text-transform: uppercase;
   letter-spacing: 0.05rem;
@@ -29,7 +27,7 @@
 .footer-links__link {
   display: inline-block;
   color: var(--pb-text-muted, #8a9ba8);
-  font-size: 1.425rem;
+  font-size: 1.7rem;
   text-decoration: none;
   transition: var(--pb-transition-smooth, all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1));
 }

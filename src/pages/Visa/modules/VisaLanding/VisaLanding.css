@@ -16,6 +16,15 @@
 }
 
 /* Shared small uppercase label used by Hero and SectionHeader */
+
+.visa-hero--section {
+  position: relative;
+  background-image: url(../../../../assets//images/visaBackground.jpg);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  min-height: 60vh;
+  z-index: 0;
+}
 .vl-overline {
   color: var(--vl-blue);
   font-size: 1.2rem;

@@ -21,7 +21,6 @@ export default function CountryCard({ country, saved, onToggleSave, onSelect }) 
       </div>
       <div className="vl-card-body">
         <h3>{country.name}</h3>
-        <p className="vl-card-type">{country.type}</p>
         <p>
           <i className="bi bi-clock" /> Processing: {country.processing}
         </p>

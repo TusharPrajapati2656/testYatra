@@ -7,7 +7,6 @@ export default function VisaHero({ visa, selectedVisaType }) {
       <img className="vd-hero-image" src={visa.image} alt="" />
       <div className="vd-hero-overlay" />
       <div className="vd-hero-content">
-        <span className="vd-country-flag">{visa.flag}</span>
         <div>
           <h1>{visa.name}</h1>
           <span className="vd-visa-badge">

@@ -4,10 +4,10 @@ export default function DetailIcon({ icon, label, value }) {
   return (
     <div className="vd-stat">
       <span>
-        <i className={`bi ${icon}`} />
-      </span>
-      <small>{label}</small>
-      <strong>{value}</strong>
+          <i className={`bi ${icon}`} />
+        </span>
+        <small>{label}</small>
+        <strong>{value}</strong>
     </div>
   );
 }

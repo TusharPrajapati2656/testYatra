@@ -28,15 +28,8 @@ export default function SearchBar({
   };
 
   return (
-    <section
-      className="vl-search"
-      aria-label="Search destination country"
-    >
+    <section className="vl-search" aria-label="Search destination country">
       <div className="vl-search__container">
-        <label htmlFor="visa-country-search" className="vl-search__label">
-          Destination country
-        </label>
-        
         <form onSubmit={handleSubmit} className="vl-search__form-row">
           <div className="vl-search__input-wrapper">
             <i className="bi bi-search vl-search__icon" aria-hidden="true" />
@@ -54,21 +47,10 @@ export default function SearchBar({
               aria-controls="visa-suggestions"
               aria-expanded={showSuggestions}
             />
-            {query && (
-              <button
-                className="vl-search__btn-clear"
-                type="button"
-                onClick={onClear}
-                aria-label="Clear search query"
-              >
-                Clear
-              </button>
-            )}
+            <button className="vl-search__btn-submit" type="submit">
+              Search
+            </button>
           </div>
-          
-          <button className="vl-search__btn-submit" type="submit">
-            Search
-          </button>
         </form>
 
         {showSuggestions && (

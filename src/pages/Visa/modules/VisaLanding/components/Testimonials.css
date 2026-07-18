@@ -26,7 +26,7 @@
 
 .testimonials__header {
   max-width: 72rem;
-  margin: 0 auto 6rem;
+  margin: 0 auto 1.2rem;
   text-align: center;
 }
 
@@ -47,22 +47,6 @@
   font-weight: 700;
 
   margin-bottom: 1.8rem;
-}
-
-.testimonials__heading {
-  font-size: 3.8rem;
-  font-weight: 800;
-
-  color: var(--visa-testi-heading);
-
-  margin-bottom: 1.8rem;
-}
-
-.testimonials__subtitle {
-  font-size: 1.7rem;
-  line-height: 1.8;
-
-  color: var(--visa-testi-text);
 }
 
 /* ==========================================================
@@ -306,11 +290,6 @@
 
   }
 
-  .testimonials__heading {
-
-    font-size: 3.2rem;
-
-  }
 
   .testimonial-card {
 
@@ -332,18 +311,6 @@
 
   }
 
-  .testimonials__heading{
-
-    font-size:2.8rem;
-
-  }
-
-  .testimonials__subtitle{
-
-    font-size:1.6rem;
-
-  }
-
   .testimonial-card{
 
     padding:2.4rem;
@@ -361,12 +328,6 @@
   .testimonials{
 
     padding:5rem 1.6rem;
-
-  }
-
-  .testimonials__heading{
-
-    font-size:2.4rem;
 
   }
 
