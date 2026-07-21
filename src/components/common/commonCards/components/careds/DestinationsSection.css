@@ -1,0 +1,21 @@
+.destinations {
+  padding: 4rem 2rem;
+  background: var(--dest-canvas-alt, #f1f5f9);
+}
+
+.destinations__heading {
+  font-family: var(--dest-font-display, 'Manrope', sans-serif);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--dest-ink, #0f172a);
+  text-align: center;
+  margin: 0 0 3.2rem;
+}
+
+.destinations__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28rem , 1fr));
+  gap: 2rem;
+  margin: 0 auto;
+  justify-items: center;
+}

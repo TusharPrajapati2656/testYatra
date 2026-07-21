@@ -8,6 +8,8 @@ function FeatureCard({ feature }) {
     <article className="why-card" style={{ "--accent-color": feature.accent }}>
       <div className="why-card__icon-wrapper">
         <i className="why-card__icon">{feature.icon}</i>
+      </div>
+      <div className="why-card__title-wrapper">
         <h3 className="why-card__title">{feature.title}</h3>
       </div>
     </article>

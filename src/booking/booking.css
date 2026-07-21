@@ -77,11 +77,23 @@ body {
 }
 
 .sb-search-card {
-  background: var(--color-white);
-  color: var(--booking-ink);
-  border-radius: 0 1.6rem 1.6rem 1.6rem;
-  padding: 2.4rem 2.5rem 3.4rem;
-  box-shadow: 0 1.6rem 5rem rgba(6, 29, 52, 0.23);
+  background: var(--sb-color-bg, #ffffff);
+  border-radius: var(--sb-radius-lg, 1.2rem);
+  box-shadow: var(--sb-shadow-md, 0 0.4rem 1.6rem rgba(0, 0, 0, 0.08));
+  padding: 2rem;
+  position: relative;
+}
+
+.sb-search-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  position: relative;
+  border: 0.1rem solid var(--sb-color-border);
+  border-radius: var(--sb-radius-sm);
+  background: var(--sb-color-bg, #ffffff);
+  overflow: visible;
+  gap: 0;
 }
 .sb-trip-row {
   display: flex;
@@ -108,39 +120,54 @@ body {
   accent-color: var(--booking-blue);
   margin-right: 0.7rem;
 }
-.sb-search-grid {
-  width: 100%;
-  display: flex;
-  border: 0.1rem solid var(--booking-line);
-  border-radius: 1.2rem;
-}
+
+/* Individual field cell mimicking common-field-cell behavior */
 .sb-search-field {
-  padding: 1.3rem 1.5rem;
-  min-width: 0;
-  flex: 1.35;
-  border-right: 0.1rem solid var(--booking-line);
+  position: relative;
   display: flex;
   flex-direction: column;
-  cursor: pointer;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 20rem;
+  padding: 1.2rem 1.6rem;
+  border-right: 0.1rem solid var(--sb-color-border-light);
+  gap: 0.6rem;
+  transition: var(--sb-transition-base, all 0.2s ease-in-out);
 }
+
+.sb-search-field:last-child {
+  border-right: none;
+}
+
 .sb-search-field small {
-  text-align: center;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #7e8c9a;
+  color: var(--sb-color-muted, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
 }
+
+/* Standardized control elements */
 .sb-search-field select,
 .sb-search-field input {
-  text-align: center;
-  border: 0;
-  outline: 0;
-  padding: 0.3rem 0;
-  background: transparent;
-  color: var(--booking-ink);
-  font: 700 1.7rem "Manrope";
   width: 100%;
+  height: 4.6rem;
+  padding: 0 1.2rem;
+  border: 0.1rem solid var(--sb-color-border-light);
+  border-radius: var(--sb-radius-md, 0.6rem);
+  background: transparent;
+  color: var(--sb-color-text, #1e293b);
+  font-size: 1.4rem;
+  outline: none;
+  transition: var(--sb-transition-base, all 0.2s ease-in-out);
 }
+
+.sb-search-field select:focus,
+.sb-search-field input:focus {
+  border-color: var(--sb-color-primary, #2563eb);
+  box-shadow: 0 0 0 0.3rem var(--sb-color-primary-alpha, rgba(37, 99, 235, 0.15));
+}
+
 .sb-search-field > span {
   text-align: center;
   overflow: hidden;
@@ -152,9 +179,15 @@ body {
 .sb-search-field.sb-date {
   flex: 0.85;
 }
+
+/* Inline groups for location/destination swaps */
 .sb-inline-selects {
   display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
 }
+
 .sb-inline-selects select:last-child {
   font-size: 1.2rem;
 }
@@ -327,14 +360,8 @@ body {
   padding: 1.4rem;
   box-shadow: none;
 }
-.sb-search-compact .sb-search-button {
-  bottom: 50%;
-  left: auto;
-  right: 1.4rem;
-  transform: scale(1);
-  min-width: auto;
-  border-radius: 0.8rem;
-}
+
+
 
 .result-search-btn{
   width: 100%;
@@ -343,11 +370,33 @@ body {
   align-items: center;
 }
 
+/* Primary search action trigger */
+.sb-search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 4.6rem;
+  padding: 1rem 6rem;
+  margin-top: 2rem;
+  border: none;
+  border-radius: var(--sb-radius-pill, 2rem);
+  background: var(--sb-color-primary, #2563eb);
+  color: var(--sb-color-white, #ffffff);
+  font-size: 1.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--sb-transition-base, all 0.2s ease-in-out);
+}
+
+.sb-search-button:hover {
+  background: var(--sb-color-primary-hover, #1d4ed8);
+}
+
 .sb-results-layout {
   max-width: min(144rem, 96%);
   margin: 2.6rem auto;
   display: grid;
-  grid-template-columns: 23.5rem 1fr;
+  grid-template-columns: 30rem 1fr;
   gap: 2.2rem;
 }
 .sb-filters {
@@ -1623,9 +1672,6 @@ body {
   }
   .sb-results-top .sb-outline i {
     font-size: 1.5rem;
-  }
-  .sb-modify-wrap {
-    display: none;
   }
   .sb-results-layout {
     width: 94%;

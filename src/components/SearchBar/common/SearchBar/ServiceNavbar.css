@@ -1,0 +1,102 @@
+/* ===========================
+   SERVICE NAVBAR
+=========================== */
+
+.service-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+
+  padding: 0.8rem;
+
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.service-nav-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+
+  min-width: 12rem;
+
+  padding: 0.5rem 1.6rem;
+
+  border: none;
+  border-radius: 99rem;
+
+  background: transparent;
+
+  color: var(--color-ink-700);
+
+  font-size: 1.7rem;
+  font-weight: var(--fw-semibold);
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+
+.service-nav-tab:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+
+  transform: translateY(-2px);
+}
+
+.service-nav-tab:hover .service-nav-icon {
+  transform: scale(1.12);
+}
+
+/* Active */
+
+.service-nav-active {
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  box-shadow: 0 0.6rem 1.6rem rgba(0, 91, 191, 0.25);
+}
+
+.service-nav-active:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-white);
+}
+
+.service-nav-active .service-nav-icon {
+  color: var(--color-white);
+}
+
+/* Icon */
+
+.service-nav-icon {
+  font-size: 1.8rem;
+  transition: transform 0.25s ease;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .service-nav-row {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .service-nav-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-nav-tab {
+    flex: 0 0 auto;
+  }
+}

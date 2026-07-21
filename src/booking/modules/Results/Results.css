@@ -24,7 +24,6 @@
 .sb-modify-wrap{
   max-width: min(144rem, 94%);
   margin:2rem auto 0;
-  padding:0 2.4rem;
 }
 
 /* =======================
@@ -79,7 +78,7 @@
 
 .sb-search-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));
+  grid-template-columns:repeat(auto-fit, minmax(20rem,1fr));
   gap:1.6rem;
 }
 

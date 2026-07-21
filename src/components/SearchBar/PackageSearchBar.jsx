@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import "./common.css";
 import "./PackageSearchBar.css";
+import { useNavigate } from "react-router-dom";
 
 const CITIES = [
   {
@@ -270,9 +271,9 @@ function Calendar({ selectedDate, onDateSelect, minDate }) {
 }
 
 export default function PackageSearchBar({ initialSearch, onSearch }) {
+
   const navigate = useNavigate();
 
-  const [activeNav, setActiveNav] = useState("packages");
   const [from, setFrom] = useState(
     findCityByCode(initialSearch?.from, CITIES[0]),
   );
@@ -423,28 +424,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
   return (
     <div className="psb-card">
       {/* TOP NAV */}
-      <div className="psb-nav-row">
-        {NAV_TABS.map((tab) => (
-          <button
-            key={tab.id}
-            className={`psb-nav-tab ${activeNav === tab.id ? "psb-nav-active" : ""}`}
-            onClick={() => {
-              setActiveNav(tab.id);
-              if (tab.id === "flights") navigate("/");
-              if (tab.id === "hotels") navigate("/hotels");
-              if (tab.id === "packages") navigate("/packages");
-              if (tab.id === "visa") navigate("/visa");
-              if (tab.id === "cabs") navigate("/cabs");
-            }}
-          >
-            <i
-              className={`bi ${TAB_ICONS[tab.id]} psb-nav-icon`}
-              aria-hidden="true"
-            />
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <ServiceNavbar activeTab="packages" />
 
       {/* PACKAGE TYPE */}
       <div className="psb-type-row">

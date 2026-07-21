@@ -14,13 +14,18 @@ import Accordion from "./components/Accordion";
 import WhyChooseUs from "../VisaLanding/components/WhyChooseUs";
 
 // Data & Helpers
-import { visaCountries, fallbackVisa, visaFaqsList, relatedCountries } from "./data/visaData";
+import {
+  visaCountries,
+  fallbackVisa,
+  visaFaqsList,
+  relatedCountries,
+} from "./data/visaData";
 import "./VisaDetails.css";
 
 export default function VisaDetails() {
   const { countryId } = useParams();
   const navigate = useNavigate();
-  
+
   // States
   const [openFaq, setOpenFaq] = useState(null);
   const [selectedVisaType, setSelectedVisaType] = useState("Tourist Visa");
@@ -31,12 +36,46 @@ export default function VisaDetails() {
   // Handlers
   const handleApplicationStart = () => {
     navigate(
-      `/visa/information?country=${encodeURIComponent(visa.name)}&type=${encodeURIComponent(selectedVisaType)}`
+      `/visa/information?country=${encodeURIComponent(visa.name)}&type=${encodeURIComponent(selectedVisaType)}`,
     );
   };
 
   const handleFaqToggle = (index) => {
     setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const VisaOverview = () => {
+    return (
+      <section id="overview" className="vd-section">
+        <h2>
+          <i className="bi bi-info-circle" /> Visa overview
+        </h2>
+        <p>
+          The {visa.name} {visa.type} lets you travel for tourism, visiting
+          family and friends, or other short-term activities. Complete your
+          application online and get expert document support from start to
+          finish.
+        </p>
+      </section>
+    );
+  };
+
+  const VisaFAQ = () => {
+    return (
+      <section id="faqs" className="vd-section">
+        <h2>
+          <i className="bi bi-question-circle" /> Frequently asked questions
+        </h2>
+        {visaFaqsList.map((question, index) => (
+          <Accordion
+            key={question}
+            question={question}
+            open={openFaq === index}
+            onClick={() => handleFaqToggle(index)}
+          />
+        ))}
+      </section>
+    );
   };
 
   return (
@@ -56,25 +95,14 @@ export default function VisaDetails() {
         {/* Split Dynamic Main View Layout */}
         <div className="vd-layout">
           <div className="vd-content">
-            
             {/* Header Tabs Navigation Options */}
-            <VisaNavbarTabs 
-              selectedVisaType={selectedVisaType} 
-              onVisaTypeChange={setSelectedVisaType} 
+            <VisaNavbarTabs
+              selectedVisaType={selectedVisaType}
+              onVisaTypeChange={setSelectedVisaType}
             />
 
             {/* Section: Overview */}
-            <section id="overview" className="vd-section">
-              <h2>
-                <i className="bi bi-info-circle" /> Visa overview
-              </h2>
-              <p>
-                The {visa.name} {visa.type} lets you travel for tourism,
-                visiting family and friends, or other short-term activities.
-                Complete your application online and get expert document support
-                from start to finish.
-              </p>
-            </section>
+            <VisaOverview />
 
             {/* Section: Eligibility Checklists */}
             <EligibilityGrid />
@@ -89,19 +117,7 @@ export default function VisaDetails() {
             <FeesBreakdown visaPrice={visa.price} />
 
             {/* Section: FAQs Accordions */}
-            <section id="faqs" className="vd-section">
-              <h2>
-                <i className="bi bi-question-circle" /> Frequently asked questions
-              </h2>
-              {visaFaqsList.map((question, index) => (
-                <Accordion
-                  key={question}
-                  question={question}
-                  open={openFaq === index}
-                  onClick={() => handleFaqToggle(index)}
-                />
-              ))}
-            </section>
+            <VisaFAQ />
 
             {/* Section: Navigation Routing Anchors */}
             <section className="vd-section">
@@ -109,7 +125,8 @@ export default function VisaDetails() {
               <div className="vd-related">
                 {relatedCountries.map((country) => (
                   <Link key={country.path} to={country.path}>
-                    {country.flag} {country.label} <i className="bi bi-arrow-up-right" />
+                    {country.flag} {country.label}{" "}
+                    <i className="bi bi-arrow-up-right" />
                   </Link>
                 ))}
               </div>
@@ -120,10 +137,10 @@ export default function VisaDetails() {
           </div>
 
           {/* Sticky Side Payment Action Widget Sidebar */}
-          <VisaApplyCard 
-            selectedVisaType={selectedVisaType} 
-            visaPrice={visa.price} 
-            onApply={handleApplicationStart} 
+          <VisaApplyCard
+            selectedVisaType={selectedVisaType}
+            visaPrice={visa.price}
+            onApply={handleApplicationStart}
           />
         </div>
       </main>

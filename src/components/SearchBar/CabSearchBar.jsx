@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
+
 import {
   cabLocations,
   cabPopularRoutes,
@@ -8,32 +11,6 @@ import {
   defaultCabSearch,
 } from "../../pages/Cab/shared/cabData";
 import "./CabSearchBar.css";
-
-// Service navbar - kept consistent with FlightSearchBar / HotelSearchBar so
-// switching verticals from any search bar feels identical across the app.
-const NAV_TABS = [
-  { id: "flights", label: "Flights", icon: "✈" },
-  { id: "hotels", label: "Hotels", icon: "🏨" },
-  { id: "packages", label: "Packages", icon: "🗺" },
-  { id: "visa", label: "Visa", icon: "Visa" },
-  { id: "cabs", label: "Cabs", icon: "Cab" },
-];
-
-const TAB_ICONS = {
-  flights: "bi-airplane",
-  hotels: "bi-building",
-  packages: "bi-map",
-  visa: "bi-passport",
-  cabs: "bi-car-front",
-};
-
-const TAB_ROUTES = {
-  flights: "/",
-  hotels: "/hotels",
-  packages: "/packages",
-  visa: "/visa",
-  cabs: "/cabs",
-};
 
 // 30-minute increments, e.g. 00:00, 00:30 ... 23:30
 const TIME_SLOTS = Array.from({ length: 48 }, (_, i) => {
@@ -303,23 +280,7 @@ export default function CabSearchBar({
   return (
     <div className="csb-card">
       {/* SERVICE NAVBAR */}
-      <nav className="csb-nav-row" aria-label="Booking services">
-        {NAV_TABS.map((tab) => (
-          <button
-            type="button"
-            key={tab.id}
-            className={`csb-nav-tab ${activeNav === tab.id ? "csb-nav-active" : ""}`}
-            aria-current={activeNav === tab.id ? "page" : undefined}
-            onClick={() => navigate(TAB_ROUTES[tab.id])}
-          >
-            <i
-              className={`bi ${TAB_ICONS[tab.id]} csb-nav-icon`}
-              aria-hidden="true"
-            />
-            {tab.label}
-          </button>
-        ))}
-      </nav>
+      <ServiceNavbar activeTab="cabs" />
 
       {/* TRIP TYPE */}
       <div

@@ -1,8 +1,8 @@
 import "./Home.css";
 import PackageSearchBar from "../../../../components/SearchBar/PackageSearchBar";
 import DealsSection from "./DealsSection";
-import FeaturedPackages from "./FeaturedPackages";
 import Header from "../../../../components/common/Header/Header";
+import FeaturedPackages from "./FeaturedPackages";
 import InternalLinkSection from "../../../../components/common/InternalLinks/InternalLinkSection";
 import PopularLinks from "../../../../components/common/PopularLinks/PopularLinks";
 import { useInternalLinks } from "../../../../hooks/useInternalLinks";
@@ -31,9 +31,9 @@ export default function Home({ search, setSearch }) {
       <section className="home-offer-section">
         <OffersSection />
       </section>
-
-      <DealsSection />
+     <DealsSection />
       <FeaturedPackages />
+     
 
       <section className="why-choose--us">
         <WhyChooseUs pageType="packages"/>

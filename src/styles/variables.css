@@ -1,13 +1,3 @@
-/* ==========================================================================
-   DESIGN SYSTEM — GLOBAL TOKENS
-   Single source of truth for every color, type, spacing, radius, shadow,
-   border, transition, z-index and layout value used across the app.
-   All other stylesheets MUST consume these tokens via var(--token-name)
-   instead of hardcoding raw values.
-
-   Base unit: 1rem = 10px (html font-size: 62.5%, set once in reset.css).
-   ========================================================================== */
-
 :root {
   /* ------------------------------------------------------------------ *
    * 1. BRAND / CORE PALETTE
@@ -162,13 +152,6 @@
   --container-md: 102.4rem;  /* 1024px */
   --container-sm: 76.8rem;   /* 768px */
   --container-gap: 2.4rem;
-
-  /* ------------------------------------------------------------------ *
-   * 12. BREAKPOINTS (reference only — CSS cannot interpolate custom
-   * properties into @media conditions; kept here as the documented
-   * source of truth so every @media rule in the app stays aligned)
-   * 1440 / 1280 / 1024 / 992 / 768 / 576 / 478
-   * ------------------------------------------------------------------ */
 
   /* ==================================================================
    * LEGACY GLOBAL THEME

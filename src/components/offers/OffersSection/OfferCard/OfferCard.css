@@ -1,11 +1,4 @@
 .offer-card {
-  --border-radius-lg: 1.6rem;
-  --border-radius-sm: 0.8rem;
-  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-  --color-text-title: #1a1a1a;
-  --color-text-body: #4a4a4a;
-  --color-border-light: #f0f0f0;
-
   display: flex;
   flex-direction: column;
   background-color: var(--color-bg-card, var(--color-white));
