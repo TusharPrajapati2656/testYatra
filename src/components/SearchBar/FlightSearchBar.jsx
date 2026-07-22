@@ -2,8 +2,7 @@ import { useState } from "react";
 import useFlightSearch from "../../hooks/useFlightSearch";
 
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
-import SearchFields from "./common/SearchFields/components/common/SearchFields";
-import TripTypeSelector from "./common/Dropdown/TripTypeSelector";
+import SearchFields from "./common/SearchFields";
 import FareSection from "./common/FareSection/FareSection";
 import MultiCityPanel from "./common/MultiCityPanel";
 
@@ -14,13 +13,12 @@ import { addDays, getToday } from "../../utils/flight/dateUtils";
 import { findCityByCode } from "../../utils/flight/cityUtils";
 
 import { toBarTripType, toAppTripType } from "../../utils/flight/tripUtils";
+import TripTypeSelector from "./common/Dropdown/TripTypeSelector";
 
 import { filterItems } from "./common/Dropdown/utils/dropdownHelpers";
 import "./FlightSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
-// const findCityByCode = (code, fallback) =>
-//   CITIES.find((city) => city.code === code) || fallback;
 
 export default function FlightSearchBar({ initialSearch, onSearch }) {
   const navigate = useNavigate();

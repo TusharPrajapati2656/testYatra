@@ -1,52 +1,162 @@
 import { useState, useRef, useEffect } from "react";
-import useHotelSearch from "../../hooks/useHotelSearch";
-
-import {
-  Calendar,
-  CityField,
-  DateField,
-  Dropdown,
-} from "./common/SearchFields/components/common/SearchFields";
-
-import CounterDropdown from "./common/components/common/SearchFields/";
-
 import { defaultHotelSearch } from "../../booking/shared/bookingData";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import "./HotelSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
+const CITIES = [
+  { city: "New Delhi", country: "India", state: "Delhi", properties: 2341 },
+  { city: "Mumbai", country: "India", state: "Maharashtra", properties: 1856 },
+  { city: "Bangalore", country: "India", state: "Karnataka", properties: 1523 },
+  { city: "Hyderabad", country: "India", state: "Telangana", properties: 892 },
+  { city: "Chennai", country: "India", state: "Tamil Nadu", properties: 756 },
+  { city: "Kolkata", country: "India", state: "West Bengal", properties: 634 },
+  { city: "Pune", country: "India", state: "Maharashtra", properties: 987 },
+  { city: "Ahmedabad", country: "India", state: "Gujarat", properties: 521 },
+  { city: "Jaipur", country: "India", state: "Rajasthan", properties: 798 },
+  { city: "Goa", country: "India", state: "Goa", properties: 1205 },
+  {
+    city: "Manali",
+    country: "India",
+    state: "Himachal Pradesh",
+    properties: 543,
+  },
+  {
+    city: "Shimla",
+    country: "India",
+    state: "Himachal Pradesh",
+    properties: 412,
+  },
+  { city: "Udaipur", country: "India", state: "Rajasthan", properties: 521 },
+  { city: "Kochi", country: "India", state: "Kerala", properties: 678 },
+  {
+    city: "Darjeeling",
+    country: "India",
+    state: "West Bengal",
+    properties: 356,
+  },
+];
+
+const POPULAR_DESTINATIONS = [
+  { city: "Goa", country: "India" },
+  { city: "Manali", country: "India" },
+  { city: "Jaipur", country: "India" },
+  { city: "Udaipur", country: "India" },
+];
+
+const PRICE_RANGES = [
+  { label: "₹0 - ₹1500", min: 0, max: 1500 },
+  { label: "₹1500 - ₹2500", min: 1500, max: 2500 },
+  { label: "₹2500 - ₹5000", min: 2500, max: 5000 },
+  { label: "₹5000+", min: 5000, max: Infinity },
+];
+
+
+// Calendar Component (Reusable)
+function Calendar({ selectedDate, onDateSelect, minDate }) {
+  const [currentMonth, setCurrentMonth] = useState(
+    new Date(selectedDate || Date.now()),
+  );
+
+  useEffect(() => {
+    if (selectedDate) {
+      setCurrentMonth(new Date(selectedDate));
+    }
+  }, [selectedDate]);
+
+  const year = currentMonth.getFullYear();
+  const month = currentMonth.getMonth();
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const prevMonth = (e) => {
+    e.stopPropagation();
+    setCurrentMonth(
+      (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
+    );
+  };
+
+  const nextMonth = (e) => {
+    e.stopPropagation();
+    setCurrentMonth(
+      (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
+    );
+  };
+
+  const isDateDisabled = (day) => {
+    const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    return new Date(dateStr) < new Date(minDate);
+  };
+
+  const handleDateClick = (day) => {
+    if (isDateDisabled(day)) return;
+    const newDate = new Date(year, month, day);
+    const formattedDate = `${newDate.getFullYear()}-${String(newDate.getMonth() + 1).padStart(2, "0")}-${String(newDate.getDate()).padStart(2, "0")}`;
+    onDateSelect(formattedDate);
+  };
+
+  const dates = [];
+  for (let i = 0; i < firstDay; i++) dates.push(null);
+  for (let day = 1; day <= daysInMonth; day++) dates.push(day);
+
+  return (
+    <div className="hsb-calendar">
+      <div className="hsb-calendar-header">
+        <button onClick={prevMonth} aria-label="Previous month">
+          <i className="bi bi-chevron-left" />
+        </button>
+        <span>
+          {currentMonth.toLocaleString("default", { month: "long" })} {year}
+        </span>
+        <button onClick={nextMonth} aria-label="Next month">
+          <i className="bi bi-chevron-right" />
+        </button>
+      </div>
+
+      <div className="hsb-calendar-weekdays">
+        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
+          <div key={d} className="hsb-calendar-weekday">
+            {d}
+          </div>
+        ))}
+      </div>
+
+      <div className="hsb-calendar-grid">
+        {dates.map((day, i) =>
+          day ? (
+            <button
+              key={i}
+              className={`hsb-calendar-day ${
+                selectedDate ===
+                `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
+                  ? "hsb-selected"
+                  : ""
+              } ${isDateDisabled(day) ? "hsb-disabled" : ""}`}
+              onClick={() => handleDateClick(day)}
+              disabled={isDateDisabled(day)}
+            >
+              {day}
+            </button>
+          ) : (
+            <div key={i} className="hsb-calendar-empty" />
+          ),
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function HotelSearchBar({
   initialSearch = defaultHotelSearch,
   onSearch,
 }) {
+
   const navigate = useNavigate();
 
-  const {
-    city,
-    setCity,
-
-    cityQuery,
-    setCityQuery,
-
-    filteredCities,
-
-    showCityDropdown,
-    setShowCityDropdown,
-
-    cityRef,
-
-    showCheckInCalendar,
-    setShowCheckInCalendar,
-
-    checkInRef,
-
-    handleCheckInSelect,
-
-    formatDate,
-
-    getMonthDayName,
-  } = useHotelSearch(initialSearch);
-
+  const [city, setCity] = useState(
+    CITIES.find((item) => item.city === initialSearch.city) || CITIES[0],
+  );
   const [checkIn, setCheckIn] = useState(initialSearch.checkIn);
   const [checkOut, setCheckOut] = useState(initialSearch.checkOut);
   const [rooms, setRooms] = useState(initialSearch.rooms);
@@ -56,14 +166,28 @@ export default function HotelSearchBar({
   const [roomType, setRoomType] = useState(initialSearch.roomType);
   const [groupDeals, setGroupDeals] = useState(initialSearch.groupDeals);
 
+  const [showCityDropdown, setShowCityDropdown] = useState(false);
+  const [showCheckInCalendar, setShowCheckInCalendar] = useState(false);
+  const [showCheckOutCalendar, setShowCheckOutCalendar] = useState(false);
   const [showRoomsGuestsDropdown, setShowRoomsGuestsDropdown] = useState(false);
   const [showPriceDropdown, setShowPriceDropdown] = useState(false);
 
+  const [cityQuery, setCityQuery] = useState("");
+
+  const cityRef = useRef(null);
+  const checkInRef = useRef(null);
+  const checkOutRef = useRef(null);
   const roomsGuestsRef = useRef(null);
   const priceRef = useRef(null);
 
   useEffect(() => {
     const handleClick = (e) => {
+      if (cityRef.current && !cityRef.current.contains(e.target))
+        setShowCityDropdown(false);
+      if (checkInRef.current && !checkInRef.current.contains(e.target))
+        setShowCheckInCalendar(false);
+      if (checkOutRef.current && !checkOutRef.current.contains(e.target))
+        setShowCheckOutCalendar(false);
       if (roomsGuestsRef.current && !roomsGuestsRef.current.contains(e.target))
         setShowRoomsGuestsDropdown(false);
       if (priceRef.current && !priceRef.current.contains(e.target))
@@ -73,8 +197,30 @@ export default function HotelSearchBar({
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
+  const filteredCities = CITIES.filter(
+    (c) =>
+      c.city.toLowerCase().includes(cityQuery.toLowerCase()) ||
+      c.state.toLowerCase().includes(cityQuery.toLowerCase()),
+  );
+
   const totalGuests = adults + children;
- 
+
+  const handleCheckInSelect = (newDate) => {
+    setCheckIn(newDate);
+    setShowCheckInCalendar(false);
+    if (new Date(newDate) >= new Date(checkOut)) {
+      const nextDay = new Date(newDate);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const formattedDate = `${nextDay.getFullYear()}-${String(nextDay.getMonth() + 1).padStart(2, "0")}-${String(nextDay.getDate()).padStart(2, "0")}`;
+      setCheckOut(formattedDate);
+    }
+  };
+
+  const handleCheckOutSelect = (newDate) => {
+    setCheckOut(newDate);
+    setShowCheckOutCalendar(false);
+  };
+
   const updateRooms = (delta) => {
     setRooms((prev) => Math.max(1, Math.min(4, prev + delta)));
   };
@@ -85,6 +231,43 @@ export default function HotelSearchBar({
 
   const updateChildren = (delta) => {
     setChildren((prev) => Math.max(0, Math.min(4, prev + delta)));
+  };
+
+  const formatDate = (val) => {
+    if (!val) return "";
+    const d = new Date(val);
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    return `${day}-${month}-${d.getFullYear()}`;
+  };
+
+  const getMonthDayName = (val) => {
+    if (!val) return "";
+    const d = new Date(val);
+    const days = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ];
+    const months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+    return `${days[d.getDay()]}`;
   };
 
   const handleSearch = () => {
@@ -144,76 +327,79 @@ export default function HotelSearchBar({
       {/* FIELDS */}
       <div className="common-fields-outer">
         {/* CITY */}
-        <div className="common-field-cell">
-          <CityField
-            label="City, Property Name Or Location"
-            city={city}
-            query={cityQuery}
-            setQuery={setCityQuery}
-            placeholder="Search city or property..."
-            items={filteredCities}
-            showDropdown={showCityDropdown}
-            setShowDropdown={setShowCityDropdown}
-            fieldRef={cityRef}
+        <div ref={cityRef} className="common-field-cell">
+          <div
+            className="common-field-inner"
             onClick={() => {
               setShowCityDropdown(true);
               setCityQuery("");
             }}
-            onSelect={(selectedCity) => {
-              setCity(selectedCity);
-              setShowCityDropdown(false);
-            }}
-          />
+          >
+            <div className="hsb-field-label">
+              City, Property Name Or Location
+            </div>
+            <div className="hsb-big-value">{city.city}</div>
+            <div className="hsb-sub-value">
+              {city.state}, {city.country}
+            </div>
+          </div>
+          {showCityDropdown && (
+            <div className="hsb-dropdown">
+              <input
+                autoFocus
+                className="hsb-dropdown-input"
+                placeholder="Search city or property..."
+                value={cityQuery}
+                onChange={(e) => setCityQuery(e.target.value)}
+              />
+              {filteredCities.map((c, idx) => (
+                <div
+                  key={idx}
+                  className="hsb-dropdown-item"
+                  onClick={() => {
+                    setCity(c);
+                    setShowCityDropdown(false);
+                  }}
+                >
+                  <div className="hsb-drop-row">
+                    <div>
+                      <div className="hsb-drop-city">{c.city}</div>
+                      <div className="hsb-drop-sub">
+                        {c.state} • {c.properties} properties
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* CHECK-IN */}
-        <div className="common-field-cell hsb-date-cell">
-          <DateField
-            label="Check-In"
-            value={checkIn}
-            placeholder="Select Date"
-            subtitle={
-              checkIn
-                ? (() => {
-                    const d = new Date(checkIn);
-
-                    const months = [
-                      "Jan",
-                      "Feb",
-                      "Mar",
-                      "Apr",
-                      "May",
-                      "Jun",
-                      "Jul",
-                      "Aug",
-                      "Sep",
-                      "Oct",
-                      "Nov",
-                      "Dec",
-                    ];
-
-                    const days = [
-                      "Sun",
-                      "Mon",
-                      "Tue",
-                      "Wed",
-                      "Thu",
-                      "Fri",
-                      "Sat",
-                    ];
-
-                    return `${months[d.getMonth()]} ${days[d.getDay()]}'${String(
-                      d.getFullYear(),
-                    ).slice(-2)}`;
-                  })()
-                : ""
-            }
-            showCalendar={showCheckInCalendar}
-            setShowCalendar={setShowCheckInCalendar}
-            onDateSelect={handleCheckInSelect}
-            minDate={new Date().toISOString().split("T")[0]}
-            fieldRef={checkInRef}
-          />
+        <div ref={checkInRef} className="common-field-cell hsb-date-cell">
+          <div
+            className="common-field-inner hsb-date-label"
+            onClick={() => setShowCheckInCalendar((v) => !v)}
+          >
+            <div className="hsb-field-label">Check-In</div>
+            <div className="hsb-big-value">
+              {checkIn ? formatDate(checkIn).split("-")[0] : "Select Date"}
+            </div>
+            <div className="hsb-sub-value">
+              {checkIn
+                ? `${formatDate(checkIn).split("-")[1]} ${getMonthDayName(checkIn).substring(0, 3)}'${checkIn.split("-")[0].slice(-2)}`
+                : ""}
+            </div>
+          </div>
+          {showCheckInCalendar && (
+            <div className="hsb-dropdown hsb-calendar-dropdown">
+              <Calendar
+                selectedDate={checkIn}
+                onDateSelect={handleCheckInSelect}
+                minDate={new Date().toISOString().split("T")[0]}
+              />
+            </div>
+          )}
         </div>
 
         {/* CHECK-OUT */}
