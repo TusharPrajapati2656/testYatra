@@ -1,5 +1,9 @@
 import { useState, useRef, useEffect } from "react";
+
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
+import { Calendar } from "./common/SearchFields";
+
+
 import "./common.css";
 import "./PackageSearchBar.css";
 import { useNavigate } from "react-router-dom";
@@ -180,105 +184,33 @@ const formatShortDate = (val) => {
   if (!val) return "";
   const d = new Date(`${val}T00:00:00`);
   const months = [
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
   ];
   return `${String(d.getDate()).padStart(2, "0")} ${months[d.getMonth()]}'${String(d.getFullYear()).slice(-2)}`;
 };
 
-// Calendar Component
-function Calendar({ selectedDate, onDateSelect, minDate }) {
-  const [currentMonth, setCurrentMonth] = useState(
-    new Date(selectedDate || Date.now()),
-  );
-
-  useEffect(() => {
-    if (selectedDate) setCurrentMonth(new Date(`${selectedDate}T00:00:00`));
-  }, [selectedDate]);
-
-  const year = currentMonth.getFullYear();
-  const month = currentMonth.getMonth();
-
-  const firstDay = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  const prevMonth = (e) => {
-    e.stopPropagation();
-    setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1));
-  };
-
-  const nextMonth = (e) => {
-    e.stopPropagation();
-    setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
-  };
-
-  const isDateDisabled = (day) => {
-    const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    if (!minDate) return false;
-    return new Date(`${dateStr}T00:00:00`) < new Date(`${minDate}T00:00:00`);
-  };
-
-  const handleDateClick = (day) => {
-    if (isDateDisabled(day)) return;
-    const newDate = new Date(year, month, day);
-    onDateSelect(formatISODate(newDate));
-  };
-
-  const dates = [];
-  for (let i = 0; i < firstDay; i++) dates.push(null);
-  for (let day = 1; day <= daysInMonth; day++) dates.push(day);
-
-  return (
-    <div className="psb-calendar">
-      <div className="psb-calendar-header">
-        <button onClick={prevMonth} aria-label="Previous month">
-          <i className="bi bi-chevron-left" />
-        </button>
-        <span>
-          {currentMonth.toLocaleString("default", { month: "long" })} {year}
-        </span>
-        <button onClick={nextMonth} aria-label="Next month">
-          <i className="bi bi-chevron-right" />
-        </button>
-      </div>
-
-      <div className="psb-calendar-weekdays">
-        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
-          <div key={d} className="psb-calendar-weekday">
-            {d}
-          </div>
-        ))}
-      </div>
-
-      <div className="psb-calendar-grid">
-        {dates.map((day, i) => {
-          if (!day) return <div key={i} className="psb-calendar-empty" />;
-          const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-          return (
-            <button
-              key={i}
-              className={`psb-calendar-day ${selectedDate === dateStr ? "psb-selected" : ""} ${isDateDisabled(day) ? "psb-disabled" : ""}`}
-              onClick={() => handleDateClick(day)}
-              disabled={isDateDisabled(day)}
-            >
-              {day}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 export default function PackageSearchBar({ initialSearch, onSearch }) {
-
   const navigate = useNavigate();
 
   const [from, setFrom] = useState(
     findCityByCode(initialSearch?.from, CITIES[0]),
   );
   const [to, setTo] = useState(
-    findCityByCode(initialSearch?.to, CITIES.find((c) => c.city === "Goa")),
+    findCityByCode(
+      initialSearch?.to,
+      CITIES.find((c) => c.city === "Goa"),
+    ),
   );
   const [departureDate, setDepartureDate] = useState(
     initialSearch?.departureDate || "2026-07-15",
@@ -370,7 +302,8 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
   const saveRecentSearch = (entry) => {
     setRecentSearches((prev) => {
       const deduped = prev.filter(
-        (item) => !(item.fromCode === entry.fromCode && item.toCode === entry.toCode),
+        (item) =>
+          !(item.fromCode === entry.fromCode && item.toCode === entry.toCode),
       );
       const next = [entry, ...deduped].slice(0, 5);
       try {
@@ -563,7 +496,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
             </div>
           </div>
           {showCalendar && (
-            <div className="psb-dropdown psb-calendar-dropdown">
+            <div className="fsb-dropdown fsb-calendar-dropdown">
               <Calendar
                 selectedDate={departureDate}
                 onDateSelect={handleDateSelect}

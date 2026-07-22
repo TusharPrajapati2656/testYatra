@@ -2,7 +2,7 @@ import HotelSearchBar from "../../../components/SearchBar/HotelSearchBar";
 import heroImage from "../../../assets/images/hotel-background.jpg";
 import Header from "../../../components/common/Header/Header";
 import "./HotelHome.css";
-import HotelResultsSection from "../../../components/common/commonCards/components/HotelResultsSection";
+import HotelResultsSection from "../../../components/components/HotelResultsSection";
 import OffersSection from "../../../components/offers/OffersSection/OffersSection";
 import WhyChooseUs from "../../../pages/Visa/modules/VisaLanding/components/WhyChooseUs";
 

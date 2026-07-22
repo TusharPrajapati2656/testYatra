@@ -5,7 +5,7 @@ import {
   offsetDate,
   defaultSearch,
 } from "../../shared/bookingData";
-import "./SearchForm.css";
+
 
 export default function SearchForm({
   value = defaultSearch,

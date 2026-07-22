@@ -34,14 +34,14 @@ export default function SearchFields({
   showDepartureCalendar,
   setShowDepartureCalendar,
   handleDepartureSelect,
-  departureRef,
+  startDateRef,
 
   /* Return */
   returnDate,
   showReturnCalendar,
   setShowReturnCalendar,
   handleReturnSelect,
-  returnRef,
+  endDateRef,
 
   /* Trip */
   tripType,
@@ -116,7 +116,7 @@ export default function SearchFields({
         setShowCalendar={setShowDepartureCalendar}
         onDateSelect={handleDepartureSelect}
         minDate={new Date().toISOString().split("T")[0]}
-        fieldRef={departureRef}
+        fieldRef={startDateRef}
         formatter={formatDate}
       />
 
@@ -133,7 +133,7 @@ export default function SearchFields({
         setShowCalendar={setShowReturnCalendar}
         onDateSelect={handleReturnSelect}
         minDate={departure}
-        fieldRef={returnRef}
+        fieldRef={endDateRef}
         formatter={formatDate}
         disabled={tripType === "one-way"}
         onDisabledClick={() => handleTripType("round-trip")}

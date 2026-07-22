@@ -139,8 +139,3 @@
   position:relative;
   z-index:2;
 }
-
-.card{
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}

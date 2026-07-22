@@ -70,10 +70,10 @@ function useFlightSearch({
   const fromRef = useRef(null);
 
   const toRef = useRef(null);
+ 
+  const startDateRef = useRef(null);
 
-  const departureRef = useRef(null);
-
-  const returnRef = useRef(null);
+  const endDateRef = useRef(null);
 
   const travellerRef = useRef(null);
 
@@ -92,10 +92,10 @@ function useFlightSearch({
       if (travellerRef.current && !travellerRef.current.contains(e.target))
         setShowTravellerDropdown(false);
 
-      if (departureRef.current && !departureRef.current.contains(e.target))
+      if (startDateRef.current && !startDateRef.current.contains(e.target))
         setShowDepartureCalendar(false);
 
-      if (returnRef.current && !returnRef.current.contains(e.target))
+      if (endDateRef.current && !endDateRef.current.contains(e.target))
         setShowReturnCalendar(false);
     };
 
@@ -186,7 +186,7 @@ function useFlightSearch({
   const handleDepartureSelect = (date) => {
     setDeparture(date);
 
-    setShowDepartureCalendar(false);
+    setShowReturnCalendar(false);
 
     if (
       tripType === "round-trip" &&
@@ -199,7 +199,7 @@ function useFlightSearch({
   const handleReturnSelect = (date) => {
     setReturnDate(date);
 
-    setShowReturnCalendar(false);
+    setShowEndDateCalendar(false);
   };
 
   return {
@@ -252,8 +252,8 @@ function useFlightSearch({
 
     fromRef,
     toRef,
-    departureRef,
-    returnRef,
+    startDateRef,
+    endDateRef,
     travellerRef,
 
     swapCities,

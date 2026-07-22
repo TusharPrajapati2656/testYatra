@@ -4,6 +4,10 @@ import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import "./HotelSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
+import { Calendar } from "./common/SearchFields";
+
+import useHotelSearch from "../../hooks/useHotelSearch";
+
 const CITIES = [
   { city: "New Delhi", country: "India", state: "Delhi", properties: 2341 },
   { city: "Mumbai", country: "India", state: "Maharashtra", properties: 1856 },
@@ -35,7 +39,7 @@ const CITIES = [
     state: "West Bengal",
     properties: 356,
   },
-];
+]; 
 
 const POPULAR_DESTINATIONS = [
   { city: "Goa", country: "India" },
@@ -51,108 +55,23 @@ const PRICE_RANGES = [
   { label: "₹5000+", min: 5000, max: Infinity },
 ];
 
-
-// Calendar Component (Reusable)
-function Calendar({ selectedDate, onDateSelect, minDate }) {
-  const [currentMonth, setCurrentMonth] = useState(
-    new Date(selectedDate || Date.now()),
-  );
-
-  useEffect(() => {
-    if (selectedDate) {
-      setCurrentMonth(new Date(selectedDate));
-    }
-  }, [selectedDate]);
-
-  const year = currentMonth.getFullYear();
-  const month = currentMonth.getMonth();
-
-  const firstDay = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  const prevMonth = (e) => {
-    e.stopPropagation();
-    setCurrentMonth(
-      (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
-    );
-  };
-
-  const nextMonth = (e) => {
-    e.stopPropagation();
-    setCurrentMonth(
-      (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
-    );
-  };
-
-  const isDateDisabled = (day) => {
-    const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    return new Date(dateStr) < new Date(minDate);
-  };
-
-  const handleDateClick = (day) => {
-    if (isDateDisabled(day)) return;
-    const newDate = new Date(year, month, day);
-    const formattedDate = `${newDate.getFullYear()}-${String(newDate.getMonth() + 1).padStart(2, "0")}-${String(newDate.getDate()).padStart(2, "0")}`;
-    onDateSelect(formattedDate);
-  };
-
-  const dates = [];
-  for (let i = 0; i < firstDay; i++) dates.push(null);
-  for (let day = 1; day <= daysInMonth; day++) dates.push(day);
-
-  return (
-    <div className="hsb-calendar">
-      <div className="hsb-calendar-header">
-        <button onClick={prevMonth} aria-label="Previous month">
-          <i className="bi bi-chevron-left" />
-        </button>
-        <span>
-          {currentMonth.toLocaleString("default", { month: "long" })} {year}
-        </span>
-        <button onClick={nextMonth} aria-label="Next month">
-          <i className="bi bi-chevron-right" />
-        </button>
-      </div>
-
-      <div className="hsb-calendar-weekdays">
-        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
-          <div key={d} className="hsb-calendar-weekday">
-            {d}
-          </div>
-        ))}
-      </div>
-
-      <div className="hsb-calendar-grid">
-        {dates.map((day, i) =>
-          day ? (
-            <button
-              key={i}
-              className={`hsb-calendar-day ${
-                selectedDate ===
-                `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
-                  ? "hsb-selected"
-                  : ""
-              } ${isDateDisabled(day) ? "hsb-disabled" : ""}`}
-              onClick={() => handleDateClick(day)}
-              disabled={isDateDisabled(day)}
-            >
-              {day}
-            </button>
-          ) : (
-            <div key={i} className="hsb-calendar-empty" />
-          ),
-        )}
-      </div>
-    </div>
-  );
-}
-
 export default function HotelSearchBar({
   initialSearch = defaultHotelSearch,
   onSearch,
 }) {
-
   const navigate = useNavigate();
+
+  const search = useHotelSearch();
+  const {
+    showCheckInCalendar,
+    setShowCheckInCalendar,
+
+    showCheckOutCalendar,
+    setShowCheckOutCalendar,
+
+    startDateRef,
+    endDateRef,
+  } = search;
 
   const [city, setCity] = useState(
     CITIES.find((item) => item.city === initialSearch.city) || CITIES[0],
@@ -167,16 +86,12 @@ export default function HotelSearchBar({
   const [groupDeals, setGroupDeals] = useState(initialSearch.groupDeals);
 
   const [showCityDropdown, setShowCityDropdown] = useState(false);
-  const [showCheckInCalendar, setShowCheckInCalendar] = useState(false);
-  const [showCheckOutCalendar, setShowCheckOutCalendar] = useState(false);
   const [showRoomsGuestsDropdown, setShowRoomsGuestsDropdown] = useState(false);
   const [showPriceDropdown, setShowPriceDropdown] = useState(false);
 
   const [cityQuery, setCityQuery] = useState("");
 
   const cityRef = useRef(null);
-  const checkInRef = useRef(null);
-  const checkOutRef = useRef(null);
   const roomsGuestsRef = useRef(null);
   const priceRef = useRef(null);
 
@@ -184,10 +99,6 @@ export default function HotelSearchBar({
     const handleClick = (e) => {
       if (cityRef.current && !cityRef.current.contains(e.target))
         setShowCityDropdown(false);
-      if (checkInRef.current && !checkInRef.current.contains(e.target))
-        setShowCheckInCalendar(false);
-      if (checkOutRef.current && !checkOutRef.current.contains(e.target))
-        setShowCheckOutCalendar(false);
       if (roomsGuestsRef.current && !roomsGuestsRef.current.contains(e.target))
         setShowRoomsGuestsDropdown(false);
       if (priceRef.current && !priceRef.current.contains(e.target))
@@ -376,7 +287,7 @@ export default function HotelSearchBar({
         </div>
 
         {/* CHECK-IN */}
-        <div ref={checkInRef} className="common-field-cell hsb-date-cell">
+        <div ref={startDateRef} className="common-field-cell hsb-date-cell">
           <div
             className="common-field-inner hsb-date-label"
             onClick={() => setShowCheckInCalendar((v) => !v)}
@@ -392,7 +303,7 @@ export default function HotelSearchBar({
             </div>
           </div>
           {showCheckInCalendar && (
-            <div className="hsb-dropdown hsb-calendar-dropdown">
+            <div className="fsb-dropdown fsb-calendar-dropdown">
               <Calendar
                 selectedDate={checkIn}
                 onDateSelect={handleCheckInSelect}
@@ -403,7 +314,7 @@ export default function HotelSearchBar({
         </div>
 
         {/* CHECK-OUT */}
-        <div ref={checkOutRef} className="common-field-cell hsb-date-cell">
+        <div ref={endDateRef} className="common-field-cell hsb-date-cell">
           <div
             className="common-field-inner hsb-date-label"
             onClick={() => setShowCheckOutCalendar((v) => !v)}
@@ -419,7 +330,7 @@ export default function HotelSearchBar({
             </div>
           </div>
           {showCheckOutCalendar && (
-            <div className="hsb-dropdown hsb-calendar-dropdown">
+            <div className="fsb-dropdown fsb-calendar-dropdown">
               <Calendar
                 selectedDate={checkOut}
                 onDateSelect={handleCheckOutSelect}

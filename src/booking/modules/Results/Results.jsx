@@ -13,7 +13,7 @@ import Header from "../../../components/common/Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
 import FlightLogo from "../FlightLogo/FlightLogo";
 import FareDrawer from "../FareDrawer/FareDrawer";
-import FlightCard from "../../../components/common/commonCards/components/FlightCard";
+import FlightCard from "../../../components/components/FlightCard";
 import InternalLinkSection from "../../../components/common/InternalLinks/InternalLinkSection";
 import PopularRoutes from "../../../components/common/PopularRoutes/PopularRoutes";
 import { useInternalLinks } from "../../../hooks/useInternalLinks";
@@ -22,6 +22,7 @@ import "./Results.css";
 
 export default function Results({ search, setSearch, booking, setBooking }) {
   const navigate = useNavigate();
+
   const [sort, setSort] = useState("recommended");
   const [airlineFilter, setAirlineFilter] = useState([]);
   const [stopFilters, setStopFilters] = useState([]);
