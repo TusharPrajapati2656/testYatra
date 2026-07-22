@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { money, FLIGHT_STEPS } from "../../shared/bookingData";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 import ItineraryCard from "../ItineraryCard/ItineraryCard";
+// import api from "../../../services/api";
 import "./Review.css";
 
 export default function Review({
@@ -19,8 +20,40 @@ export default function Review({
   insurance,
   setInsurance,
   promo,
+  setQuoteId,
+
 }) {
   const navigate = useNavigate();
+
+
+
+const [fareQuote, setFareQuote] = useState(null);
+  const [priceChanged, setPriceChanged] = useState(false);
+
+  // useEffect(() => {
+  //   if (!booking.flight) return;
+  //   api.get("/api/flights/fare-quote", {
+  //     params: { resultIndex: booking.flight.resultIndex, traceId: booking.flight.traceId },
+  //   }).then(({ data }) => {
+  //     setFareQuote(data);
+  //     setPriceChanged(data.isPriceChanged);
+  //   });
+  // }, [booking.flight]);
+
+  // useEffect(() => {
+  //   if (!booking.flight || priceChanged) return;
+  //   api.post("/api/fees/quote", {
+  //     bookingType: "flight",
+  //     scope: "global",
+  //     resultIndex: booking.flight.resultIndex,
+  //     traceId: booking.flight.traceId,
+  //   }).then(({ data }) => {
+  //     setQuoteId(data.quoteId);
+  //   });
+  // }, [booking.flight, priceChanged]);
+
+
+
   const [touched, setTouched] = useState({});
 
   if (!booking.flight) return <Navigate to="/flights" replace />;

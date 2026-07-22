@@ -21,7 +21,7 @@ export default function Ticket({
 
   const f = booking.flight;
   const sectors = getFlightSectors(search);
-  const pnrNumber = confirmation.pnr || "MCPIMQ";
+  const pnrNumber = confirmation.pnr;
   const seatLabels = selectedSeats?.length
     ? selectedSeats.map((seat) => seat.id || seat).join(", ")
     : "Not selected";
@@ -57,10 +57,13 @@ export default function Ticket({
                   <small>{sector.label} ticket</small>
                 </div>
               </div>
-              <div className="pnr-box">
+               <div className="pnr-box">
                 <div>
                   PNR/Booking Ref: <b>{pnrNumber}-{index + 1}</b>
                 </div>
+                {confirmation.isRoundtrip && index === 1 && confirmation.returnPnr && (
+                  <div className="sb-return-pnr">Return PNR: {confirmation.returnPnr}</div>
+                )}
                 <div className="status-badge">Confirmed</div>
               </div>
             </div>

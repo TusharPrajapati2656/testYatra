@@ -38,6 +38,11 @@ export default function BookingApp() {
     },
   ]);
   const [contact, setContact] = useState({ phone: "", email: "" });
+
+
+const [quoteId, setQuoteId] = useState(null);
+
+
   const [gst, setGst] = useState({
     enabled: false,
     number: "",
@@ -159,6 +164,8 @@ export default function BookingApp() {
     setHotelContact,
     hotelPromo,
     setHotelPromo,
+    quoteId,        
+    setQuoteId,
     hotelConfirmation,
     confirmHotel,
   });
@@ -203,6 +210,12 @@ export default function BookingApp() {
     confirmation: visaConfirmation,
     confirm: setVisaConfirmation,
   });
+
+
+
+  // const [quoteId, setQuoteId] = useState(null);
+
+
 
   // Static SEO/internal-linking routes (About, Support, Corporate, Travel
   // Guides) — no booking state required, so the factory takes no args.

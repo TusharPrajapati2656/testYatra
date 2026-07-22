@@ -177,6 +177,8 @@ export const getBookingRoutes = ({
       <Payment
         search={search}
         booking={booking}
+         travellers={travellers}     
+      contact={contact}
         insurance={insurance}
         promo={promo}
         selectedSeats={selectedSeats}

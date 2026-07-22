@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { filterItems } from "../components/SearchBar/common/Dropdown/utils/dropdownHelpers";
+import api from "../services/api";
 
 function useFlightSearch({
   initialSearch,
@@ -134,9 +135,17 @@ function useFlightSearch({
   // Derived Values
   // -----------------------------
 
-  const filteredFrom = filterItems(CITIES, fromQuery, ["city", "code"]);
+const [filteredFrom, setFilteredFrom] = useState([]);
+const [filteredTo, setFilteredTo] = useState([]);
 
-  const filteredTo = filterItems(CITIES, toQuery, ["city", "code"]);
+useEffect(() => {
+  if (!fromQuery) return setFilteredFrom([]);
+  const t = setTimeout(async () => {
+    const { data } = await api.get(`/api/flights/cities`, { params: { query: fromQuery } });
+    setFilteredFrom(data.cities.map(c => ({ code: c.city_code, city: c.city_name, airport: "" })));
+  }, 300);
+  return () => clearTimeout(t);
+}, [fromQuery]);
 
   const totalTravellers =
     travellers.adults + travellers.children + travellers.infants;

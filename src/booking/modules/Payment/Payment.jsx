@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { getTripMultiplier, money, FLIGHT_STEPS } from "../../shared/bookingData";
+import {
+  getTripMultiplier,
+  money,
+  FLIGHT_STEPS,
+} from "../../shared/bookingData";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
+// import api from "../../../services/api";
 import "./Payment.css";
 
 export default function Payment({
@@ -12,6 +17,9 @@ export default function Payment({
   insurance,
   promo,
   selectedSeats,
+  contact,       
+  travellers,
+  quoteId,
   onConfirm,
 }) {
   const navigate = useNavigate();
@@ -26,8 +34,14 @@ export default function Payment({
   });
   if (!booking.flight) return <Navigate to="/flights" replace />;
   const tripMultiplier = getTripMultiplier(search);
-  const seatCost = selectedSeats.reduce((sum, seat) => sum + (seat.price || 0), 0);
-  const base = (booking.flight.price + booking.fare.extra) * search.adults * tripMultiplier,
+  const seatCost = selectedSeats.reduce(
+    (sum, seat) => sum + (seat.price || 0),
+    0,
+  );
+  const base =
+      (booking.flight.price + booking.fare.extra) *
+      search.adults *
+      tripMultiplier,
     total =
       base +
       899 * search.adults * tripMultiplier +
@@ -44,19 +58,65 @@ export default function Payment({
           card.expiry.length >= 5 &&
           card.cvv.length === 3
         : true;
-  const pay = () => {
-    setBusy(true);
-    setTimeout(() => {
-      const confirmed = {
-        pnr: `FH${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
-        bookingId: `FH-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`,
-        total,
-        paidAt: new Date().toISOString(),
-      };
-      onConfirm(confirmed);
-      navigate("/ticket");
-    }, 1400);
-  };
+
+
+
+
+
+
+  // const pay = async () => {
+  //   setBusy(true);
+  //   try {
+  //     const { data: order } = await api.post("/api/payments/create-order", {
+  //       amount: quoteId.totalPayable,
+  //       description: `Flight booking ${search.from} → ${search.to}`,
+  //       bookingType: "flight",
+  //       flightId: booking.flight.resultIndex,
+  //     });
+
+  //     const rzp = new window.Razorpay({
+  //       key: order.keyId,
+  //       amount: order.amount,
+  //       order_id: order.orderId,
+  //       handler: async (response) => {
+  //         const { data: bookingRes } = await api.post("/api/bookings", {
+  //           bookingType: "flight",
+  //           passengers: travellers,
+  //           contactEmail: contact.email,
+  //           contactPhone: contact.phone,
+  //           flightId: booking.flight.resultIndex,
+  //           quoteId: quoteId.quoteId,
+  //           from: search.from,
+  //           to: search.to,
+  //           date: search.departure,
+  //           returnDate: search.returnDate,
+  //           adults: String(search.adults),
+  //           children: String(search.children),
+  //           infants: String(search.infants),
+  //           class: search.cabin,
+  //           paymentsRowId: order.paymentsRowId,
+  //           razorpayOrderId: response.razorpay_order_id,
+  //           razorpayPaymentId: response.razorpay_payment_id,
+  //           razorpaySignature: response.razorpay_signature,
+  //         });
+  //         onConfirm(bookingRes);
+  //         navigate("/ticket");
+  //         setBusy(false);
+  //       },
+  //       modal: { ondismiss: () => setBusy(false) },
+  //     });
+  //     rzp.open();
+  //   } catch (e) {
+  //     setBusy(false);
+  //   }
+  // };
+
+
+
+
+
+
+
   return (
     <div className="sb-app-bg">
       <Header />

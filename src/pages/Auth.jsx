@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../assets/css/style.css";
+import "./auth.css";
 
 function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
   const [emailVerificationStatus, setEmailVerificationStatus] =
@@ -300,6 +301,10 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
 
       if (response.data.success) {
         localStorage.setItem("token", response.data.access_token);
+        
+        
+        await api.post("/api/auth/me");
+
 
         closeAuth();
 

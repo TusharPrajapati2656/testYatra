@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import api from "../../../services/api";
 import { useNavigate } from "react-router-dom";
 import {
   cities,
   airlines,
-  flights,
   fareOptions,
   money,
   stopLabel,
@@ -22,13 +22,48 @@ import "./Results.css";
 
 export default function Results({ search, setSearch, booking, setBooking }) {
   const navigate = useNavigate();
+
+  const [flights, setFlights] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   const [sort, setSort] = useState("recommended");
   const [airlineFilter, setAirlineFilter] = useState([]);
   const [stopFilters, setStopFilters] = useState([]);
   const [maxPrice, setMaxPrice] = useState(7000);
   const [activeFlight, setActiveFlight] = useState(null);
   const [fare, setFare] = useState("flex");
-  const popularRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.FLIGHT_ROUTES, { limit: 12 });
+
+  useEffect(() => {
+    const tripTypeMap = {
+      oneway: "oneway",
+      round: "roundtrip",
+      multi: "multicity",
+    };
+    setLoading(true);
+    api
+      .get("/api/flights/search", {
+        params: {
+          from: search.from,
+          to: search.to,
+          date: search.departure,
+          tripType: tripTypeMap[search.tripType] || "oneway",
+          returnDate:
+            search.tripType === "round" ? search.returnDate : undefined,
+          adults: search.adults,
+          children: search.children,
+          infants: search.infants,
+          class: search.cabin,
+        },
+      })
+      .then(({ data }) => setFlights(data.flights || data.results || []))
+      .catch((e) => setError(e))
+      .finally(() => setLoading(false));
+  }, [search]);
+
+  const popularRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.FLIGHT_ROUTES, {
+    limit: 12,
+  });
   const shown = useMemo(() => {
     let list = flights.filter(
       (f) =>
@@ -55,7 +90,11 @@ export default function Results({ search, setSearch, booking, setBooking }) {
   const chooseFare = () => {
     setBooking({
       ...booking,
-      flight: activeFlight,
+      flight: {
+        ...activeFlight,
+        resultIndex: activeFlight.resultIndex,
+        traceId: activeFlight.traceId,
+      },
       fare: fareOptions.find((f) => f.id === fare),
     });
     navigate("/review");
@@ -63,14 +102,13 @@ export default function Results({ search, setSearch, booking, setBooking }) {
   return (
     <div className="sb-app-bg">
       <Header />
-        <div className="sb-modify-wrap">
-          <SearchForm
-            value={search}
-            onChange={setSearch}
-            compact
-          />
-        </div>
+      <div className="sb-modify-wrap">
+        <SearchForm value={search} onChange={setSearch} compact />
+      </div>
       <main className="sb-results-layout">
+        {loading && <Spinner />}
+        {error && <ErrorMsg />}
+
         <aside className="sb-filters">
           <div className="sb-filter-head">
             <h3>Filters</h3>
@@ -252,8 +290,14 @@ export default function Results({ search, setSearch, booking, setBooking }) {
         </section>
       </main>
 
-      <InternalLinkSection title={popularRoutes.title} description={popularRoutes.description}>
-        <PopularRoutes routes={popularRoutes.links} ariaLabel={popularRoutes.title} />
+      <InternalLinkSection
+        title={popularRoutes.title}
+        description={popularRoutes.description}
+      >
+        <PopularRoutes
+          routes={popularRoutes.links}
+          ariaLabel={popularRoutes.title}
+        />
       </InternalLinkSection>
 
       <FareDrawer
