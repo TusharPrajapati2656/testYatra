@@ -4,9 +4,10 @@ import { money, HOTEL_STEPS } from "../../shared/bookingData";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
+import api from "../../../services/api";
 import "./HotelPayment.css";
 
-export default function HotelPayment({ search, booking, promo, onConfirm }) {
+export default function HotelPayment({ search, booking, setHotelBooking, guest, contact, promo, onConfirm }) {
   const navigate = useNavigate();
   const [method, setMethod] = useState("upi");
   const [busy, setBusy] = useState(false);
@@ -18,8 +19,10 @@ export default function HotelPayment({ search, booking, promo, onConfirm }) {
     cvv: "",
   });
   if (!booking.hotel) return <Navigate to="/hotel-search-results" replace />;
-  const base = booking.hotel.price * (booking.nights || 1) * search.rooms;
-  const total = base + Math.round(base * 0.12) + 299 - (promo ? 500 : 0);
+  const quotedTotal = booking.hotel.isTotalPrice
+    ? Number(booking.hotel.price || 0)
+    : Number(booking.hotel.price || 0) * (booking.nights || 1) * search.rooms;
+  let total = Math.max(0, quotedTotal);
   const canPay =
     method === "upi"
       ? upi.includes("@")
@@ -29,17 +32,97 @@ export default function HotelPayment({ search, booking, promo, onConfirm }) {
           card.expiry.length >= 5 &&
           card.cvv.length === 3
         : true;
-  const pay = () => {
-    setBusy(true);
-    setTimeout(() => {
-      onConfirm({
-        pnr: `HT${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
-        bookingId: `HB-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`,
-        total,
-        paidAt: new Date().toISOString(),
+  const pay = async () => {
+    let currentBooking = booking;
+    let bookingCode = currentBooking.room?.bookingCode || currentBooking.hotel.bookingCode;
+    let quoteId = currentBooking.room?.quoteId || currentBooking.hotel.quoteId;
+    if (bookingCode && !quoteId) {
+      const { data: prebook } = await api.post("/api/hotels/prebook", { bookingCode });
+      const verifiedBookingCode = prebook.bookingCode || bookingCode;
+      const { data: quote } = await api.post("/api/fees/quote", {
+        bookingType: "hotel",
+        bookingCode: verifiedBookingCode,
+        cityId: search.cityId,
+        scope: "global",
       });
-      navigate("/hotel-ticket");
-    }, 1200);
+      bookingCode = quote.bookingCode || verifiedBookingCode;
+      quoteId = quote.quoteId;
+      total = Number(quote.totalPayable || 0);
+      currentBooking = {
+        ...currentBooking,
+        hotel: { ...currentBooking.hotel, bookingCode, quoteId, price: quote.totalPayable, isTotalPrice: true },
+        room: { ...currentBooking.room, bookingCode, quoteId },
+      };
+      setHotelBooking?.(currentBooking);
+    }
+    if (!bookingCode || !quoteId) {
+      alert("Hotel fare session expired. Please return to review and try again.");
+      navigate("/hotel-review");
+      return;
+    }
+    setBusy(true);
+    try {
+      const { data: order } = await api.post("/api/payments/create-order", {
+        amount: total,
+        description: `Hotel booking ${currentBooking.hotel.name}`,
+        bookingType: "hotel",
+        flightId: undefined,
+      });
+      if (!window.Razorpay) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://checkout.razorpay.com/v1/checkout.js";
+          script.onload = resolve;
+          script.onerror = reject;
+          document.body.appendChild(script);
+        });
+      }
+      const checkout = new window.Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency || "INR",
+        name: "YatraB2B",
+        description: `Hotel booking ${currentBooking.hotel.name}`,
+        order_id: order.orderId,
+        prefill: { email: contact?.email, contact: contact?.phone },
+        handler: async (paymentResponse) => {
+          try {
+            const { data: result } = await api.post("/api/hotels/book", {
+              bookingCode,
+              quoteId,
+              hotelCode: currentBooking.hotel.id,
+              hotelName: currentBooking.hotel.name,
+              checkIn: search.checkIn,
+              checkOut: search.checkOut,
+              nights: booking.nights || 1,
+              cityName: search.city,
+              paymentsRowId: order.paymentsRowId,
+              razorpayOrderId: paymentResponse.razorpay_order_id,
+              razorpayPaymentId: paymentResponse.razorpay_payment_id,
+              razorpaySignature: paymentResponse.razorpay_signature,
+              guests: [{
+                title: guest?.title || "Mr",
+                firstName: guest?.first || "",
+                lastName: guest?.last || "",
+                phone: contact?.phone || "",
+                email: contact?.email || "",
+              }],
+            });
+            onConfirm({ ...result, total, paidAt: new Date().toISOString() });
+            navigate("/hotel-ticket");
+          } catch (error) {
+            alert(error.response?.data?.error || "Hotel booking could not be completed.");
+          } finally {
+            setBusy(false);
+          }
+        },
+        modal: { ondismiss: () => setBusy(false) },
+      });
+      checkout.open();
+    } catch (error) {
+      setBusy(false);
+      alert(error.response?.data?.error || error.message || "Payment could not be started.");
+    }
   };
   return (
     <div className="sb-app-bg">

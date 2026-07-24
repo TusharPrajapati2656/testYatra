@@ -8,7 +8,7 @@ import {
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
-// import api from "../../../services/api";
+import api from "../../../services/api";
 import "./Payment.css";
 
 export default function Payment({
@@ -59,11 +59,71 @@ export default function Payment({
           card.cvv.length === 3
         : true;
 
-
-
-
-
-
+  const pay = async () => {
+    setBusy(true);
+    try {
+      const { data: order } = await api.post("/api/payments/create-order", {
+        amount: total,
+        description: `Flight booking ${search.from} to ${search.to}`,
+        bookingType: "flight",
+        flightId: booking.flight.resultIndex,
+      });
+      if (!window.Razorpay) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://checkout.razorpay.com/v1/checkout.js";
+          script.onload = resolve;
+          script.onerror = reject;
+          document.body.appendChild(script);
+        });
+      }
+      const checkout = new window.Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency || "INR",
+        name: "YatraB2B",
+        description: `Flight ${search.from} to ${search.to}`,
+        order_id: order.orderId,
+        prefill: { email: contact.email, contact: contact.phone },
+        handler: async (paymentResponse) => {
+          try {
+            const { data: bookingResponse } = await api.post("/api/bookings", {
+              bookingType: "flight",
+              passengers: travellers,
+              contactEmail: contact.email,
+              contactPhone: contact.phone,
+              flightId: booking.flight.resultIndex,
+              returnFlightId: booking.flight.returnResultIndex,
+              quoteId: quoteId?.quoteId,
+              from: search.from,
+              to: search.to,
+              date: search.departure,
+              returnDate: search.returnDate,
+              adults: String(search.adults),
+              children: String(search.children),
+              infants: String(search.infants),
+              class: search.cabin,
+              paymentsRowId: order.paymentsRowId,
+              razorpayOrderId: paymentResponse.razorpay_order_id,
+              razorpayPaymentId: paymentResponse.razorpay_payment_id,
+              razorpaySignature: paymentResponse.razorpay_signature,
+            });
+            onConfirm(bookingResponse);
+            navigate("/ticket");
+          } catch (error) {
+            alert(error.response?.data?.error || "Booking could not be completed after payment.");
+          } finally {
+            setBusy(false);
+          }
+        },
+        modal: { ondismiss: () => setBusy(false) },
+      });
+      checkout.open();
+    } catch (error) {
+      setBusy(false);
+      alert(error.response?.data?.error || error.message || "Payment could not be started.");
+    }
+  };
   // const pay = async () => {
   //   setBusy(true);
   //   try {

@@ -1,1 +1,9 @@
 /* Header component styles live in ../../booking.css. */
+
+.sb-profile-menu { position: relative; }
+.sb-profile-trigger { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
+.sb-profile-dropdown { position: absolute; top: 44px; right: 0; z-index: 20; min-width: 190px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.16); color: #172033; }
+.sb-profile-dropdown strong, .sb-profile-dropdown small { display: block; }
+.sb-profile-dropdown small { margin: 3px 0 10px; color: #667085; }
+.sb-profile-dropdown button { display: block; width: 100%; padding: 8px 4px; border: 0; background: transparent; text-align: left; cursor: pointer; color: inherit; }
+.sb-profile-dropdown button:hover { background: #f2f5f7; border-radius: 6px; }

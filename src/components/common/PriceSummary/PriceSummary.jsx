@@ -29,7 +29,11 @@ export default function PriceSummary({
   if (type === "hotel") {
     const nights = booking.nights || 1;
     const rooms = search.rooms || 1;
-    const base = booking.hotel.price * nights * rooms;
+    // TBO hotel search returns a room's TotalFare for the complete stay.
+    // Keep the legacy calculation only for locally-created/mock hotel records.
+    const base = booking.hotel.isTotalPrice
+      ? booking.hotel.price * rooms
+      : booking.hotel.price * nights * rooms;
     const taxes = Math.round(base * 0.12);
     const convenience = 299;
     const discount = promo ? 500 : 0;

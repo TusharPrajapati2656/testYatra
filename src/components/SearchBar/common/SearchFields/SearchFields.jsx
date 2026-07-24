@@ -11,6 +11,7 @@ export default function SearchFields({
   fromQuery,
   setFromQuery,
   filteredFrom,
+  isLoadingFrom,
   showFromDropdown,
   setShowFromDropdown,
   setFrom,
@@ -21,6 +22,7 @@ export default function SearchFields({
   toQuery,
   setToQuery,
   filteredTo,
+  isLoadingTo,
   showToDropdown,
   setShowToDropdown,
   setTo,
@@ -34,14 +36,14 @@ export default function SearchFields({
   showDepartureCalendar,
   setShowDepartureCalendar,
   handleDepartureSelect,
-  departureRef,
+  startDateRef,
 
   /* Return */
   returnDate,
   showReturnCalendar,
   setShowReturnCalendar,
   handleReturnSelect,
-  returnRef,
+  endDateRef,
 
   /* Trip */
   tripType,
@@ -70,12 +72,13 @@ export default function SearchFields({
         setQuery={setFromQuery}
         placeholder="Search city or airport..."
         items={filteredFrom}
+        isLoading={isLoadingFrom}
         showDropdown={showFromDropdown}
         setShowDropdown={setShowFromDropdown}
         fieldRef={fromRef}
         onClick={() => {
           setShowFromDropdown(true);
-          setFromQuery("");
+          setFromQuery(from.city);
         }}
         onSelect={(city) => {
           setFrom(city);
@@ -93,12 +96,13 @@ export default function SearchFields({
         setQuery={setToQuery}
         placeholder="Search city or airport..."
         items={filteredTo}
+        isLoading={isLoadingTo}
         showDropdown={showToDropdown}
         setShowDropdown={setShowToDropdown}
         fieldRef={toRef}
         onClick={() => {
           setShowToDropdown(true);
-          setToQuery("");
+          setToQuery(to.city);
         }}
         onSelect={(city) => {
           setTo(city);
@@ -116,7 +120,7 @@ export default function SearchFields({
         setShowCalendar={setShowDepartureCalendar}
         onDateSelect={handleDepartureSelect}
         minDate={new Date().toISOString().split("T")[0]}
-        fieldRef={departureRef}
+        fieldRef={startDateRef}
         formatter={formatDate}
       />
 
@@ -133,7 +137,7 @@ export default function SearchFields({
         setShowCalendar={setShowReturnCalendar}
         onDateSelect={handleReturnSelect}
         minDate={departure}
-        fieldRef={returnRef}
+        fieldRef={endDateRef}
         formatter={formatDate}
         disabled={tripType === "one-way"}
         onDisabledClick={() => handleTripType("round-trip")}

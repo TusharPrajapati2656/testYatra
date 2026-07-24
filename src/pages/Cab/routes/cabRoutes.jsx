@@ -66,7 +66,9 @@ export const getCabRoutes = ({
     path: "/cab/payment",
     element: (
       <CabPayment
+        cabSearch={search}
         cabBooking={booking}
+        rider={rider}
         promo={promo}
         onConfirm={confirm}
       />

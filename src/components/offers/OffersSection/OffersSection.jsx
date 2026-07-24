@@ -12,6 +12,7 @@ export default function OffersSection() {
     activeTab,
     setActiveTab,
     currentIndex,
+    setCurrentIndex,
     isTransitioning,
     extendedOffers,
     realOffersCount,

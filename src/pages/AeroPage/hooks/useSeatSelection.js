@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { generateSeats, passengers as initialPassengers } from "../data/seats";
 
-const useSeatSelection = (travellerData = initialPassengers) => {
+const useSeatSelection = (travellerData = initialPassengers, remoteSeats = null) => {
   const createPassengers = () => travellerData.map((traveller, index) => ({
     id: index + 1,
     name: traveller.first ? `${traveller.first} ${traveller.last}` : `Adult ${index + 1}`,
@@ -9,6 +9,9 @@ const useSeatSelection = (travellerData = initialPassengers) => {
     seat: null,
   }));
   const [seats, setSeats] = useState(generateSeats());
+  useEffect(() => {
+    if (Array.isArray(remoteSeats) && remoteSeats.length) setSeats(remoteSeats);
+  }, [remoteSeats]);
 
   const [passengers, setPassengers] = useState(createPassengers);
 

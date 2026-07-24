@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import Header from "../../../../components/common/Header/Header";
 import Stepper from "../../../../components/common/Stepper/Stepper";
 import { CAB_STEPS, defaultCabSearch, money } from "../../shared/cabData";
-import Sedan from "../../../../assets/images/logo/sedan.png";
 import "../CabSearchBar/CabSearchBar.css";
 
 export default function CabConfirmation({ cabSearch, cabBooking, rider, confirmation }) {
@@ -24,7 +23,7 @@ export default function CabConfirmation({ cabSearch, cabBooking, rider, confirma
           <div className="cab-booking-id-card">
             <span className="cab-booking-id-label">Booking ID</span>
             <strong className="cab-booking-id-value">
-              {confirmation?.bookingId || "CAB-908421"}
+              {confirmation?.bookingId || confirmation?.referenceId || ""}
             </strong>
           </div>
         </div>
@@ -87,22 +86,22 @@ export default function CabConfirmation({ cabSearch, cabBooking, rider, confirma
               </h4>
 
               <div className="cab-detail-media">
-                <img src={Sedan} alt="Car logo" className="cab-detail-img-sm"/>
+                {cab?.image && <img src={cab.image} alt={cab.name || "Cab"} className="cab-detail-img-sm"/>}
                 <div>
-                  <h5 className="cab-detail-name">{cab?.type || "Sedan"}</h5>
-                  <p className="cab-detail-model">{cab?.model || "Dzire or similar"}</p>
+                  <h5 className="cab-detail-name">{cab?.type || ""}</h5>
+                  <p className="cab-detail-model">{cab?.model || ""}</p>
                 </div>
               </div>
 
               <div className="cab-specs-row">
                 <span className="cab-spec-item">
-                  <i className="bi bi-people" aria-hidden="true" /> {cab?.seats || 4} Seats
+                  <i className="bi bi-people" aria-hidden="true" /> {cab?.seats || 0} Seats
                 </span>
                 <span className="cab-spec-item">
-                  <i className="bi bi-snow" aria-hidden="true" /> {cab?.ac === false ? "Non-AC" : "AC"}
+                  <i className="bi bi-snow" aria-hidden="true" /> {cab?.ac === false ? "Non-AC" : cab?.ac ? "AC" : ""}
                 </span>
                 <span className="cab-spec-item">
-                  <i className="bi bi-clock-history" aria-hidden="true" /> ETA {cab?.eta || "9 min"}
+                  <i className="bi bi-clock-history" aria-hidden="true" /> {cab?.eta ? `ETA ${cab.eta}` : ""}
                 </span>
               </div>
             </div>
@@ -115,9 +114,9 @@ export default function CabConfirmation({ cabSearch, cabBooking, rider, confirma
               </h4>
 
               <div className="cab-rider-info">
-                <h5 className="cab-detail-name">{rider?.name || "Guest Rider"}</h5>
-                <p>{rider?.phone || "+91 90000 00000"}</p>
-                <p>{rider?.email || "guest@example.com"}</p>
+                <h5 className="cab-detail-name">{rider?.name || ""}</h5>
+                <p>{rider?.phone || ""}</p>
+                <p>{rider?.email || ""}</p>
               </div>
 
               <hr className="cab-divider" />
@@ -125,7 +124,7 @@ export default function CabConfirmation({ cabSearch, cabBooking, rider, confirma
               <div className="cab-fare-block">
                 <span className="cab-fare-label">Fare Paid</span>
                 <strong className="cab-fare-amount">
-                  {money(confirmation?.amount || cabBooking?.fare?.total || 1392)}
+                  {money(confirmation?.amount || cabBooking?.fare?.total || 0)}
                 </strong>
                 <span className="cab-paid-status">
                   <i className="bi bi-check-circle-fill" aria-hidden="true" /> Paid successfully

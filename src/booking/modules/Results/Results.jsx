@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import api from "../../../services/api";
 import { useNavigate } from "react-router-dom";
 import {
@@ -13,7 +13,7 @@ import Header from "../../../components/common/Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
 import FlightLogo from "../FlightLogo/FlightLogo";
 import FareDrawer from "../FareDrawer/FareDrawer";
-import FlightCard from "../../../components/common/commonCards/components/FlightCard";
+import FlightCard from "../../../components/components/FlightCard";
 import InternalLinkSection from "../../../components/common/InternalLinks/InternalLinkSection";
 import PopularRoutes from "../../../components/common/PopularRoutes/PopularRoutes";
 import { useInternalLinks } from "../../../hooks/useInternalLinks";
@@ -30,11 +30,13 @@ export default function Results({ search, setSearch, booking, setBooking }) {
   const [sort, setSort] = useState("recommended");
   const [airlineFilter, setAirlineFilter] = useState([]);
   const [stopFilters, setStopFilters] = useState([]);
-  const [maxPrice, setMaxPrice] = useState(7000);
+  const [maxPrice, setMaxPrice] = useState(50000);
   const [activeFlight, setActiveFlight] = useState(null);
   const [fare, setFare] = useState("flex");
+  const [requestVersion, setRequestVersion] = useState(0);
 
   useEffect(() => {
+    const controller = new AbortController();
     const tripTypeMap = {
       oneway: "oneway",
       round: "roundtrip",
@@ -54,12 +56,37 @@ export default function Results({ search, setSearch, booking, setBooking }) {
           children: search.children,
           infants: search.infants,
           class: search.cabin,
+          fareType: search.fareType,
+          segmentsJson:
+            search.tripType === "multi" ? JSON.stringify(search.segments || []) : undefined,
         },
+        signal: controller.signal,
       })
-      .then(({ data }) => setFlights(data.flights || data.results || []))
-      .catch((e) => setError(e))
-      .finally(() => setLoading(false));
-  }, [search]);
+      .then(({ data }) => {
+        const traceId = data.traceId || "";
+        setFlights((data.flights || data.results || []).map((flight) => ({
+          ...flight,
+          resultIndex: flight.resultIndex || flight.id,
+          traceId: flight.traceId || traceId,
+        })));
+        setError(null);
+      })
+      .catch((e) => {
+        if (e.name === "CanceledError") return;
+        setFlights([]);
+        const message = e.code === "ECONNABORTED"
+          ? "Flight search timed out. Please try again in a moment."
+          : e.response?.status === 401
+            ? "Please log in before searching for live flights."
+            : e.response?.data?.error || "Flight search could not be completed. Please try again.";
+        setError(message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [search, requestVersion]);
 
   const popularRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.FLIGHT_ROUTES, {
     limit: 12,
@@ -78,7 +105,7 @@ export default function Results({ search, setSearch, booking, setBooking }) {
     if (sort === "fastest")
       list.sort((a, b) => parseInt(a.duration) - parseInt(b.duration));
     return list;
-  }, [sort, airlineFilter, stopFilters, maxPrice]);
+  }, [flights, sort, airlineFilter, stopFilters, maxPrice]);
   const toggleStop = (stop) =>
     setStopFilters((v) =>
       v.includes(stop) ? v.filter((x) => x !== stop) : [...v, stop],
@@ -92,8 +119,8 @@ export default function Results({ search, setSearch, booking, setBooking }) {
       ...booking,
       flight: {
         ...activeFlight,
-        resultIndex: activeFlight.resultIndex,
-        traceId: activeFlight.traceId,
+        resultIndex: activeFlight.resultIndex || activeFlight.id,
+        traceId: activeFlight.traceId || "",
       },
       fare: fareOptions.find((f) => f.id === fare),
     });
@@ -103,11 +130,16 @@ export default function Results({ search, setSearch, booking, setBooking }) {
     <div className="sb-app-bg">
       <Header />
       <div className="sb-modify-wrap">
-        <SearchForm value={search} onChange={setSearch} compact />
+        <SearchForm
+          value={search}
+          onChange={setSearch}
+          onSubmit={() => {}}
+          compact
+        />
       </div>
       <main className="sb-results-layout">
         {loading && <Spinner />}
-        {error && <ErrorMsg />}
+        {error && <ErrorMsg message={error} onRetry={() => setRequestVersion((value) => value + 1)} />}
 
         <aside className="sb-filters">
           <div className="sb-filter-head">
@@ -116,7 +148,7 @@ export default function Results({ search, setSearch, booking, setBooking }) {
               onClick={() => {
                 setAirlineFilter([]);
                 setStopFilters([]);
-                setMaxPrice(7000);
+                setMaxPrice(50000);
               }}
             >
               Clear all
@@ -170,7 +202,7 @@ export default function Results({ search, setSearch, booking, setBooking }) {
               className="sb-range"
               type="range"
               min="4500"
-              max="7000"
+              max="50000"
               step="100"
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
@@ -223,7 +255,7 @@ export default function Results({ search, setSearch, booking, setBooking }) {
             shown.map((f) => {
               // Fallback-safe derived fields — align with actual
               // bookingData.js schema if field names differ.
-              const flightNumber = f.flightNumber ?? f.id;
+              const flightNumber = f.flightNumber ?? f.no ?? f.id;
               const airlineCode =
                 f.code ?? f.airline?.slice(0, 2).toUpperCase();
 
@@ -235,24 +267,24 @@ export default function Results({ search, setSearch, booking, setBooking }) {
 
                     badgeLabel: f.tag,
 
-                    seatsLeft: f.seats,
+                    seatsLeft: f.seatsLeft ?? f.seats,
 
                     airline: {
                       name: f.airline,
                       flightNumber,
                       code: airlineCode,
-                      colorKey: f.airline.toLowerCase(),
+                      colorKey: (f.airline || "airline").toLowerCase(),
                     },
 
                     departure: {
-                      time: f.depart,
+                      time: f.departTime ?? f.depart,
                       airportCode: search.from,
                       terminal: f.depTerminal,
                       city: search.from,
                     },
 
                     arrival: {
-                      time: f.arrive,
+                      time: f.arrivalTime ?? f.arrive,
                       airportCode: search.to,
                       terminal: f.arrTerminal,
                       city: search.to,
@@ -310,6 +342,26 @@ export default function Results({ search, setSearch, booking, setBooking }) {
         from={search.from}
         to={search.to}
       />
+    </div>
+  );
+}
+
+function Spinner() {
+  return (
+    <div className="sb-empty" role="status" aria-live="polite">
+      <span className="sb-spinner" />
+      <p>Searching flights...</p>
+    </div>
+  );
+}
+
+function ErrorMsg({ message, onRetry }) {
+  return (
+    <div className="sb-empty" role="alert">
+      <i className="bi bi-exclamation-circle" />
+      <h3>Flights could not be loaded</h3>
+      <p>{message}</p>
+      <button className="sb-primary" onClick={onRetry}>Try again</button>
     </div>
   );
 }

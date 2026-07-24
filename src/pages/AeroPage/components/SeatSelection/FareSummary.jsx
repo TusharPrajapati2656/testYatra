@@ -135,13 +135,13 @@ const FareSummary = ({
           .map((addon) => (
             <div className="price-row addon-row" key={addon.label}>
               <span>{addon.label}</span>
-              <strong>â‚¹{addon.price}</strong>
+              <strong>₹{addon.price}</strong>
             </div>
           ))}
 
         <div className="price-row total-row final-row">
           <span>Total Payable</span>
-          <strong>â‚¹{finalTotal}</strong>
+          <strong>₹{finalTotal}</strong>
         </div>
 
       </div>

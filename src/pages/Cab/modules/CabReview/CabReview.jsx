@@ -14,7 +14,6 @@ import {
   MdAcUnit,
 } from "react-icons/md";
 import Header from "../../../../components/common/Header/Header";
-import Sedan from "../../../../assets/images/logo/sedan.png";
 import {
   CAB_STEPS,
   defaultCabSearch,
@@ -167,20 +166,20 @@ export default function CabReview({
               <div className="sb-review-cab-row-content">
                 <div className="sb-review-cab-img-wrapper">
                   {/* <MdDirectionsCar className="sb-review-placeholder-car-svg" /> */}
-                  <img src={Sedan} alt="" />
+                  {cab?.image && <img src={cab.image} alt={cab.name || "Cab"} />}
                 </div>
                 <div className="sb-review-cab-details">
                   <h3 className="sb-review-cab-name">
-                    {cab?.type || "Sedan"}{" "}
+                    {cab?.type || ""}{" "}
                     <span className="sb-review-cab-model-divider">-</span>{" "}
                     <span className="sb-review-cab-model-name">
-                      {cab?.model || "Dzire or similar"}
+                      {cab?.model || ""}
                     </span>
                   </h3>
                   <div className="sb-review-cab-specs-inline">
                     <span>
                       <MdPerson className="sb-review-spec-icon" />{" "}
-                      {cab?.seats || 4} Seats
+                      {cab?.seats || 0} Seats
                     </span>
                     <span className="sb-meta-bullet">•</span>
                     <span>
@@ -190,13 +189,13 @@ export default function CabReview({
                     <span className="sb-meta-bullet">•</span>
                     <span>
                       <MdAccessTime className="sb-review-spec-icon" /> ETA{" "}
-                      {cab?.eta || "9 min"}
+                      {cab?.eta || ""}
                     </span>
                   </div>
                 </div>
                 <div className="sb-review-cab-fare-block">
                   <span className="sb-review-cab-fare-amount">
-                    {money(cab?.fare || 1199)}
+                    {money(cab?.fare || 0)}
                   </span>
                 </div>
               </div>
@@ -227,12 +226,12 @@ export default function CabReview({
 
               <div className="sb-review-rider-content">
                 <h3 className="sb-review-rider-name">
-                  {rider?.name || "Guest Rider"}
+                  {rider?.name || ""}
                 </h3>
                 <p className="sb-review-rider-contact">
                   <span>{rider?.phone || "+91 90000 00000"}</span>
                   <span className="sb-meta-bullet">•</span>
-                  <span>{rider?.email || "guest@example.com"}</span>
+                  <span>{rider?.email || ""}</span>
                 </p>
                 {rider?.instructions && (
                   <div className="sb-review-rider-instructions">

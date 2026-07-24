@@ -32,6 +32,9 @@
   background-position: center;
 }
 .sb-hd-gallery-thumbs {
+  max-height: 36rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
   display: flex;
   flex-direction: column;
   gap: 1rem;

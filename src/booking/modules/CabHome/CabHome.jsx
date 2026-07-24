@@ -3,7 +3,7 @@ import heroImage from "../../../assets/ui/assets/img/menu/car.jpg";
 import Header from "../../../components/common/Header/Header";
 import { defaultCabSearch } from "../../../pages/Cab/shared/cabData";
 import "./CabHome.css";
-import CabFleetSection from "../../../components/common/commonCards/components/CabFleetSection";
+import CabFleetSection from "../../../components/components/CabFleetSection";
 import OffersSection from "../../../components/offers/OffersSection/OffersSection";
 import WhyChooseUs from "../../../pages/Visa/modules/VisaLanding/components/WhyChooseUs";
 

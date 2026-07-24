@@ -5,6 +5,7 @@ export default function Dropdown({
   setQuery,
   placeholder,
   items,
+  isLoading = false,
   onSelect,
   renderItem,
   getKey,
@@ -20,7 +21,13 @@ export default function Dropdown({
         onChange={(e) => setQuery(e.target.value)}
       />
 
-      {items.map((item) => (
+      {isLoading && <div className="fsb-dropdown-item">Searching airports...</div>}
+
+      {!isLoading && items.length === 0 && query && (
+        <div className="fsb-dropdown-item">No airports found</div>
+      )}
+
+      {!isLoading && items.map((item) => (
         <div
           key={getKey(item)}
           className="fsb-dropdown-item"

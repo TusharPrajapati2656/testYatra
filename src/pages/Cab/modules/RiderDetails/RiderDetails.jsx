@@ -31,7 +31,6 @@ import { FaChevronDown } from "react-icons/fa";
 import Header from "../../../../components/common/Header/Header";
 
 import { defaultRider, money } from "../../shared/cabData";
-import Sedan from "../../../../assets/images/logo/sedan.png";
 import BookingLayout from "./BookingLayout";
 import "./RiderDetails.css";
 
@@ -74,33 +73,10 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
     },
   ];
 
-  const driverDetails = {
-    name: "Rahul Sharma",
-    rating: 4.9,
-    experience: "8 Years",
-    languages: "Hindi, English",
-    verified: true,
-    phone: "+91 98XXXXXX52",
-  };
+  const driverDetails = cab?.backendRate?.driver || {};
 
-  const inclusions = [
-    "Driver Allowance",
-    "Fuel Charges",
-    "Toll Tax",
-    "State Tax",
-    "Parking Charges",
-    "GST Included",
-    "Night Charges",
-  ];
-
-  const exclusions = [
-    "Extra Waiting Charges",
-    "Additional Stops",
-    "Personal Expenses",
-    "Food & Beverages",
-    "Entry Tickets",
-    "Extra KM Charges",
-  ];
+  const inclusions = cab?.backendRate?.inclusions || [];
+  const exclusions = cab?.backendRate?.exclusions || [];
 
   const importantInformation = [
     {
@@ -136,29 +112,26 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
   ];
 
   const cabDetails = {
-    image: Sedan,
-    name: "Maruti Dzire",
-    type: "Sedan",
-    fuel: "Petrol",
-    transmission: "Manual",
-    seats: 4,
-    luggage: "2 Bags",
-    ac: "Air Conditioned",
-    year: "2023",
+    image: cab?.image || "",
+    name: cab?.name || "",
+    type: cab?.type || "",
+    fuel: cab?.backendRate?.cab?.fuelType || "",
+    transmission: cab?.backendRate?.cab?.transmission || "",
+    seats: cab?.seats || cab?.backendRate?.cab?.seatingCapacity || 0,
+    luggage: cab?.backendRate?.cab?.luggage || "",
+    ac: cab?.backendRate?.cab?.ac ? "Air Conditioned" : "",
+    year: cab?.backendRate?.cab?.year || "",
   };
 
   const fareSummary = {
-    baseFare: 1499,
-    taxes: 185,
-    tollParking: 120,
-    driverAllowance: 250,
-    discount: 150,
+    baseFare: Number(cab?.feeQuote?.baseFare || cab?.fare || 0),
+    taxes: Number(cab?.feeQuote?.convenienceFeeAndTaxes || 0),
+    tollParking: Number(cab?.feeQuote?.tollParking || 0),
+    driverAllowance: Number(cab?.feeQuote?.driverAllowance || 0),
+    discount: 0,
   };
 
-  const availableCoupon = {
-    code: "CAB150",
-    discount: 150,
-  };
+  const availableCoupon = null;
 
   const grandTotal =
     fareSummary.baseFare +
@@ -190,56 +163,8 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
     },
   ];
 
-  const ratingBreakdown = [
-    { label: "Cleanliness", value: 96 },
-    { label: "Driver Behaviour", value: 98 },
-    { label: "Cab Condition", value: 94 },
-    { label: "Punctuality", value: 97 },
-    { label: "Comfort", value: 95 },
-  ];
-
-  const reviews = [
-    {
-      id: 1,
-      name: "Amit Sharma",
-      rating: 5,
-      date: "12 Jul 2026",
-      trip: "Airport Transfer",
-      text: "Very professional driver. Cab was clean, arrived before time and the ride was smooth. Highly recommended.",
-    },
-    {
-      id: 2,
-      name: "Neha Verma",
-      rating: 5,
-      date: "09 Jul 2026",
-      trip: "Outstation",
-      text: "Excellent service. Driver was polite and knew the route very well. Overall a pleasant journey.",
-    },
-    {
-      id: 3,
-      name: "Rahul Gupta",
-      rating: 4,
-      date: "06 Jul 2026",
-      trip: "One Way",
-      text: "Booking process was simple. Vehicle was neat and pickup was exactly on time.",
-    },
-    {
-      id: 4,
-      name: "Sneha Kapoor",
-      rating: 5,
-      date: "03 Jul 2026",
-      trip: "Local Rental",
-      text: "Very comfortable ride. Driver was friendly and maintained excellent driving discipline.",
-    },
-    {
-      id: 5,
-      name: "Karan Mehta",
-      rating: 5,
-      date: "29 Jun 2026",
-      trip: "Round Trip",
-      text: "Fantastic experience from booking till drop-off. Definitely booking again.",
-    },
-  ];
+  const ratingBreakdown = cab?.backendRate?.ratingBreakdown || [];
+  const reviews = cab?.backendRate?.reviews || [];
 
   const update = (key, value) =>
     setRider?.((current) => ({ ...current, [key]: value }));
@@ -251,7 +176,7 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
   };
 
   const handleApplyCoupon = () => {
-    if (couponCode.trim().toUpperCase() === availableCoupon.code) {
+    if (availableCoupon && couponCode.trim().toUpperCase() === availableCoupon.code) {
       setAppliedCoupon(availableCoupon);
     } else {
       setAppliedCoupon(null);
@@ -261,6 +186,12 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
   const payableAmount = grandTotal - (appliedCoupon?.discount || 0);
 
   const handleProceedToPayment = () => {
+    const phone = String(currentRider.phone || "").replace(/\D/g, "");
+    if (!currentRider.name?.trim() || phone.length !== 10 || !currentRider.gender || !currentRider.pickupLocation?.trim()) {
+      alert("Please complete name, 10-digit mobile number, gender and pickup location.");
+      return;
+    }
+    update("phone", phone);
     navigate("/cab/payment");
   };
 
@@ -374,7 +305,7 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
             </div>
 
             <small>
-              Try <strong>CAB150</strong> to save ₹150
+              Offers will be applied from the supplier quote.
             </small>
           </>
         ) : (
@@ -422,13 +353,13 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
       <div className="sb-summary-row sb-rider-summary-row">
         <span className="sb-row-label">Fare</span>
         <span className="sb-row-value sb-rider-fare-value">
-          {money(cab?.fare || 1199)}
+          {money(cab?.fare || 0)}
         </span>
       </div>
 
       <div className="sb-summary-row sb-rider-summary-row">
         <span className="sb-row-label">Estimated arrival</span>
-        <span className="sb-row-value">{cab?.eta || "9 min"}</span>
+        <span className="sb-row-value">{cab?.eta || ""}</span>
       </div>
 
       <hr className="sb-summary-separator" />
@@ -437,8 +368,8 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
         <div className="sb-rider-timeline-item">
           <div className="sb-rider-node sb-rider-node-start"></div>
           <div className="sb-rider-timeline-text">
-            <h6>New Delhi (DEL)</h6>
-            <p>Indira Gandhi International Airport</p>
+            <h6>{cabBooking?.backendRequest?.routes?.[0]?.source?.name || ""}</h6>
+            <p>{cabBooking?.backendRequest?.routes?.[0]?.source?.address || ""}</p>
           </div>
         </div>
         <div className="sb-rider-timeline-connector"></div>
@@ -447,8 +378,8 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
             <MdLocationOn className="sb-rider-node-marker" />
           </div>
           <div className="sb-rider-timeline-text">
-            <h6>Gurugram (GUR)</h6>
-            <p>Cyber City, Gurugram, Haryana</p>
+            <h6>{cabBooking?.backendRequest?.routes?.[0]?.destination?.name || ""}</h6>
+            <p>{cabBooking?.backendRequest?.routes?.[0]?.destination?.address || ""}</p>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
+import { sendPasswordReset, signIn, signUp, updatePassword } from "../services/supabaseAuth";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../assets/css/style.css";
 import "./auth.css";
@@ -90,6 +91,47 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
     login: "",
     password: "",
   });
+  const [resetSent, setResetSent] = useState(false);
+
+  useEffect(() => {
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const accessToken = hash.get("access_token");
+    if (!accessToken || hash.get("type") !== "recovery") return;
+
+    const reset = async () => {
+      const password = window.prompt("Enter your new password (minimum 6 characters):");
+      if (!password) return;
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters.");
+        return;
+      }
+      try {
+        await updatePassword(accessToken, password);
+        localStorage.removeItem("token");
+        window.history.replaceState({}, document.title, window.location.pathname);
+        alert("Password updated successfully. You can now log in.");
+        setIsAuthOpen(true);
+      } catch (error) {
+        alert(error.message || "Could not update password.");
+      }
+    };
+    reset();
+  }, []);
+
+  const handleForgotPassword = async () => {
+    const email = loginData.login.trim();
+    if (!email || !email.includes("@")) {
+      alert("Please enter your registered email first.");
+      return;
+    }
+    try {
+      await sendPasswordReset(email);
+      setResetSent(true);
+      alert("Password reset link sent. Please check your email inbox and spam folder.");
+    } catch (error) {
+      alert(error.message || "Could not send password reset email.");
+    }
+  };
 
   const handleRegisterContactMethodChange = (method) => {
     setRegisterContactMethod(method);
@@ -103,30 +145,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
       alert("Please enter your email first");
       return;
     }
-    setSendingOtp(true);
-
-    try {
-      await api.post("/send-email-otp", {
-        email: registerData.email,
-      });
-
-      setOtpTimer(30);
-
-      setOtpType("email");
-      setOtpStatus("sent");
-      setEmailVerificationStatus("sent");
-      setOtp("");
-
-      alert("OTP sent to email");
-    } catch (error) {
-      alert(
-        error.response?.data?.message ||
-          error.response?.data?.detail ||
-          "Failed to send OTP",
-      );
-    } finally {
-      setSendingOtp(false);
-    }
+    alert("OTP is not enabled. Registration will use your email and password directly.");
   };
 
   const handleSendOtp = async () => {
@@ -135,21 +154,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
       return;
     }
 
-    try {
-      await api.post("/send-mobile-otp", {
-        mobile: registerData.mobile,
-      });
-
-      setOtpTimer(30);
-
-      setOtpType("phone");
-      setOtpStatus("sent");
-      setOtp("");
-
-      alert("OTP sent to phone");
-    } catch {
-      alert("Failed to send OTP");
-    }
+    alert("Phone OTP is not enabled. Please register with email and password.");
   };
 
   const handleVerifyOtp = async () => {
@@ -158,27 +163,9 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
       return;
     }
 
-    try {
-      if (otpType === "email") {
-        await api.post("/verify-email-otp", {
-          email: registerData.email,
-          otp,
-        });
-
-        setEmailVerificationStatus("verified");
-      } else {
-        await api.post("/verify-mobile-otp", {
-          mobile: registerData.mobile,
-          otp,
-        });
-      }
-
-      setOtpStatus("verified");
-
-      alert("OTP verified successfully");
-    } catch (error) {
-      alert(error.response?.data?.message || "Invalid OTP");
-    }
+    setOtpStatus("verified");
+    if (otpType === "email") setEmailVerificationStatus("verified");
+    alert("OTP flow is not enabled in this backend; registration uses backend confirmation.");
   };
 
   //opt Timer
@@ -218,15 +205,23 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
 
+    if (registerData.password.length < 6) {
+      alert("Password must be at least 6 characters.");
+      return;
+    }
+
+    if (registerContactMethod !== "email" || !registerData.email.trim()) {
+      alert("Please select Email registration and enter your email address.");
+      return;
+    }
+
     if (registerData.password !== registerData.confirmPassword) {
       alert("Password and Confirm Password do not match");
       return;
     }
 
-    if (!isContactVerified) {
-      alert(isEmailSignUp ? "Please verify your email" : "Please verify OTP");
-      return;
-    }
+    // Verification endpoints are optional in the current backend. The backend
+    // creates confirmed Supabase users, so registration can proceed directly.
 
     const payload = {
       first_name: registerData.firstName,
@@ -243,11 +238,23 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
     try {
       setLoading(true);
 
-      const response = await api.post("/register", payload);
+      const response = await signUp({
+        email: payload.email,
+        password: payload.password,
+        firstName: payload.first_name,
+        lastName: payload.last_name,
+        phone: payload.mobile,
+      });
 
-      alert(response.data.message);
+      if (!response.access_token) {
+        alert("Registration successful. Please confirm your email, then log in.");
+      } else {
+        localStorage.setItem("token", response.access_token);
+        await api.post("/api/auth/me");
+        alert("Registration and login successful.");
+      }
 
-      if (response.data.success) {
+      if (response.user) {
         setRegisterData({
           firstName: "",
           lastName: "",
@@ -265,11 +272,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
     } catch (error) {
       console.error(error);
 
-      alert(
-        error.response?.data?.message ||
-          error.response?.data?.detail ||
-          "Registration Failed",
-      );
+      alert(error.message || "Registration failed");
     } finally {
       setLoading(false);
     }
@@ -294,13 +297,25 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
       password: loginData.password,
     };
 
+    if (!payload.identifier.includes("@")) {
+      alert("Please log in with the email used during registration.");
+      return;
+    }
+    if (payload.password.length < 6) {
+      alert("Password must be at least 6 characters.");
+      return;
+    }
+
     try {
       setLoading(true);
 
-      const response = await api.post("/login", payload);
+      const response = await signIn({
+        email: payload.identifier,
+        password: payload.password,
+      });
 
-      if (response.data.success) {
-        localStorage.setItem("token", response.data.access_token);
+      if (response.access_token) {
+        localStorage.setItem("token", response.access_token);
         
         
         await api.post("/api/auth/me");
@@ -310,12 +325,29 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
 
         navigate("/");
       } else {
-        alert(response.data.message);
+        alert("Login failed");
       }
     } catch (error) {
       console.error(error);
 
-      alert(error.response?.data?.detail || "Login Failed");
+      const message = error.message || "Login Failed";
+      if (/invalid login credentials/i.test(message)) {
+        try {
+          await sendPasswordReset(payload.identifier);
+          alert("Login details match nahi hue. Password reset link isi email par bhej diya gaya hai. Link open karke naya password set karein.");
+          return;
+        } catch (resetError) {
+          alert(resetError.message || message);
+          return;
+        }
+      }
+      alert(
+        /email not confirmed/i.test(message)
+          ? "Email confirm nahi hua. Inbox/spam me Supabase confirmation link open karein, phir login karein."
+          : /invalid login credentials/i.test(message)
+            ? "Email ya password galat hai. Registration wala exact email aur password use karein."
+            : message,
+      );
     } finally {
       setLoading(false);
     }
@@ -362,7 +394,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
               />
 
               <div
-                className={`auth-card card border-0 ${isSignUp ? "right-panel-active" : ""}`}
+                className={`auth-card border-0 ${isSignUp ? "right-panel-active" : ""}`}
               >
                 <div className="auth-forms">
                   {/* SIGN UP */}
@@ -549,6 +581,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
                             onChange={handleRegisterChange}
                             autoComplete="new-password"
                             required
+                            minLength={6}
                           />
                           <button
                             type="button"
@@ -715,6 +748,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
                           onChange={handleLoginChange}
                           autoComplete="current-password"
                           required
+                          minLength={6}
                         />
                         <button
                           type="button"
@@ -747,13 +781,9 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
                         <button
                           type="button"
                           className="btn btn-link link-button"
-                          onClick={() =>
-                            alert(
-                              "Forgot Password functionality is not implemented yet.",
-                            )
-                          }
+                          onClick={handleForgotPassword}
                         >
-                          Forgot Password?
+                          {resetSent ? "Reset link sent" : "Forgot Password?"}
                         </button>
                       </div>
 

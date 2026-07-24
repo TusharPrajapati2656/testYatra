@@ -22,6 +22,40 @@ import {
 } from "./data/visaData";
 import "./VisaDetails.css";
 
+function VisaOverview({ visa }) {
+  return (
+    <section id="overview" className="vd-section">
+      <h2>
+        <i className="bi bi-info-circle" /> Visa overview
+      </h2>
+      <p>
+        The {visa.name} {visa.type} lets you travel for tourism, visiting
+        family and friends, or other short-term activities. Complete your
+        application online and get expert document support from start to
+        finish.
+      </p>
+    </section>
+  );
+}
+
+function VisaFAQ({ openFaq, onToggle }) {
+  return (
+    <section id="faqs" className="vd-section">
+      <h2>
+        <i className="bi bi-question-circle" /> Frequently asked questions
+      </h2>
+      {visaFaqsList.map((question, index) => (
+        <Accordion
+          key={question}
+          question={question}
+          open={openFaq === index}
+          onClick={() => onToggle(index)}
+        />
+      ))}
+    </section>
+  );
+}
+
 export default function VisaDetails() {
   const { countryId } = useParams();
   const navigate = useNavigate();
@@ -42,40 +76,6 @@ export default function VisaDetails() {
 
   const handleFaqToggle = (index) => {
     setOpenFaq(openFaq === index ? null : index);
-  };
-
-  const VisaOverview = () => {
-    return (
-      <section id="overview" className="vd-section">
-        <h2>
-          <i className="bi bi-info-circle" /> Visa overview
-        </h2>
-        <p>
-          The {visa.name} {visa.type} lets you travel for tourism, visiting
-          family and friends, or other short-term activities. Complete your
-          application online and get expert document support from start to
-          finish.
-        </p>
-      </section>
-    );
-  };
-
-  const VisaFAQ = () => {
-    return (
-      <section id="faqs" className="vd-section">
-        <h2>
-          <i className="bi bi-question-circle" /> Frequently asked questions
-        </h2>
-        {visaFaqsList.map((question, index) => (
-          <Accordion
-            key={question}
-            question={question}
-            open={openFaq === index}
-            onClick={() => handleFaqToggle(index)}
-          />
-        ))}
-      </section>
-    );
   };
 
   return (
@@ -102,7 +102,7 @@ export default function VisaDetails() {
             />
 
             {/* Section: Overview */}
-            <VisaOverview />
+            <VisaOverview visa={visa} />
 
             {/* Section: Eligibility Checklists */}
             <EligibilityGrid />
@@ -117,7 +117,7 @@ export default function VisaDetails() {
             <FeesBreakdown visaPrice={visa.price} />
 
             {/* Section: FAQs Accordions */}
-            <VisaFAQ />
+            <VisaFAQ openFaq={openFaq} onToggle={handleFaqToggle} />
 
             {/* Section: Navigation Routing Anchors */}
             <section className="vd-section">

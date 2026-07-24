@@ -5,7 +5,7 @@ import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 import ItineraryCard from "../ItineraryCard/ItineraryCard";
-// import api from "../../../services/api";
+import api from "../../../services/api";
 import "./Review.css";
 
 export default function Review({
@@ -30,27 +30,23 @@ export default function Review({
 const [fareQuote, setFareQuote] = useState(null);
   const [priceChanged, setPriceChanged] = useState(false);
 
-  // useEffect(() => {
-  //   if (!booking.flight) return;
-  //   api.get("/api/flights/fare-quote", {
-  //     params: { resultIndex: booking.flight.resultIndex, traceId: booking.flight.traceId },
-  //   }).then(({ data }) => {
-  //     setFareQuote(data);
-  //     setPriceChanged(data.isPriceChanged);
-  //   });
-  // }, [booking.flight]);
+  useEffect(() => {
+    if (!booking.flight?.resultIndex) return;
+    api.get("/api/flights/fare-quote", {
+      params: { resultIndex: booking.flight.resultIndex, traceId: booking.flight.traceId },
+    }).then(({ data }) => {
+      setFareQuote(data);
+      setPriceChanged(data.isPriceChanged);
+    }).catch(() => setFareQuote(null));
+  }, [booking.flight]);
 
-  // useEffect(() => {
-  //   if (!booking.flight || priceChanged) return;
-  //   api.post("/api/fees/quote", {
-  //     bookingType: "flight",
-  //     scope: "global",
-  //     resultIndex: booking.flight.resultIndex,
-  //     traceId: booking.flight.traceId,
-  //   }).then(({ data }) => {
-  //     setQuoteId(data.quoteId);
-  //   });
-  // }, [booking.flight, priceChanged]);
+  useEffect(() => {
+    if (!booking.flight?.resultIndex || priceChanged) return;
+    api.post("/api/fees/quote", {
+      bookingType: "flight", scope: "global", resultIndex: booking.flight.resultIndex,
+      traceId: booking.flight.traceId, adults: search.adults,
+    }).then(({ data }) => setQuoteId(data)).catch(() => setQuoteId(null));
+  }, [booking.flight, priceChanged, search.adults, setQuoteId]);
 
 
 

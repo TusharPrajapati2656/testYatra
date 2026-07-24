@@ -1,0 +1,67 @@
+/* FeaturedPackages.css
+   -----------------------------------------------------------------------
+   Section-level layout only. Card markup/styling moved to PackageCard.jsx
+   / PackageCard.css as part of the reusable Card refactor. */
+
+.fpk-section {
+  max-width: 144rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.fpk-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.8rem;
+}
+
+.fpk-header h2 {
+  margin: 0 0 0.6rem;
+  color: #16324f;
+  font-size: 2.6rem;
+  font-weight: 800;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+.fpk-header p {
+  margin: 0;
+  color: #667c8f;
+  font-size: 1.4rem;
+}
+
+.fpk-viewall {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+  color: #087dd1;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.18s ease;
+}
+
+.fpk-viewall:hover {
+  gap: 1.2rem;
+}
+
+/* GRID */
+.fpk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+  gap: 2rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .fpk-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fpk-grid {
+    grid-template-columns: 1fr;
+  }
+}

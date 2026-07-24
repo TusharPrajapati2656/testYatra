@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../../../components/common/Header/Header";
-import Sedan from '../../../../assets/images/logo/sedan.png';
+import api from "../../../../services/api";
 import {
   getCabFareBreakup,
   money,
@@ -9,7 +9,7 @@ import {
 } from "../../shared/cabData";
 import "./CabPayment.css";
 
-export default function CabPayment({ cabBooking, promo, onConfirm }) {
+export default function CabPayment({ cabSearch, cabBooking, rider, promo, onConfirm }) {
   const navigate = useNavigate();
   
   // State management
@@ -92,21 +92,38 @@ export default function CabPayment({ cabBooking, promo, onConfirm }) {
     return true; // NetBanking / Wallet simulated placeholders
   };
 
-  const payNow = (e) => {
+  const payNow = async (e) => {
     e.preventDefault();
     if (!isFormValid() || isSubmitting) return;
 
     setIsSubmitting(true);
 
-    // Simulate network latency for payment gateway round-trip
-    setTimeout(() => {
-      onConfirm?.({
-        bookingId: `CAB-${Date.now().toString().slice(-6)}`,
-        method,
-        amount: payable,
+    try {
+      const locationCoordinates = {
+        "New Delhi Railway Station": { latitude: 28.6427, longitude: 77.2195 },
+        "Indira Gandhi International Airport": { latitude: 28.5562, longitude: 77.1000 },
+        "Connaught Place": { latitude: 28.6315, longitude: 77.2167 },
+        "Gurugram Cyber Hub": { latitude: 28.4946, longitude: 77.0888 },
+        "Noida Sector 62": { latitude: 28.6271, longitude: 77.3725 },
+      };
+      const pickup = cabSearch?.pickup || "New Delhi Railway Station";
+      const drop = cabSearch?.drop || "Indira Gandhi International Airport";
+      const routes = cabBooking?.backendRequest?.routes || [{ source: { address: pickup, coordinates: locationCoordinates[pickup] || { latitude: 28.6139, longitude: 77.2090 } }, destination: { address: drop, coordinates: locationCoordinates[drop] || { latitude: 28.5562, longitude: 77.1000 } }, startDate: cabSearch?.pickupDate || new Date().toISOString().slice(0, 10), startTime: `${cabSearch?.pickupTime || "09:30"}:00` }];
+      const quoteId = cabBooking?.cab?.feeQuote?.quoteId || cabBooking?.cab?.feeQuote?.id;
+      if (!quoteId) throw new Error("Cab fare quote expired. Please search again.");
+      const { data: order } = await api.post("/api/payments/create-order", { amount: payable, description: "Cab booking", bookingType: "cab" });
+      if (!window.Razorpay) await new Promise((resolve, reject) => { const script = document.createElement("script"); script.src = "https://checkout.razorpay.com/v1/checkout.js"; script.onload = resolve; script.onerror = reject; document.body.appendChild(script); });
+      const checkout = new window.Razorpay({
+        key: order.keyId, amount: order.amount, currency: order.currency || "INR", name: "YatraB2B", order_id: order.orderId,
+        handler: async (payment) => {
+          try {
+            const { data: result } = await api.post("/api/cabs/hold", { tripType: cabBooking?.backendRequest?.tripType || (cabSearch?.tripType === "airport" ? 4 : cabSearch?.tripType === "round-trip" ? 2 : 1), cabType: cabBooking.cab.backendRate?.cabType || cabBooking.cab.id, routes, quoteId, paymentsRowId: order.paymentsRowId, razorpayOrderId: payment.razorpay_order_id, razorpayPaymentId: payment.razorpay_payment_id, razorpaySignature: payment.razorpay_signature, traveller: { firstName: rider?.name?.split(" ")[0] || "Guest", lastName: rider?.name?.split(" ").slice(1).join(" ") || "Traveller", primaryContact: { number: rider?.phone || "" }, email: rider?.email || "" } });
+            onConfirm?.({ ...result, method, amount: payable }); navigate("/cab/success");
+          } catch (error) { alert(error.response?.data?.error || error.message); } finally { setIsSubmitting(false); }
+        }, modal: { ondismiss: () => setIsSubmitting(false) },
       });
-      navigate("/cab/success");
-    }, 1800);
+      checkout.open();
+    } catch (error) { setIsSubmitting(false); alert(error.response?.data?.error || error.message); }
   };
 
   return (
@@ -276,12 +293,12 @@ export default function CabPayment({ cabBooking, promo, onConfirm }) {
 
           <div className="cab-payment-cab">
             <div className="cab-payment-cab__icon">
-              <img src={Sedan} alt="Car Logo" />
+              {cabBooking?.cab?.image && <img src={cabBooking.cab.image} alt={cabBooking.cab.name || "Cab"} />}
             </div>
             <div>
-              <h4>{cabBooking?.cab?.type || "Sedan"}</h4>
+              <h4>{cabBooking?.cab?.type || ""}</h4>
               <p>
-                {cabBooking?.cab?.model} • ETA {cabBooking?.cab?.eta || "9 min"}
+                {cabBooking?.cab?.model || ""} {cabBooking?.cab?.eta ? `• ETA ${cabBooking.cab.eta}` : ""}
               </p>
             </div>
           </div>

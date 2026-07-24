@@ -99,6 +99,7 @@ export function useOffersSlider(originalOffers, autoScrollInterval = 4500) {
     activeTab,
     setActiveTab,
     currentIndex,
+    setCurrentIndex,
     isTransitioning,
     extendedOffers,
     realOffersCount: filteredOffers.length,

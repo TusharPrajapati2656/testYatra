@@ -147,6 +147,7 @@ const SeatSelection = ({
   travellerData = [],
   onContinue,
   onBack,
+  remoteSeats = null,
 }) => {
   const [selectedMeals, setSelectedMeals] = useState({});
   const [selectedBaggage, setSelectedBaggage] = useState(baggageOptions[0]);
@@ -164,7 +165,7 @@ const SeatSelection = ({
     selectPassenger,
     selectSeat,
     resetSelection,
-  } = useSeatSelection(travellerData);
+  } = useSeatSelection(travellerData, remoteSeats);
 
   const selectedCount = selectedSeats?.length || 0;
   const isSeatSelectionComplete = selectedCount === passengers.length;

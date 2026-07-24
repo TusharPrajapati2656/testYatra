@@ -1,18 +1,18 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import RideOptionList from "./RideOptionList";
 import Footer from "../../../../components/common/Footer/Footer";
 import Header from "../../../../components/common/Header/Header";
 import ModifySearchBar from "./ModifySearchBar";
-import { CAB_CATALOG } from "./cabCards";
 import InternalLinkSection from "../../../../components/common/InternalLinks/InternalLinkSection";
 import PopularRoutes from "../../../../components/common/PopularRoutes/PopularRoutes";
 import { useInternalLinks } from "../../../../hooks/useInternalLinks";
+import api from "../../../../services/api";
 import { INTERNAL_LINK_SECTIONS } from "../../../../constants/internalLinkSections";
 import "./CabResults.css";
 
 /* ------------------------------------------------------------------ */
-/*  Static config                                                      */
+/*  Static config                                                     */
 /* ------------------------------------------------------------------ */
 
 const BOOKING_STEPS = [
@@ -24,24 +24,6 @@ const BOOKING_STEPS = [
 ];
 
 const CURRENT_STEP_ID = "select-cab";
-
-const TAX_RATE = 0.15; // 15% taxes & fees, applied to base fare
-const PLATFORM_FEE = 20; // flat platform fee (INR)
-
-const TRIP_DETAILS = {
-  from: {
-    code: "DEL",
-    city: "New Delhi",
-    address: "Indira Gandhi International Airport, Delhi",
-  },
-  to: {
-    code: "GUR",
-    city: "Gurugram",
-    address: "Cyber City, Gurugram, Haryana",
-  },
-  dateTime: "12 Aug 2026, 09:30 AM",
-  travellers: "2 Adults",
-};
 
 const TRUST_BADGES = [
   {
@@ -77,9 +59,18 @@ const TRUST_BADGES = [
  */
 
 const INITIAL_VISIBLE_COUNT = 4;
+const LOCATION_COORDINATES = {
+  "New Delhi Railway Station": { latitude: 28.6429, longitude: 77.2195 },
+  "Indira Gandhi International Airport": { latitude: 28.5562, longitude: 77.1000 },
+  "Connaught Place": { latitude: 28.6315, longitude: 77.2167 },
+  "Gurugram Cyber Hub": { latitude: 28.4946, longitude: 77.0888 },
+  "Noida Sector 62": { latitude: 28.6271, longitude: 77.3714 },
+  "Mumbai Airport T2": { latitude: 19.0896, longitude: 72.8656 },
+  "Bandra Kurla Complex": { latitude: 19.0607, longitude: 72.8653 },
+};
 
 /* ------------------------------------------------------------------ */
-/*  Utilities                                                          */
+/*  Utilities                                                         */
 /* ------------------------------------------------------------------ */
 
 const currencyFormatter = new Intl.NumberFormat("en-IN", {
@@ -90,14 +81,14 @@ const currencyFormatter = new Intl.NumberFormat("en-IN", {
 
 const formatCurrency = (value) => currencyFormatter.format(value);
 
-const getFareBreakdown = (fare) => {
-  const taxesAndFees = Math.round(fare * TAX_RATE);
-  const total = fare + taxesAndFees + PLATFORM_FEE;
-  return { fare, taxesAndFees, platformFee: PLATFORM_FEE, total };
+const getFareBreakdown = (cab) => {
+  const fare = Number(cab.fare || 0);
+  const total = Number(cab.feeQuote?.totalPayable || fare);
+  return { fare, taxesAndFees: Math.max(0, total - fare), platformFee: 0, total };
 };
 
 /* ------------------------------------------------------------------ */
-/*  Icon primitives (inline SVG — no external icon dependency)         */
+/*  Icon primitives (inline SVG — no external icon dependency)        */
 /* ------------------------------------------------------------------ */
 
 const IconCheck = (props) => (
@@ -306,36 +297,6 @@ const IconCarSide = (props) => (
   </svg>
 );
 
-const IconLuggage = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-    <rect
-      x="4"
-      y="8"
-      width="16"
-      height="12"
-      rx="2"
-      stroke="currentColor"
-      strokeWidth="1.8"
-    />
-    <path
-      d="M9 8V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V8"
-      stroke="currentColor"
-      strokeWidth="1.8"
-    />
-  </svg>
-);
-
-const IconSnowflake = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-    <path
-      d="M12 2v20M4.9 5l14.2 14M4.9 19L19.1 5M2 12h20M6 8l-3-1M6 8l1-3M18 16l3 1M18 16l-1 3M18 8l3-1M18 8l-1-3M6 16l-3 1M6 16l1 3"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 const ICON_MAP = {
   tag: IconTag,
   shield: IconShield,
@@ -344,7 +305,7 @@ const ICON_MAP = {
 };
 
 /* ------------------------------------------------------------------ */
-/*  Presentational subcomponents                                       */
+/*  Presentational subcomponents                                      */
 /* ------------------------------------------------------------------ */
 
 function BrandLogo() {
@@ -650,44 +611,84 @@ function BookingSummaryPanel({ trip, selectedCab, onProceed }) {
     </aside>
   );
 }
+
 /* ------------------------------------------------------------------ */
-/*  Page-level component                                               */
+/*  Page-level component                                              */
 /* ------------------------------------------------------------------ */
 
 export default function CabResults({ setCabSearch, setCabBooking }) {
+  const location = useLocation();
   const navigate = useNavigate();
+  const sentinelRef = useRef(null);
+
   const [cabs, setCabs] = useState([]);
   const [status, setStatus] = useState("loading"); // 'loading' | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState("");
   const popularCabRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.CAB_ROUTES, { limit: 8 });
   const [selectedCabId, setSelectedCabId] = useState(null);
   const [sortBy, setSortBy] = useState("recommended");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
-  const [searchData, setSearchData] = useState({
-    from: TRIP_DETAILS.from.city,
-    to: TRIP_DETAILS.to.city,
-    journeyDate: "2026-08-12",
+  const [searchData, setSearchData] = useState(() => location.state || {
+    pickup: "",
+    drop: "",
+    tripType: "one-way",
+    pickupDate: new Date().toISOString().slice(0, 10),
+    pickupTime: "09:30",
   });
 
   const fetchCabs = useCallback(() => {
-    setStatus("loading");
-    // Simulates an API call to the fare/inventory service.
-    const timeoutId = setTimeout(() => {
+    const loadCabs = async () => {
+      setStatus("loading");
+      setErrorMessage("");
       try {
-        if (!CAB_CATALOG.length) {
-          throw new Error("No cabs available for this route.");
-        }
-        setCabs(CAB_CATALOG);
-        setSelectedCabId((current) => current ?? CAB_CATALOG[0].id);
+        const tripType = searchData.tripType === "airport" ? 4 : searchData.tripType === "round-trip" ? 2 : 1;
+        const pickupLocation = searchData.pickup || searchData.from;
+        const dropLocation = searchData.drop || searchData.to;
+        if (!pickupLocation || !dropLocation) throw new Error("Please enter pickup and drop locations.");
+        const sourceCoordinates = LOCATION_COORDINATES[pickupLocation] || { latitude: 28.6139, longitude: 77.2090 };
+        const destinationCoordinates = LOCATION_COORDINATES[dropLocation] || { latitude: 28.5562, longitude: 77.1000 };
+        const routes = [{
+          source: { address: pickupLocation, name: pickupLocation, coordinates: sourceCoordinates },
+          destination: { address: dropLocation, name: dropLocation, coordinates: destinationCoordinates },
+          startDate: searchData.pickupDate || searchData.journeyDate,
+          startTime: `${searchData.pickupTime || "09:30"}:00`,
+        }];
+        const { data } = await api.post("/api/cabs/quote", {
+          tripType,
+          cabType: [1, 2, 3, 5, 6, 72, 73, 74],
+          routes,
+        });
+        const rates = data?.data?.cabRate || [];
+      const liveCabs = rates.map((rate, index) => ({
+        id: String(rate.cab?.id ?? rate.cabType ?? rate.id ?? `live-${index}`),
+        name: rate.cab?.type || rate.cab?.category || "",
+        models: rate.cab?.model || rate.cab?.sClass || "",
+        type: rate.cab?.type || rate.cab?.category || "",
+        model: rate.cab?.model || rate.cab?.sClass || "",
+        image: rate.cab?.image || "",
+        seats: rate.cab?.seatingCapacity || 0,
+        fare: Number(rate.fare?.totalAmount ?? 0),
+        distance: rate.distance,
+        cancellationPolicy: rate.cancellationPolicy,
+          feeQuote: rate.feeQuote,
+          backendRate: rate,
+          backendRequest: { tripType, routes },
+        })).filter((cab) => cab.fare > 0);
+        if (!liveCabs.length) throw new Error("No cabs available for this route.");
+        setCabs(liveCabs);
+        setSelectedCabId(liveCabs[0].id);
         setStatus("success");
-      } catch (err) {
+      } catch (error) {
+        setErrorMessage(error.response?.status === 401 ? "Please login before searching cabs." : error.response?.data?.error || error.message || "Cabs could not be loaded.");
         setStatus("error");
       }
-    }, 400);
+    };
+    loadCabs();
+  }, [searchData]);
 
-    return () => clearTimeout(timeoutId);
-  }, []);
-
-  useEffect(() => fetchCabs(), [fetchCabs]);
+  useEffect(() => {
+    fetchCabs();
+  }, [fetchCabs]);
 
   const sortedCabs = useMemo(() => {
     const list = [...cabs];
@@ -717,22 +718,50 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
   }, []);
 
   const handleEditSearch = useCallback(() => {
-    // Integration point: open the search-edit modal / navigate back to search.
     window?.dispatchEvent?.(new CustomEvent("yatrab2b:edit-search"));
   }, []);
 
   const handleShowMore = useCallback(() => {
-    setVisibleCount((current) => current + 4);
+    setVisibleCount((current) => current + INITIAL_VISIBLE_COUNT);
   }, []);
+
+  // Infinite scroll implementation via Intersection Observer
+  useEffect(() => {
+    if (status !== "success" || !hasMoreCabs) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          handleShowMore();
+        }
+      },
+      {
+        root: null,
+        rootMargin: "200px 0px", // Trigger early before reaching exact bottom
+        threshold: 0.1,
+      }
+    );
+
+    const currentTarget = sentinelRef.current;
+    if (currentTarget) {
+      observer.observe(currentTarget);
+    }
+
+    return () => {
+      if (currentTarget) {
+        observer.unobserve(currentTarget);
+      }
+      observer.disconnect();
+    };
+  }, [status, hasMoreCabs, handleShowMore]);
 
   const handleProceed = useCallback(() => {
     if (!selectedCab) return;
 
-    // Persist the chosen cab (+ fare breakdown) so later steps
-    // (Rider Details, Review, Payment) can read it from booking state.
     setCabBooking?.({
       cab: selectedCab,
-      fare: getFareBreakdown(selectedCab.fare),
+      fare: getFareBreakdown(selectedCab),
+      backendRequest: selectedCab.backendRequest,
     });
 
     navigate("/cab/rider-details");
@@ -745,19 +774,13 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
       if (setCabSearch) {
         setCabSearch((previous) => ({
           ...previous,
-          from: values.from,
-          to: values.to,
-          journeyDate: values.journeyDate,
+          pickup: values.pickup || values.from,
+          drop: values.drop || values.to,
+          pickupDate: values.pickupDate || values.journeyDate,
+          pickupTime: values.pickupTime || "09:30",
+          tripType: values.tripType || "one-way",
         }));
       }
-
-      /**
-       * If your cab search API is called from this page,
-       * trigger it here.
-       *
-       * Existing RideOptionList and BookingSummary
-       * remain unchanged.
-       */
     },
     [setCabSearch],
   );
@@ -766,9 +789,12 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
     <div className="page">
       <Header />
       <main className="page__main">
-        {/* <HeroBanner trip={TRIP_DETAILS} onEditSearch={handleEditSearch} /> */}
         <ModifySearchBar
-          initialValues={searchData}
+          initialValues={{
+            from: searchData.pickup || searchData.from || "",
+            to: searchData.drop || searchData.to || "",
+            journeyDate: searchData.pickupDate || searchData.journeyDate || "",
+          }}
           onSearch={handleModifySearch}
         />
 
@@ -797,7 +823,7 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
 
             {status === "error" && (
               <CabListError
-                message="We couldn't load cabs for this route. Please try again."
+                message={errorMessage || "We couldn't load cabs for this route. Please try again."}
                 onRetry={fetchCabs}
               />
             )}
@@ -805,16 +831,29 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
             {status === "success" && (
               <>
                 <RideOptionList
-                  options={CAB_CATALOG}
+                  options={visibleCabs}
                   selectedCabId={selectedCabId}
                   onSelect={handleSelectCab}
                 />
+                {/* IntersectionObserver Target */}
+                {hasMoreCabs && (
+                  <div
+                    ref={sentinelRef}
+                    className="infinite-scroll-sentinel"
+                    style={{ height: "1rem", margin: "1rem 0" }}
+                    aria-hidden="true"
+                  />
+                )}
               </>
             )}
           </section>
 
           <BookingSummaryPanel
-            trip={TRIP_DETAILS}
+            trip={{
+              from: { city: searchData.pickup || searchData.from || "" },
+              to: { city: searchData.drop || searchData.to || "" },
+              dateTime: `${searchData.pickupDate || searchData.journeyDate || ""} ${searchData.pickupTime || ""}`,
+            }}
             selectedCab={selectedCab}
             onProceed={handleProceed}
           />
@@ -824,6 +863,7 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
       <InternalLinkSection title={popularCabRoutes.title} description={popularCabRoutes.description}>
         <PopularRoutes routes={popularCabRoutes.links} ariaLabel={popularCabRoutes.title} />
       </InternalLinkSection>
+      <Footer />
     </div>
   );
 }

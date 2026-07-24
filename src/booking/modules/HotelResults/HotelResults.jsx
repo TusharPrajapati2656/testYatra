@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import api from "../../../services/api";
 import {
   money,
   dateLabel,
   defaultHotelSearch,
-  hotelList,
 } from "../../shared/bookingData";
 import "./HotelResults.css";
 import Header from "../../../components/common/Header/Header";
@@ -18,6 +18,7 @@ export default function HotelResults({
   hotelBooking,
   setHotelBooking,
 }) {
+  const hotelImage = (hotel) => hotel.imageUrl || `https://images.unsplash.com/photo-${[1566073771259,1564501049412,1542314831,1551882547,1578683010236][Math.abs(String(hotel.id).split('').reduce((sum, char) => sum + char.charCodeAt(0), 0)) % 5]}?auto=format&fit=crop&w=1200&q=80`;
   const navigate = useNavigate();
   const location = useLocation();
   const currentSearch = location.state || defaultHotelSearch;
@@ -25,6 +26,9 @@ export default function HotelResults({
   const [maxPrice, setMaxPrice] = useState(9000);
   const [starFilters, setStarFilters] = useState([]);
   const [freeBreakfast, setFreeBreakfast] = useState(false);
+  const [hotels, setHotels] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const popularCities = useInternalLinks(INTERNAL_LINK_SECTIONS.HOTEL_CITIES, { limit: 10 });
 
   // Browsing results means the guest is choosing a (new) hotel, so any
@@ -37,6 +41,44 @@ export default function HotelResults({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    const loadHotels = async () => {
+      setLoading(true);
+      setError("");
+      let search = currentSearch;
+      if (!search.cityId && search.city) {
+        const { data } = await api.get("/api/hotels/cities", { params: { query: search.city } });
+        const match = (data.cities || []).find(
+          (city) => city.city_name.toLowerCase() === search.city.toLowerCase(),
+        ) || data.cities?.[0];
+        if (match) search = { ...search, cityId: String(match.city_id) };
+      }
+      if (!search.cityId) throw new Error("Please select a valid hotel city.");
+      setHotelSearch?.(search);
+
+      const searchNights = Math.max(1, Math.ceil((new Date(search.checkOut) - new Date(search.checkIn)) / 86400000));
+      const { data } = await api.get("/api/hotels/search", {
+      params: {
+        cityId: search.cityId,
+        cityName: search.city,
+        checkIn: search.checkIn,
+        checkOut: search.checkOut,
+        rooms: search.rooms,
+        nights: searchNights,
+        roomsJson: JSON.stringify(Array.from({ length: Math.max(1, Number(search.rooms) || 1) }, () => ({
+          adults: Number(search.adults) || 1,
+          children: Number(search.children) || 0,
+          childAges: [],
+        }))),
+      },
+      });
+      setHotels(data.hotels || []);
+    };
+    loadHotels()
+      .catch((requestError) => setError(requestError.response?.data?.error || requestError.message || "Hotels could not be loaded. Please try again."))
+      .finally(() => setLoading(false));
+  }, [currentSearch]);
+
   const nights = Math.max(
     1,
     Math.ceil(
@@ -46,16 +88,16 @@ export default function HotelResults({
   );
 
   const shown = useMemo(() => {
-    let list = [...hotelList];
+    let list = [...hotels];
 
     list = list.filter((hotel) => hotel.price <= maxPrice);
 
     if (starFilters.length) {
-      list = list.filter((hotel) => starFilters.includes(String(hotel.stars)));
+      list = list.filter((hotel) => starFilters.includes(String(Math.round(hotel.rating))));
     }
 
     if (freeBreakfast) {
-      list = list.filter((hotel) => hotel.amenities.includes("Breakfast"));
+      list = list.filter((hotel) => /breakfast/i.test(hotel.mealType || "") || hotel.amenities.includes("Breakfast"));
     }
 
     if (sort === "price") {
@@ -67,14 +109,15 @@ export default function HotelResults({
     }
 
     return list;
-  }, [maxPrice, starFilters, freeBreakfast, sort]);
+  }, [hotels, maxPrice, starFilters, freeBreakfast, sort]);
   const toggleStar = (star) =>
     setStarFilters((v) =>
       v.includes(star) ? v.filter((x) => x !== star) : [...v, star],
     );
   const openHotel = (hotel) => {
     setHotelSearch(currentSearch);
-    navigate(`/hotels/${hotel.code}`);
+    sessionStorage.setItem(`hotel-result:${hotel.id}`, JSON.stringify(hotel));
+    navigate(`/hotels/${hotel.id}`);
   };
   return (
     <div className="sb-app-bg sb-hotel-bg">
@@ -160,6 +203,8 @@ export default function HotelResults({
               ))}
             </div>
           </div>
+          {loading && <div className="sb-empty"><p>Searching available stays...</p></div>}
+          {error && <div className="sb-empty"><h3>Unable to load hotels</h3><p>{error}</p></div>}
           <div className="sb-hotel-grid">
             {shown.map((hotel) => (
               <article
@@ -169,9 +214,9 @@ export default function HotelResults({
               >
                 <div
                   className="sb-hotel-tile-img"
-                  style={{ backgroundImage: `url(${hotel.images[0]})` }}
+                  style={{ backgroundImage: `url(${hotelImage(hotel)})` }}
                 >
-                  <span className="sb-hotel-tile-tag">{hotel.tag}</span>
+                  <span className="sb-hotel-tile-tag">{hotel.category}</span>
                 </div>
                 <div className="sb-hotel-tile-body">
                   <div className="sb-hotel-tile-top">
@@ -181,7 +226,7 @@ export default function HotelResults({
                     </span>
                   </div>
                   <p className="sb-hotel-tile-loc">
-                    {hotel.area}, {hotel.city}
+                    {hotel.location || currentSearch.city}
                   </p>
                   <div className="sb-hotel-amenities">
                     {hotel.amenities.slice(0, 3).map((item) => (

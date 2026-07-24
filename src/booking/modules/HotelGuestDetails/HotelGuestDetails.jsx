@@ -174,7 +174,7 @@ export default function HotelGuestDetails({
                   <span className="sb-stat">Rating {booking.hotel.rating}</span>
                 </p>
                 <div className="sb-hotel-amenities">
-                  {booking.hotel.amenities.map((item) => (
+                  {(booking.hotel.amenities || []).map((item) => (
                     <span key={item}>
                       <i className={`bi ${amenityIcon(item)}`} />
                       {item}

@@ -1,0 +1,269 @@
+/* Card shell (border/radius/shadow/hover/transition) now lives in
+   Card.css's base rules + the .card--hotel variant-token block. The
+   `hotel-card` class name is kept on the rendered <article> only for
+   backward-compatible external selectors. */
+
+/* ---- Media -------------------------------------------------------- */
+
+.hotel-card__media {
+  position: relative;
+  width: 100%;
+  height: 13.6rem;                  /* 17rem * 0.8 */
+}
+
+.hotel-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hotel-card__ribbon {
+  position: absolute;
+  top: 0.96rem;                     /* 1.2rem * 0.8 */
+  left: 0;
+  padding: 0.32rem 0.8rem 0.32rem 0.64rem;
+  background: var(--hotel-gold);
+  color: var(--hotel-gold-ink);
+  font-size: 0.88rem;               /* 1.1rem * 0.8 */
+  font-weight: 700;
+  border-radius: 0 999rem 999rem 0;
+}
+
+.hotel-card__wishlist {
+  position: absolute;
+  top: 0.96rem;                     /* 1.2rem * 0.8 */
+  right: 0.96rem;
+  width: 2.56rem;                   /* 3.2rem * 0.8 */
+  height: 2.56rem;
+}
+
+.hotel-card__photo-count {
+  position: absolute;
+  right: 0.96rem;
+  bottom: 0.96rem;
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.64rem;
+  border-radius: var(--radius-pill);
+  background: rgba(31, 42, 36, 0.72);
+  color: var(--color-white);
+  font-size: 0.8rem;                /* 1rem * 0.8 */
+  font-weight: 600;
+}
+
+.hotel-card__photo-count svg {
+  fill: currentColor;
+}
+
+.hotel-card__rating-plaque {
+  position: absolute;
+  left: 0.96rem;
+  bottom: -0.96rem;                 /* -1.2rem * 0.8 */
+  width: 3.2rem;                    /* 4rem * 0.8 */
+  height: 3.2rem;
+  border-radius: var(--radius-circle);
+  border: 0.24rem solid var(--hotel-canvas);
+  background: var(--hotel-plaque-bg);
+  color: var(--hotel-plaque-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotel-card__rating-plaque--excellent { background: var(--hotel-excellent); }
+.hotel-card__rating-plaque--great { background: var(--hotel-great); }
+.hotel-card__rating-plaque--good { background: var(--hotel-good); }
+.hotel-card__rating-plaque--fair { background: var(--hotel-fair); }
+
+.hotel-card__rating-score {
+  font-size: 1.12rem;               /* 1.4rem * 0.8 */
+  font-weight: 700;
+}
+
+/* ---- Body ----------------------------------------------------------- */
+
+.hotel-card__body {
+  padding: 1.44rem 1.12rem 1.12rem; /* 1.8rem, 1.4rem, 1.4rem * 0.8 */
+}
+
+.hotel-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.64rem;
+}
+
+.hotel-card__title-block {
+  min-width: 0;
+}
+
+.hotel-card__name {
+  font-family: var(--hotel-font-display);
+  font-size: 1.44rem;               /* 1.8rem * 0.8 */
+  font-weight: 700;
+  margin: 0 0 0.16rem;
+  line-height: 1.2;
+}
+
+.hotel-card__location {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 1.2rem;
+  color: var(--hotel-ink-muted);
+  margin: 0;
+}
+
+.hotel-card__location svg {
+  fill: var(--hotel-ink-muted);
+  flex-shrink: 0;
+}
+
+.hotel-card__distance {
+  color: var(--hotel-ink-muted);
+}
+
+.hotel-card__review-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.16rem;
+  flex-shrink: 0;
+}
+.hotel-card__rating-label--excellent { color: var(--hotel-excellent); }
+.hotel-card__rating-label--great { color: var(--hotel-great); }
+.hotel-card__rating-label--good { color: var(--hotel-good); }
+.hotel-card__rating-label--fair { color: var(--hotel-fair); }
+
+.hotel-card__review-count {
+  font-size: 1.8rem;                /* 1rem * 0.8 */
+  color: var(--hotel-ink-muted);
+}
+
+/* ---- Tags ------------------------------------------------------------- */
+
+.hotel-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;                      /* 0.5rem * 0.8 */
+  list-style: none;
+  margin: 0.8rem 0 0;               /* 1rem * 0.8 */
+  padding: 0;
+}
+
+.hotel-card__tag {
+  padding: 0.24rem 0.64rem;         /* 0.3rem, 0.8rem * 0.8 */
+  border-radius: var(--radius-pill);
+  background: var(--hotel-tag-bg);
+  color: var(--hotel-tag-ink);
+  font-size: 1.2rem;                /* 1rem * 0.8 */
+  font-weight: 600;
+}
+
+/* ---- Amenities -------------------------------------------------------- */
+
+.hotel-card__amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;          
+  font-size: 1.2rem;            /* 1rem * 0.8 */
+  list-style: none;
+  margin: 0.96rem 0 0;              /* 1.2rem * 0.8 */
+  padding: 0.8rem 0 0;              /* Fixed syntax error: 1.rem to 0.8rem */
+  border-top: 0.1rem solid var(--hotel-border);
+}
+
+.hotel-card__amenity {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: var(--hotel-ink-muted);
+}
+
+.hotel-card__amenity svg {
+  fill: var(--hotel-gold-deep);
+  flex-shrink: 0;
+}
+
+.hotel-card__amenity-label {
+  font-size: 1.2rem;                /* 1rem * 0.8 */
+}
+
+/* ---- Footer ------------------------------------------------------------ */
+
+.hotel-card__footer {
+  margin-top: 0.96rem;              /* 1.2rem * 0.8 */
+}
+
+.hotel-card__urgency {
+  margin: 0 0 0.48rem;              /* 0.6rem * 0.8 */
+  font-size: 1.3rem;               /* 1.1rem * 0.8 */
+  font-weight: 600;
+  color: var(--hotel-fair);
+}
+
+.hotel-card__original-price {
+  font-size: 1.2rem;                /* 1rem * 0.8 */
+  color: var(--hotel-ink-muted);
+  text-decoration: line-through;
+}
+
+.hotel-card__price {
+  font-size: 1.6rem;                /* 2rem * 0.8 */
+  font-weight: 700;
+  color: var(--hotel-ink);
+  line-height: 1.2;
+}
+
+.hotel-card__price-suffix {
+  font-size: 1.2rem;                /* 1rem * 0.8 */
+  color: var(--hotel-ink-muted);
+}
+
+.hotel-card__cta {
+  padding: 0.72rem 1.28rem;         /* 0.9rem, 1.6rem * 0.8 */
+  border-radius: var(--hotel-radius-sm);
+  background: var(--hotel-plaque-bg);
+  color: var(--color-white);
+}
+
+.hotel-card__cta:hover:not(:disabled) {
+  background: var(--hotel-gold-deep);
+}
+
+.hotel-card__cta:disabled {
+  background: var(--hotel-ink-muted);
+}
+
+.hotel-card__cta:focus-visible {
+  outline-color: var(--hotel-gold-deep);
+}
+
+.hotel-card__error {
+  margin: 0.96rem 0 0;              /* 1.2rem * 0.8 */
+  padding: 0.64rem 0.96rem;         /* 0.8rem, 1.2rem * 0.8 */
+  background: var(--hotel-danger-bg);
+  color: var(--hotel-danger-ink);
+  border-radius: var(--hotel-radius-sm);
+  font-size: 0.88rem;               /* 1.1rem * 0.8 */
+}
+
+/* ---- Responsive --------------------------------------------------- */
+
+@media (max-width: 400px) {
+  .hotel-card {
+    width: 100%;
+  }
+
+  .hotel-card__footer-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+
+  .hotel-card__cta {
+    width: 100%;
+  }
+}

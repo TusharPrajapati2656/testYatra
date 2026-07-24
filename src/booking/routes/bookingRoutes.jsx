@@ -42,6 +42,8 @@ export const getBookingRoutes = ({
   setHotelContact,
   hotelPromo,
   setHotelPromo,
+  quoteId,
+  setQuoteId,
   hotelConfirmation,
   confirmHotel,
 }) => [
@@ -83,6 +85,7 @@ export const getBookingRoutes = ({
       <HotelGuestDetails
         search={hotelSearch}
         booking={hotelBooking}
+        setHotelBooking={setHotelBooking}
         guest={hotelGuest}
         setGuest={setHotelGuest}
         contact={hotelContact}
@@ -98,6 +101,7 @@ export const getBookingRoutes = ({
       <HotelReview
         search={hotelSearch}
         booking={hotelBooking}
+        setHotelBooking={setHotelBooking}
         guest={hotelGuest}
         contact={hotelContact}
         promo={hotelPromo}
@@ -111,6 +115,9 @@ export const getBookingRoutes = ({
       <HotelPayment
         search={hotelSearch}
         booking={hotelBooking}
+        setHotelBooking={setHotelBooking}
+        guest={hotelGuest}
+        contact={hotelContact}
         promo={hotelPromo}
         onConfirm={confirmHotel}
       />
@@ -155,6 +162,7 @@ export const getBookingRoutes = ({
         setInsurance={setInsurance}
         promo={promo}
         setPromo={setPromo}
+        setQuoteId={setQuoteId}
       />
     ),
   },
@@ -182,6 +190,7 @@ export const getBookingRoutes = ({
         insurance={insurance}
         promo={promo}
         selectedSeats={selectedSeats}
+        quoteId={quoteId}
         onConfirm={confirm}
       />
     ),

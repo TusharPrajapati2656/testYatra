@@ -7,6 +7,7 @@ function CityField({
   setQuery,
   placeholder,
   items,
+  isLoading,
   showDropdown,
   setShowDropdown,
   onSelect,
@@ -31,6 +32,7 @@ function CityField({
           setQuery={setQuery}
           placeholder={placeholder}
           items={items}
+          isLoading={isLoading}
           onSelect={onSelect}
           getKey={(city) => city.code}
           renderItem={(item) => (

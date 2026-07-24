@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Card — shared structural styles
+   -----------------------------------------------------------------------
+   Every structural rule below (border, radius, shadow, overflow, hover
+   transform/transition) was verified byte-for-byte identical across
+   HotelCard.css, CabCard.css and DestinationCard.css before being
+   centralized here. Nothing about the rendered output changes: each
+   variant block below simply remaps the generic --card-* custom
+   properties this file uses onto that vertical's EXISTING design tokens
+   (--hotel-*, --cab-*, --dest-*), so Card.css introduces zero new colors,
+   radii, or shadows for Hotel/Cab/Destination. Package didn't previously
+   participate in the shared token system, so its variant block below
+   defines equivalent --card-* values matching its original hardcoded
+   FeaturedPackages.css values exactly.
+   ========================================================================== */
+
+/* ---- Base shell ------------------------------------------------------ */
+
+.card {
+  --card-radius-lg: var(--radius-lg, 1.6rem);
+  --card-radius-sm: var(--radius-sm, 0.6rem);
+
+  width: 100%;
+  max-width: 100%;
+  background: var(--card-canvas, var(--color-white));
+  border-radius: var(--card-radius-lg);
+  overflow: hidden;
+  color: var(--card-ink, var(--color-ink-900));
+  font-family: var(--card-font-body, var(--font-family-base));
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card--border {
+  border: 0.1rem solid var(--card-border, var(--color-border));
+}
+
+.card--shadow-none {
+  box-shadow: none;
+}
+
+.card--shadow-sm {
+  box-shadow: var(--card-shadow, var(--shadow-sm));
+}
+
+.card--shadow-md {
+  box-shadow: var(--card-shadow, var(--shadow-md));
+}
+
+.card--shadow-lg {
+  box-shadow: var(--card-shadow, var(--shadow-lg));
+}
+
+.card--hover:hover {
+  box-shadow: var(--card-shadow-hover, var(--shadow-md));
+  transform: translateY(-0.2rem);
+}
+
+.card--clickable {
+  cursor: pointer;
+}
+
+.card--clickable:focus-visible {
+  outline: 0.2rem solid var(--card-accent, var(--color-primary));
+  outline-offset: 0.2rem;
+}
+
+.card--disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.card--loading {
+  pointer-events: none;
+  position: relative;
+}
+
+.card--loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 20rem 100%;
+  animation: card-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes card-skeleton-shimmer {
+  0% {
+    background-position: -20rem 0;
+  }
+  100% {
+    background-position: 20rem 0;
+  }
+}
+
+/* ---- Size scale (opt-in; default "md" reproduces the original design) */
+
+.card--sm .card__header,
+.card--sm .card__content,
+.card--sm .card__footer {
+  padding: 0.8rem 1rem;
+}
+
+.card--lg .card__header,
+.card--lg .card__content,
+.card--lg .card__footer {
+  padding: 2rem 2.2rem;
+}
+
+/* ---- Header ------------------------------------------------------------ */
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.card__logo {
+  flex-shrink: 0;
+}
+
+.card__title-block {
+  min-width: 0;
+}
+
+/* ---- Content ------------------------------------------------------------ */
+
+.card__tags,
+.card__features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card__feature {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---- Badges -------------------------------------------------------------- */
+
+.card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---- Wishlist toggle (Hotel, Cab, Destination) -------------------------- */
+
+.card__wishlist {
+  position: absolute;
+  border: none;
+  border-radius: var(--radius-circle, 50%);
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--card-ink-muted, var(--color-ink-500));
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.card__wishlist svg {
+  fill: currentColor;
+}
+
+.card__wishlist:hover {
+  transform: scale(1.08);
+}
+
+.card__wishlist.is-active {
+  color: var(--card-wishlist-active, var(--card-accent-deep, var(--color-danger)));
+}
+
+/* ---- Price block ---------------------------------------------------------- */
+/* Layout only — font-size/family/weight genuinely differ per variant
+   (verified: Hotel 1.6rem, Cab 1.76rem monospace, Destination 2.2rem
+   display font) and stay in each variant's own CSS via CardPrice's
+   *ClassName props. */
+
+.card__price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* ---- Footer --------------------------------------------------------------- */
+
+.card__footer--row,
+.card__footer-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.96rem;
+}
+
+/* ---- Actions / CTA -------------------------------------------------------- */
+
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.card__cta {
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.card__cta:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.card__cta:disabled {
+  cursor: not-allowed;
+}
+
+.card__cta:focus-visible {
+  outline-style: solid;
+  outline-width: 0.2rem;
+  outline-offset: 0.2rem;
+}
+
+/* ==========================================================================
+   VARIANT TOKENS
+   Each block below remaps this file's generic --card-* properties onto the
+   vertical's pre-existing design tokens. No color/radius/shadow values are
+   introduced here for Hotel/Cab/Destination — only Package (which had no
+   token family previously) gets equivalent literal values, copied exactly
+   from the original FeaturedPackages.css.
+   ========================================================================== */
+
+.card--hotel {
+  --card-canvas: var(--hotel-canvas);
+  --card-border: var(--hotel-border);
+  --card-radius-lg: var(--hotel-radius-lg);
+  --card-radius-sm: var(--hotel-radius-sm);
+  --card-shadow: var(--hotel-shadow);
+  --card-shadow-hover: var(--hotel-shadow-hover);
+  --card-ink: var(--hotel-ink);
+  --card-ink-muted: var(--hotel-ink-muted);
+  --card-font-body: var(--hotel-font-body);
+  --card-font-display: var(--hotel-font-display);
+  --card-accent: var(--hotel-plaque-bg);
+  --card-accent-deep: var(--hotel-gold-deep);
+  --card-wishlist-active: var(--hotel-fair);
+}
+
+.card--cab {
+  --card-canvas: var(--cab-canvas);
+  --card-border: var(--cab-border);
+  --card-radius-lg: var(--cab-radius-lg);
+  --card-radius-sm: var(--cab-radius-sm);
+  --card-shadow: var(--cab-shadow);
+  --card-shadow-hover: var(--cab-shadow-hover);
+  --card-ink: var(--cab-ink);
+  --card-ink-muted: var(--cab-ink-muted);
+  --card-font-body: var(--cab-font-body);
+  --card-font-display: var(--cab-font-display);
+  --card-accent: var(--cab-accent);
+  --card-accent-ink: var(--cab-accent-ink);
+  --card-accent-deep: var(--cab-accent-deep);
+  --card-wishlist-active: var(--cab-drop);
+}
+
+.card--flight,
+.card--destination {
+  --card-canvas: var(--dest-canvas);
+  --card-border: var(--dest-border);
+  --card-radius-lg: var(--dest-radius-lg);
+  --card-radius-sm: var(--dest-radius-sm);
+  --card-shadow: var(--dest-shadow);
+  --card-shadow-hover: var(--dest-shadow-hover);
+  --card-ink: var(--dest-ink);
+  --card-ink-muted: var(--dest-ink-muted);
+  --card-font-body: var(--dest-font-body);
+  --card-font-display: var(--dest-font-display);
+  --card-accent: var(--dest-accent);
+  --card-accent-deep: var(--dest-accent-deep);
+  --card-wishlist-active: var(--dest-accent-deep);
+}
+
+.card--package {
+  --card-canvas: var(--color-white);
+  --card-border: #e8edf2;
+  --card-radius-lg: var(--radius-lg, 1.6rem);
+  --card-radius-sm: 2.2rem;
+  --card-shadow: none;
+  --card-shadow-hover: 0 1.6rem 3.2rem rgba(16, 42, 67, 0.12);
+  --card-ink: #16324f;
+  --card-ink-muted: #8a9bab;
+  --card-font-body: 'Manrope', 'Segoe UI', sans-serif;
+  --card-accent: #087dd1;
+  --card-accent-deep: #055fa5;
+  --card-badge-ink: #16324f;
+}
+
+.card--package.card--border {
+  border-color: var(--card-border);
+}
+
+.card--package:hover {
+  border-color: #cfe3f5;
+}

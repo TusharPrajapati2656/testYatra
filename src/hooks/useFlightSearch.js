@@ -71,10 +71,10 @@ function useFlightSearch({
   const fromRef = useRef(null);
 
   const toRef = useRef(null);
+ 
+  const startDateRef = useRef(null);
 
-  const departureRef = useRef(null);
-
-  const returnRef = useRef(null);
+  const endDateRef = useRef(null);
 
   const travellerRef = useRef(null);
 
@@ -93,10 +93,10 @@ function useFlightSearch({
       if (travellerRef.current && !travellerRef.current.contains(e.target))
         setShowTravellerDropdown(false);
 
-      if (departureRef.current && !departureRef.current.contains(e.target))
+      if (startDateRef.current && !startDateRef.current.contains(e.target))
         setShowDepartureCalendar(false);
 
-      if (returnRef.current && !returnRef.current.contains(e.target))
+      if (endDateRef.current && !endDateRef.current.contains(e.target))
         setShowReturnCalendar(false);
     };
 
@@ -135,17 +135,77 @@ function useFlightSearch({
   // Derived Values
   // -----------------------------
 
-const [filteredFrom, setFilteredFrom] = useState([]);
-const [filteredTo, setFilteredTo] = useState([]);
+  const [filteredFrom, setFilteredFrom] = useState([]);
+  const [filteredTo, setFilteredTo] = useState([]);
+  const [isLoadingFrom, setIsLoadingFrom] = useState(false);
+  const [isLoadingTo, setIsLoadingTo] = useState(false);
 
-useEffect(() => {
-  if (!fromQuery) return setFilteredFrom([]);
-  const t = setTimeout(async () => {
-    const { data } = await api.get(`/api/flights/cities`, { params: { query: fromQuery } });
-    setFilteredFrom(data.cities.map(c => ({ code: c.city_code, city: c.city_name, airport: "" })));
-  }, 300);
-  return () => clearTimeout(t);
-}, [fromQuery]);
+  // Airport suggestions are intentionally fetched from travel_backend instead
+  // of the static CITIES list. The UI receives the same city/code/country
+  // shape that CityField already renders.
+  useEffect(() => {
+    if (!fromQuery.trim()) {
+      setFilteredFrom([]);
+      setIsLoadingFrom(false);
+      return;
+    }
+    const controller = new AbortController();
+    setIsLoadingFrom(true);
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await api.get("/api/flights/cities", {
+          params: { query: fromQuery },
+          signal: controller.signal,
+        });
+        setFilteredFrom((data.cities || []).map((city) => ({
+          code: city.city_code,
+          city: city.city_name,
+          country: city.country_code || "",
+          airport: city.country_code ? `Country: ${city.country_code}` : "Airport information",
+        })));
+      } catch (error) {
+        if (error.name !== "CanceledError") setFilteredFrom([]);
+      } finally {
+        if (!controller.signal.aborted) setIsLoadingFrom(false);
+      }
+    }, 250);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [fromQuery]);
+
+  useEffect(() => {
+    if (!toQuery.trim()) {
+      setFilteredTo([]);
+      setIsLoadingTo(false);
+      return;
+    }
+    const controller = new AbortController();
+    setIsLoadingTo(true);
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await api.get("/api/flights/cities", {
+          params: { query: toQuery },
+          signal: controller.signal,
+        });
+        setFilteredTo((data.cities || []).map((city) => ({
+          code: city.city_code,
+          city: city.city_name,
+          country: city.country_code || "",
+          airport: city.country_code ? `Country: ${city.country_code}` : "Airport information",
+        })));
+      } catch (error) {
+        if (error.name !== "CanceledError") setFilteredTo([]);
+      } finally {
+        if (!controller.signal.aborted) setIsLoadingTo(false);
+      }
+    }, 250);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [toQuery]);
 
   const totalTravellers =
     travellers.adults + travellers.children + travellers.infants;
@@ -195,7 +255,7 @@ useEffect(() => {
   const handleDepartureSelect = (date) => {
     setDeparture(date);
 
-    setShowDepartureCalendar(false);
+    setShowReturnCalendar(false);
 
     if (
       tripType === "round-trip" &&
@@ -241,6 +301,8 @@ useEffect(() => {
 
     filteredFrom,
     filteredTo,
+    isLoadingFrom,
+    isLoadingTo,
 
     totalTravellers,
 
@@ -261,8 +323,8 @@ useEffect(() => {
 
     fromRef,
     toRef,
-    departureRef,
-    returnRef,
+    startDateRef,
+    endDateRef,
     travellerRef,
 
     swapCities,

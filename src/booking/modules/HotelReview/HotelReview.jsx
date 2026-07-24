@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import {
   FaBed,
@@ -19,18 +20,85 @@ import { dateLabel, HOTEL_STEPS } from "../../shared/bookingData";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
+import api from "../../../services/api";
 
 import "./HotelReview.css";
 
 export default function HotelReview({
   search,
   booking,
+  setHotelBooking,
   guest,
   contact,
   promo,
   setPromo,
 }) {
   const navigate = useNavigate();
+  const [quoteLoading, setQuoteLoading] = useState(true);
+  const [quoteError, setQuoteError] = useState("");
+  const hotelImages = booking.hotel?.images?.length
+    ? booking.hotel.images
+    : [booking.hotel?.imageUrl].filter(Boolean);
+  const amenities = booking.hotel?.amenities || [];
+
+  useEffect(() => {
+    const bookingCode = booking.room?.bookingCode || booking.hotel?.bookingCode;
+    if (!bookingCode) {
+      setQuoteError("Hotel booking session expired. Please select the room again.");
+      setQuoteLoading(false);
+      return;
+    }
+    let active = true;
+    api.post("/api/hotels/prebook", { bookingCode })
+      .then(({ data: prebook }) => {
+        const verifiedBookingCode = prebook.bookingCode || bookingCode;
+        return api.post("/api/fees/quote", {
+          bookingType: "hotel",
+          bookingCode: verifiedBookingCode,
+          cityId: search.cityId,
+          scope: "global",
+        }).then(({ data: quote }) => ({ prebook, quote, verifiedBookingCode }));
+      })
+      .then(({ prebook, quote, verifiedBookingCode }) => {
+        if (!active) return;
+        setHotelBooking((current) => ({
+          ...current,
+          room: {
+            ...(current.room || {}),
+            bookingCode: quote.bookingCode || verifiedBookingCode,
+            price: Number(prebook.totalFare || prebook.netAmount || current.room?.price || 0),
+            tax: Number(prebook.totalTax || current.room?.tax || 0),
+            mealType: prebook.mealType || current.room?.mealType || "",
+            isRefundable: prebook.isRefundable ?? current.room?.isRefundable,
+            quoteId: quote.quoteId,
+          },
+          hotel: {
+            ...(current.hotel || {}),
+            bookingCode: quote.bookingCode || verifiedBookingCode,
+            quoteId: quote.quoteId,
+            price: Number(quote.totalPayable || current.hotel?.price || 0),
+            isTotalPrice: true,
+            isRefundable: prebook.isRefundable ?? current.hotel?.isRefundable,
+            cancelPolicies: prebook.cancelPolicies || current.hotel?.cancelPolicies || [],
+          },
+        }));
+      })
+      .catch((error) => {
+        if (!active) return;
+        if (error.response?.status === 401) {
+          setQuoteError("Please login again before confirming the hotel fare.");
+          return;
+        }
+        setQuoteError(
+          error.response?.data?.error ||
+          error.response?.data?.message ||
+          error.message ||
+          "Hotel fare could not be confirmed.",
+        );
+      })
+      .finally(() => { if (active) setQuoteLoading(false); });
+    return () => { active = false; };
+  }, [booking.hotel?.bookingCode, booking.room?.bookingCode, setHotelBooking]);
 
   if (!booking.hotel)
     return <Navigate replace to="/hotel-search-results" />;
@@ -44,6 +112,32 @@ export default function HotelReview({
 
   if (!guestReady)
     return <Navigate replace to="/hotel-guest-details" />;
+
+  if (quoteLoading) return (
+    <div className="sb-app-bg">
+      <Header />
+      <Stepper steps={HOTEL_STEPS} currentStep={2} />
+      <main className="sb-empty">
+        <h3>Confirming hotel fare</h3>
+        <p>We are checking the selected room with the hotel supplier.</p>
+      </main>
+    </div>
+  );
+  if (quoteError) return (
+    <div className="sb-app-bg">
+      <Header />
+      <Stepper steps={HOTEL_STEPS} currentStep={2} />
+      <main className="sb-empty">
+        <h3>Hotel fare unavailable</h3>
+        <p>{quoteError}</p>
+        <div className="sb-empty-actions">
+          <button className="sb-primary" onClick={() => window.location.reload()}>Try again</button>
+          <button className="sb-back-link" onClick={() => navigate("/hotel-payment")}>Continue to payment</button>
+          <button className="sb-back-link" onClick={() => navigate(`/hotels/${booking.hotel.id}`)}>Choose another room</button>
+        </div>
+      </main>
+    </div>
+  );
 
   return (
     <div className="hr-page">
@@ -81,7 +175,7 @@ export default function HotelReview({
             <div className="hr-image-wrapper">
 
               <img
-                src={booking.hotel.images[0]}
+                src={hotelImages[0] || ""}
                 alt={booking.hotel.name}
               />
 
@@ -191,53 +285,12 @@ export default function HotelReview({
 
               <div className="hr-amenities">
 
-                {booking.hotel.amenities.includes("Breakfast") && (
-
-                  <span>
-
+                {amenities.map((amenity) => (
+                  <span key={amenity}>
                     <FaBed />
-
-                    Breakfast
-
+                    {amenity}
                   </span>
-
-                )}
-
-                {booking.hotel.amenities.includes("Pool") && (
-
-                  <span>
-
-                    <FaSwimmingPool />
-
-                    Pool
-
-                  </span>
-
-                )}
-
-                {booking.hotel.amenities.includes("Sea View") && (
-
-                  <span>
-
-                    <FaUmbrellaBeach />
-
-                    Sea View
-
-                  </span>
-
-                )}
-
-                {booking.hotel.amenities.includes("Free WiFi") && (
-
-                  <span>
-
-                    <FaWifi />
-
-                    Free Wi-Fi
-
-                  </span>
-
-                )}
+                ))}
 
               </div>
 

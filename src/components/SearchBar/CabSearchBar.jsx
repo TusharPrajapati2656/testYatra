@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
+import { Calendar } from "./common/SearchFields";
+
 
 import {
   cabLocations,
@@ -42,104 +44,6 @@ const toISODate = (date) =>
     date.getDate(),
   ).padStart(2, "0")}`;
 
-// Reusable inline month calendar (mirrors the calendar used by HotelSearchBar
-// / FlightSearchBar so the date-picking UX is identical across verticals).
-function Calendar({ selectedDate, onDateSelect, minDate }) {
-  const [currentMonth, setCurrentMonth] = useState(
-    new Date(selectedDate || minDate || Date.now()),
-  );
-
-  useEffect(() => {
-    if (selectedDate) setCurrentMonth(new Date(selectedDate));
-  }, [selectedDate]);
-
-  const year = currentMonth.getFullYear();
-  const month = currentMonth.getMonth();
-  const firstDay = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  const goToPrevMonth = (event) => {
-    event.stopPropagation();
-    setCurrentMonth(
-      (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
-    );
-  };
-
-  const goToNextMonth = (event) => {
-    event.stopPropagation();
-    setCurrentMonth(
-      (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
-    );
-  };
-
-  const isDateDisabled = (day) => {
-    if (!minDate) return false;
-    const candidate = new Date(year, month, day);
-    const min = new Date(minDate);
-    min.setHours(0, 0, 0, 0);
-    candidate.setHours(0, 0, 0, 0);
-    return candidate < min;
-  };
-
-  const handleDateClick = (day) => {
-    if (isDateDisabled(day)) return;
-    onDateSelect(toISODate(new Date(year, month, day)));
-  };
-
-  const cells = [];
-  for (let i = 0; i < firstDay; i += 1) cells.push(null);
-  for (let day = 1; day <= daysInMonth; day += 1) cells.push(day);
-
-  return (
-    <div className="csb-calendar">
-      <div className="csb-calendar-header">
-        <button
-          type="button"
-          onClick={goToPrevMonth}
-          aria-label="Previous month"
-        >
-          <i className="bi bi-chevron-left" />
-        </button>
-        <span>
-          {currentMonth.toLocaleString("default", { month: "long" })} {year}
-        </span>
-        <button type="button" onClick={goToNextMonth} aria-label="Next month">
-          <i className="bi bi-chevron-right" />
-        </button>
-      </div>
-
-      <div className="csb-calendar-weekdays">
-        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
-          <div key={day} className="csb-calendar-weekday">
-            {day}
-          </div>
-        ))}
-      </div>
-
-      <div className="csb-calendar-grid">
-        {cells.map((day, index) =>
-          day ? (
-            <button
-              type="button"
-              key={index}
-              disabled={isDateDisabled(day)}
-              onClick={() => handleDateClick(day)}
-              className={`csb-calendar-day ${
-                selectedDate === toISODate(new Date(year, month, day))
-                  ? "csb-selected"
-                  : ""
-              } ${isDateDisabled(day) ? "csb-disabled" : ""}`}
-            >
-              {day}
-            </button>
-          ) : (
-            <div key={index} className="csb-calendar-empty" />
-          ),
-        )}
-      </div>
-    </div>
-  );
-}
 
 export default function CabSearchBar({
   initialSearch = defaultCabSearch,
@@ -450,7 +354,7 @@ export default function CabSearchBar({
             </div>
           </div>
           {showPickupCalendar && (
-            <div className="csb-dropdown csb-calendar-dropdown">
+            <div className="fsb-dropdown fsb-calendar-dropdown">
               <Calendar
                 selectedDate={pickupDate}
                 onDateSelect={handlePickupDateSelect}
