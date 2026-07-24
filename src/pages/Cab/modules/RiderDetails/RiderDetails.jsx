@@ -73,7 +73,7 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
     },
   ];
 
-  const driverDetails = cab?.backendRate?.driver || {};
+  const driverDetails = cab?.backendRate?.driver || null;
 
   const inclusions = cab?.backendRate?.inclusions || [];
   const exclusions = cab?.backendRate?.exclusions || [];
@@ -115,12 +115,12 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
     image: cab?.image || "",
     name: cab?.name || "",
     type: cab?.type || "",
-    fuel: cab?.backendRate?.cab?.fuelType || "",
-    transmission: cab?.backendRate?.cab?.transmission || "",
+    fuel: cab?.fuelType || cab?.backendRate?.cab?.fuelType || "Not provided",
+    transmission: cab?.backendRate?.cab?.transmission || "Not provided",
     seats: cab?.seats || cab?.backendRate?.cab?.seatingCapacity || 0,
-    luggage: cab?.backendRate?.cab?.luggage || "",
-    ac: cab?.backendRate?.cab?.ac ? "Air Conditioned" : "",
-    year: cab?.backendRate?.cab?.year || "",
+    luggage: cab?.bagCapacity ? `${cab.bagCapacity} bags` : "Not provided",
+    ac: cab?.backendRate?.cab?.ac === true ? "Air Conditioned" : "Not provided",
+    year: cab?.backendRate?.cab?.year || "Not provided",
   };
 
   const fareSummary = {
@@ -510,6 +510,17 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                   </div>
 
                   <div className="sb-rider-driver-info">
+                    {!driverDetails ? (
+                      <>
+                        <div className="sb-rider-driver-name">
+                          <h4>Driver assigned after booking</h4>
+                        </div>
+                        <p className="sb-rider-driver-note">
+                          Driver name, contact and live trip details will be received from the cab partner after confirmation.
+                        </p>
+                      </>
+                    ) : (
+                      <>
                     <div className="sb-rider-driver-name">
                       <h4>{driverDetails.name}</h4>
 
@@ -543,9 +554,11 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                       Driver details will be shared approximately 30 minutes
                       before pickup.
                     </p>
+                      </>
+                    )}
                   </div>
 
-                  <button type="button" className="sb-rider-contact-btn">
+                  <button type="button" className="sb-rider-contact-btn" disabled={!driverDetails}>
                     <MdPhone />
                     Contact
                   </button>

@@ -512,7 +512,7 @@ function SortControl({ sortBy, onChange }) {
 }
 
 function BookingSummaryPanel({ trip, selectedCab, onProceed }) {
-  const breakdown = selectedCab ? getFareBreakdown(selectedCab.fare) : null;
+  const breakdown = selectedCab ? getFareBreakdown(selectedCab) : null;
 
   return (
     <aside className="booking-summary" aria-label="Your booking summary">
@@ -664,9 +664,13 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
         name: rate.cab?.type || rate.cab?.category || "",
         models: rate.cab?.model || rate.cab?.sClass || "",
         type: rate.cab?.type || rate.cab?.category || "",
-        model: rate.cab?.model || rate.cab?.sClass || "",
-        image: rate.cab?.image || "",
-        seats: rate.cab?.seatingCapacity || 0,
+          model: rate.cab?.model || rate.cab?.sClass || "",
+          image: rate.cab?.image || "",
+          seats: rate.cab?.seatingCapacity || 0,
+          bagCapacity: rate.cab?.bagCapacity || 0,
+          bigBagCapacity: rate.cab?.bigBagCapaCity || 0,
+          fuelType: rate.cab?.fuelType || "",
+          instructions: rate.cab?.instructions || [],
         fare: Number(rate.fare?.totalAmount ?? 0),
         distance: rate.distance,
         cancellationPolicy: rate.cancellationPolicy,

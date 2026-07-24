@@ -29,6 +29,8 @@ export const getBookingRoutes = ({
   promo,
   setPromo,
   selectedSeats,
+  selectedAddons,
+  setSelectedAddons,
   setSelectedSeats,
   confirm,
   confirmation,
@@ -176,6 +178,7 @@ export const getBookingRoutes = ({
         contact={contact}
         promo={promo}
         onSeats={setSelectedSeats}
+        onAddons={setSelectedAddons}
       />
     ),
   },
@@ -190,6 +193,7 @@ export const getBookingRoutes = ({
         insurance={insurance}
         promo={promo}
         selectedSeats={selectedSeats}
+        selectedAddons={selectedAddons}
         quoteId={quoteId}
         onConfirm={confirm}
       />

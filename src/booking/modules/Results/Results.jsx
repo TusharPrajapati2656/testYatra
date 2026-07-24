@@ -67,6 +67,7 @@ export default function Results({ search, setSearch, booking, setBooking }) {
         setFlights((data.flights || data.results || []).map((flight) => ({
           ...flight,
           resultIndex: flight.resultIndex || flight.id,
+          returnResultIndex: flight.returnResultIndex || flight.returnFlightId,
           traceId: flight.traceId || traceId,
         })));
         setError(null);

@@ -286,7 +286,7 @@ const SeatSelection = ({
                 type="button"
                 className="skip-btn"
                 onClick={() =>
-                  handleProceedCheck(() => onContinue?.(selectedSeats))
+                  handleProceedCheck(() => onContinue?.({ seats: selectedSeats, meals: mealsSummaryList, baggage: selectedBaggage }))
                 }
               >
                 Skip add-ons
@@ -445,7 +445,7 @@ const SeatSelection = ({
             <button
               className="continue-btn"
               onClick={() =>
-                handleProceedCheck(() => onContinue?.(selectedSeats))
+                handleProceedCheck(() => onContinue?.({ seats: selectedSeats, meals: mealsSummaryList, baggage: selectedBaggage }))
               }
               disabled={!isSeatSelectionComplete}
             >

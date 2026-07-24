@@ -7,7 +7,7 @@ import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import "./SeatPage.css";
 
-export default function SeatPage({ search, booking, travellers, contact, promo, onSeats }) {
+export default function SeatPage({ search, booking, travellers, contact, promo, onSeats, onAddons }) {
   const navigate = useNavigate();
   const [remoteSeats, setRemoteSeats] = useState(null);
   const [seatError, setSeatError] = useState("");
@@ -25,6 +25,7 @@ export default function SeatPage({ search, booking, travellers, contact, promo, 
         selected: false,
         passengerId: null,
         category: seat.category,
+        raw: seat.raw,
       }));
       if (seats.length) setRemoteSeats(seats);
     }).catch((error) => setSeatError(error.response?.data?.error || "Live seat map is unavailable; showing standard seat layout."));
@@ -43,8 +44,9 @@ export default function SeatPage({ search, booking, travellers, contact, promo, 
         travellerData={travellers}
         onBack={() => navigate("/review")}
         remoteSeats={remoteSeats}
-        onContinue={(seats) => {
+        onContinue={({ seats, meals, baggage }) => {
           onSeats(seats);
+          onAddons?.({ meals, baggage });
           navigate("/payment");
         }}
       />

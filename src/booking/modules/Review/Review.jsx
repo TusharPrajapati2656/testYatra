@@ -28,24 +28,35 @@ export default function Review({
 
 
 const [fareQuote, setFareQuote] = useState(null);
+  const [fareQuoteLoading, setFareQuoteLoading] = useState(true);
   const [priceChanged, setPriceChanged] = useState(false);
 
   useEffect(() => {
     if (!booking.flight?.resultIndex) return;
+    setFareQuoteLoading(true);
     api.get("/api/flights/fare-quote", {
       params: { resultIndex: booking.flight.resultIndex, traceId: booking.flight.traceId },
     }).then(({ data }) => {
       setFareQuote(data);
-      setPriceChanged(data.isPriceChanged);
-    }).catch(() => setFareQuote(null));
+      setPriceChanged(Boolean(data.isPriceChanged));
+    }).catch(() => setFareQuote(null)).finally(() => setFareQuoteLoading(false));
   }, [booking.flight]);
 
   useEffect(() => {
     if (!booking.flight?.resultIndex || priceChanged) return;
-    api.post("/api/fees/quote", {
+    const quoteRequests = [api.post("/api/fees/quote", {
       bookingType: "flight", scope: "global", resultIndex: booking.flight.resultIndex,
       traceId: booking.flight.traceId, adults: search.adults,
-    }).then(({ data }) => setQuoteId(data)).catch(() => setQuoteId(null));
+    })];
+    if (search.tripType === "round" && booking.flight.returnResultIndex) {
+      quoteRequests.push(api.post("/api/fees/quote", {
+        bookingType: "flight", scope: "global", resultIndex: booking.flight.returnResultIndex,
+        traceId: booking.flight.returnTraceId || booking.flight.traceId, adults: search.adults,
+      }));
+    }
+    Promise.all(quoteRequests)
+      .then((responses) => setQuoteId({ ...responses[0].data, returnQuoteId: responses[1]?.data?.quoteId }))
+      .catch(() => setQuoteId(null));
   }, [booking.flight, priceChanged, search.adults, setQuoteId]);
 
 
@@ -96,6 +107,20 @@ const [fareQuote, setFareQuote] = useState(null);
           <p className="sb-subtitle">Almost there—confirm the details below.</p>
 
           <ItineraryCard search={search} booking={booking} />
+
+          {fareQuoteLoading && (
+            <p className="sb-subtitle" role="status">Reconfirming the live fare...</p>
+          )}
+          {priceChanged && fareQuote && (
+            <div className="sb-error" role="alert">
+              The airline fare has changed to {money(fareQuote.price || fareQuote.fare?.PublishedFare || 0)}. Please review the updated fare before continuing.
+            </div>
+          )}
+          {!fareQuoteLoading && !fareQuote && (
+            <div className="sb-error" role="alert">
+              We could not reconfirm this fare. Please go back and select the flight again.
+            </div>
+          )}
 
           <section className="sb-form-card sb-passengers-section">
             <div className="sb-form-heading">
@@ -393,10 +418,10 @@ const [fareQuote, setFareQuote] = useState(null);
 
           <button
             className="sb-primary sb-pay-continue"
-            disabled={!isValid()}
+            disabled={!isValid() || fareQuoteLoading || !fareQuote || priceChanged}
             onClick={() => navigate("/seats")}
           >
-            Continue to seat selection <i className="bi bi-arrow-right" />
+            {priceChanged ? "Confirm updated fare above" : "Continue to seat selection"} <i className="bi bi-arrow-right" />
           </button>
         </div>
       </main>

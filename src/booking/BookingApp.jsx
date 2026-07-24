@@ -54,6 +54,7 @@ const [quoteId, setQuoteId] = useState(null);
   const [promo, setPromo] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
   const [selectedSeats, setSelectedSeats] = useState([]);
+  const [selectedAddons, setSelectedAddons] = useState({ meals: [], baggage: null });
   const [hotelSearch, setHotelSearch] = useState(defaultHotelSearch);
   const [hotelBooking, setHotelBooking] = useState({ hotel: null, nights: 1 });
   const [hotelGuest, setHotelGuest] = useState({
@@ -119,6 +120,7 @@ const [quoteId, setQuoteId] = useState(null);
         contact,
         gst,
         selectedSeats,
+        selectedAddons,
       }),
     );
   };
@@ -152,7 +154,9 @@ const [quoteId, setQuoteId] = useState(null);
     setPromo,
     confirmation,
     selectedSeats,
+    selectedAddons,
     setSelectedSeats,
+    setSelectedAddons,
     confirm,
     hotelSearch,
     setHotelSearch,

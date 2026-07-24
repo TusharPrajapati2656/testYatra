@@ -20,6 +20,7 @@ export default function Payment({
   contact,       
   travellers,
   quoteId,
+  selectedAddons,
   onConfirm,
 }) {
   const navigate = useNavigate();
@@ -39,9 +40,7 @@ export default function Payment({
     0,
   );
   const base =
-      (booking.flight.price + booking.fare.extra) *
-      search.adults *
-      tripMultiplier,
+      quoteId?.totalPayable ?? ((booking.flight.price + booking.fare.extra) * search.adults * tripMultiplier),
     total =
       base +
       899 * search.adults * tripMultiplier +
@@ -95,6 +94,10 @@ export default function Payment({
               flightId: booking.flight.resultIndex,
               returnFlightId: booking.flight.returnResultIndex,
               quoteId: quoteId?.quoteId,
+              returnQuoteId: quoteId?.returnQuoteId,
+              seatDynamic: selectedSeats.map((seat) => seat.raw || seat),
+              mealDynamic: selectedAddons?.meals || [],
+              baggage: selectedAddons?.baggage ? [selectedAddons.baggage] : [],
               from: search.from,
               to: search.to,
               date: search.departure,
