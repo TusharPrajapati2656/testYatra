@@ -177,6 +177,7 @@
 .sb-country-code {
   width: auto;
   min-width: 10rem;
+  min-height: 4.4rem;
   padding: 1rem 1.2rem;
   border: 0.1rem solid #ccc;
   border-radius: var(--radius-sm);
@@ -192,6 +193,8 @@
 .sb-phone-input,
 .sb-email-input {
   flex: 1;
+  width: 100%;
+  min-height: 4.4rem;
   padding: 1rem 1.2rem;
   border: 0.1rem solid #ccc;
   border-radius: var(--radius-sm);
@@ -225,7 +228,7 @@
 
 .sb-gst-panel.selected {
   border-color: #3b82f6;
-  background: #f0f9ff;
+  background: #43b4ff;;
 }
 
 .sb-gst-toggle {

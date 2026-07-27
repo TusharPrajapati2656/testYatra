@@ -1,5 +1,6 @@
 import React from "react";
-import { OFFERS_DATA, CATEGORIES } from "../data/offers";
+import { CATEGORIES } from "../data/offers";
+import { usePromos } from "../../../hooks/usePromos";
 import { useOffersSlider } from "../hooks/useOffersSlider";
 import OfferCard from "./OfferCard/OfferCard";
 import "./OffersSection.css";
@@ -8,6 +9,7 @@ import "./OffersSection.css";
  * Premium Flight & Travel Offers Section Module with seamless looping.
  */
 export default function OffersSection() {
+  const offersData = usePromos();
   const {
     activeTab,
     setActiveTab,
@@ -20,7 +22,7 @@ export default function OffersSection() {
     handlePrev,
     setIsPaused,
     touchHandlers,
-  } = useOffersSlider(OFFERS_DATA, 4500);
+  } = useOffersSlider(offersData, 4500);
 
   // Determine slide step multipliers dynamically based on the CSS media layout definitions
   const getTranslationPercentage = () => {

@@ -1,8 +1,67 @@
-import { useState, useEffect, useMemo } from "react";
-import api from "../../../services/api";
+import { useEffect, useRef, useState } from "react";
 import { airlines, fareOptions, fareServiceRows, money } from "../../shared/bookingData";
+import api from "../../../services/api";
 import "./FareDrawer.css";
 
+// Only carousel-scroll once there's more than this many fares to compare —
+// matches the modal's default 3-column comparison layout.
+const CAROUSEL_THRESHOLD = 3;
+
+function matchFeature(features, regex) {
+  return (features || []).find((f) => regex.test(f)) || null;
+}
+
+// Builds the same { icon, label, values[] } row shape as the mock
+// fareServiceRows, but populated only from fields the live FareOption
+// response actually provides (see backend types/flight.ts) — a row is
+// dropped entirely if none of the fares have data for it, rather than
+// inventing a value.
+function buildLiveServiceRows(options) {
+  const candidates = [
+    {
+      icon: "bi-clock-history",
+      label: "Cancellation",
+      match: (opt) =>
+        matchFeature(opt.features, /cancel|refund/i) ||
+        (opt.refundable != null ? (opt.refundable ? "Refundable" : "Non-refundable") : null),
+    },
+    {
+      icon: "bi-calendar3",
+      label: "Date Change",
+      match: (opt) => matchFeature(opt.features, /change/i),
+    },
+    {
+      icon: "bi-grid-3x3-gap-fill",
+      label: "Seat Selection",
+      match: (opt) => matchFeature(opt.features, /seat/i),
+    },
+    {
+      icon: "bi-suitcase2-fill",
+      label: "Checked Bag",
+      match: (opt) => opt.baggage || matchFeature(opt.features, /baggage/i),
+    },
+    {
+      icon: "bi-cup-hot-fill",
+      label: "Meal",
+      match: (opt) =>
+        opt.meal != null ? (opt.meal ? "Complimentary" : "Chargeable") : matchFeature(opt.features, /meal/i),
+    },
+  ];
+
+  return candidates
+    .map((def) => ({
+      icon: def.icon,
+      label: def.label,
+      values: options.map((opt) => def.match(opt) || "Not specified"),
+    }))
+    .filter((row) => row.values.some((v) => v !== "Not specified"));
+}
+
+// Render this with `key={flight.id}` from the parent — that forces a clean
+// remount (fresh liveFares/fareStatus) on every flight switch instead of
+// relying on an effect to reset state after the fact, which is what let the
+// previous flight's fares flash on screen for a tick before the new fetch
+// resolved.
 export default function FareDrawer({
   flight,
   selectedFare,
@@ -12,126 +71,119 @@ export default function FareDrawer({
   travellers = 1,
   from,
   to,
+  traceId,
+  cachedFares,
+  onFaresLoaded,
 }) {
-  const [loadingFares, setLoadingFares] = useState(false);
-  const [apiFares, setApiFares] = useState(null);
+  const [liveFares, setLiveFares] = useState(null);
+  const [fareStatus, setFareStatus] = useState("idle"); // idle | loading | ready | unavailable
+  const [retryToken, setRetryToken] = useState(0);
+  const scrollRef = useRef(null);
+  const columnRefs = useRef({});
 
+  // Real fare-family bundles (GET /flights/fares) — the only source of
+  // truth now that the results list is live-only (no bundled demo flights).
+  // Skips the network call entirely when Results.jsx's auto-prefetch (or an
+  // earlier open) already cached this flight's fares.
   useEffect(() => {
-    let isMounted = true;
-    if (!flight) return;
-
-    const resultIndex = flight.resultIndex || flight.id;
-    const traceId = flight.traceId || "";
-
-    if (resultIndex) {
-      setLoadingFares(true);
-      api
-        .get("/api/flights/fares", {
-          params: { resultIndex, traceId },
-        })
-        .then(({ data }) => {
-          if (!isMounted) return;
-          if (data && Array.isArray(data.fares) && data.fares.length > 0) {
-            setApiFares(data.fares);
-            if (!data.fares.some((f) => f.id === selectedFare)) {
-              setSelectedFare(data.fares[0].id);
-            }
-          } else {
-            setApiFares(null);
-          }
-        })
-        .catch((err) => {
-          if (!isMounted) return;
-          setApiFares(null);
-        })
-        .finally(() => {
-          if (isMounted) setLoadingFares(false);
-        });
+    if (!flight || !traceId) {
+      setFareStatus("idle");
+      return;
     }
+
+    // A cache hit of `[]` means "confirmed unavailable" — bypass it on an
+    // explicit retry so "Try again" can actually re-hit the network.
+    if (cachedFares !== undefined && retryToken === 0) {
+      if (cachedFares.length) {
+        setLiveFares(cachedFares);
+        setSelectedFare(cachedFares[0].id);
+        setFareStatus("ready");
+      } else {
+        setFareStatus("unavailable");
+      }
+      return;
+    }
+
+    let cancelled = false;
+    setFareStatus("loading");
+    const flightId = flight.id;
+
+    api
+      .get("/flights/fares", { params: { resultIndex: flightId, traceId } })
+      .then(({ data }) => {
+        if (cancelled) return;
+        const fares = Array.isArray(data.fares) ? data.fares : [];
+        onFaresLoaded?.(flightId, fares);
+        if (fares.length) {
+          setLiveFares(fares);
+          setSelectedFare(fares[0].id);
+          setFareStatus("ready");
+        } else {
+          setFareStatus("unavailable");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setFareStatus("unavailable");
+      });
 
     return () => {
-      isMounted = false;
+      cancelled = true;
     };
-  }, [flight]);
-
-  const effectiveFares = useMemo(() => {
-    if (apiFares && apiFares.length > 0) {
-      return apiFares.map((f) => ({
-        id: f.id,
-        name: f.name || "Fare Option",
-        price: Number(f.price || 0),
-        extra: Number(f.price || 0) - (flight?.price || 0),
-        baggage: f.baggage || "15 kg",
-        meal: !!f.meal,
-        refundable: !!f.refundable,
-        features: Array.isArray(f.features) ? f.features : [],
-      }));
-    }
-
-    return fareOptions.map((fare) => ({
-      id: fare.id,
-      name: fare.name,
-      price: (flight?.price || 0) + fare.extra,
-      extra: fare.extra,
-      baggage: fare.perks?.[0] || "15 kg",
-      meal: fare.id === "comfort",
-      refundable: fare.id !== "value",
-      features: fare.perks || [],
-    }));
-  }, [apiFares, flight?.price]);
-
-  const fareRows = useMemo(() => {
-    if (apiFares && apiFares.length > 0) {
-      return [
-        {
-          icon: "bi-bag-check",
-          label: "Baggage",
-          note: "Per passenger",
-          values: effectiveFares.map((f) => [f.baggage || "15 kg Check-in", "7 kg Cabin"]),
-        },
-        {
-          icon: "bi-cup-hot",
-          label: "Meals & Drinks",
-          note: "In-flight service",
-          values: effectiveFares.map((f) => [f.meal ? "Meal Included" : "Chargeable / Not included"]),
-        },
-        {
-          icon: "bi-clock-history",
-          label: "Refund Policy",
-          note: "Cancellation rules",
-          values: effectiveFares.map((f) => [f.refundable ? "Refundable" : "Non-Refundable"]),
-        },
-        {
-          icon: "bi-shield-check",
-          label: "Included Perks",
-          note: "Package features",
-          values: effectiveFares.map((f) =>
-            f.features.length > 0 ? f.features : [f.name]
-          ),
-        },
-      ];
-    }
-
-    return fareServiceRows.map((row) => ({
-      icon: row.icon,
-      label: row.label,
-      note: row.note,
-      values: row.values.map((v) => v.split("|")),
-    }));
-  }, [apiFares, effectiveFares]);
+  }, [flight?.id, traceId, cachedFares, retryToken]);
 
   if (!flight) return null;
 
-  const currentFareObj =
-    effectiveFares.find((f) => f.id === selectedFare) || effectiveFares[0];
+  const hasLiveContext = !!traceId;
+  const usingLiveFares = fareStatus === "ready" && !!liveFares?.length;
+  const isLoadingFares = hasLiveContext && (fareStatus === "idle" || fareStatus === "loading");
+  const fareLoadFailed = hasLiveContext && fareStatus === "unavailable";
 
-  const total = (currentFareObj ? currentFareObj.price : flight.price || 0) * (travellers || 1);
+  // The bundled 3-tier fareOptions only stand in when there's genuinely no
+  // live search context (traceId missing) — never as a stand-in for a real
+  // flight's fares while they load or if the fetch fails.
+  const options = usingLiveFares
+    ? liveFares.map((f) => ({
+      id: f.id,
+      name: f.name,
+      price: f.price,
+      baggage: f.baggage,
+      meal: f.meal,
+      refundable: f.refundable,
+      features: f.features || [],
+    }))
+    : hasLiveContext
+      ? []
+      : fareOptions.map((f) => ({ ...f, price: flight.price + f.extra }));
 
+  const rows = usingLiveFares ? buildLiveServiceRows(options) : fareServiceRows;
+
+  const selectedIndex = Math.max(0, options.findIndex((o) => o.id === selectedFare));
+  const activeOption = options[selectedIndex] || null;
+  const total = activeOption ? activeOption.price * travellers : 0;
+
+  const showCarousel = options.length > CAROUSEL_THRESHOLD;
+
+  const scrollToOption = (id) => {
+    columnRefs.current[id]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  };
+
+  const selectFare = (id) => {
+    setSelectedFare(id);
+    scrollToOption(id);
+  };
+
+  const scrollByStep = (dir) => {
+    scrollRef.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
+  };
+
+  // Mock flights don't carry an airline/flight-number code; live ones do.
   const airlineCode =
-    airlines[flight.airline]?.code ||
-    flight.code ||
-    flight.airline?.slice(0, 2).toUpperCase() ||
-    "FL";
+    flight.code || airlines[flight.airline]?.code || flight.airline?.slice(0, 2).toUpperCase();
+  const flightNo = flight.no || flight.flightNumber || "";
 
   return (
     <div className="sb-modal-backdrop" onMouseDown={onClose}>
@@ -147,92 +199,127 @@ export default function FareDrawer({
           <b>ONWARD</b>
           <span className="sb-fare-airline-mark">{airlineCode}</span>
           <strong>
-            {flight.no || flight.flightNumber || ""} &nbsp; {from} → {to} &nbsp;{" "}
-            {flight.depart || flight.departTime || ""} -{" "}
-            {flight.arrive || flight.arrivalTime || ""}
+            {flightNo} &nbsp; {from} → {to} &nbsp; {flight.depart} -{" "}
+            {flight.arrive}
           </strong>
         </div>
-
-        <div className="sb-fare-scroll">
-          <div className="sb-fare-compare">
-            <div className="sb-service-title">Services</div>
-
-            {loadingFares ? (
-              <div
-                className="sb-fare-loading"
-                style={{
-                  gridColumn: "2 / -1",
-                  padding: "20px 10px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  color: "#555",
-                }}
-              >
-                <span className="sb-spinner" />
-                <span>Fetching live fare options from API...</span>
-              </div>
-            ) : (
-              <>
-                {effectiveFares.map((fare) => (
-                  <button
-                    key={fare.id}
-                    className={`sb-fare-column-head ${selectedFare === fare.id ? "selected" : ""}`}
-                    onClick={() => setSelectedFare(fare.id)}
-                  >
-                    <i
-                      className={`bi ${selectedFare === fare.id ? "bi-record-circle-fill" : "bi-circle"}`}
-                    />
-                    <span>
-                      <strong>{money(fare.price)}</strong>
-                      <small>{fare.name}</small>
-                    </span>
-                  </button>
-                ))}
-
-                {fareRows.map((row) => (
-                  <div className="sb-fare-row" key={row.label}>
-                    <div className="sb-service-label">
-                      <i className={`bi ${row.icon}`} />
-                      <span>
-                        <b>{row.label}</b>
-                        {row.note && <small>{row.note}</small>}
-                      </span>
-                    </div>
-
-                    {row.values.map((valLines, index) => {
-                      const fareObj = effectiveFares[index];
-                      const isSelected = fareObj && selectedFare === fareObj.id;
-                      return (
-                        <button
-                          key={index}
-                          className={`sb-fare-cell ${isSelected ? "selected" : ""}`}
-                          onClick={() => fareObj && setSelectedFare(fareObj.id)}
-                        >
-                          {valLines.map((line, lineIdx) => (
-                            <span key={lineIdx}>{line}</span>
-                          ))}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </>
-            )}
+        {showCarousel && (
+          <div className="sb-fare-carousel-nav d-flex justify-content-around">
+            <button
+              type="button"
+              className="sb-fare-carousel-arrow"
+              onClick={() => scrollByStep(-1)}
+              aria-label="Scroll fares left"
+            >
+              <i className="bi bi-chevron-left" />
+            </button>
+            <div className="sb-fare-carousel-dots">
+              {options.map((option) => (
+                <span
+                  key={option.id}
+                  className={`sb-fare-carousel-dot ${selectedFare === option.id ? "active" : ""}`}
+                  onClick={() => selectFare(option.id)}
+                  role="button"
+                  aria-label={`Show ${option.name} fare`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              className="sb-fare-carousel-arrow"
+              onClick={() => scrollByStep(1)}
+              aria-label="Scroll fares right"
+            >
+              <i className="bi bi-chevron-right" />
+            </button>
           </div>
+        )}
 
-          <p className="sb-fare-important">
-            <b>Important:</b> Details are based on live flight fare options. Fees
-            apply per traveller and exclude extra convenience/service fees.
-          </p>
-        </div>
+        {isLoadingFares ? (
+          <div className="sb-empty sb-fare-status">
+            <span className="sb-search-spinner" aria-hidden="true" />
+            <h3>Fetching live fares…</h3>
+            <p>Getting real-time fare options from the airline.</p>
+          </div>
+        ) : fareLoadFailed ? (
+          <div className="sb-empty sb-fare-status">
+            <i className="bi bi-exclamation-circle" />
+            <h3>Couldn't load fares</h3>
+            <p>The airline didn't return fare details for this flight.</p>
+            <button type="button" className="sb-primary" onClick={() => setRetryToken((t) => t + 1)}>
+              Try again
+            </button>
+          </div>
+        ) : (
+          <div className="sb-fare-scroll" ref={scrollRef}>
+            <div
+              className="sb-fare-compare"
+              style={{ gridTemplateColumns: `17.5rem repeat(${options.length}, minmax(21rem, 1fr))` }}
+            >
+              <div className="sb-service-title">Services</div>
+              {options.map((option, index) => (
+                <button
+                  key={option.id}
+                  ref={(el) => (columnRefs.current[option.id] = el)}
+                  className={`sb-fare-column-head ${selectedIndex === index ? "selected" : ""}`}
+                  onClick={() => selectFare(option.id)}
+                >
+                  <i className={`bi ${selectedIndex === index ? "bi-record-circle-fill" : "bi-circle"}`} />
+                  <span>
+                    <strong>{money(option.price)}</strong>
+                    <small>{option.name}</small>
+                  </span>
+                </button>
+              ))}
+
+              {rows.map((row) => (
+                <div
+                  className="sb-fare-row"
+                  key={row.label}
+                  style={{ gridTemplateColumns: `17.5rem repeat(${options.length}, minmax(21rem, 1fr))` }}
+                >
+                  <div className="sb-service-label">
+                    <i className={`bi ${row.icon}`} />
+                    <span>
+                      <b>{row.label}</b>
+                      {row.note && <small>{row.note}</small>}
+                    </span>
+                  </div>
+                  {options.map((option, index) => (
+                    <button
+                      key={option.id}
+                      className={`sb-fare-cell ${selectedIndex === index ? "selected" : ""}`}
+                      onClick={() => selectFare(option.id)}
+                    >
+                      {row.values[index].split("|").map((line) => (
+                        <span key={line}>{line}</span>
+                      ))}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <p className="sb-fare-important">
+              <b>Important:</b>{" "}
+              {usingLiveFares
+                ? "Live fare and inclusions from the airline — reconfirmed at booking."
+                : "Details are based on information provided by the airline. Fees apply per traveller and exclude the service fee."}
+            </p>
+          </div>
+        )}
 
         <div className="sb-modal-foot">
           <span>
-            <b>{money(total)}</b> /{" "}
-            {travellers > 1 ? `${travellers} adults` : "adult"}
+            {activeOption ? (
+              <>
+                <b>{money(total)}</b> /{" "}
+                {travellers > 1 ? `${travellers} adults` : "adult"}
+              </>
+            ) : (
+              <b>—</b>
+            )}
           </span>
-          <button className="sb-primary" onClick={() => onContinue(currentFareObj)}>
+          <button className="sb-primary" onClick={onContinue} disabled={!activeOption}>
             Book Now
           </button>
         </div>

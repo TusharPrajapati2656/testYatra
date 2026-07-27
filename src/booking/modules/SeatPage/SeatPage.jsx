@@ -7,7 +7,7 @@ import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import "./SeatPage.css";
 
-export default function SeatPage({ search, booking, travellers, contact, promo, onSeats, onAddons }) {
+export default function SeatPage({ search, booking, travellers, contact, insurance, promo, onSeats, onAddons }) {
   const navigate = useNavigate();
 
   const effectiveBooking = useMemo(() => {
@@ -61,15 +61,21 @@ export default function SeatPage({ search, booking, travellers, contact, promo, 
         search={search}
         booking={effectiveBooking}
         contact={contact}
+        insurance={insurance}
         promo={promo}
         travellerData={travellers}
         onBack={() => navigate("/review")}
         remoteSeats={remoteSeats}
         remoteBaggage={remoteBaggage}
         remoteMeals={remoteMeals}
-        onContinue={({ seats, meals, baggage }) => {
-          onSeats(seats);
-          onAddons?.({ meals, baggage });
+        onContinue={(seatsOrObj, addons) => {
+          if (seatsOrObj && typeof seatsOrObj === "object" && !Array.isArray(seatsOrObj)) {
+            onSeats(seatsOrObj.seats || []);
+            onAddons?.({ meals: seatsOrObj.meals || [], baggage: seatsOrObj.baggage || null });
+          } else {
+            onSeats(seatsOrObj || []);
+            onAddons?.(addons || { meals: [], baggage: null });
+          }
           navigate("/payment");
         }}
       />

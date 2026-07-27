@@ -7,17 +7,11 @@
   min-height: 100vh;
   color: var(--vd-navy);
 }
-.vd-container {
-  width: min(140rem, calc(100% - 6.4rem));
-  margin: 0 auto;
-  padding: 1.8rem 0 5rem;
-}
 .vd-breadcrumb {
   display: flex;
   align-items: center;
   gap: 1rem;
   margin: 0 0 1.5rem;
-  color: #6d7890;
   font-size: 1.3rem;
 }
 .vd-breadcrumb a {
@@ -36,7 +30,7 @@
   color: var(--color-white);
 }
 .vd-hero-content {
-  padding: 3rem 3.4rem 2rem;
+  padding: 0 3.4rem 2rem;
 }
 
 .vd-hero h1 {
@@ -104,7 +98,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 28rem;
   gap: 2.8rem;
-  margin-top: 2.2rem;
+  margin: 2.2rem;
 }
 .vd-tabs {
   display: flex;
@@ -416,6 +410,7 @@
   position: relative;
   isolation: isolate;
   background: #0b1e47;
+  padding-bottom: 30px;
 }
 .vd-hero-image,
 .vd-hero-overlay {

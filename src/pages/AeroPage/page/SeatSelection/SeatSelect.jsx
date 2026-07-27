@@ -1,127 +1,13 @@
 import "./SeatSelect.css";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import useSeatSelection from "../../hooks/useSeatSelection";
+import { useFlightSSR } from "../../../../hooks/useFlightSSR";
+import ItineraryCard from "../../../../booking/modules/ItineraryCard/ItineraryCard";
+import PriceSummary from "../../../../components/common/PriceSummary/PriceSummary";
 
 import PassengerList from "../../components/SeatSelection/PassengerList";
 import Legend from "../../components/SeatSelection/Legend";
 import SeatMap from "../../components/SeatSelection/SeatMap";
-import FareSummary from "../../components/SeatSelection/FareSummary";
-import Mealimage from "./mealimage/image8.png";
-
-const mealImages = [
-  Mealimage,
-  Mealimage,
-  Mealimage,
-  Mealimage,
-  Mealimage,
-  Mealimage,
-  Mealimage,
-  Mealimage,
-];
-
-const legacyMealOptions = [
-  {
-    id: "veg1",
-    type: "Veg",
-    title: "Paneer Butter Masala",
-    desc: "Paneer, Naan, Rice & Dessert",
-    price: 349,
-    image: mealImages[0],
-    rating: 4.8,
-    recommended: true,
-  },
-  {
-    id: "veg2",
-    type: "Veg",
-    title: "Veg Biryani",
-    desc: "Hyderabadi Veg Biryani with Raita",
-    price: 299,
-    image: mealImages[1],
-    rating: 4.6,
-    recommended: false,
-  },
-  {
-    id: "nonveg1",
-    type: "Non Veg",
-    title: "Chicken Biryani",
-    desc: "Chicken Dum Biryani + Raita",
-    price: 399,
-    image: mealImages[2],
-    rating: 4.9,
-    recommended: true,
-  },
-  {
-    id: "nonveg2",
-    type: "Non Veg",
-    title: "Chicken Curry Meal",
-    desc: "Chicken Curry, Rice & Bread",
-    price: 449,
-    image: mealImages[3],
-    rating: 4.7,
-    recommended: false,
-  },
-  {
-    id: "veg3",
-    type: "Veg",
-    title: "Healthy Salad Mix",
-    desc: "Fresh garden salad mix",
-    price: 199,
-    image: mealImages[4],
-    rating: 4.5,
-    recommended: false,
-  },
-  {
-    id: "veg4",
-    type: "Veg",
-    title: "Tomato Basil Pasta",
-    desc: "Italian pasta in rich tomato sauce",
-    price: 279,
-    image: mealImages[5],
-    rating: 4.4,
-    recommended: false,
-  },
-  {
-    id: "nonveg3",
-    type: "Non Veg",
-    title: "Roasted Chicken",
-    desc: "Served with grilled tomatoes",
-    price: 429,
-    image: mealImages[6],
-    rating: 4.8,
-    recommended: true,
-  },
-  {
-    id: "nonveg4",
-    type: "Non Veg",
-    title: "Mutton Biryani",
-    desc: "Premium long grain aromatic rice",
-    price: 499,
-    image: mealImages[7],
-    rating: 4.9,
-    recommended: false,
-  },
-];
-
-const legacyBaggageOptions = [
-  {
-    id: "base",
-    title: "Included Baggage",
-    desc: "15 kg check-in allowance",
-    price: 0,
-  },
-  {
-    id: "plus5",
-    title: "Additional +5 kg",
-    desc: "20 kg total check-in weight",
-    price: 1499,
-  },
-  {
-    id: "plus10",
-    title: "Additional +10 kg",
-    desc: "25 kg total check-in weight",
-    price: 2499,
-  },
-];
 
 const formatDate = (date) => {
   if (!date) return "Date not selected";
@@ -139,10 +25,31 @@ const getStopLabel = (stops) => {
   return `${stops || 0} Stops`;
 };
 
+// Backend SeatSegment.seats[] -> the flat shape SeatMap/Seat already render.
+const normalizeSeatList = (segment) => {
+  if (!segment) return [];
+  return segment.seats.map((s) => ({
+    id: s.code,
+    row: s.row,
+    column: s.col,
+    category: s.category,
+    available: s.available,
+    occupied: !s.available,
+    selected: false,
+    passengerId: null,
+    price: s.price,
+    // Kept as-is so a selected seat can be sent back to POST /bookings'
+    // seatDynamic unchanged — the Ticket call needs TekTravels' exact shape.
+    raw: s.raw,
+  }));
+};
+
+const NO_EXTRA_BAGGAGE = { id: "none", title: "Included baggage only", price: 0, image: null };
+
 const SeatSelection = ({
   search = {},
   booking = {},
-  contact = {},
+  insurance = false,
   promo = false,
   travellerData = [],
   onContinue,
@@ -152,8 +59,24 @@ const SeatSelection = ({
   remoteMeals = [],
 }) => {
   const [selectedMeals, setSelectedMeals] = useState({});
-  const [selectedBaggage, setSelectedBaggage] = useState(null);
   const [activeComfortTab, setActiveComfortTab] = useState("seat");
+  const [showFlightDetail, setShowFlightDetail] = useState(false);
+
+  const flight = booking.flight || {};
+  const fare = booking.fare || {};
+
+  // Real seat map / baggage / meals for this exact flight — needs the
+  // ResultIndex + TraceId that rode along on booking.flight since Results.jsx.
+  const ssr = useFlightSSR(flight.id, flight.traceId);
+  const segment = ssr.segments[0] || null;
+  const seatList = useMemo(() => normalizeSeatList(segment), [segment]);
+  const seatMapAvailable = seatList.length > 0;
+
+  const baggageOptions = useMemo(() => [NO_EXTRA_BAGGAGE, ...ssr.baggage], [ssr.baggage]);
+  const [selectedBaggage, setSelectedBaggage] = useState(NO_EXTRA_BAGGAGE);
+  useEffect(() => {
+    setSelectedBaggage(baggageOptions[0]);
+  }, [baggageOptions]);
 
   // Hook elements
   const {
@@ -167,36 +90,12 @@ const SeatSelection = ({
     selectPassenger,
     selectSeat,
     resetSelection,
-  } = useSeatSelection(travellerData, remoteSeats);
-
-  const baggageOptions = useMemo(() => remoteBaggage.map((option, index) => ({
-    id: String(option.Code || option.code || `baggage-${index}`),
-    title: option.Description || `${option.Weight || 0} kg check-in baggage`,
-    desc: option.Origin && option.Destination ? `${option.Origin} to ${option.Destination}` : "Additional baggage",
-    price: Number(option.Price || 0),
-    currency: option.Currency || "INR",
-    raw: option,
-  })), [remoteBaggage]);
-
-  const mealOptions = useMemo(() => {
-    const apiMeals = remoteMeals.map((option, index) => ({
-    id: String(option.Code || option.code || `meal-${index}`),
-    type: /non.?veg|chicken|fish|mutton|egg/i.test(option.Description || option.AirlineDescription || "") ? "Non Veg" : "Veg",
-    title: option.Description || option.AirlineDescription || "Meal",
-    desc: option.AirlineDescription || option.Description || "In-flight meal",
-    price: Number(option.Price || 0),
-    currency: option.Currency || "INR",
-    raw: option,
-    }));
-    return apiMeals;
-  }, [remoteMeals]);
-
-  const selectedBaggageOption = selectedBaggage || baggageOptions[0] || null;
+  } = useSeatSelection(travellerData, seatList);
 
   const selectedCount = selectedSeats?.length || 0;
-
-  const isSeatSelectionComplete = selectedSeats?.length === passengers.length;
-  const selectedSeatLabels = (selectedSeats || [])
+  // Nothing to require when this flight has no real seat map to pick from.
+  const isSeatSelectionComplete = !seatMapAvailable || selectedCount === passengers.length;
+  const selectedSeatLabels = selectedSeats
     .map((seat) => seat.id || seat)
     .join(", ");
 
@@ -204,10 +103,11 @@ const SeatSelection = ({
     return Object.entries(selectedMeals)
       .filter(([_, qty]) => qty > 0)
       .map(([id, qty]) => {
-        const meal = mealOptions.find((m) => m.id === id);
-        return { ...meal, qty };
-      });
-  }, [selectedMeals, mealOptions]);
+        const meal = ssr.meals.find((m) => m.id === id);
+        return meal ? { ...meal, qty } : null;
+      })
+      .filter(Boolean);
+  }, [selectedMeals, ssr.meals]);
 
   const totalMealsPrice = useMemo(() => {
     return mealsSummaryList.reduce(
@@ -217,13 +117,11 @@ const SeatSelection = ({
   }, [mealsSummaryList]);
 
   const addonsTotal = useMemo(
-    () => totalMealsPrice + (selectedBaggageOption?.price || 0) * passengers.length,
-    [totalMealsPrice, selectedBaggageOption, passengers.length],
+    () => totalMealsPrice + (selectedBaggage?.price || 0) * passengers.length,
+    [totalMealsPrice, selectedBaggage, passengers.length],
   );
 
   const finalTotal = grandTotal + addonsTotal;
-  const flight = booking.flight || {};
-  const fare = booking.fare || {};
   const airlineCode =
     flight.code?.split(" ")?.[0] || flight.airline?.slice(0, 2) || "--";
   const checkInKg = fare.id === "value" ? 15 : fare.id === "flex" ? 20 : 25;
@@ -247,216 +145,274 @@ const SeatSelection = ({
     });
   };
 
+  const handleProceedCheck = (actionFn) => {
+    if (!isSeatSelectionComplete) {
+      alert(
+        `⚠️ Please select seats for all passengers (${selectedCount}/${passengers.length} Selected) before proceeding!`,
+      );
+      setActiveComfortTab("seat");
+      return;
+    }
+    actionFn?.();
+  };
+
+  const ssrLoading = ssr.status === "idle" || ssr.status === "loading";
+  const ssrUnavailable = ssr.status === "unavailable";
+
   return (
     <div className="seat-selection-page">
-      <div className="seat-selection-container">
+      <div className="seat-selection-container container">
         <section className="seat-left">
-          {/* Flight Trip Card */}
-          <div className="trip-card">
-            <span className="trip-status">
-              <i className="bi bi-check-lg" />
-            </span>
-            <div className="trip-main">
-              <div className="trip-title-row">
-                <h2>Your Trip Details</h2>
-                <button type="button" className="fare-pill">
-                  {search.cabin || "Economy"} | {fare.name || "Selected Fare"}
-                </button>
-              </div>
-              <div className="trip-flight-row">
-                <div className="airline-mark">{airlineCode}</div>
-                <div className="airline-copy">
-                  <b>{flight.airline || "Selected Airline"}</b>
-                  <span>{flight.code || "Flight code not available"}</span>
-                </div>
-                <div className="trip-route">
-                  <b>
-                    {routeFrom} — {routeTo}
-                  </b>
-                  <span>{formatDate(search.departure)}</span>
-                </div>
-                <div className="trip-time">
-                  <b>
-                    {flight.depart || "--:--"} - {flight.arrive || "--:--"}
-                  </b>
-                  <span>
-                    {flight.duration || "--"} | {getStopLabel(flight.stops)}
-                  </span>
-                </div>
-              </div>
-              <div className="baggage-line">
-                <b>Baggage Included:</b>
-                <span>Cabin: 7 kg</span>
-                <span>Check-in: {checkInKg} kg</span>
-              </div>
-            </div>
-          </div>
 
           {/* Comfort Add-ons Structure */}
           <section className="comfort-card">
             <div className="comfort-heading">
               <h2>Comfort on your Trip</h2>
-              <button
-                type="button"
-                className="skip-btn"
-                onClick={handleContinue}
-              >
-                Skip add-ons
-              </button>
+              <div className="comfort-heading-actions">
+                <button
+                  type="button"
+                  className="sb-your-flight-icon"
+                  onClick={() => setShowFlightDetail(true)}
+                  aria-label="View your flight details"
+                  title="Your flight"
+                >
+                  <i className="bi bi-airplane-engines" /> Your flight
+                </button>
+                <button
+                  type="button"
+                  className="skip-btn"
+                  onClick={() =>
+                    handleProceedCheck(() => onContinue?.(selectedSeats, { meals: mealsSummaryList, baggage: selectedBaggage }))
+                  }
+                >
+                  Skip add-ons
+                </button>
+              </div>
             </div>
 
-            <div className="comfort-tabs">
-              <button
-                type="button"
-                className={activeComfortTab === "seat" ? "active" : ""}
-                onClick={() => setActiveComfortTab("seat")}
+            {showFlightDetail && (
+              <div
+                className="sb-modal-backdrop"
+                onMouseDown={() => setShowFlightDetail(false)}
               >
-                <i className="bi bi-person-square" /> Select Seats (
-                {selectedCount}/{passengers.length}){" "}
-                <span className="compulsory-dot">*</span>
-              </button>
-              <button
-                type="button"
-                className={activeComfortTab === "baggage" ? "active" : ""}
-                onClick={() => setActiveComfortTab("baggage")}
-              >
-                <i className="bi bi-suitcase2" /> Add Baggage
-              </button>
-              <button
-                type="button"
-                className={activeComfortTab === "meal" ? "active" : ""}
-                onClick={() => setActiveComfortTab("meal")}
-              >
-                <i className="bi bi-cup-hot" /> Meals
-              </button>
-            </div>
-
-            <div className="route-tabs">
-              <button type="button" className="active">
-                {routeFrom}-{routeTo}
-              </button>
-            </div>
-
-            <div className="comfort-content">
-              {/* SEAT SELECT SUB VIEW */}
-              {activeComfortTab === "seat" && (
-                <div className="seat-workspace">
-                  <div className="seat-sidebar">
-                    <PassengerList
-                      passengers={passengers}
-                      activePassengerId={activePassengerId}
-                      onPassengerSelect={selectPassenger}
-                    />
-                    <Legend />
-                  </div>
-                  <div className="seat-stage">
-                    <SeatMap
-                      seatRows={seatRows}
-                      activePassengerId={activePassengerId}
-                      selectedSeats={selectedSeats}
-                      onSeatClick={selectSeat}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {activeComfortTab === "baggage" && (
-                <div className="comfort-option-grid">
-                  {baggageOptions.length === 0 && <p className="comfort-empty">Baggage options are not available for this flight.</p>}
-                  {baggageOptions.map((option) => (
+                <div
+                  className="sb-flight-detail-modal"
+                  onMouseDown={(e) => e.stopPropagation()}
+                >
+                  <div className="sb-modal-head">
+                    <h2>Your Flight</h2>
                     <button
-                      key={option.id}
-                      type="button"
-                      className={`baggage-card ${
-                        selectedBaggageOption?.id === option.id ? "selected" : ""
-                      }`}
-                      onClick={() => setSelectedBaggage(option)}
+                      onClick={() => setShowFlightDetail(false)}
+                      aria-label="Close"
                     >
-                      <div className="baggage-card-image">
-                        <img src={option.image} alt={option.title} />
-                      </div>
-
-                      <div className="baggage-card-copy">
-                        <b>{option.title}</b>
-                        <small>{option.desc}</small>
-                        <span className="baggage-price">
-                          {option.price ? `₹${option.price}` : "Included"}
-                        </span>
-                      </div>
+                      <i className="bi bi-x-lg" />
                     </button>
-                  ))}
+                  </div>
+                  <ItineraryCard search={search} booking={booking} />
                 </div>
-              )}
-              {/* MEAL MULTI QUANTITY SUB VIEW */}
-              {activeComfortTab === "meal" && (
-                <div className="meal-grid">
-                  {mealOptions.length === 0 && <p className="comfort-empty">Meal options are not available for this flight.</p>}
-                  {mealOptions.map((meal) => {
-                    const quantity = selectedMeals[meal.id] || 0;
+              </div>
+            )}
 
-                    return (
-                      <div
-                        key={meal.id}
-                        className={`meal-card ${quantity > 0 ? "selected" : ""}`}
-                      >
-                        {/* Image Section */}
-                        <div className="meal-card-image">
-                          <img src={meal.image} alt={meal.title} />
+            {ssrLoading ? (
+              <div className="addon-disabled-hint">
+                <i className="bi bi-arrow-repeat" /> Loading seat map, baggage
+                and meal options from the airline…
+              </div>
+            ) : ssrUnavailable ? (
+              <div className="addon-disabled-hint">
+                {ssr.error || "Seat selection and add-ons aren't offered for this flight"}{" "}
+                — you can continue without them.
+              </div>
+            ) : (
+              <>
+                <div className="comfort-tabs">
+                  <button
+                    type="button"
+                    className={activeComfortTab === "seat" ? "active" : ""}
+                    onClick={() => setActiveComfortTab("seat")}
+                  >
+                    <i className="bi bi-person-square" /> Select Seats (
+                    {selectedCount}/{passengers.length}){" "}
+                    {seatMapAvailable && <span className="compulsory-dot">*</span>}
+                  </button>
+                  <button
+                    type="button"
+                    className={activeComfortTab === "baggage" ? "active" : ""}
+                    onClick={() => setActiveComfortTab("baggage")}
+                  >
+                    <i className="bi bi-suitcase2" /> Add Baggage
+                  </button>
+                  <button
+                    type="button"
+                    className={activeComfortTab === "meal" ? "active" : ""}
+                    onClick={() => setActiveComfortTab("meal")}
+                  >
+                    <i className="bi bi-cup-hot" /> Meals
+                  </button>
+                </div>
 
-                          <span
-                            className={`meal-type ${
-                              meal.type === "Veg" ? "veg" : "nonveg"
-                            }`}
+                <div className="route-tabs">
+                  <button type="button" className="active">
+                    {routeFrom}-{routeTo}
+                  </button>
+                </div>
+
+                <div className="comfort-content">
+                  {/* SEAT SELECT SUB VIEW */}
+                  {activeComfortTab === "seat" &&
+                    (seatMapAvailable ? (
+                      <div className="seat-workspace">
+                        <div className="seat-sidebar">
+                          <PassengerList
+                            passengers={passengers}
+                            activePassengerId={activePassengerId}
+                            onPassengerSelect={selectPassenger}
                           />
                         </div>
-
-                        {/* Details Section */}
-                        <div className="meal-card-details">
-                          <h4 title={meal.title}>{meal.title}</h4>
-
-                          <div className="meal-bottom">
-                            <span className="meal-price">₹{meal.price}</span>
-
-                            {quantity > 0 ? (
-                              <div className="meal-qty">
-                                <button
-                                  type="button"
-                                  onClick={() => handleDecreaseMeal(meal.id)}
-                                >
-                                  −
-                                </button>
-                                <span>{quantity}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => handleIncreaseMeal(meal.id)}
-                                >
-                                  +
-                                </button>
-                              </div>
-                            ) : (
-                              <button
-                                type="button"
-                                className="meal-add-btn"
-                                onClick={() => handleIncreaseMeal(meal.id)}
-                              >
-                                +
-                              </button>
-                            )}
+                        <div className="seat-main">
+                          <div className="seat-legend-panel">
+                            <Legend />
+                          </div>
+                          <div className="seat-stage">
+                            <SeatMap
+                              seatRows={seatRows}
+                              columns={segment?.columns || []}
+                              aisleAfter={segment?.aisleAfter ?? 0}
+                              onSeatClick={selectSeat}
+                            />
                           </div>
                         </div>
                       </div>
-                    );
-                  })}
+                    ) : (
+                      <div className="addon-disabled-hint">
+                        Seat selection isn't offered for this flight.
+                      </div>
+                    ))}
+
+                  {activeComfortTab === "baggage" &&
+                    (ssr.baggage.length ? (
+                      <div className="comfort-option-grid">
+                        {baggageOptions.map((option) => (
+                          <button
+                            key={option.id}
+                            type="button"
+                            className={`baggage-card ${selectedBaggage.id === option.id ? "selected" : ""
+                              }`}
+                            onClick={() => setSelectedBaggage(option)}
+                          >
+                            <div className="baggage-card-image">
+                              {option.image ? (
+                                <img src={option.image} alt={option.title} />
+                              ) : (
+                                <i className="bi bi-suitcase2-fill baggage-fallback-icon" />
+                              )}
+                            </div>
+
+                            <div className="baggage-card-copy">
+                              <b>{option.title}</b>
+                              {option.weight && (
+                                <small>+{option.weight} kg</small>
+                              )}
+                              <span className="baggage-price">
+                                {option.price ? `₹${option.price}` : "Included"}
+                              </span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="addon-disabled-hint">
+                        No extra baggage options for this flight.
+                      </div>
+                    ))}
+
+                  {/* MEAL MULTI QUANTITY SUB VIEW */}
+                  {activeComfortTab === "meal" &&
+                    (ssr.meals.length ? (
+                      <div className="meal-grid">
+                        {ssr.meals.map((meal) => {
+                          const quantity = selectedMeals[meal.id] || 0;
+
+                          return (
+                            <div
+                              key={meal.id}
+                              className={`meal-card ${quantity > 0 ? "selected" : ""}`}
+                            >
+                              {/* Image Section */}
+                              <div className="meal-card-image">
+                                {meal.image ? (
+                                  <img src={meal.image} alt={meal.title} />
+                                ) : (
+                                  <i
+                                    className={`bi ${meal.type === "Veg" ? "bi-egg" : "bi-egg-fried"
+                                      } meal-fallback-icon`}
+                                  />
+                                )}
+
+                                <span
+                                  className={`meal-type ${meal.type === "Veg" ? "veg" : "nonveg"
+                                    }`}
+                                />
+                              </div>
+
+                              {/* Details Section */}
+                              <div className="meal-card-details">
+                                <h4 title={meal.title}>{meal.title}</h4>
+
+                                <div className="meal-bottom">
+                                  <span className="meal-price">₹{meal.price}</span>
+
+                                  {quantity > 0 ? (
+                                    <div className="meal-qty">
+                                      <button
+                                        type="button"
+                                        onClick={() => handleDecreaseMeal(meal.id)}
+                                      >
+                                        −
+                                      </button>
+
+                                      <span>{quantity}</span>
+
+                                      <button
+                                        type="button"
+                                        onClick={() => handleIncreaseMeal(meal.id)}
+                                      >
+                                        +
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      className="meal-add-btn"
+                                      onClick={() => handleIncreaseMeal(meal.id)}
+                                    >
+                                      +
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="addon-disabled-hint">
+                        Meal pre-booking isn't offered for this flight.
+                      </div>
+                    ))}
                 </div>
-              )}
-            </div>
+              </>
+            )}
           </section>
 
           <div className="bottom-actions">
             <button
               type="button"
               className="continue-btn"
-              onClick={handleContinue}
+              onClick={() =>
+                handleProceedCheck(() => onContinue?.(selectedSeats, { meals: mealsSummaryList, baggage: selectedBaggage }))
+              }
+              disabled={!isSeatSelectionComplete}
             >
               Continue to payment →
             </button>
@@ -468,23 +424,30 @@ const SeatSelection = ({
 
         {/* Right Panel Summary Information */}
         <aside className="seat-right">
-          <FareSummary
+          {/* Full running total (base fare + taxes + insurance + these
+              add-ons) — same shared card used on Review/Payment, so the
+              total stays consistent across the whole booking flow. Seat,
+              baggage and meal prices here are all real backend values from
+              useFlightSSR/useSeatSelection, not estimates. */}
+          <PriceSummary
+            type="flight"
+            search={search}
+            booking={booking}
+            insurance={insurance}
+            promo={promo}
             passengers={passengers}
             selectedSeats={selectedSeats}
-            totalAmount={totalAmount}
-            gst={gst}
-            grandTotal={grandTotal}
             addons={[
+              { label: "Seat selection", price: totalAmount },
               {
                 label: `Meals (${mealsSummaryList.reduce((a, b) => a + b.qty, 0)})`,
                 price: totalMealsPrice,
               },
               {
-                label: selectedBaggageOption?.title || "Baggage",
-                price: (selectedBaggageOption?.price || 0) * passengers.length,
+                label: selectedBaggage?.title || "Baggage",
+                price: (selectedBaggage?.price || 0) * passengers.length,
               },
             ]}
-            finalTotal={finalTotal}
           />
 
           <section className="card addon-summary">
@@ -544,9 +507,9 @@ const SeatSelection = ({
               <span>Baggage</span>
               <span>
                 <strong>
-                  {selectedBaggageOption?.title || "No baggage option selected"}{" "}
-                  {(selectedBaggageOption?.price || 0) > 0
-                    ? `(${selectedBaggageOption.currency} ${selectedBaggageOption.price})`
+                  {selectedBaggage?.title}{" "}
+                  {selectedBaggage?.price > 0
+                    ? `(₹${selectedBaggage.price})`
                     : "(Included)"}
                 </strong>
               </span>
@@ -567,6 +530,7 @@ const SeatSelection = ({
             onClick={() => {
               resetSelection();
               setSelectedMeals({});
+              setSelectedBaggage(baggageOptions[0]);
             }}
           >
             Reset Selection

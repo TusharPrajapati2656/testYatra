@@ -1,6 +1,46 @@
 import { useState, useRef, useEffect } from "react";
 import { filterItems } from "../components/SearchBar/common/Dropdown/utils/dropdownHelpers";
 import api from "../services/api";
+// Debounced GET /api/flights/cities lookup, merged on top of bundled CITIES list
+function useCitySuggestions(query, localMatches) {
+  const [remote, setRemote] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
+      setRemote([]);
+      setIsLoading(false);
+      return;
+    }
+
+    setIsLoading(true);
+    const timer = setTimeout(() => {
+      api
+        .get("/api/flights/cities", { params: { query: trimmed } })
+        .catch(() => api.get("/flights/cities", { params: { query: trimmed } }))
+        .then(({ data }) => {
+          if (data?.cities) setRemote(data.cities);
+        })
+        .catch(() => setRemote([]))
+        .finally(() => setIsLoading(false));
+    }, 250);
+
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  const seen = new Set(localMatches.map((c) => c.code));
+  const extra = remote
+    .filter((c) => !seen.has(c.city_code))
+    .map((c) => ({
+      code: c.city_code,
+      city: c.city_name,
+      country: c.country_code || "",
+      airport: c.country_code ? `Country: ${c.country_code}` : "Airport information",
+    }));
+
+  return { items: [...localMatches, ...extra], isLoading };
+}
 
 function useFlightSearch({
   initialSearch,
@@ -135,77 +175,11 @@ function useFlightSearch({
   // Derived Values
   // -----------------------------
 
-  const [filteredFrom, setFilteredFrom] = useState([]);
-  const [filteredTo, setFilteredTo] = useState([]);
-  const [isLoadingFrom, setIsLoadingFrom] = useState(false);
-  const [isLoadingTo, setIsLoadingTo] = useState(false);
+  const localFrom = filterItems(CITIES, fromQuery, ["city", "code"]);
+  const localTo = filterItems(CITIES, toQuery, ["city", "code"]);
 
-  // Airport suggestions are intentionally fetched from travel_backend instead
-  // of the static CITIES list. The UI receives the same city/code/country
-  // shape that CityField already renders.
-  useEffect(() => {
-    if (!fromQuery.trim()) {
-      setFilteredFrom([]);
-      setIsLoadingFrom(false);
-      return;
-    }
-    const controller = new AbortController();
-    setIsLoadingFrom(true);
-    const timer = setTimeout(async () => {
-      try {
-        const { data } = await api.get("/api/flights/cities", {
-          params: { query: fromQuery },
-          signal: controller.signal,
-        });
-        setFilteredFrom((data.cities || []).map((city) => ({
-          code: city.city_code,
-          city: city.city_name,
-          country: city.country_code || "",
-          airport: city.country_code ? `Country: ${city.country_code}` : "Airport information",
-        })));
-      } catch (error) {
-        if (error.name !== "CanceledError") setFilteredFrom([]);
-      } finally {
-        if (!controller.signal.aborted) setIsLoadingFrom(false);
-      }
-    }, 250);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [fromQuery]);
-
-  useEffect(() => {
-    if (!toQuery.trim()) {
-      setFilteredTo([]);
-      setIsLoadingTo(false);
-      return;
-    }
-    const controller = new AbortController();
-    setIsLoadingTo(true);
-    const timer = setTimeout(async () => {
-      try {
-        const { data } = await api.get("/api/flights/cities", {
-          params: { query: toQuery },
-          signal: controller.signal,
-        });
-        setFilteredTo((data.cities || []).map((city) => ({
-          code: city.city_code,
-          city: city.city_name,
-          country: city.country_code || "",
-          airport: city.country_code ? `Country: ${city.country_code}` : "Airport information",
-        })));
-      } catch (error) {
-        if (error.name !== "CanceledError") setFilteredTo([]);
-      } finally {
-        if (!controller.signal.aborted) setIsLoadingTo(false);
-      }
-    }, 250);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [toQuery]);
+  const { items: filteredFrom, isLoading: isLoadingFrom } = useCitySuggestions(fromQuery, localFrom);
+  const { items: filteredTo, isLoading: isLoadingTo } = useCitySuggestions(toQuery, localTo);
 
   const totalTravellers =
     travellers.adults + travellers.children + travellers.infants;

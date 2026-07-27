@@ -85,6 +85,7 @@ export const ICONS = {
   comfort: Armchair,
   onTime: ShieldCheck,
   baggageTag: Tag,
+  fares: Tag,
   freeCancellation: CircleCheck,
   detailsChevron: ChevronDown,
 };

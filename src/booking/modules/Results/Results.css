@@ -82,12 +82,14 @@
 .sb-mytrips{
   padding:.7rem 1rem;
   border-radius:99.9rem;
+  transition: all 0.3s ease;
 }
 
 
 .sb-signup:hover,
 .sb-mytrips:hover{
   background:#eef6ff;
+  color: black;
 }
 
 /* =======================
@@ -655,7 +657,7 @@
 }
 
 .sb-fare-scroll{
-  padding:2.4rem;
+  padding:0 2.4rem;
 }
 
 .sb-fare-column-head,

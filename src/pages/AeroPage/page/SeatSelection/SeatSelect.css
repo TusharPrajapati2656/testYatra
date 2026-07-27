@@ -228,6 +228,12 @@
   margin-bottom: 0.8rem;
 }
 
+.comfort-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
 .comfort-tabs {
   display: flex;
   gap: 2.6rem;
@@ -353,6 +359,18 @@
   overflow: hidden;
 
   background: #f8fafc;
+}
+
+.meal-fallback-icon {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 2.4rem;
+  color: #cbd5e1;
 }
 
 .meal-card-image img {
@@ -536,6 +554,10 @@
 
   background: #f8fafc;
 }
+.baggage-fallback-icon {
+  font-size: 1.8rem;
+  color: #cbd5e1;
+}
 .baggage-card-image img {
   width: 100%;
   height: 100%;
@@ -612,6 +634,12 @@
   font-size: 1.3rem;
 }
 
+.addon-disabled-hint i.bi-arrow-repeat {
+  display: inline-block;
+  margin-right: 0.6rem;
+  animation: spin 0.9s linear infinite;
+}
+
 /* ==========================================================
    PART 4 STARTS FROM HERE
    ROUTE TABS + SEAT WORKSPACE + SIDEBAR + PROMO
@@ -652,15 +680,54 @@
 /* ---------------- Seat Workspace ---------------- */
 
 .seat-workspace {
-  display: grid;
-  grid-template-columns: 17.8rem minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
 
   min-height: 51rem;
 
   border: 0.1rem solid var(--border-strong);
+  padding: 1.6rem;
+}
+
+.seat-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.seat-sidebar > .card {
+  flex: 1;
+  min-width: 26rem;
+}
+
+.seat-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6rem;
+}
+
+.seat-legend-panel {
+  flex-shrink: 0;
+  width: 20rem;
+}
+
+.seat-legend-panel .card {
+  position: sticky;
+  top: 1.6rem;
+}
+
+/* Legend was styled to sit flush against PassengerList in the old combined
+   sidebar (no border, just a top divider) — now it's its own standalone
+   card on the right of the seat map, so it needs a full card border back. */
+.seat-legend-panel .legend {
+  border: 0.1rem solid var(--border);
+  border-radius: 0.4rem;
+  box-shadow: none;
 }
 
 .seat-stage {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { defaultSearch, defaultHotelSearch } from "./shared/bookingData";
 import { getBookingRoutes } from "./routes/bookingRoutes";
@@ -52,11 +52,13 @@ const [quoteId, setQuoteId] = useState(null);
     email: "",
     address: "",
   });
-  const [insurance, setInsurance] = useState(true);
+  const [insurance, setInsurance] = useState(false);
   const [promo, setPromo] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [selectedAddons, setSelectedAddons] = useState({ meals: [], baggage: null });
+  const bookingAddons = selectedAddons;
+  const setBookingAddons = setSelectedAddons;
   const [hotelSearch, setHotelSearch] = useState(defaultHotelSearch);
   const [hotelBooking, setHotelBooking] = useState({ hotel: null, nights: 1 });
   const [hotelGuest, setHotelGuest] = useState({
@@ -84,6 +86,12 @@ const [quoteId, setQuoteId] = useState(null);
   const [visaApplicant, setVisaApplicant] = useState(defaultVisaApplicant);
   const [visaConfirmation, setVisaConfirmation] = useState(null);
   const location = useLocation();
+  // React Router doesn't reset scroll on navigation — without this, going
+  // from a scrolled-down results/flight list to e.g. /review lands the new
+  // page mid-scroll instead of at the top.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
   const updateSearch = (next) => {
     const normalized = {
       ...next,
@@ -159,6 +167,8 @@ const [quoteId, setQuoteId] = useState(null);
     selectedAddons,
     setSelectedSeats,
     setSelectedAddons,
+    bookingAddons,
+    setBookingAddons,
     confirm,
     hotelSearch,
     setHotelSearch,

@@ -1,10 +1,19 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
-import { sendPasswordReset, signIn, signUp, updatePassword } from "../services/supabaseAuth";
+import { supabase } from "../services/supabase";
+import { sendPasswordReset, signUp as supabaseSignUp, updatePassword } from "../services/supabaseAuth";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../assets/css/style.css";
 import "./auth.css";
+
+// Indian mobile numbers are collected as 10 digits — Supabase phone auth needs E.164.
+const toE164 = (raw) => {
+  const digits = raw.replace(/[^\d+]/g, "");
+  if (digits.startsWith("+")) return digits;
+  if (digits.length === 10) return `+91${digits}`;
+  return `+${digits}`;
+};
 
 function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
   const [emailVerificationStatus, setEmailVerificationStatus] =
@@ -145,7 +154,25 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
       alert("Please enter your email first");
       return;
     }
-    alert("OTP is not enabled. Registration will use your email and password directly.");
+    setSendingOtp(true);
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: registerData.email,
+        options: { shouldCreateUser: true },
+      });
+      if (error) throw error;
+
+      setOtpTimer(30);
+      setOtpType("email");
+      setOtpStatus("sent");
+      setEmailVerificationStatus("sent");
+      setOtp("");
+      alert("OTP sent to email");
+    } catch (error) {
+      alert(error.message || "Failed to send OTP");
+    } finally {
+      setSendingOtp(false);
+    }
   };
 
   const handleSendOtp = async () => {
@@ -154,7 +181,21 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
       return;
     }
 
-    alert("Phone OTP is not enabled. Please register with email and password.");
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        phone: toE164(registerData.mobile),
+      });
+      if (error) throw error;
+
+      setOtpTimer(30);
+      setOtpType("phone");
+      setOtpStatus("sent");
+      setOtp("");
+
+      alert("OTP sent to phone");
+    } catch (error) {
+      alert(error.message || "Failed to send OTP");
+    }
   };
 
   const handleVerifyOtp = async () => {
@@ -163,9 +204,28 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
       return;
     }
 
-    setOtpStatus("verified");
-    if (otpType === "email") setEmailVerificationStatus("verified");
-    alert("OTP flow is not enabled in this backend; registration uses backend confirmation.");
+    try {
+      if (otpType === "email") {
+        const { error } = await supabase.auth.verifyOtp({
+          email: registerData.email,
+          token: otp,
+          type: "email",
+        });
+        if (error) throw error;
+        setEmailVerificationStatus("verified");
+      } else {
+        const { error } = await supabase.auth.verifyOtp({
+          phone: toE164(registerData.mobile),
+          token: otp,
+          type: "sms",
+        });
+        if (error) throw error;
+      }
+      setOtpStatus("verified");
+      alert("OTP verified successfully");
+    } catch (error) {
+      alert(error.message || "Invalid OTP");
+    }
   };
 
   //opt Timer
@@ -223,55 +283,48 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
     // Verification endpoints are optional in the current backend. The backend
     // creates confirmed Supabase users, so registration can proceed directly.
 
-    const payload = {
-      first_name: registerData.firstName,
-      last_name: registerData.lastName,
-
-      email: registerContactMethod === "email" ? registerData.email : null,
-
-      mobile: registerContactMethod === "phone" ? registerData.mobile : null,
-
-      password: registerData.password,
-      confirm_password: registerData.confirmPassword,
-    };
+    const fullName = `${registerData.firstName} ${registerData.lastName}`.trim();
 
     try {
       setLoading(true);
 
-      const response = await signUp({
-        email: payload.email,
-        password: payload.password,
-        firstName: payload.first_name,
-        lastName: payload.last_name,
-        phone: payload.mobile,
-      });
-
-      if (!response.access_token) {
-        alert("Registration successful. Please confirm your email, then log in.");
-      } else {
-        localStorage.setItem("token", response.access_token);
-        await api.post("/api/auth/me");
-        alert("Registration and login successful.");
-      }
-
-      if (response.user) {
-        setRegisterData({
-          firstName: "",
-          lastName: "",
-          email: "",
-          mobile: "",
-          password: "",
-          confirmPassword: "",
+      try {
+        await supabase.auth.updateUser({
+          password: registerData.password,
+          data: {
+            first_name: registerData.firstName,
+            last_name: registerData.lastName,
+            full_name: fullName,
+          },
         });
-        setEmailVerificationStatus("idle");
-        setOtpStatus("idle");
-        setOtp("");
-
-        setIsSignUp(false);
+      } catch {
+        await supabaseSignUp({
+          email: registerData.email,
+          password: registerData.password,
+          firstName: registerData.firstName,
+          lastName: registerData.lastName,
+          phone: registerData.mobile,
+        });
       }
+
+      await api.post("/api/auth/me").catch(() => api.post("/auth/me").catch(() => {}));
+
+      alert("Registration successful. Please sign in.");
+
+      setRegisterData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        mobile: "",
+        password: "",
+        confirmPassword: "",
+      });
+      setEmailVerificationStatus("idle");
+      setOtpStatus("idle");
+      setOtp("");
+      setIsSignUp(false);
     } catch (error) {
       console.error(error);
-
       alert(error.message || "Registration failed");
     } finally {
       setLoading(false);
@@ -292,16 +345,16 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
 
-    const payload = {
-      identifier: loginData.login.trim(),
-      password: loginData.password,
-    };
+    const identifier = loginData.login.trim();
+    const credentials = isEmailLogin
+      ? { email: identifier, password: loginData.password }
+      : { phone: toE164(identifier), password: loginData.password };
 
-    if (!payload.identifier.includes("@")) {
-      alert("Please log in with the email used during registration.");
+    if (isEmailLogin && (!identifier || !identifier.includes("@"))) {
+      alert("Please log in with a valid email address.");
       return;
     }
-    if (payload.password.length < 6) {
+    if (loginData.password.length < 6) {
       alert("Password must be at least 6 characters.");
       return;
     }
@@ -309,45 +362,18 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
     try {
       setLoading(true);
 
-      const response = await signIn({
-        email: payload.identifier,
-        password: payload.password,
-      });
+      const { data, error } = await supabase.auth.signInWithPassword(credentials);
+      if (error) throw error;
 
-      if (response.access_token) {
-        localStorage.setItem("token", response.access_token);
-        
-        
-        await api.post("/api/auth/me");
-
-
-        closeAuth();
-
-        navigate("/");
-      } else {
-        alert("Login failed");
+      if (data?.session?.access_token) {
+        localStorage.setItem("token", data.session.access_token);
       }
+      await api.post("/api/auth/me").catch(() => api.post("/auth/me").catch(() => {}));
+      closeAuth();
+      navigate("/");
     } catch (error) {
       console.error(error);
-
-      const message = error.message || "Login Failed";
-      if (/invalid login credentials/i.test(message)) {
-        try {
-          await sendPasswordReset(payload.identifier);
-          alert("Login details match nahi hue. Password reset link isi email par bhej diya gaya hai. Link open karke naya password set karein.");
-          return;
-        } catch (resetError) {
-          alert(resetError.message || message);
-          return;
-        }
-      }
-      alert(
-        /email not confirmed/i.test(message)
-          ? "Email confirm nahi hua. Inbox/spam me Supabase confirmation link open karein, phir login karein."
-          : /invalid login credentials/i.test(message)
-            ? "Email ya password galat hai. Registration wala exact email aur password use karein."
-            : message,
-      );
+      alert(error.message || "Login failed");
     } finally {
       setLoading(false);
     }
@@ -394,7 +420,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
               />
 
               <div
-                className={`auth-card border-0 ${isSignUp ? "right-panel-active" : ""}`}
+                className={`m-auto auth-card border-0 ${isSignUp ? "right-panel-active" : ""}`}
               >
                 <div className="auth-forms">
                   {/* SIGN UP */}
@@ -638,7 +664,7 @@ function Auth({ isOpen, onClose, showHero = true, initialMode = "login" }) {
                           ? passwordsMatch
                             ? "Password matched"
                             : "Password not matched"
-                          : "Confirm your password"}
+                          : ""}
                       </div>
 
                       <button

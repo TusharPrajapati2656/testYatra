@@ -1,8 +1,7 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import api from "../../../services/api";
-import Auth from "../../../pages/Auth";
 import Brand from "../../../booking/modules/Brand/Brand";
+import { useAuth } from "../../../context/AuthContext";
 import "./Header.css";
 
 // Navigation tabs list
@@ -17,18 +16,26 @@ const NAV_SERVICES = [
 export default function Header({ transparent = false }) {
   const navigate = useNavigate();
   const location = useLocation();
-
-  const [authOpen, setAuthOpen] = useState(false);
-  const [authMode, setAuthMode] = useState("login");
-  const [profile, setProfile] = useState(null);
-  const [profileOpen, setProfileOpen] = useState(false);
+  const { user, openAuth, signOut } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
 
   // Active Tab & Indicator Effect Logic
   const [activeTab, setActiveTab] = useState("/flights");
   const [indicatorStyle, setIndicatorStyle] = useState({});
   const tabsRef = useRef([]);
 
-  // Active path identify karna URL location change hone par
+  useEffect(() => {
+    const handleClick = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
+
+  // Active path identify handle
   useEffect(() => {
     const currentPath = location.pathname;
     const matchedTab = NAV_SERVICES.find((item) => item.path === currentPath);
@@ -50,115 +57,97 @@ export default function Header({ transparent = false }) {
     }
   }, [activeTab]);
 
-  useEffect(() => {
-    if (!localStorage.getItem("token")) {
-      setProfile(null);
-      return;
-    }
-    api
-      .get("/api/auth/me")
-      .then(({ data }) => setProfile(data.profile || null))
-      .catch(() => {
-        localStorage.removeItem("token");
-        setProfile(null);
-      });
-  }, [authOpen]);
-
-  const openAuth = (mode) => {
-    setAuthMode(mode);
-    setAuthOpen(true);
-  };
-
   const handleServiceClick = (path) => {
     setActiveTab(path);
     navigate(path);
   };
 
+  const displayName =
+    user?.user_metadata?.full_name ||
+    user?.user_metadata?.first_name ||
+    user?.email ||
+    user?.phone ||
+    "";
+  const initial = displayName ? displayName.trim().charAt(0).toUpperCase() : "U";
+
+  const handleLogout = async () => {
+    setMenuOpen(false);
+    await signOut();
+    navigate("/");
+  };
+
   return (
-    <>
-      <header className={`sb-header ${transparent ? "sb-header-hero" : ""}`}>
-        <div className="sb-header-left">
-          <button className="sb-logo-button" onClick={() => navigate("/")}>
-            <Brand light={transparent} />
-          </button>
+    <header className={`sb-header ${transparent ? "sb-header-hero" : ""}`}>
+      <div className="sb-header-left">
+        <button className="sb-logo-button" onClick={() => navigate("/")}>
+          <Brand light={transparent} />
+        </button>
 
-          {/* Dynamic Category Navigation with Active Indicator */}
-          <div className="sb-category-nav">
-            {NAV_SERVICES.map((service, index) => (
-              <button
-                key={service.label}
-                ref={(el) => (tabsRef.current[index] = el)}
-                className={`sb-nav-tab ${activeTab === service.path ? "active" : ""}`}
-                onClick={() => handleServiceClick(service.path)}
-              >
-                <i className={`bi ${service.icon}`} />
-                <span>{service.label}</span>
-              </button>
-            ))}
-            {/* Sliding Indicator */}
-            <span className="sb-nav-indicator" style={indicatorStyle} />
-          </div>
+        {/* Dynamic Category Navigation with Active Indicator */}
+        <div className="sb-category-nav">
+          {NAV_SERVICES.map((service, index) => (
+            <button
+              key={service.label}
+              ref={(el) => (tabsRef.current[index] = el)}
+              className={`sb-nav-tab ${activeTab === service.path ? "active" : ""}`}
+              onClick={() => handleServiceClick(service.path)}
+            >
+              <i className={`bi ${service.icon}`} />
+              <span>{service.label}</span>
+            </button>
+          ))}
+          {/* Sliding Indicator */}
+          <span className="sb-nav-indicator" style={indicatorStyle} />
         </div>
+      </div>
 
-        <nav className="sb-header-right">
-          <a href="#offers">Offers</a>
-          <a href="#support">Support</a>
-          <button className="sb-mytrips" onClick={() => navigate("/bookings")}>
-            <i className="bi bi-suitcase2" /> My Trips
-          </button>
-          {profile ? (
-            <div className="sb-profile-menu">
-              <button
-                className="sb-profile-trigger"
-                onClick={() => setProfileOpen((open) => !open)}
-              >
-                {(profile.full_name || "User").trim().charAt(0).toUpperCase()}
-              </button>
-              {profileOpen && (
-                <div className="sb-profile-dropdown">
-                  <strong>{profile.full_name || "User"}</strong>
-                  <small>{profile.phone || "Account"}</small>
-                  <button
-                    onClick={() =>
-                      alert(
-                        `${profile.full_name || "User"}\n${profile.phone || "Profile connected"}`
-                      )
-                    }
-                  >
-                    <i className="bi bi-person" /> Profile
-                  </button>
-                  <button
-                    onClick={() => {
-                      localStorage.removeItem("token");
-                      setProfile(null);
-                      setProfileOpen(false);
-                    }}
-                  >
-                    <i className="bi bi-box-arrow-right" /> Logout
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <>
-              <button className="sb-signup" onClick={() => openAuth("signup")}>
-                Sign up
-              </button>
-              <button className="sb-login" onClick={() => openAuth("login")}>
-                <i className="bi bi-person-circle" /> Login
-              </button>
-            </>
-          )}
-        </nav>
-      </header>
-
-      <Auth
-        key={authMode}
-        isOpen={authOpen}
-        onClose={() => setAuthOpen(false)}
-        showHero={false}
-        initialMode={authMode}
-      />
-    </>
+      <nav className="sb-header-right">
+        <a href="#offers">Offers</a>
+        <a href="#support">Support</a>
+        <button className="sb-mytrips" onClick={() => navigate("/bookings")}>
+          <i className="bi bi-suitcase2" /> My Trips
+        </button>
+        {user ? (
+          <div className="sb-account" ref={menuRef}>
+            <button
+              type="button"
+              className="sb-account-avatar"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-haspopup="true"
+              aria-expanded={menuOpen}
+              aria-label="Account menu"
+            >
+              {initial}
+            </button>
+            {menuOpen && (
+              <div className="sb-account-menu">
+                <div className="sb-account-menu__identity">{displayName}</div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    alert(`Profile details:\n${displayName}`);
+                  }}
+                >
+                  <i className="bi bi-person" /> Profile
+                </button>
+                <button type="button" onClick={handleLogout}>
+                  <i className="bi bi-box-arrow-right" /> Logout
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
+            <button className="sb-signup" onClick={() => openAuth("signup")}>
+              Sign up
+            </button>
+            <button className="sb-login" onClick={() => openAuth("login")}>
+              <i className="bi bi-person-circle" /> Login
+            </button>
+          </>
+        )}
+      </nav>
+    </header>
   );
 }

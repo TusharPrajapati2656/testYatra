@@ -32,6 +32,8 @@ export const getBookingRoutes = ({
   selectedAddons,
   setSelectedAddons,
   setSelectedSeats,
+  bookingAddons,
+  setBookingAddons,
   confirm,
   confirmation,
   hotelSearch,
@@ -48,172 +50,199 @@ export const getBookingRoutes = ({
   setQuoteId,
   hotelConfirmation,
   confirmHotel,
-}) => [
-  {
-    path: "/",
-    element: <Home search={search} setSearch={updateSearch} />,
-  },
-  {
-    path: "/hotels",
-    element: (
-      <HotelHome
-        hotelSearch={hotelSearch}
-        setHotelSearch={setHotelSearch}
-      />
-    ),
-  },
-  {
-    path: "/hotel-search-results",
-    element: (
-      <HotelResults
-        setHotelSearch={setHotelSearch}
-        hotelBooking={hotelBooking}
-        setHotelBooking={setHotelBooking}
-      />
-    ),
-  },
-  {
-    path: "/hotels/:code",
-    element: (
-      <HotelDetail
-        hotelSearch={hotelSearch}
-        setHotelBooking={setHotelBooking}
-      />
-    ),
-  },
-  {
-    path: "/hotel-guest-details",
-    element: (
-      <HotelGuestDetails
-        search={hotelSearch}
-        booking={hotelBooking}
-        setHotelBooking={setHotelBooking}
-        guest={hotelGuest}
-        setGuest={setHotelGuest}
-        contact={hotelContact}
-        setContact={setHotelContact}
-        promo={hotelPromo}
-        setPromo={setHotelPromo}
-      />
-    ),
-  },
-  {
-    path: "/hotel-review",
-    element: (
-      <HotelReview
-        search={hotelSearch}
-        booking={hotelBooking}
-        setHotelBooking={setHotelBooking}
-        guest={hotelGuest}
-        contact={hotelContact}
-        promo={hotelPromo}
-        setPromo={setHotelPromo}
-      />
-    ),
-  },
-  {
-    path: "/hotel-payment",
-    element: (
-      <HotelPayment
-        search={hotelSearch}
-        booking={hotelBooking}
-        setHotelBooking={setHotelBooking}
-        guest={hotelGuest}
-        contact={hotelContact}
-        promo={hotelPromo}
-        onConfirm={confirmHotel}
-      />
-    ),
-  },
-  {
-    path: "/hotel-ticket",
-    element: (
-      <HotelTicket
-        search={hotelSearch}
-        booking={hotelBooking}
-        guest={hotelGuest}
-        contact={hotelContact}
-        confirmation={hotelConfirmation}
-      />
-    ),
-  },
-  {
-    path: "/flights",
-    element: (
-      <Results
-        search={search}
-        setSearch={updateSearch}
-        booking={booking}
-        setBooking={setBooking}
-      />
-    ),
-  },
-  {
-    path: "/review",
-    element: (
-      <Review
-        search={search}
-        booking={booking}
-        travellers={travellers}
-        setTravellers={setTravellers}
-        contact={contact}
-        setContact={setContact}
-        gst={gst}
-        setGst={setGst}
-        insurance={insurance}
-        setInsurance={setInsurance}
-        promo={promo}
-        setPromo={setPromo}
-        setQuoteId={setQuoteId}
-      />
-    ),
-  },
-  {
-    path: "/seats",
-    element: (
-      <SeatPage
-        search={search}
-        booking={booking}
-        travellers={travellers}
-        contact={contact}
-        promo={promo}
-        onSeats={setSelectedSeats}
-        onAddons={setSelectedAddons}
-      />
-    ),
-  },
-  {
-    path: "/payment",
-    element: (
-      <Payment
-        search={search}
-        booking={booking}
-         travellers={travellers}     
-      contact={contact}
-        insurance={insurance}
-        promo={promo}
-        selectedSeats={selectedSeats}
-        selectedAddons={selectedAddons}
-        quoteId={quoteId}
-        onConfirm={confirm}
-      />
-    ),
-  },
-  {
-    path: "/ticket",
-    element: (
-      <Ticket
-        search={search}
-        booking={booking}
-        travellers={travellers}
-        contact={contact}
-        confirmation={confirmation}
-        selectedSeats={selectedSeats}
-      />
-    ),
-  },
-  {
-    path: "*",
-    element: <Navigate to="/" replace />,
-  },
-];
+}) => {
+  // Committing to a different flight/fare starts the downstream steps
+  // (passenger details, contact, GST, seat picks) fresh — carrying another
+  // flight's filled-in data or seat selections into a new booking is stale,
+  // not a convenience. Re-confirming the *same* flight (e.g. just clicking
+  // back and forward) leaves everything the user already typed alone.
+  const chooseFlight = (flight, fare) => {
+    if (booking.flight?.id !== flight?.id) {
+      setTravellers(
+        Array.from({ length: search.adults || 1 }, () => ({
+          title: "",
+          gender: "",
+          first: "",
+          last: "",
+          dateOfBirth: "",
+          nationality: "",
+        })),
+      );
+      setContact({ phone: "", email: "" });
+      setGst({ enabled: false, number: "", company: "", email: "", address: "" });
+      setSelectedSeats([]);
+      setBookingAddons({ meals: [], baggage: null });
+    }
+    setBooking({ flight, fare });
+  };
+
+  return [
+    {
+      path: "/",
+      element: <Home search={search} setSearch={updateSearch} />,
+    },
+    {
+      path: "/hotels",
+      element: (
+        <HotelHome
+          hotelSearch={hotelSearch}
+          setHotelSearch={setHotelSearch}
+        />
+      ),
+    },
+    {
+      path: "/hotel-search-results",
+      element: (
+        <HotelResults
+          setHotelSearch={setHotelSearch}
+          hotelBooking={hotelBooking}
+          setHotelBooking={setHotelBooking}
+        />
+      ),
+    },
+    {
+      path: "/hotels/:code",
+      element: (
+        <HotelDetail
+          hotelSearch={hotelSearch}
+          setHotelBooking={setHotelBooking}
+        />
+      ),
+    },
+    {
+      path: "/hotel-guest-details",
+      element: (
+        <HotelGuestDetails
+          search={hotelSearch}
+          booking={hotelBooking}
+          setHotelBooking={setHotelBooking}
+          guest={hotelGuest}
+          setGuest={setHotelGuest}
+          contact={hotelContact}
+          setContact={setHotelContact}
+          promo={hotelPromo}
+          setPromo={setHotelPromo}
+        />
+      ),
+    },
+    {
+      path: "/hotel-review",
+      element: (
+        <HotelReview
+          search={hotelSearch}
+          booking={hotelBooking}
+          setHotelBooking={setHotelBooking}
+          guest={hotelGuest}
+          contact={hotelContact}
+          promo={hotelPromo}
+          setPromo={setHotelPromo}
+        />
+      ),
+    },
+    {
+      path: "/hotel-payment",
+      element: (
+        <HotelPayment
+          search={hotelSearch}
+          booking={hotelBooking}
+          setHotelBooking={setHotelBooking}
+          guest={hotelGuest}
+          contact={hotelContact}
+          promo={hotelPromo}
+          onConfirm={confirmHotel}
+        />
+      ),
+    },
+    {
+      path: "/hotel-ticket",
+      element: (
+        <HotelTicket
+          search={hotelSearch}
+          booking={hotelBooking}
+          guest={hotelGuest}
+          contact={hotelContact}
+          confirmation={hotelConfirmation}
+        />
+      ),
+    },
+    {
+      path: "/flights",
+      element: (
+        <Results
+          search={search}
+          setSearch={updateSearch}
+          chooseFlight={chooseFlight}
+        />
+      ),
+    },
+    {
+      path: "/review",
+      element: (
+        <Review
+          search={search}
+          booking={booking}
+          travellers={travellers}
+          setTravellers={setTravellers}
+          contact={contact}
+          setContact={setContact}
+          gst={gst}
+          setGst={setGst}
+          insurance={insurance}
+          setInsurance={setInsurance}
+          promo={promo}
+          setPromo={setPromo}
+          setQuoteId={setQuoteId}
+        />
+      ),
+    },
+    {
+      path: "/seats",
+      element: (
+        <SeatPage
+          search={search}
+          booking={booking}
+          travellers={travellers}
+          contact={contact}
+          insurance={insurance}
+          promo={promo}
+          onSeats={setSelectedSeats}
+          onAddons={setBookingAddons}
+        />
+      ),
+    },
+    {
+      path: "/payment",
+      element: (
+        <Payment
+          search={search}
+          booking={booking}
+          travellers={travellers}
+          contact={contact}
+          gst={gst}
+          insurance={insurance}
+          promo={promo}
+          selectedSeats={selectedSeats}
+          bookingAddons={bookingAddons}
+          onConfirm={confirm}
+        />
+      ),
+    },
+    {
+      path: "/ticket",
+      element: (
+        <Ticket
+          search={search}
+          booking={booking}
+          travellers={travellers}
+          contact={contact}
+          confirmation={confirmation}
+          selectedSeats={selectedSeats}
+        />
+      ),
+    },
+    {
+      path: "*",
+      element: <Navigate to="/" replace />,
+    },
+  ];
+};

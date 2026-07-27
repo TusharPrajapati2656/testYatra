@@ -79,8 +79,6 @@
   position: absolute;
   top: calc(100% + 0.8rem);
   left: 0;
-  min-width: 64rem;
-  max-height: 64rem;
   background: var(--sb-color-white);
   border-radius: var(--radius-xl);
   box-shadow: 0 1.6rem 6.4rem rgba(0, 0, 0, 0.14);
@@ -110,7 +108,6 @@
   border: none;
   border-bottom: 0.3rem solid var(--sb-color-border-lighter);
   padding: 2.4rem 3.2rem;
-  font-size: 2.8rem;
   outline: none;
   background: var(--sb-color-input-bg);
   box-sizing: border-box;
@@ -125,7 +122,6 @@
   transition: var(--sb-transition-fast);
   border-bottom: 0.2rem solid var(--sb-color-divider);
   text-align: left;
-  font-size: 2.8rem;
   color: var(--sb-color-ink);
 }
 

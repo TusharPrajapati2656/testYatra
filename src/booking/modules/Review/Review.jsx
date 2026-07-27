@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { money, FLIGHT_STEPS } from "../../shared/bookingData";
+import { money, FLIGHT_STEPS, maskDobInput, parseDobDisplay } from "../../shared/bookingData";
+import { NATIONALITIES, COUNTRY_CODES } from "../../../constants/countries";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
@@ -34,7 +35,7 @@ export default function Review({
         const parsed = JSON.parse(stored);
         if (parsed?.flight) return parsed;
       }
-    } catch {}
+    } catch { }
     return booking;
   }, [booking]);
 
@@ -71,45 +72,9 @@ export default function Review({
   }, [effectiveBooking.flight, priceChanged, search.adults, setQuoteId]);
 
   const [touched, setTouched] = useState({});
-  const [valError, setValError] = useState(false);
+  const [showFlightDetail, setShowFlightDetail] = useState(false);
 
-  // Synchronize travellers array with search.adults
-  useEffect(() => {
-    const requiredCount = search.adults || 1;
-    if (travellers.length < requiredCount) {
-      const diff = requiredCount - travellers.length;
-      const extras = Array.from({ length: diff }, () => ({
-        title: "Mr",
-        gender: "Male",
-        first: "",
-        last: "",
-        dateOfBirth: "",
-        nationality: "India",
-      }));
-      setTravellers([...travellers, ...extras]);
-    }
-  }, [search.adults, travellers, setTravellers]);
-
-  if (!effectiveBooking.flight) return <Navigate to="/flights" replace />;
-
-  const quickFillDemoData = () => {
-    const updated = travellers.map((t, i) => ({
-      ...t,
-      title: t.gender === "Female" ? "Ms" : "Mr",
-      gender: t.gender || (i % 2 === 0 ? "Male" : "Female"),
-      first: t.first?.trim() || (i === 0 ? "Rahul" : `Passenger${i + 1}`),
-      last: t.last?.trim() || "Sharma",
-      nationality: t.nationality || "India",
-    }));
-    setTravellers(updated);
-    setContact({
-      ...contact,
-      phone: contact.phone?.length >= 10 ? contact.phone : "9876543210",
-      email: contact.email?.includes("@") ? contact.email : "user@example.com",
-      countryCode: contact.countryCode || "+91",
-    });
-    setValError(false);
-  };
+  if (!booking.flight) return <Navigate to="/flights" replace />;
 
   const updateTraveller = (i, key, value) => {
     setTravellers(
@@ -133,9 +98,19 @@ export default function Review({
     return false;
   };
 
+  const isDobInvalid = (index, value) => {
+    if (!touched[`traveller-${index}-dateOfBirth`]) return false;
+    return !parseDobDisplay(value || "");
+  };
+
   const isValid = () => {
     const travellersValid = travellers.every(
-      (t) => t.first?.trim() && t.last?.trim() && t.gender && t.nationality,
+      (t) =>
+        t.first?.trim() &&
+        t.last?.trim() &&
+        t.gender &&
+        t.nationality &&
+        parseDobDisplay(t.dateOfBirth || ""),
     );
     const contactValid =
       /\S+@\S+\.\S+/.test(contact.email || "") && (contact.phone || "").length >= 10;
@@ -152,19 +127,26 @@ export default function Review({
           <h1>Review your trip</h1>
           <p className="sb-subtitle">Almost there—confirm the details below.</p>
 
-          <ItineraryCard search={search} booking={effectiveBooking} />
-
-          {fareQuoteLoading && (
-            <p className="sb-subtitle" role="status">Reconfirming the live fare...</p>
-          )}
-          {priceChanged && fareQuote && (
-            <div className="sb-error" role="alert">
-              The airline fare has changed to {money(fareQuote.price || fareQuote.fare?.PublishedFare || 0)}. Please review the updated fare before continuing.
-            </div>
-          )}
-          {!fareQuoteLoading && !fareQuote && (
-            <div className="sb-error" role="alert">
-              We could not reconfirm this fare. Please go back and select the flight again.
+          {showFlightDetail && (
+            <div
+              className="sb-modal-backdrop"
+              onMouseDown={() => setShowFlightDetail(false)}
+            >
+              <div
+                className="sb-flight-detail-modal"
+                onMouseDown={(e) => e.stopPropagation()}
+              >
+                <div className="sb-modal-head">
+                  <h2>Your Flight</h2>
+                  <button
+                    onClick={() => setShowFlightDetail(false)}
+                    aria-label="Close"
+                  >
+                    <i className="bi bi-x-lg" />
+                  </button>
+                </div>
+                <ItineraryCard search={search} booking={booking} />
+              </div>
             </div>
           )}
 
@@ -183,11 +165,12 @@ export default function Review({
               </div>
               <button
                 type="button"
-                className="sb-primary"
-                style={{ fontSize: "1.1rem", padding: "0.5rem 1rem", background: "#e0f2fe", color: "#0284c7", border: "1px solid #bae6fd" }}
-                onClick={quickFillDemoData}
+                className="sb-your-flight-icon"
+                onClick={() => setShowFlightDetail(true)}
+                aria-label="View your flight details"
+                title="Your flight"
               >
-                ⚡ Fill Demo Details
+                <i className="bi bi-airplane-engines" /> Your flight
               </button>
             </div>
 
@@ -262,32 +245,49 @@ export default function Review({
                       </select>
                     </div>
                     {isFieldInvalid(i, "gender", t.gender) && (
-                      <span className="error-text">
-                        <i className="bi bi-exclamation-circle" /> Please select gender
-                      </span>
+                      <span className="error-text">Please select gender</span>
                     )}
                   </div>
 
-                  {/* Nationality - Dynamic from API */}
-                  <div className={`sb-field ${isFieldInvalid(i, "nationality", t.nationality) ? "sb-error" : ""}`}>
-                    <label htmlFor={`nationality-${i}`}>
-                      Nationality / Country <span className="req">*</span>
-                    </label>
-                    <div className="sb-select-wrapper">
-                      <select
-                        id={`nationality-${i}`}
-                        value={t.nationality || ""}
-                        onChange={(e) => updateTraveller(i, "nationality", e.target.value)}
-                        onBlur={() => handleBlur(`traveller-${i}-nationality`)}
-                      >
-                        <option value="" disabled hidden>Select Country</option>
-                        {countries.map((c) => (
-                          <option key={c.cca2} value={c.name}>
-                            {c.flag ? `${c.flag} ` : ""}{c.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                  {/* Date of Birth — required by the airline for ticketing */}
+                  <div
+                    className={`sb-field ${isDobInvalid(i, t.dateOfBirth) ? "sb-error" : ""}`}
+                  >
+                    <label>Date of Birth</label>
+                    <input
+                      value={t.dateOfBirth || ""}
+                      onChange={(e) =>
+                        updateTraveller(i, "dateOfBirth", maskDobInput(e.target.value))
+                      }
+                      onBlur={() => handleBlur(`traveller-${i}-dateOfBirth`)}
+                      placeholder="DD-MM-YYYY"
+                      inputMode="numeric"
+                      maxLength={10}
+                    />
+                    {isDobInvalid(i, t.dateOfBirth) && (
+                      <span className="error-text">Enter a valid date of birth</span>
+                    )}
+                  </div>
+
+                  {/* Nationality */}
+                  <div
+                    className={`sb-field ${isFieldInvalid(i, "nationality", t.nationality) ? "sb-error" : ""}`}
+                  >
+                    <label>Nationality / Country</label>
+                    <select
+                      value={t.nationality || ""}
+                      onChange={(e) =>
+                        updateTraveller(i, "nationality", e.target.value)
+                      }
+                      onBlur={() => handleBlur(`traveller-${i}-nationality`)}
+                    >
+                      <option value="">Select Country</option>
+                      {NATIONALITIES.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
                     {isFieldInvalid(i, "nationality", t.nationality) && (
                       <span className="error-text">
                         <i className="bi bi-exclamation-circle" /> Select nationality
@@ -318,9 +318,9 @@ export default function Review({
                       onChange={(e) => setContact({ ...contact, countryCode: e.target.value })}
                       className="sb-country-code"
                     >
-                      {countries.map((c) => (
-                        <option key={c.cca2 + (c.dialCode || "")} value={c.dialCode || "+91"}>
-                          {c.flag ? `${c.flag} ` : ""}{c.dialCode} ({c.cca3 || c.cca2})
+                      {COUNTRY_CODES.map((c) => (
+                        <option key={`${c.code}-${c.iso}`} value={c.code}>
+                          {c.code} {c.iso}
                         </option>
                       ))}
                     </select>

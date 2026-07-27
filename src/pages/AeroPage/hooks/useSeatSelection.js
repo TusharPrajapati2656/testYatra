@@ -1,24 +1,33 @@
 import { useEffect, useMemo, useState } from "react";
-import { generateSeats, passengers as initialPassengers } from "../data/seats";
 
-const useSeatSelection = (travellerData = initialPassengers, remoteSeats = null) => {
-  const createPassengers = () => travellerData.map((traveller, index) => ({
+const buildPassengers = (travellerData) =>
+  travellerData.map((traveller, index) => ({
     id: index + 1,
     name: traveller.first ? `${traveller.first} ${traveller.last}` : `Adult ${index + 1}`,
     type: "Adult",
     seat: null,
   }));
-  const [seats, setSeats] = useState(generateSeats());
+
+const clearSelection = (seats) =>
+  seats.map((seat) => ({ ...seat, selected: false, passengerId: null }));
+
+// `seatList` — normalized real seats from useFlightSSR (id, row, column,
+// category, occupied, price, ...), or [] while the SSR fetch hasn't
+// resolved yet / isn't available for this flight.
+const useSeatSelection = (travellerData = [], seatList = []) => {
+  const [seats, setSeats] = useState(seatList);
+  const [passengers, setPassengers] = useState(() => buildPassengers(travellerData));
+  const [activePassengerId, setActivePassengerId] = useState(1);
+
+  // Real seat data resolves after an async fetch, later than this hook's
+  // first render — resync once it (or a fresh flight's map) lands.
   useEffect(() => {
-    if (Array.isArray(remoteSeats) && remoteSeats.length) setSeats(remoteSeats);
-  }, [remoteSeats]);
+    setSeats(clearSelection(seatList));
+    setPassengers(buildPassengers(travellerData));
+    setActivePassengerId(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- travellerData is only re-read when the seat map itself changes
+  }, [seatList]);
 
-  const [passengers, setPassengers] = useState(createPassengers);
-
-  const [activePassengerId, setActivePassengerId] = useState(
-    1
-  );
- 
   // Active Passenger
   const activePassenger = useMemo(() => {
     return passengers.find(
@@ -58,10 +67,10 @@ const useSeatSelection = (travellerData = initialPassengers, remoteSeats = null)
       updatedSeats = updatedSeats.map((seat) =>
         seat.id === previousSeat.id
           ? {
-              ...seat,
-              selected: false,
-              passengerId: null,
-            }
+            ...seat,
+            selected: false,
+            passengerId: null,
+          }
           : seat
       );
     }
@@ -77,9 +86,9 @@ const useSeatSelection = (travellerData = initialPassengers, remoteSeats = null)
         prev.map((passenger) =>
           passenger.id === activePassengerId
             ? {
-                ...passenger,
-                seat: null,
-              }
+              ...passenger,
+              seat: null,
+            }
             : passenger
         )
       );
@@ -91,10 +100,10 @@ const useSeatSelection = (travellerData = initialPassengers, remoteSeats = null)
     updatedSeats = updatedSeats.map((seat) =>
       seat.id === clickedSeat.id
         ? {
-            ...seat,
-            selected: true,
-            passengerId: activePassengerId,
-          }
+          ...seat,
+          selected: true,
+          passengerId: activePassengerId,
+        }
         : seat
     );
 
@@ -104,9 +113,9 @@ const useSeatSelection = (travellerData = initialPassengers, remoteSeats = null)
       prev.map((passenger) =>
         passenger.id === activePassengerId
           ? {
-              ...passenger,
-              seat: clickedSeat.id,
-            }
+            ...passenger,
+            seat: clickedSeat.id,
+          }
           : passenger
       )
     );
@@ -124,10 +133,10 @@ const useSeatSelection = (travellerData = initialPassengers, remoteSeats = null)
       prev.map((seat) =>
         seat.id === passenger.seat
           ? {
-              ...seat,
-              selected: false,
-              passengerId: null,
-            }
+            ...seat,
+            selected: false,
+            passengerId: null,
+          }
           : seat
       )
     );
@@ -136,19 +145,19 @@ const useSeatSelection = (travellerData = initialPassengers, remoteSeats = null)
       prev.map((item) =>
         item.id === passengerId
           ? {
-              ...item,
-              seat: null,
-            }
+            ...item,
+            seat: null,
+          }
           : item
       )
     );
   };
 
-  // Reset Entire Seat Map
+  // Reset seat selections (keeps the real seat map, just clears picks)
   const resetSelection = () => {
-    setSeats(generateSeats());
+    setSeats(clearSelection(seatList));
 
-    setPassengers(createPassengers());
+    setPassengers(buildPassengers(travellerData));
 
     setActivePassengerId(1);
   };
