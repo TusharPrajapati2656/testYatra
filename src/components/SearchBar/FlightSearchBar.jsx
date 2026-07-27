@@ -16,12 +16,15 @@ import { toBarTripType, toAppTripType } from "../../utils/flight/tripUtils";
 import TripTypeSelector from "./common/Dropdown/TripTypeSelector";
 
 import { filterItems } from "./common/Dropdown/utils/dropdownHelpers";
+import { useAuth } from "../../context/AuthContext";
+import { searchToParams } from "../../booking/shared/bookingData";
 import "./FlightSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
 
 export default function FlightSearchBar({ initialSearch, onSearch }) {
   const navigate = useNavigate();
+  const { user, openAuth } = useAuth();
 
   const search = useFlightSearch({
     initialSearch,
@@ -116,6 +119,12 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
 
   // Search Button Handler
   const handleSearch = () => {
+    if (!user) {
+      alert("Please login to search flights.");
+      openAuth("login");
+      return;
+    }
+
     const searchData = {
       from: from.code,
       to: to.code,
@@ -137,7 +146,9 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
     };
 
     onSearch?.(searchData);
-    navigate("/flights", { state: searchData });
+    // URL carries the search too (from/to/departure/...), like MMT/Yatra —
+    // shareable and survives a refresh instead of living only in memory.
+    navigate(`/flights?${searchToParams(searchData).toString()}`);
   };
 
   const handlePopularRoute = (route) => {

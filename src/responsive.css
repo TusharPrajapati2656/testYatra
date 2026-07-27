@@ -73,9 +73,6 @@ button {
   .sb-header nav {
     gap: 1.4rem;
   }
-  .sb-search-grid {
-    flex-wrap: wrap;
-  }
   .sb-search-field {
     flex: 1 1 30%;
   }
@@ -231,9 +228,6 @@ button {
   .sb-search-card {
     border-radius: 0 1.2rem 1.2rem;
     padding: 1.6rem 1.4rem 2.2rem;
-  }
-  .sb-search-grid {
-    border-radius: var(--radius-md);
   }
   .sb-search-field,
   .sb-search-field.sb-date {

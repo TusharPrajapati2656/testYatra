@@ -61,6 +61,24 @@
   background: var(--fl-badge-purple-bg);
 }
 
+.fl-badges-right {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.fl-badge--fares {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--fl-primary);
+  background: rgba(8, 125, 209, 0.12);
+}
+
+.fl-badge--fares:hover {
+  background: rgba(8, 125, 209, 0.2);
+}
+
 /* =======================
    MAIN ROW (CSS grid)
 ======================= */

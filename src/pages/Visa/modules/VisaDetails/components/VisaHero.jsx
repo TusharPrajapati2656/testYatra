@@ -1,13 +1,24 @@
+import { Link, useNavigate, useParams } from "react-router-dom";
 import PropTypes from "prop-types";
 import DetailIcon from "./DetailIcon";
+import Header from "../../../../../components/common/Header/Header";
 
 export default function VisaHero({ visa, selectedVisaType }) {
   return (
     <section className="vd-hero">
       <img className="vd-hero-image" src={visa.image} alt="" />
+      <Header />
+      
       <div className="vd-hero-overlay" />
       <div className="vd-hero-content">
         <div>
+          
+        {/* Breadcrumbs */}
+        <nav className="vd-breadcrumb" aria-label="Breadcrumb">
+          <Link to="/visa">Visa</Link>
+          <i className="bi bi-chevron-right" />
+          <span>{visa.name}</span>
+        </nav>
           <h1>{visa.name}</h1>
           <span className="vd-visa-badge">
             <i className="bi bi-passport" /> {selectedVisaType}

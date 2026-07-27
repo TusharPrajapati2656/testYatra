@@ -2,8 +2,15 @@ import React from "react";
 import "./SeatMap.css";
 import Seat from "./Seat";
 
-const SeatMap = ({ seatRows, onSeatClick }) => {
+// `columns`/`aisleAfter` come straight from the backend's real seat map
+// (aircraft-specific — 3-3, 2-3, 2-2, etc.), so the grid can't be a fixed
+// A-F/6-column template anymore; it's built from however many columns this
+// particular flight actually has, split at the real aisle position.
+const SeatMap = ({ seatRows, columns, aisleAfter, onSeatClick }) => {
   const rows = Object.keys(seatRows).sort((a, b) => Number(a) - Number(b));
+  const leftCols = columns.slice(0, aisleAfter + 1);
+  const rightCols = columns.slice(aisleAfter + 1);
+  const gridTemplateColumns = `3.4rem repeat(${leftCols.length}, 3.4rem) 4.2rem repeat(${rightCols.length}, 3.4rem)`;
 
   return (
     <div className="seat-map card">
@@ -14,7 +21,6 @@ const SeatMap = ({ seatRows, onSeatClick }) => {
 
       <div className="seat-map-wrapper">
         <div className="aircraft">
-
           {/* Aircraft Nose */}
           <div className="aircraft-nose">
             <div className="cockpit-window left" />
@@ -22,60 +28,55 @@ const SeatMap = ({ seatRows, onSeatClick }) => {
           </div>
 
           {/* Column Headers */}
-          <div className="seat-header">
+          <div className="seat-header" style={{ gridTemplateColumns }}>
             <div className="row-number-placeholder" />
-
-            <div className="seat-column">A</div>
-            <div className="seat-column">B</div>
-            <div className="seat-column">C</div>
-
+            {leftCols.map((col) => (
+              <div className="seat-column" key={col}>
+                {col}
+              </div>
+            ))}
             <div className="aisle-header">AISLE</div>
-
-            <div className="seat-column">D</div>
-            <div className="seat-column">E</div>
-            <div className="seat-column">F</div>
+            {rightCols.map((col) => (
+              <div className="seat-column" key={col}>
+                {col}
+              </div>
+            ))}
           </div>
 
           {/* Seat Rows */}
           {rows.map((row) => {
             const seats = seatRows[row];
+            const bySeatColumn = (col) => seats.find((s) => s.column === col);
+            // Real exit-row banner — driven by the actual seat category on
+            // this row, not a fixed row number tuned for the old mock cabin.
+            const isExitRow = seats.some((s) => s.category === "exit");
 
             return (
               <React.Fragment key={row}>
-                {(Number(row) === 12 || Number(row) === 13) && (
-                  <div className="exit-row-banner">
-                    EXIT ROW
-                  </div>
-                )}
+                {isExitRow && <div className="exit-row-banner">EXIT ROW</div>}
 
-                {Number(row) === 15 && (
-                  <div className="wing-banner">
-                    AIRCRAFT WING
-                  </div>
-                )}
+                <div className="seat-row" style={{ gridTemplateColumns }}>
+                  <div className="row-number">{row}</div>
 
-                <div className="seat-row">
-                  <div className="row-number">
-                    {row}
-                  </div>
-
-                  {seats.slice(0, 3).map((seat) => (
-                    <Seat
-                      key={seat.id}
-                      seat={seat}
-                      onClick={onSeatClick}
-                    />
-                  ))}
+                  {leftCols.map((col) => {
+                    const seat = bySeatColumn(col);
+                    return seat ? (
+                      <Seat key={seat.id} seat={seat} onClick={onSeatClick} />
+                    ) : (
+                      <div className="seat-gap" key={col} />
+                    );
+                  })}
 
                   <div className="aisle-space" />
 
-                  {seats.slice(3).map((seat) => (
-                    <Seat
-                      key={seat.id}
-                      seat={seat}
-                      onClick={onSeatClick}
-                    />
-                  ))}
+                  {rightCols.map((col) => {
+                    const seat = bySeatColumn(col);
+                    return seat ? (
+                      <Seat key={seat.id} seat={seat} onClick={onSeatClick} />
+                    ) : (
+                      <div className="seat-gap" key={col} />
+                    );
+                  })}
                 </div>
               </React.Fragment>
             );

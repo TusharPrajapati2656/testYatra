@@ -26,8 +26,6 @@
   gap: 0.8rem;
   border: none;
   border-radius: var(--cabresults-radius-pill);
-  padding: 1rem 2rem;
-  font-size: 1.5rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--cabresults-transition-fast), border-color var(--cabresults-transition-fast), color var(--cabresults-transition-fast), transform var(--cabresults-transition-fast);

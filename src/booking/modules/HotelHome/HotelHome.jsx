@@ -11,9 +11,6 @@ export default function HotelHome({ hotelSearch, setHotelSearch }) {
     <>
       <div
         className="sb-app-bg sb-hotel-home-bg"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-        }}
       >
         <Header />
         <main className="sb-hotel-search-page">

@@ -30,6 +30,8 @@ export const getBookingRoutes = ({
   setPromo,
   selectedSeats,
   setSelectedSeats,
+  bookingAddons,
+  setBookingAddons,
   confirm,
   confirmation,
   hotelSearch,
@@ -44,7 +46,33 @@ export const getBookingRoutes = ({
   setHotelPromo,
   hotelConfirmation,
   confirmHotel,
-}) => [
+}) => {
+  // Committing to a different flight/fare starts the downstream steps
+  // (passenger details, contact, GST, seat picks) fresh — carrying another
+  // flight's filled-in data or seat selections into a new booking is stale,
+  // not a convenience. Re-confirming the *same* flight (e.g. just clicking
+  // back and forward) leaves everything the user already typed alone.
+  const chooseFlight = (flight, fare) => {
+    if (booking.flight?.id !== flight?.id) {
+      setTravellers(
+        Array.from({ length: search.adults || 1 }, () => ({
+          title: "",
+          gender: "",
+          first: "",
+          last: "",
+          dateOfBirth: "",
+          nationality: "",
+        })),
+      );
+      setContact({ phone: "", email: "" });
+      setGst({ enabled: false, number: "", company: "", email: "", address: "" });
+      setSelectedSeats([]);
+      setBookingAddons({ meals: [], baggage: null });
+    }
+    setBooking({ flight, fare });
+  };
+
+  return [
   {
     path: "/",
     element: <Home search={search} setSearch={updateSearch} />,
@@ -134,8 +162,7 @@ export const getBookingRoutes = ({
       <Results
         search={search}
         setSearch={updateSearch}
-        booking={booking}
-        setBooking={setBooking}
+        chooseFlight={chooseFlight}
       />
     ),
   },
@@ -166,8 +193,10 @@ export const getBookingRoutes = ({
         booking={booking}
         travellers={travellers}
         contact={contact}
+        insurance={insurance}
         promo={promo}
         onSeats={setSelectedSeats}
+        onAddons={setBookingAddons}
       />
     ),
   },
@@ -177,9 +206,13 @@ export const getBookingRoutes = ({
       <Payment
         search={search}
         booking={booking}
+        travellers={travellers}
+        contact={contact}
+        gst={gst}
         insurance={insurance}
         promo={promo}
         selectedSeats={selectedSeats}
+        bookingAddons={bookingAddons}
         onConfirm={confirm}
       />
     ),
@@ -201,4 +234,5 @@ export const getBookingRoutes = ({
     path: "*",
     element: <Navigate to="/" replace />,
   },
-];
+  ];
+};

@@ -22,6 +22,7 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
     id,
     badgeLabel,
     seatsLeft,
+    fareCount,
     airline,
     departure,
     arrival,
@@ -38,6 +39,7 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
 
   const BadgeIcon = ICONS.badge;
   const SeatsIcon = ICONS.seats;
+  const FaresIcon = ICONS.fares;
   const PriceInfoIcon = ICONS.priceInfo;
   const CtaArrowIcon = ICONS.ctaArrow;
   const StopCheckIcon = ICONS.stopCheck;
@@ -63,10 +65,24 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
         ) : (
           <span />
         )}
-        <span className="fl-badge fl-badge--seats">
-          <SeatsIcon className="fl-badge__icon" aria-hidden="true" />
-          {seatsLeft} seats left
-        </span>
+        <div className="fl-badges-right">
+          {seatsLeft != null && (
+            <span className="fl-badge fl-badge--seats">
+              <SeatsIcon className="fl-badge__icon" aria-hidden="true" />
+              {seatsLeft} seat{seatsLeft === 1 ? "" : "s"} left
+            </span>
+          )}
+          {fareCount > 0 && (
+            <button
+              type="button"
+              className="fl-badge fl-badge--fares"
+              onClick={() => onViewFares?.(flight)}
+            >
+              <FaresIcon className="fl-badge__icon" aria-hidden="true" />
+              {fareCount} fare{fareCount === 1 ? "" : "s"}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* ---------------------------------------------------------- */}

@@ -5,7 +5,7 @@ import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import "./SeatPage.css";
 
-export default function SeatPage({ search, booking, travellers, contact, promo, onSeats }) {
+export default function SeatPage({ search, booking, travellers, contact, insurance, promo, onSeats, onAddons }) {
   const navigate = useNavigate();
   if (!booking.flight) return <Navigate to="/flights" replace />;
   return (
@@ -16,11 +16,13 @@ export default function SeatPage({ search, booking, travellers, contact, promo, 
         search={search}
         booking={booking}
         contact={contact}
+        insurance={insurance}
         promo={promo}
         travellerData={travellers}
         onBack={() => navigate("/review")}
-        onContinue={(seats) => {
+        onContinue={(seats, addons) => {
           onSeats(seats);
+          onAddons?.(addons);
           navigate("/payment");
         }}
       />

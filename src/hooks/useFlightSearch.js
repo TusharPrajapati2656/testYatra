@@ -1,5 +1,39 @@
 import { useState, useRef, useEffect } from "react";
 import { filterItems } from "../components/SearchBar/common/Dropdown/utils/dropdownHelpers";
+import api from "../services/api";
+
+// Debounced GET /flights/cities lookup, merged on top of the bundled CITIES
+// list so the dropdown works instantly offline and gets wider than the
+// bundled ~15 airports once the backend responds.
+function useCitySuggestions(query, localMatches) {
+  const [remote, setRemote] = useState([]);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
+      setRemote([]);
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      api
+        .get("/flights/cities", { params: { query: trimmed } })
+        .then(({ data }) => setRemote(data?.cities || []))
+        .catch(() => setRemote([]));
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  if (!remote.length) return localMatches;
+
+  const seen = new Set(localMatches.map((c) => c.code));
+  const extra = remote
+    .filter((c) => !seen.has(c.city_code))
+    .map((c) => ({ code: c.city_code, city: c.city_name, country: c.country_code, airport: "" }));
+
+  return [...localMatches, ...extra];
+}
 
 function useFlightSearch({
   initialSearch,
@@ -134,9 +168,11 @@ function useFlightSearch({
   // Derived Values
   // -----------------------------
 
-  const filteredFrom = filterItems(CITIES, fromQuery, ["city", "code"]);
+  const localFrom = filterItems(CITIES, fromQuery, ["city", "code"]);
+  const localTo = filterItems(CITIES, toQuery, ["city", "code"]);
 
-  const filteredTo = filterItems(CITIES, toQuery, ["city", "code"]);
+  const filteredFrom = useCitySuggestions(fromQuery, localFrom);
+  const filteredTo = useCitySuggestions(toQuery, localTo);
 
   const totalTravellers =
     travellers.adults + travellers.children + travellers.infants;

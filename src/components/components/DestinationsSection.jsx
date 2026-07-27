@@ -1,26 +1,22 @@
 import DestinationCard from './DestinationCard';
-import { destinationOptions } from '../../data/destinationData';
+import { useDestinations } from '../../hooks/useDestinations';
+import api from '../../services/api';
 import './DestinationsSection.css';
 
 /**
  * DestinationsSection.jsx
  * -----------------------------------------------------------------------
- * Landing-page section that renders popular flight destinations.
- * Swap `destinationOptions` for a React Query hook (e.g. useDestinationsQuery())
- * once the /api/v1/destinations endpoint is live — DestinationCard's
- * contract stays the same.
+ * Landing-page section that renders popular flight destinations, backed by
+ * GET /destinations/popular (falls back to the bundled catalogue when
+ * unauthenticated or offline — see useDestinations).
  */
 function DestinationsSection() {
-  const handleExplore = async (destination) => {
-    const params = new URLSearchParams({
-      from: destination.originCode,
-      to: destination.destinationCode,
-    });
-    const response = await fetch(`/api/v1/flights/search?${params.toString()}`);
+  const destinationOptions = useDestinations();
 
-    if (!response.ok) {
-      throw new Error('Could not load flights. Please try again.');
-    }
+  const handleExplore = async (destination) => {
+    await api.get('/flights/cities', {
+      params: { query: destination.destinationCode },
+    });
   };
 
   return (

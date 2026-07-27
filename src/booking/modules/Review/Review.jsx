@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { money, FLIGHT_STEPS } from "../../shared/bookingData";
+import { money, FLIGHT_STEPS, maskDobInput, parseDobDisplay } from "../../shared/bookingData";
+import { NATIONALITIES, COUNTRY_CODES } from "../../../constants/countries";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
@@ -22,6 +23,7 @@ export default function Review({
 }) {
   const navigate = useNavigate();
   const [touched, setTouched] = useState({});
+  const [showFlightDetail, setShowFlightDetail] = useState(false);
 
   if (!booking.flight) return <Navigate to="/flights" replace />;
 
@@ -47,9 +49,19 @@ export default function Review({
     return false;
   };
 
+  const isDobInvalid = (index, value) => {
+    if (!touched[`traveller-${index}-dateOfBirth`]) return false;
+    return !parseDobDisplay(value || "");
+  };
+
   const isValid = () => {
     const travellersValid = travellers.every(
-      (t) => t.first?.trim() && t.last?.trim() && t.gender && t.nationality,
+      (t) =>
+        t.first?.trim() &&
+        t.last?.trim() &&
+        t.gender &&
+        t.nationality &&
+        parseDobDisplay(t.dateOfBirth || ""),
     );
     const contactValid =
       /\S+@\S+\.\S+/.test(contact.email) && contact.phone.length >= 10;
@@ -66,7 +78,28 @@ export default function Review({
           <h1>Review your trip</h1>
           <p className="sb-subtitle">Almost there—confirm the details below.</p>
 
-          <ItineraryCard search={search} booking={booking} />
+          {showFlightDetail && (
+            <div
+              className="sb-modal-backdrop"
+              onMouseDown={() => setShowFlightDetail(false)}
+            >
+              <div
+                className="sb-flight-detail-modal"
+                onMouseDown={(e) => e.stopPropagation()}
+              >
+                <div className="sb-modal-head">
+                  <h2>Your Flight</h2>
+                  <button
+                    onClick={() => setShowFlightDetail(false)}
+                    aria-label="Close"
+                  >
+                    <i className="bi bi-x-lg" />
+                  </button>
+                </div>
+                <ItineraryCard search={search} booking={booking} />
+              </div>
+            </div>
+          )}
 
           <section className="sb-form-card sb-passengers-section">
             <div className="sb-form-heading">
@@ -77,6 +110,15 @@ export default function Review({
                 <h2>Enter Passenger Details</h2>
                 <p>Details must match government ID exactly</p>
               </div>
+              <button
+                type="button"
+                className="sb-your-flight-icon"
+                onClick={() => setShowFlightDetail(true)}
+                aria-label="View your flight details"
+                title="Your flight"
+              >
+                <i className="bi bi-airplane-engines" /> Your flight
+              </button>
             </div>
 
             {travellers.map((t, i) => (
@@ -150,6 +192,26 @@ export default function Review({
                     )}
                   </div>
 
+                  {/* Date of Birth — required by the airline for ticketing */}
+                  <div
+                    className={`sb-field ${isDobInvalid(i, t.dateOfBirth) ? "sb-error" : ""}`}
+                  >
+                    <label>Date of Birth</label>
+                    <input
+                      value={t.dateOfBirth || ""}
+                      onChange={(e) =>
+                        updateTraveller(i, "dateOfBirth", maskDobInput(e.target.value))
+                      }
+                      onBlur={() => handleBlur(`traveller-${i}-dateOfBirth`)}
+                      placeholder="DD-MM-YYYY"
+                      inputMode="numeric"
+                      maxLength={10}
+                    />
+                    {isDobInvalid(i, t.dateOfBirth) && (
+                      <span className="error-text">Enter a valid date of birth</span>
+                    )}
+                  </div>
+
                   {/* Nationality */}
                   <div
                     className={`sb-field ${isFieldInvalid(i, "nationality", t.nationality) ? "sb-error" : ""}`}
@@ -163,10 +225,11 @@ export default function Review({
                       onBlur={() => handleBlur(`traveller-${i}-nationality`)}
                     >
                       <option value="">Select Country</option>
-                      <option value="Indian">Indian</option>
-                      <option value="Nepalese">Nepalese</option>
-                      <option value="Bhutanese">Bhutanese</option>
-                      <option value="Other">Other</option>
+                      {NATIONALITIES.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
                     </select>
                     {isFieldInvalid(i, "nationality", t.nationality) && (
                       <span className="error-text">
@@ -259,11 +322,11 @@ export default function Review({
                       }
                       className="sb-country-code"
                     >
-                      <option value="+91">+91 IND</option>
-                      <option value="+1">+1 USA</option>
-                      <option value="+44">+44 UK</option>
-                      <option value="+971">+971 UAE</option>
-                      <option value="+977">+977 NEP</option>
+                      {COUNTRY_CODES.map((c) => (
+                        <option key={`${c.code}-${c.iso}`} value={c.code}>
+                          {c.code} {c.iso}
+                        </option>
+                      ))}
                     </select>
 
                     {/* <label htmlFor="phone">Mobile Number</label> */}

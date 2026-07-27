@@ -1,21 +1,33 @@
-import { useMemo, useState } from "react";
-import { generateSeats, passengers as initialPassengers } from "../data/seats";
+import { useEffect, useMemo, useState } from "react";
 
-const useSeatSelection = (travellerData = initialPassengers) => {
-  const createPassengers = () => travellerData.map((traveller, index) => ({
+const buildPassengers = (travellerData) =>
+  travellerData.map((traveller, index) => ({
     id: index + 1,
     name: traveller.first ? `${traveller.first} ${traveller.last}` : `Adult ${index + 1}`,
     type: "Adult",
     seat: null,
   }));
-  const [seats, setSeats] = useState(generateSeats());
 
-  const [passengers, setPassengers] = useState(createPassengers);
+const clearSelection = (seats) =>
+  seats.map((seat) => ({ ...seat, selected: false, passengerId: null }));
 
-  const [activePassengerId, setActivePassengerId] = useState(
-    1
-  );
- 
+// `seatList` — normalized real seats from useFlightSSR (id, row, column,
+// category, occupied, price, ...), or [] while the SSR fetch hasn't
+// resolved yet / isn't available for this flight.
+const useSeatSelection = (travellerData = [], seatList = []) => {
+  const [seats, setSeats] = useState(seatList);
+  const [passengers, setPassengers] = useState(() => buildPassengers(travellerData));
+  const [activePassengerId, setActivePassengerId] = useState(1);
+
+  // Real seat data resolves after an async fetch, later than this hook's
+  // first render — resync once it (or a fresh flight's map) lands.
+  useEffect(() => {
+    setSeats(clearSelection(seatList));
+    setPassengers(buildPassengers(travellerData));
+    setActivePassengerId(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- travellerData is only re-read when the seat map itself changes
+  }, [seatList]);
+
   // Active Passenger
   const activePassenger = useMemo(() => {
     return passengers.find(
@@ -141,11 +153,11 @@ const useSeatSelection = (travellerData = initialPassengers) => {
     );
   };
 
-  // Reset Entire Seat Map
+  // Reset seat selections (keeps the real seat map, just clears picks)
   const resetSelection = () => {
-    setSeats(generateSeats());
+    setSeats(clearSelection(seatList));
 
-    setPassengers(createPassengers());
+    setPassengers(buildPassengers(travellerData));
 
     setActivePassengerId(1);
   };
