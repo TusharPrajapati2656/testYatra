@@ -1,227 +1,90 @@
-import { useState, useRef, useEffect } from "react";
 import { defaultHotelSearch } from "../../booking/shared/bookingData";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
+import "./common.css";
 import "./HotelSearchBar.css";
-import { useNavigate } from "react-router-dom";
 
-import { Calendar } from "./common/SearchFields";
+import { CityField, DateField, RoomsGuestsField } from "./common/SearchFields";
+import OptionPillGroup from "./common/OptionPillGroup";
+import PopularSuggestions from "./common/PopularSuggestions";
+import SearchButton from "./common/SearchButton";
 
-import useHotelSearch from "../../hooks/useHotelSearch";
-import api from "../../services/api";
-
-const CITIES = [
-  { city: "New Delhi", country: "India", state: "Delhi", properties: 2341 },
-  { city: "Mumbai", country: "India", state: "Maharashtra", properties: 1856 },
-  { city: "Bangalore", country: "India", state: "Karnataka", properties: 1523 },
-  { city: "Hyderabad", country: "India", state: "Telangana", properties: 892 },
-  { city: "Chennai", country: "India", state: "Tamil Nadu", properties: 756 },
-  { city: "Kolkata", country: "India", state: "West Bengal", properties: 634 },
-  { city: "Pune", country: "India", state: "Maharashtra", properties: 987 },
-  { city: "Ahmedabad", country: "India", state: "Gujarat", properties: 521 },
-  { city: "Jaipur", country: "India", state: "Rajasthan", properties: 798 },
-  { city: "Goa", country: "India", state: "Goa", properties: 1205 },
-  {
-    city: "Manali",
-    country: "India",
-    state: "Himachal Pradesh",
-    properties: 543,
-  },
-  {
-    city: "Shimla",
-    country: "India",
-    state: "Himachal Pradesh",
-    properties: 412,
-  },
-  { city: "Udaipur", country: "India", state: "Rajasthan", properties: 521 },
-  { city: "Kochi", country: "India", state: "Kerala", properties: 678 },
-  {
-    city: "Darjeeling",
-    country: "India",
-    state: "West Bengal",
-    properties: 356,
-  },
-]; 
-
-const POPULAR_DESTINATIONS = [
-  { city: "Goa", country: "India" },
-  { city: "Manali", country: "India" },
-  { city: "Jaipur", country: "India" },
-  { city: "Udaipur", country: "India" },
-];
-
-const PRICE_RANGES = [
-  { label: "₹0 - ₹1500", min: 0, max: 1500 },
-  { label: "₹1500 - ₹2500", min: 1500, max: 2500 },
-  { label: "₹2500 - ₹5000", min: 2500, max: 5000 },
-  { label: "₹5000+", min: 5000, max: Infinity },
-];
+import useHotelSearch from "./hooks/useHotelSearch";
+import { HOTEL_CITIES, HOTEL_POPULAR_DESTINATIONS } from "./data/hotelCities";
+import { HOTEL_PRICE_RANGES } from "./data/hotelPriceRanges";
 
 export default function HotelSearchBar({
   initialSearch = defaultHotelSearch,
   onSearch,
 }) {
-  const navigate = useNavigate();
-
-  const search = useHotelSearch();
+  const search = useHotelSearch({ initialSearch, cities: HOTEL_CITIES });
   const {
+    city,
+    setCity,
+    checkIn,
+    checkOut,
+    rooms,
+    adults,
+    children,
+    priceRange,
+    setPriceRange,
+    groupDeals,
+    setGroupDeals,
+
+    showCityDropdown,
+    setShowCityDropdown,
+    showRoomsGuestsDropdown,
+    setShowRoomsGuestsDropdown,
+    showPriceDropdown,
+    setShowPriceDropdown,
     showCheckInCalendar,
     setShowCheckInCalendar,
-
     showCheckOutCalendar,
     setShowCheckOutCalendar,
 
+    cityQuery,
+    setCityQuery,
+    filteredCities,
+
+    cityRef,
+    roomsGuestsRef,
+    priceRef,
     startDateRef,
     endDateRef,
+
+    handleCheckInSelect,
+    handleCheckOutSelect,
+    updateRooms,
+    updateAdults,
+    updateChildren,
+    formatDate,
+    getMonthDayName,
+    handleSearch,
   } = search;
 
-  const [city, setCity] = useState(
-    CITIES.find((item) => item.city === initialSearch.city) || CITIES[0],
-  );
-  const [checkIn, setCheckIn] = useState(initialSearch.checkIn);
-  const [checkOut, setCheckOut] = useState(initialSearch.checkOut);
-  const [rooms, setRooms] = useState(initialSearch.rooms);
-  const [adults, setAdults] = useState(initialSearch.adults);
-  const [children, setChildren] = useState(initialSearch.children);
-  const [priceRange, setPriceRange] = useState(initialSearch.priceRange);
-  const [roomType, setRoomType] = useState(initialSearch.roomType);
-  const [groupDeals, setGroupDeals] = useState(initialSearch.groupDeals);
+  const roomTypeOptions = [
+    {
+      key: "standard",
+      value: false,
+      label: `Upto ${rooms} Room${rooms > 1 ? "s" : ""}`,
+    },
+    {
+      key: "group",
+      value: true,
+      label: (
+        <>
+          Group Deals <span className="hsb-new-badge">new</span>
+        </>
+      ),
+    },
+  ];
 
-  const [showCityDropdown, setShowCityDropdown] = useState(false);
-  const [showRoomsGuestsDropdown, setShowRoomsGuestsDropdown] = useState(false);
-  const [showPriceDropdown, setShowPriceDropdown] = useState(false);
-
-  const [cityQuery, setCityQuery] = useState("");
-  const [apiCities, setApiCities] = useState([]);
-
-  const cityRef = useRef(null);
-  const roomsGuestsRef = useRef(null);
-  const priceRef = useRef(null);
-
-  useEffect(() => {
-    const handleClick = (e) => {
-      if (cityRef.current && !cityRef.current.contains(e.target))
-        setShowCityDropdown(false);
-      if (roomsGuestsRef.current && !roomsGuestsRef.current.contains(e.target))
-        setShowRoomsGuestsDropdown(false);
-      if (priceRef.current && !priceRef.current.contains(e.target))
-        setShowPriceDropdown(false);
-    };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
-
-  const filteredCities = (apiCities.length ? apiCities : CITIES).filter(
-    (c) =>
-      c.city.toLowerCase().includes(cityQuery.toLowerCase()) ||
-      c.state.toLowerCase().includes(cityQuery.toLowerCase()),
-  );
-
-  useEffect(() => {
-    if (cityQuery.trim().length < 2) return setApiCities([]);
-    const timer = setTimeout(async () => {
-      try {
-        const { data } = await api.get("/api/hotels/cities", { params: { query: cityQuery } });
-        setApiCities((data.cities || []).map((item) => ({ city: item.city_name, cityId: String(item.city_id), country: item.country, state: item.state_province || "", properties: "" })));
-      } catch { setApiCities([]); }
-    }, 250);
-    return () => clearTimeout(timer);
-  }, [cityQuery]);
-
-  const totalGuests = adults + children;
-
-  const handleCheckInSelect = (newDate) => {
-    setCheckIn(newDate);
-    setShowCheckInCalendar(false);
-    if (new Date(newDate) >= new Date(checkOut)) {
-      const nextDay = new Date(newDate);
-      nextDay.setDate(nextDay.getDate() + 1);
-      const formattedDate = `${nextDay.getFullYear()}-${String(nextDay.getMonth() + 1).padStart(2, "0")}-${String(nextDay.getDate()).padStart(2, "0")}`;
-      setCheckOut(formattedDate);
+  const handlePopularDestination = (dest) => {
+    const found = HOTEL_CITIES.find((c) => c.city === dest.city);
+    if (found) {
+      setCity(found);
+    } else {
+      setCity({ city: dest.city, country: dest.country, cityId: "" });
     }
-  };
-
-  const handleCheckOutSelect = (newDate) => {
-    setCheckOut(newDate);
-    setShowCheckOutCalendar(false);
-  };
-
-  const updateRooms = (delta) => {
-    setRooms((prev) => Math.max(1, Math.min(4, prev + delta)));
-  };
-
-  const updateAdults = (delta) => {
-    setAdults((prev) => Math.max(1, Math.min(8, prev + delta)));
-  };
-
-  const updateChildren = (delta) => {
-    setChildren((prev) => Math.max(0, Math.min(4, prev + delta)));
-  };
-
-  const formatDate = (val) => {
-    if (!val) return "";
-    const d = new Date(val);
-    const day = String(d.getDate()).padStart(2, "0");
-    const month = String(d.getMonth() + 1).padStart(2, "0");
-    return `${day}-${month}-${d.getFullYear()}`;
-  };
-
-  const getMonthDayName = (val) => {
-    if (!val) return "";
-    const d = new Date(val);
-    const days = [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-    ];
-    const months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ];
-    return `${days[d.getDay()]}`;
-  };
-
-  const handleSearch = async () => {
-    // A city id is mandatory for travel_backend. The initial city is a UI
-    // default, so resolve it here too (the user need not re-select it).
-    let selectedCity = city;
-    if (!selectedCity.cityId) {
-      try {
-        const { data } = await api.get("/api/hotels/cities", { params: { query: selectedCity.city } });
-        const match = (data.cities || []).find((item) => item.city_name.toLowerCase() === selectedCity.city.toLowerCase()) || data.cities?.[0];
-        if (match) selectedCity = { ...selectedCity, cityId: String(match.city_id), country: match.country || selectedCity.country, state: match.state_province || selectedCity.state };
-      } catch {
-        // Hotel results will show the API error if the backend is unavailable.
-      }
-    }
-    const searchData = {
-      city: selectedCity.city,
-      cityId: selectedCity.cityId,
-      country: selectedCity.country,
-      checkIn,
-      checkOut,
-      rooms,
-      adults,
-      children,
-      priceRange,
-      roomType,
-      groupDeals,
-    };
-    onSearch?.(searchData);
-    navigate("/hotel-search-results", { state: searchData });
   };
 
   return (
@@ -230,240 +93,133 @@ export default function HotelSearchBar({
       <ServiceNavbar activeTab="hotels" />
 
       {/* HOTEL OPTIONS */}
-      <div className="hsb-hotel-options">
-        <label
-          className={`common-radio-label ${!groupDeals ? "common-radio-active" : ""}`}
-        >
-          <input
-            type="radio"
-            name="hotelType"
-            checked={!groupDeals}
-            onChange={() => setGroupDeals(false)}
-            className="hsb-radio-hidden"
-          />
-          <span className="hsb-option-circle" />
-          Upto {rooms} Room{rooms > 1 ? "s" : ""}
-        </label>
-
-        <label
-          className={`common-radio-label ${groupDeals ? "common-radio-active" : ""}`}
-        >
-          <input
-            type="radio"
-            name="hotelType"
-            checked={groupDeals}
-            onChange={() => setGroupDeals(true)}
-            className="hsb-radio-hidden"
-          />
-          <span className="hsb-option-circle" />
-          Group Deals
-          <span className="hsb-new-badge">new</span>
-        </label>
-      </div>
+      <OptionPillGroup
+        options={roomTypeOptions}
+        value={groupDeals}
+        onChange={setGroupDeals}
+        name="hotelType"
+        ariaLabel="Room type"
+        getOptionValue={(opt) => opt.value}
+        classNames={{ row: "hsb-hotel-options" }}
+      />
 
       {/* FIELDS */}
       <div className="common-fields-outer">
         {/* CITY */}
-        <div ref={cityRef} className="common-field-cell">
-          <div
-            className="common-field-inner"
-            onClick={() => {
-              setShowCityDropdown(true);
-              setCityQuery("");
-            }}
-          >
-            <div className="hsb-field-label">
-              City, Property Name Or Location
-            </div>
-            <div className="hsb-big-value">{city.city}</div>
-            <div className="hsb-sub-value">
-              {city.state}, {city.country}
-            </div>
-          </div>
-          {showCityDropdown && (
-            <div className="hsb-dropdown">
-              <input
-                autoFocus
-                className="hsb-dropdown-input"
-                placeholder="Search city or property..."
-                value={cityQuery}
-                onChange={(e) => setCityQuery(e.target.value)}
-              />
-              {filteredCities.map((c, idx) => (
-                <div
-                  key={idx}
-                  className="hsb-dropdown-item"
-                  onClick={() => {
-                    setCity(c);
-                    setShowCityDropdown(false);
-                  }}
-                >
-                  <div className="hsb-drop-row">
-                    <div>
-                      <div className="hsb-drop-city">{c.city}</div>
-                      <div className="hsb-drop-sub">
-                        {c.state} • {c.properties} properties
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* CHECK-IN */}
-        <div ref={startDateRef} className="common-field-cell hsb-date-cell">
-          <div
-            className="common-field-inner hsb-date-label"
-            onClick={() => setShowCheckInCalendar((v) => !v)}
-          >
-            <div className="hsb-field-label">Check-In</div>
-            <div className="hsb-big-value">
-              {checkIn ? formatDate(checkIn).split("-")[0] : "Select Date"}
-            </div>
-            <div className="hsb-sub-value">
-              {checkIn
-                ? `${formatDate(checkIn).split("-")[1]} ${getMonthDayName(checkIn).substring(0, 3)}'${checkIn.split("-")[0].slice(-2)}`
-                : ""}
-            </div>
-          </div>
-          {showCheckInCalendar && (
-            <div className="fsb-dropdown fsb-calendar-dropdown">
-              <Calendar
-                selectedDate={checkIn}
-                onDateSelect={handleCheckInSelect}
-                minDate={new Date().toISOString().split("T")[0]}
-              />
-            </div>
-          )}
-        </div>
-
-        {/* CHECK-OUT */}
-        <div ref={endDateRef} className="common-field-cell hsb-date-cell">
-          <div
-            className="common-field-inner hsb-date-label"
-            onClick={() => setShowCheckOutCalendar((v) => !v)}
-          >
-            <div className="hsb-field-label">Check-Out</div>
-            <div className="hsb-big-value">
-              {checkOut ? formatDate(checkOut).split("-")[0] : "Select Date"}
-            </div>
-            <div className="hsb-sub-value">
-              {checkOut
-                ? `${formatDate(checkOut).split("-")[1]} ${getMonthDayName(checkOut).substring(0, 3)}'${checkOut.split("-")[0].slice(-2)}`
-                : ""}
-            </div>
-          </div>
-          {showCheckOutCalendar && (
-            <div className="fsb-dropdown fsb-calendar-dropdown">
-              <Calendar
-                selectedDate={checkOut}
-                onDateSelect={handleCheckOutSelect}
-                minDate={checkIn}
-              />
-            </div>
-          )}
-        </div>
-
-        {/* ROOMS & GUESTS */}
-        <div ref={roomsGuestsRef} className="common-field-cell">
-          <div
-            className="common-field-inner"
-            onClick={() => setShowRoomsGuestsDropdown((v) => !v)}
-          >
-            <div className="hsb-field-label">Rooms & Guests</div>
-            <div className="hsb-rooms-guests-display">
-              <span className="hsb-big-value">{rooms}</span>
-              <span className="hsb-room-label">Room{rooms > 1 ? "s" : ""}</span>
-            </div>
-            <div className="hsb-sub-value">
-              {totalGuests} Guest{totalGuests !== 1 ? "s" : ""}
-            </div>
-          </div>
-
-          {showRoomsGuestsDropdown && (
-            <div className="hsb-dropdown hsb-rooms-dropdown">
-              <div className="hsb-rooms-section">
-                <div className="hsb-counter-row">
-                  <div>
-                    <div className="hsb-counter-label">Rooms</div>
-                    <div className="hsb-counter-sub">Max 4 rooms</div>
-                  </div>
-                  <div className="hsb-counter">
-                    <button
-                      className="hsb-counter-btn"
-                      onClick={() => updateRooms(-1)}
-                      aria-label="Decrease rooms"
-                    >
-                      -
-                    </button>
-                    <span className="hsb-counter-val">{rooms}</span>
-                    <button
-                      className="hsb-counter-btn"
-                      onClick={() => updateRooms(1)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div className="hsb-counter-row">
-                  <div>
-                    <div className="hsb-counter-label">Adults</div>
-                    <div className="hsb-counter-sub">18+ yrs</div>
-                  </div>
-                  <div className="hsb-counter">
-                    <button
-                      className="hsb-counter-btn"
-                      onClick={() => updateAdults(-1)}
-                      aria-label="Decrease adults"
-                    >
-                      -
-                    </button>
-                    <span className="hsb-counter-val">{adults}</span>
-                    <button
-                      className="hsb-counter-btn"
-                      onClick={() => updateAdults(1)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div className="hsb-counter-row">
-                  <div>
-                    <div className="hsb-counter-label">Children</div>
-                    <div className="hsb-counter-sub">2-17 yrs</div>
-                  </div>
-                  <div className="hsb-counter">
-                    <button
-                      className="hsb-counter-btn"
-                      onClick={() => updateChildren(-1)}
-                      aria-label="Decrease children"
-                    >
-                      -
-                    </button>
-                    <span className="hsb-counter-val">{children}</span>
-                    <button
-                      className="hsb-counter-btn"
-                      onClick={() => updateChildren(1)}
-                    >
-                      +
-                    </button>
-                  </div>
+        <CityField
+          label="City, Property Name Or Location"
+          value={city}
+          getTitle={(c) => c?.city || ""}
+          getSubtitle={(c) =>
+            c ? `${c.state ? `${c.state}, ` : ""}${c.country || ""}` : ""
+          }
+          query={cityQuery}
+          setQuery={setCityQuery}
+          placeholder="Search city or property..."
+          items={filteredCities}
+          getItemKey={(c, idx) => c.cityId || c.city || idx}
+          renderItem={(c) => (
+            <div className="hsb-drop-row">
+              <div>
+                <div className="hsb-drop-city">{c.city}</div>
+                <div className="hsb-drop-sub">
+                  {c.state} • {c.properties || 120} properties
                 </div>
               </div>
-
-              <button
-                className="hsb-apply-btn"
-                onClick={() => setShowRoomsGuestsDropdown(false)}
-              >
-                Apply
-              </button>
             </div>
           )}
-        </div>
+          showDropdown={showCityDropdown}
+          fieldRef={cityRef}
+          onClick={() => {
+            setShowCityDropdown(true);
+            setCityQuery("");
+          }}
+          onSelect={(c) => {
+            setCity({
+              ...c,
+              cityId: String(c.cityId || c.id || ""),
+            });
+
+            setShowCityDropdown(false);
+          }}
+          classNames={{
+            label: "common-field-label",
+            value: "common-big-city",
+            subtitle: "common-sub-city",
+            dropdown: "fsb-dropdown",
+            dropdownInput: "fsb-dropdown-input",
+            dropdownItem: "fsb-dropdown-item",
+          }}
+        />
+
+        {/* CHECK-IN */}
+        <DateField
+          label="Check-In"
+          value={checkIn}
+          formatter={(v) => formatDate(v).split("-")[0]}
+          subtitle={
+            checkIn
+              ? `${formatDate(checkIn).split("-")[1]} ${getMonthDayName(checkIn).substring(0, 3)}'${checkIn.split("-")[0].slice(-2)}`
+              : ""
+          }
+          placeholder="Select Date"
+          showCalendar={showCheckInCalendar}
+          setShowCalendar={setShowCheckInCalendar}
+          onDateSelect={handleCheckInSelect}
+          minDate={new Date().toISOString().split("T")[0]}
+          fieldRef={startDateRef}
+          classNames={{
+            cell: "common-field-cell hsb-date-cell",
+            inner: "common-field-inner hsb-date-label",
+            label: "common-field-label",
+            value: "common-big-city",
+            subtitle: "common-sub-city",
+            addLabel: "common-big-city",
+            dropdown: "fsb-dropdown fsb-calendar-dropdown",
+          }}
+        />
+
+        {/* CHECK-OUT */}
+        <DateField
+          label="Check-Out"
+          value={checkOut}
+          formatter={(v) => formatDate(v).split("-")[0]}
+          subtitle={
+            checkOut
+              ? `${formatDate(checkOut).split("-")[1]} ${getMonthDayName(checkOut).substring(0, 3)}'${checkOut.split("-")[0].slice(-2)}`
+              : ""
+          }
+          placeholder="Select Date"
+          showCalendar={showCheckOutCalendar}
+          setShowCalendar={setShowCheckOutCalendar}
+          onDateSelect={handleCheckOutSelect}
+          minDate={checkIn}
+          fieldRef={endDateRef}
+          classNames={{
+            cell: "common-field-cell hsb-date-cell",
+            inner: "common-field-inner hsb-date-label",
+            label: "common-field-label",
+            value: "common-big-city",
+            subtitle: "common-sub-city",
+            addLabel: "common-big-city",
+            dropdown: "fsb-dropdown fsb-calendar-dropdown",
+          }}
+        />
+
+        {/* ROOMS & GUESTS */}
+        <RoomsGuestsField
+          fieldRef={roomsGuestsRef}
+          rooms={rooms}
+          adults={adults}
+          childrenCount={children}
+          onRoomsChange={updateRooms}
+          onAdultsChange={updateAdults}
+          onChildrenChange={updateChildren}
+          adultsSub="18+ yrs"
+          childrenSub="2-17 yrs"
+          showDropdown={showRoomsGuestsDropdown}
+          setShowDropdown={setShowRoomsGuestsDropdown}
+        />
 
         {/* PRICE RANGE */}
         <div ref={priceRef} className="common-field-cell">
@@ -471,17 +227,18 @@ export default function HotelSearchBar({
             className="common-field-inner"
             onClick={() => setShowPriceDropdown((v) => !v)}
           >
-            <div className="hsb-field-label">Price Per Night</div>
-            <div className="hsb-big-value">
+            <div className="common-field-label">Price Per Night</div>
+            <div className="common-big-city">
               {priceRange ? priceRange.label : "Any Price"}
             </div>
-            <div className="hsb-sub-value">Select price range</div>
+            <div className="common-sub-city">Select price range</div>
           </div>
           {showPriceDropdown && (
-            <div className="hsb-dropdown hsb-price-dropdown">
+            <div className="fsb-dropdown hsb-price-dropdown">
               <div className="hsb-price-options">
                 <button
                   className={`hsb-price-option ${!priceRange ? "hsb-price-active" : ""}`}
+                  type="button"
                   onClick={() => {
                     setPriceRange(null);
                     setShowPriceDropdown(false);
@@ -489,10 +246,11 @@ export default function HotelSearchBar({
                 >
                   Any Price
                 </button>
-                {PRICE_RANGES.map((range, idx) => (
+                {HOTEL_PRICE_RANGES.map((range, idx) => (
                   <button
                     key={idx}
                     className={`hsb-price-option ${priceRange === range ? "hsb-price-active" : ""}`}
+                    type="button"
                     onClick={() => {
                       setPriceRange(range);
                       setShowPriceDropdown(false);
@@ -508,28 +266,25 @@ export default function HotelSearchBar({
       </div>
 
       {/* POPULAR DESTINATIONS + SEARCH */}
-      <div className="hsb-popular-row">
-        <div className="popular-location">
-          <span className="common-section-label">Popular</span>
-          {POPULAR_DESTINATIONS.map((dest, i) => (
-            <button
-              key={i}
-              className="common-fare-btn"
-              onClick={() => {
-                const found = CITIES.find((c) => c.city === dest.city);
-                if (found) setCity(found);
-              }}
-            >
-              {dest.city}
-            </button>
-          ))}
-        </div>
-        <div className="hbs-searching-btn">
-          <button className="hsb-search-btn" onClick={handleSearch}>
-            <i className="bi bi-search hsb-search-icon" aria-hidden="true" />
-            Search Hotels
-          </button>
-        </div>
+      <div className="common-bottom-section">
+        <PopularSuggestions
+          items={HOTEL_POPULAR_DESTINATIONS}
+          getLabel={(dest) => dest.city}
+          getKey={(dest, i) => i}
+          onSelect={handlePopularDestination}
+          rowClassName="common-popular-row"
+          itemClassName="common-popular-btn"
+        />
+
+        <SearchButton
+          onSearch={() => handleSearch(onSearch)}
+          label="Search Hotels"
+          classNames={{
+            wrapper: "common-searching-btn",
+            button: "hsb-search-btn",
+            icon: "hsb-search-icon",
+          }}
+        />
       </div>
     </div>
   );

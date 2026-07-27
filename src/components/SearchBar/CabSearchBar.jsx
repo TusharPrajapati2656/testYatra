@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
-import { Calendar } from "./common/SearchFields";
-
+import { CityField, DateField, SwapButton } from "./common/SearchFields";
+import OptionPillGroup from "./common/OptionPillGroup";
+import PopularSuggestions from "./common/PopularSuggestions";
+import SearchButton from "./common/SearchButton";
 
 import {
   cabLocations,
@@ -12,173 +11,103 @@ import {
   cabTripTypes,
   defaultCabSearch,
 } from "../../pages/Cab/shared/cabData";
+import "./common.css";
 import "./CabSearchBar.css";
 
-// 30-minute increments, e.g. 00:00, 00:30 ... 23:30
-const TIME_SLOTS = Array.from({ length: 48 }, (_, i) => {
-  const hours = String(Math.floor(i / 2)).padStart(2, "0");
-  const minutes = i % 2 === 0 ? "00" : "30";
-  return `${hours}:${minutes}`;
-});
-
-const formatDisplayDate = (value) => {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = date.toLocaleString("default", { month: "short" });
-  return `${day} ${month} '${String(date.getFullYear()).slice(-2)}`;
-};
-
-const formatDisplayTime = (value) => {
-  if (!value) return "Select time";
-  const [hourStr, minute] = value.split(":");
-  const hour = Number(hourStr);
-  const period = hour >= 12 ? "PM" : "AM";
-  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${hour12}:${minute} ${period}`;
-};
-
-const toISODate = (date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
-    date.getDate(),
-  ).padStart(2, "0")}`;
-
+import useCabSearch, { TIME_SLOTS } from "./hooks/useCabSearch";
 
 export default function CabSearchBar({
   initialSearch = defaultCabSearch,
   onSearch,
 }) {
-  const navigate = useNavigate();
+  const search = useCabSearch({
+    initialSearch,
+    locations: cabLocations,
+    rentalPackages: cabRentalPackages,
+    defaults: defaultCabSearch,
+  });
 
-  const [activeNav] = useState("cabs");
-  const [tripType, setTripType] = useState(
-    initialSearch?.tripType || "one-way",
+  const {
+    tripType,
+    pickup,
+    drop,
+    pickupDate,
+    pickupTime,
+    returnDate,
+    rentalPackage,
+    setRentalPackage,
+    isRental,
+    isRoundTrip,
+
+    pickupQuery,
+    setPickupQuery,
+    dropQuery,
+    setDropQuery,
+    showPickupDropdown,
+    setShowPickupDropdown,
+    showDropDropdown,
+    setShowDropDropdown,
+    showPickupCalendar,
+    setShowPickupCalendar,
+    showReturnCalendar,
+    setShowReturnCalendar,
+    showTimeDropdown,
+    setShowTimeDropdown,
+
+    error,
+
+    pickupRef,
+    dropRef,
+    pickupDateRef,
+    returnDateRef,
+    timeRef,
+
+    filteredPickupOptions,
+    filteredDropOptions,
+
+    handleSwap,
+    handlePickupDateSelect,
+    handleTripTypeChange,
+    selectPickup,
+    selectDrop,
+    selectPickupTime,
+    selectReturnDate,
+    selectPopularRoute,
+    handleSearch,
+    formatDisplayDate,
+    formatDisplayTime,
+    minDateToday,
+  } = search;
+
+  const locationSubtitle = (
+    <>
+      <i className="bi bi-geo-alt" aria-hidden="true" /> Address, landmark or airport
+    </>
   );
-  const [pickup, setPickup] = useState(initialSearch?.pickup || "");
-  const [drop, setDrop] = useState(initialSearch?.drop || "");
-  const [pickupDate, setPickupDate] = useState(
-    initialSearch?.pickupDate || defaultCabSearch.pickupDate,
-  );
-  const [pickupTime, setPickupTime] = useState(
-    initialSearch?.pickupTime || defaultCabSearch.pickupTime,
-  );
-  const [returnDate, setReturnDate] = useState(initialSearch?.returnDate || "");
-  const [rentalPackage, setRentalPackage] = useState(
-    initialSearch?.rentalPackage || cabRentalPackages[0].key,
-  );
-
-  const [pickupQuery, setPickupQuery] = useState("");
-  const [dropQuery, setDropQuery] = useState("");
-  const [showPickupDropdown, setShowPickupDropdown] = useState(false);
-  const [showDropDropdown, setShowDropDropdown] = useState(false);
-  const [showPickupCalendar, setShowPickupCalendar] = useState(false);
-  const [showReturnCalendar, setShowReturnCalendar] = useState(false);
-  const [showTimeDropdown, setShowTimeDropdown] = useState(false);
-
-  const [error, setError] = useState("");
-
-  const pickupRef = useRef(null);
-  const dropRef = useRef(null);
-  const pickupDateRef = useRef(null);
-  const returnDateRef = useRef(null);
-  const timeRef = useRef(null);
-
-  useEffect(() => {
-    const handleOutsideClick = (event) => {
-      if (pickupRef.current && !pickupRef.current.contains(event.target))
-        setShowPickupDropdown(false);
-      if (dropRef.current && !dropRef.current.contains(event.target))
-        setShowDropDropdown(false);
-      if (
-        pickupDateRef.current &&
-        !pickupDateRef.current.contains(event.target)
-      )
-        setShowPickupCalendar(false);
-      if (
-        returnDateRef.current &&
-        !returnDateRef.current.contains(event.target)
-      )
-        setShowReturnCalendar(false);
-      if (timeRef.current && !timeRef.current.contains(event.target))
-        setShowTimeDropdown(false);
-    };
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, []);
-
-  const isRental = tripType === "rental";
-  const isRoundTrip = tripType === "round-trip";
-
-  const filteredPickupOptions = useMemo(
-    () =>
-      cabLocations.filter((location) =>
-        location.toLowerCase().includes(pickupQuery.toLowerCase()),
-      ),
-    [pickupQuery],
-  );
-
-  const filteredDropOptions = useMemo(
-    () =>
-      cabLocations.filter((location) =>
-        location.toLowerCase().includes(dropQuery.toLowerCase()),
-      ),
-    [dropQuery],
+  const dateSubtitle = (
+    <>
+      <i className="bi bi-calendar3" aria-hidden="true" /> Tap to change
+    </>
   );
 
-  const handleSwap = () => {
-    setPickup(drop);
-    setDrop(pickup);
+  const cabFieldClassNames = {
+    label: "common-field-label",
+    value: "common-big-city",
+    subtitle: "common-sub-city",
+    dropdown: "csb-dropdown",
+    dropdownInput: "csb-dropdown-input",
+    dropdownItem: "csb-dropdown-item",
+    dropdownEmpty: "csb-dropdown-empty",
   };
 
-  const handlePickupDateSelect = (value) => {
-    setPickupDate(value);
-    setShowPickupCalendar(false);
-    if (isRoundTrip && returnDate && new Date(value) > new Date(returnDate)) {
-      setReturnDate(value);
-    }
-  };
-
-  const handleTripTypeChange = (key) => {
-    setTripType(key);
-    setError("");
-    if (key === "round-trip" && !returnDate) {
-      setReturnDate(pickupDate);
-    }
-  };
-
-  const validate = () => {
-    if (!pickup.trim()) return "Please enter a pickup location.";
-    if (!isRental && !drop.trim()) return "Please enter a drop location.";
-    if (!isRental && pickup.trim().toLowerCase() === drop.trim().toLowerCase())
-      return "Pickup and drop locations cannot be the same.";
-    if (!pickupDate) return "Please select a pickup date.";
-    if (!pickupTime) return "Please select a pickup time.";
-    if (isRoundTrip && !returnDate) return "Please select a return date.";
-    if (isRoundTrip && new Date(returnDate) < new Date(pickupDate))
-      return "Return date cannot be before the pickup date.";
-    return "";
-  };
-
-  const handleSearch = () => {
-    const validationError = validate();
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
-
-    const searchData = {
-      pickup: pickup.trim(),
-      drop: isRental ? "" : drop.trim(),
-      tripType,
-      pickupDate,
-      pickupTime,
-      returnDate: isRoundTrip ? returnDate : "",
-      rentalPackage: isRental ? rentalPackage : null,
-    };
-
-    onSearch?.(searchData);
-    navigate("/cab-results", { state: searchData });
+  const cabDateClassNames = {
+    cell: "common-field-cell csb-date-cell",
+    inner: "common-field-inner csb-date-label",
+    label: "common-field-label",
+    value: "common-big-city",
+    subtitle: "common-sub-city",
+    addLabel: "common-big-city",
+    dropdown: "fsb-dropdown fsb-calendar-dropdown",
   };
 
   return (
@@ -187,93 +116,60 @@ export default function CabSearchBar({
       <ServiceNavbar activeTab="cabs" />
 
       {/* TRIP TYPE */}
-      <div
-        className="csb-trip-row"
-        role="radiogroup"
-        aria-label="Cab trip type"
-      >
-        {cabTripTypes.map((trip) => (
-          <label
-            key={trip.key}
-            className={`common-radio-label ${tripType === trip.key ? "common-radio-active" : ""}`}
-          >
-            <input
-              type="radio"
-              name="cabTripType"
-              className="csb-radio-hidden"
-              checked={tripType === trip.key}
-              onChange={() => handleTripTypeChange(trip.key)}
-            />
-            <span className="csb-trip-dot" />
-            {trip.label}
-          </label>
-        ))}
-      </div>
+      <OptionPillGroup
+        options={cabTripTypes}
+        value={tripType}
+        onChange={handleTripTypeChange}
+        name="cabTripType"
+        ariaLabel="Cab trip type"
+        getKey={(trip) => trip.key}
+        getOptionValue={(trip) => trip.key}
+        classNames={{ row: "csb-trip-row" }}
+      />
 
       {/* FIELDS */}
       <div className="common-fields-outer">
         {/* PICKUP */}
-        <div ref={pickupRef} className="common-field-cell">
-          <div
-            className="common-field-inner"
-            onClick={() => {
-              setShowPickupDropdown(true);
-              setPickupQuery("");
-            }}
-          >
-            <div className="csb-field-label">Pickup location</div>
-            <div className="csb-big-value">{pickup || "Enter pickup"}</div>
-            <div className="csb-sub-value">
-              <i className="bi bi-geo-alt" aria-hidden="true" /> Address,
-              landmark or airport
-            </div>
-          </div>
-          {showPickupDropdown && (
-            <div className="csb-dropdown">
-              <input
-                autoFocus
-                className="csb-dropdown-input"
-                placeholder="Search pickup location..."
-                value={pickupQuery}
-                onChange={(event) => setPickupQuery(event.target.value)}
-              />
-              {filteredPickupOptions.length === 0 && (
-                <div className="csb-dropdown-empty">No matching locations</div>
-              )}
-              {filteredPickupOptions.map((location) => (
-                <div
-                  key={location}
-                  className="csb-dropdown-item"
-                  onClick={() => {
-                    setPickup(location);
-                    setShowPickupDropdown(false);
-                    setError("");
-                  }}
-                >
-                  <i className="bi bi-geo-alt-fill" aria-hidden="true" />
-                  {location}
-                </div>
-              ))}
-            </div>
+        <CityField
+          label="Pickup location"
+          value={pickup}
+          getTitle={(v) => v || "Enter pickup"}
+          getSubtitle={() => locationSubtitle}
+          query={pickupQuery}
+          setQuery={setPickupQuery}
+          placeholder="Search pickup location..."
+          items={filteredPickupOptions}
+          getItemKey={(location) => location}
+          renderItem={(location) => (
+            <>
+              <i className="bi bi-geo-alt-fill" aria-hidden="true" />
+              {location}
+            </>
           )}
-        </div>
+          emptyMessage="No matching locations"
+          showDropdown={showPickupDropdown}
+          fieldRef={pickupRef}
+          onClick={() => {
+            setShowPickupDropdown(true);
+            setPickupQuery("");
+          }}
+          onSelect={selectPickup}
+          classNames={cabFieldClassNames}
+        />
 
         {/* SWAP */}
-        <button
-          type="button"
-          className="csb-swap"
-          aria-label="Swap pickup and drop locations"
+        <SwapButton
           onClick={handleSwap}
+          className="csb-swap"
           disabled={isRental}
-        >
-          <i className="bi bi-arrow-left-right" aria-hidden="true" />
-        </button>
+          ariaLabel="Swap pickup and drop locations"
+        />
 
         {/* DROP or RENTAL PACKAGE */}
         {isRental ? (
           <div className="common-field-cell">
             <div className="common-field-inner">
-              <div className="csb-field-label">Rental package</div>
+              <div className="common-field-label">Rental package</div>
               <select
                 className="csb-native-select"
                 value={rentalPackage}
@@ -285,84 +181,54 @@ export default function CabSearchBar({
                   </option>
                 ))}
               </select>
-              <div className="csb-sub-value">
+              <div className="common-sub-city">
                 Local rental, billed at package rate
               </div>
             </div>
           </div>
         ) : (
-          <div ref={dropRef} className="common-field-cell">
-            <div
-              className="common-field-inner"
-              onClick={() => {
-                setShowDropDropdown(true);
-                setDropQuery("");
-              }}
-            >
-              <div className="csb-field-label">Drop location</div>
-              <div className="csb-big-value">{drop || "Enter drop"}</div>
-              <div className="csb-sub-value">
-                <i className="bi bi-geo-alt" aria-hidden="true" /> Address,
-                landmark or airport
-              </div>
-            </div>
-            {showDropDropdown && (
-              <div className="csb-dropdown">
-                <input
-                  autoFocus
-                  className="csb-dropdown-input"
-                  placeholder="Search drop location..."
-                  value={dropQuery}
-                  onChange={(event) => setDropQuery(event.target.value)}
-                />
-                {filteredDropOptions.length === 0 && (
-                  <div className="csb-dropdown-empty">
-                    No matching locations
-                  </div>
-                )}
-                {filteredDropOptions.map((location) => (
-                  <div
-                    key={location}
-                    className="csb-dropdown-item"
-                    onClick={() => {
-                      setDrop(location);
-                      setShowDropDropdown(false);
-                      setError("");
-                    }}
-                  >
-                    <i className="bi bi-geo-alt-fill" aria-hidden="true" />
-                    {location}
-                  </div>
-                ))}
-              </div>
+          <CityField
+            label="Drop location"
+            value={drop}
+            getTitle={(v) => v || "Enter drop"}
+            getSubtitle={() => locationSubtitle}
+            query={dropQuery}
+            setQuery={setDropQuery}
+            placeholder="Search drop location..."
+            items={filteredDropOptions}
+            getItemKey={(location) => location}
+            renderItem={(location) => (
+              <>
+                <i className="bi bi-geo-alt-fill" aria-hidden="true" />
+                {location}
+              </>
             )}
-          </div>
+            emptyMessage="No matching locations"
+            showDropdown={showDropDropdown}
+            fieldRef={dropRef}
+            onClick={() => {
+              setShowDropDropdown(true);
+              setDropQuery("");
+            }}
+            onSelect={selectDrop}
+            classNames={cabFieldClassNames}
+          />
         )}
 
         {/* PICKUP DATE */}
-        <div ref={pickupDateRef} className="common-field-cell csb-date-cell">
-          <div
-            className="common-field-inner csb-date-label"
-            onClick={() => setShowPickupCalendar((visible) => !visible)}
-          >
-            <div className="csb-field-label">Pickup date</div>
-            <div className="csb-big-value">
-              {pickupDate ? formatDisplayDate(pickupDate) : "Select date"}
-            </div>
-            <div className="csb-sub-value">
-              <i className="bi bi-calendar3" aria-hidden="true" /> Tap to change
-            </div>
-          </div>
-          {showPickupCalendar && (
-            <div className="fsb-dropdown fsb-calendar-dropdown">
-              <Calendar
-                selectedDate={pickupDate}
-                onDateSelect={handlePickupDateSelect}
-                minDate={toISODate(new Date())}
-              />
-            </div>
-          )}
-        </div>
+        <DateField
+          label="Pickup date"
+          value={pickupDate}
+          formatter={formatDisplayDate}
+          subtitle={dateSubtitle}
+          placeholder="Select date"
+          showCalendar={showPickupCalendar}
+          setShowCalendar={setShowPickupCalendar}
+          onDateSelect={handlePickupDateSelect}
+          minDate={minDateToday}
+          fieldRef={pickupDateRef}
+          classNames={cabDateClassNames}
+        />
 
         {/* PICKUP TIME */}
         <div ref={timeRef} className="common-field-cell csb-time-cell">
@@ -370,9 +236,9 @@ export default function CabSearchBar({
             className="common-field-inner csb-date-label"
             onClick={() => setShowTimeDropdown((visible) => !visible)}
           >
-            <div className="csb-field-label">Pickup time</div>
-            <div className="csb-big-value">{formatDisplayTime(pickupTime)}</div>
-            <div className="csb-sub-value">
+            <div className="common-field-label">Pickup time</div>
+            <div className="common-big-city">{formatDisplayTime(pickupTime)}</div>
+            <div className="common-sub-city">
               <i className="bi bi-clock" aria-hidden="true" /> 30 min slots
             </div>
           </div>
@@ -382,10 +248,7 @@ export default function CabSearchBar({
                 <div
                   key={slot}
                   className={`csb-dropdown-item ${pickupTime === slot ? "csb-time-active" : ""}`}
-                  onClick={() => {
-                    setPickupTime(slot);
-                    setShowTimeDropdown(false);
-                  }}
+                  onClick={() => selectPickupTime(slot)}
                 >
                   {formatDisplayTime(slot)}
                 </div>
@@ -396,33 +259,19 @@ export default function CabSearchBar({
 
         {/* RETURN DATE (round-trip only) */}
         {isRoundTrip && (
-          <div ref={returnDateRef} className="common-field-cell csb-date-cell">
-            <div
-              className="common-field-inner csb-date-label"
-              onClick={() => setShowReturnCalendar((visible) => !visible)}
-            >
-              <div className="csb-field-label">Return date</div>
-              <div className="csb-big-value">
-                {returnDate ? formatDisplayDate(returnDate) : "Select date"}
-              </div>
-              <div className="csb-sub-value">
-                <i className="bi bi-calendar3" aria-hidden="true" /> Tap to
-                change
-              </div>
-            </div>
-            {showReturnCalendar && (
-              <div className="csb-dropdown csb-calendar-dropdown">
-                <Calendar
-                  selectedDate={returnDate}
-                  onDateSelect={(value) => {
-                    setReturnDate(value);
-                    setShowReturnCalendar(false);
-                  }}
-                  minDate={pickupDate || toISODate(new Date())}
-                />
-              </div>
-            )}
-          </div>
+          <DateField
+            label="Return date"
+            value={returnDate}
+            formatter={formatDisplayDate}
+            subtitle={dateSubtitle}
+            placeholder="Select date"
+            showCalendar={showReturnCalendar}
+            setShowCalendar={setShowReturnCalendar}
+            onDateSelect={selectReturnDate}
+            minDate={pickupDate || minDateToday}
+            fieldRef={returnDateRef}
+            classNames={cabDateClassNames}
+          />
         )}
       </div>
 
@@ -433,35 +282,25 @@ export default function CabSearchBar({
       )}
 
       {/* POPULAR ROUTES + SEARCH */}
-      <div className="csb-popular-row">
-        <div className="popular-location">
-          <span className="common-section-label">Popular</span>
-          {cabPopularRoutes.map((route) => (
-            <button
-              type="button"
-              key={`${route.pickup}-${route.drop}`}
-              className="common-fare-btn"
-              onClick={() => {
-                setPickup(route.pickup);
-                setDrop(route.drop);
-                setError("");
-              }}
-            >
-              {route.pickup.split(" ")[0]} → {route.drop.split(" ")[0]}
-            </button>
-          ))}
-        </div>
+      <div className="common-bottom-section">
+        <PopularSuggestions
+          items={cabPopularRoutes}
+          getLabel={(route) => `${route.pickup.split(" ")[0]} → ${route.drop.split(" ")[0]}`}
+          getKey={(route) => `${route.pickup}-${route.drop}`}
+          onSelect={selectPopularRoute}
+          rowClassName="common-popular-row"
+          itemClassName="common-popular-btn"
+        />
 
-        <div className="csb-searching-btn">
-          <button
-            type="button"
-            className="csb-search-btn"
-            onClick={handleSearch}
-          >
-            <i className="bi bi-search csb-search-icon" aria-hidden="true" />
-            Search Cabs
-          </button>
-        </div>
+        <SearchButton
+          onSearch={() => handleSearch(onSearch)}
+          label="Search Cabs"
+          classNames={{
+            wrapper: "common-searching-btn",
+            button: "csb-search-btn",
+            icon: "csb-search-icon",
+          }}
+        />
       </div>
     </div>
   );

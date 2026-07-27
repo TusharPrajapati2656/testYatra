@@ -7,21 +7,23 @@ import {
   fareOptions,
   money,
   stopLabel,
-  dateLabel,
 } from "../../shared/bookingData";
 import Header from "../../../components/common/Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
-import FlightLogo from "../FlightLogo/FlightLogo";
 import FareDrawer from "../FareDrawer/FareDrawer";
 import FlightCard from "../../../components/components/FlightCard";
 import InternalLinkSection from "../../../components/common/InternalLinks/InternalLinkSection";
 import PopularRoutes from "../../../components/common/PopularRoutes/PopularRoutes";
 import { useInternalLinks } from "../../../hooks/useInternalLinks";
 import { INTERNAL_LINK_SECTIONS } from "../../../constants/internalLinkSections";
+import SkeletonCard from "../../../components/common/Skelleton/SkeletonCard";
 import "./Results.css";
 
 export default function Results({ search, setSearch, booking, setBooking }) {
   const navigate = useNavigate();
+
+  // Active query parameters used specifically for fetching API data
+  const [activeQuery, setActiveQuery] = useState(search);
 
   const [flights, setFlights] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,6 +37,7 @@ export default function Results({ search, setSearch, booking, setBooking }) {
   const [fare, setFare] = useState("flex");
   const [requestVersion, setRequestVersion] = useState(0);
 
+  // Trigger search when explicit query changes or user retries
   useEffect(() => {
     const controller = new AbortController();
     const tripTypeMap = {
@@ -46,40 +49,49 @@ export default function Results({ search, setSearch, booking, setBooking }) {
     api
       .get("/api/flights/search", {
         params: {
-          from: search.from,
-          to: search.to,
-          date: search.departure,
-          tripType: tripTypeMap[search.tripType] || "oneway",
+          from: activeQuery.from,
+          to: activeQuery.to,
+          date: activeQuery.departure,
+          tripType: tripTypeMap[activeQuery.tripType] || "oneway",
           returnDate:
-            search.tripType === "round" ? search.returnDate : undefined,
-          adults: search.adults,
-          children: search.children,
-          infants: search.infants,
-          class: search.cabin,
-          fareType: search.fareType,
+            activeQuery.tripType === "round"
+              ? activeQuery.returnDate
+              : undefined,
+          adults: activeQuery.adults,
+          children: activeQuery.children,
+          infants: activeQuery.infants,
+          class: activeQuery.cabin,
+          fareType: activeQuery.fareType,
           segmentsJson:
-            search.tripType === "multi" ? JSON.stringify(search.segments || []) : undefined,
+            activeQuery.tripType === "multi"
+              ? JSON.stringify(activeQuery.segments || [])
+              : undefined,
         },
         signal: controller.signal,
       })
       .then(({ data }) => {
         const traceId = data.traceId || "";
-        setFlights((data.flights || data.results || []).map((flight) => ({
-          ...flight,
-          resultIndex: flight.resultIndex || flight.id,
-          returnResultIndex: flight.returnResultIndex || flight.returnFlightId,
-          traceId: flight.traceId || traceId,
-        })));
+        setFlights(
+          (data.flights || data.results || []).map((flight) => ({
+            ...flight,
+            resultIndex: flight.resultIndex || flight.id,
+            returnResultIndex:
+              flight.returnResultIndex || flight.returnFlightId,
+            traceId: flight.traceId || traceId,
+          })),
+        );
         setError(null);
       })
       .catch((e) => {
         if (e.name === "CanceledError") return;
         setFlights([]);
-        const message = e.code === "ECONNABORTED"
-          ? "Flight search timed out. Please try again in a moment."
-          : e.response?.status === 401
-            ? "Please log in before searching for live flights."
-            : e.response?.data?.error || "Flight search could not be completed. Please try again.";
+        const message =
+          e.code === "ECONNABORTED"
+            ? "Flight search timed out. Please try again in a moment."
+            : e.response?.status === 401
+              ? "Please log in before searching for live flights."
+              : e.response?.data?.error ||
+                "Flight search could not be completed. Please try again.";
         setError(message);
       })
       .finally(() => {
@@ -87,34 +99,39 @@ export default function Results({ search, setSearch, booking, setBooking }) {
       });
 
     return () => controller.abort();
-  }, [search, requestVersion]);
+  }, [activeQuery, requestVersion]);
 
-  const popularRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.FLIGHT_ROUTES, {
-    limit: 12,
-  });
+  const popularRoutes = useInternalLinks(
+    INTERNAL_LINK_SECTIONS.FLIGHT_ROUTES,
+    { limit: 12 }
+  );
+
   const shown = useMemo(() => {
     let list = flights.filter(
       (f) =>
         f.price <= maxPrice &&
         (!stopFilters.length ||
           stopFilters.some((filter) =>
-            filter === "multi" ? f.stops >= 3 : f.stops === Number(filter),
+            filter === "multi" ? f.stops >= 3 : f.stops === Number(filter)
           )) &&
-        (!airlineFilter.length || airlineFilter.includes(f.airline)),
+        (!airlineFilter.length || airlineFilter.includes(f.airline))
     );
     if (sort === "cheapest") list.sort((a, b) => a.price - b.price);
     if (sort === "fastest")
       list.sort((a, b) => parseInt(a.duration) - parseInt(b.duration));
     return list;
   }, [flights, sort, airlineFilter, stopFilters, maxPrice]);
+
   const toggleStop = (stop) =>
     setStopFilters((v) =>
-      v.includes(stop) ? v.filter((x) => x !== stop) : [...v, stop],
+      v.includes(stop) ? v.filter((x) => x !== stop) : [...v, stop]
     );
+
   const toggleAirline = (a) =>
     setAirlineFilter((v) =>
-      v.includes(a) ? v.filter((x) => x !== a) : [...v, a],
+      v.includes(a) ? v.filter((x) => x !== a) : [...v, a]
     );
+
   const chooseFare = () => {
     setBooking({
       ...booking,
@@ -127,21 +144,24 @@ export default function Results({ search, setSearch, booking, setBooking }) {
     });
     navigate("/review");
   };
+
+  const handleSearchSubmit = (submittedData) => {
+    setSearch(submittedData);
+    setActiveQuery(submittedData);
+  };
+
   return (
     <div className="sb-app-bg">
       <Header />
       <div className="sb-modify-wrap">
         <SearchForm
           value={search}
-          onChange={setSearch}
-          onSubmit={() => {}}
+          onChange={() => {}}
+          onSubmit={handleSearchSubmit}
           compact
         />
       </div>
       <main className="sb-results-layout">
-        {loading && <Spinner />}
-        {error && <ErrorMsg message={error} onRetry={() => setRequestVersion((value) => value + 1)} />}
-
         <aside className="sb-filters">
           <div className="sb-filter-head">
             <h3>Filters</h3>
@@ -230,12 +250,13 @@ export default function Results({ search, setSearch, booking, setBooking }) {
             </div>
           </section>
         </aside>
+
         <section className="sb-flight-results">
           <div className="sb-result-head">
             <div>
               <h2>
                 {shown.length} flights from{" "}
-                {cities.find((c) => c.code === search.from)?.city}
+                {cities.find((c) => c.code === activeQuery.from)?.city}
               </h2>
               <p>Prices include taxes and fees</p>
             </div>
@@ -252,10 +273,18 @@ export default function Results({ search, setSearch, booking, setBooking }) {
               ))}
             </div>
           </div>
-          {shown.length ? (
+
+          {loading ? (
+            Array.from({ length: 4 }).map((_, index) => (
+              <SkeletonCard key={index} hasImage={false} />
+            ))
+          ) : error ? (
+            <ErrorMsg
+              message={error}
+              onRetry={() => setRequestVersion((value) => value + 1)}
+            />
+          ) : shown.length ? (
             shown.map((f) => {
-              // Fallback-safe derived fields — align with actual
-              // bookingData.js schema if field names differ.
               const flightNumber = f.flightNumber ?? f.no ?? f.id;
               const airlineCode =
                 f.code ?? f.airline?.slice(0, 2).toUpperCase();
@@ -265,48 +294,34 @@ export default function Results({ search, setSearch, booking, setBooking }) {
                   key={f.id}
                   flight={{
                     id: f.id,
-
                     badgeLabel: f.tag,
-
                     seatsLeft: f.seatsLeft ?? f.seats,
-
                     airline: {
                       name: f.airline,
                       flightNumber,
                       code: airlineCode,
                       colorKey: (f.airline || "airline").toLowerCase(),
                     },
-
                     departure: {
                       time: f.departTime ?? f.depart,
-                      airportCode: search.from,
+                      airportCode: activeQuery.from,
                       terminal: f.depTerminal,
-                      city: search.from,
+                      city: activeQuery.from,
                     },
-
                     arrival: {
                       time: f.arrivalTime ?? f.arrive,
-                      airportCode: search.to,
+                      airportCode: activeQuery.to,
                       terminal: f.arrTerminal,
-                      city: search.to,
+                      city: activeQuery.to,
                     },
-
                     durationLabel: f.duration,
-
                     stopLabel: stopLabel(f.stops),
-
                     price: f.price,
-
                     checkinBaggage: "15 kg",
-
                     mealAvailable: true,
-
                     legroomLabel: "Good legroom",
-
                     onTimePercent: 92,
-
                     baggageIncluded: true,
-
                     freeCancellation: true,
                   }}
                   onViewFares={() => setActiveFlight(f)}
@@ -339,19 +354,10 @@ export default function Results({ search, setSearch, booking, setBooking }) {
         setSelectedFare={setFare}
         onClose={() => setActiveFlight(null)}
         onContinue={chooseFare}
-        travellers={search.adults}
-        from={search.from}
-        to={search.to}
+        travellers={activeQuery.adults}
+        from={activeQuery.from}
+        to={activeQuery.to}
       />
-    </div>
-  );
-}
-
-function Spinner() {
-  return (
-    <div className="sb-empty" role="status" aria-live="polite">
-      <span className="sb-spinner" />
-      <p>Searching flights...</p>
     </div>
   );
 }
@@ -362,7 +368,9 @@ function ErrorMsg({ message, onRetry }) {
       <i className="bi bi-exclamation-circle" />
       <h3>Flights could not be loaded</h3>
       <p>{message}</p>
-      <button className="sb-primary" onClick={onRetry}>Try again</button>
+      <button className="sb-primary" onClick={onRetry}>
+        Try again
+      </button>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import FareType from "./FareType";
 import PopularRoutes from "./PopularRoutes";
-import SearchButton from "./SearchButton";
+import SearchButton from "../SearchButton";
 
 export default function FareSection({
   fareTypes,
@@ -11,8 +11,8 @@ export default function FareSection({
   handleSearch,
 }) {
   return (
-    <div className="fsb-bottom-section">
-      <div className="fsb-filter-box">
+    <div className="common-bottom-section">
+      <div className="common-filter-box">
         <FareType
           fareTypes={fareTypes}
           fareType={fareType}
@@ -22,7 +22,7 @@ export default function FareSection({
         <PopularRoutes routes={popularRoutes} onSelect={handlePopularRoute} />
       </div>
 
-      <SearchButton onSearch={handleSearch} />
+      <SearchButton onSearch={handleSearch} label="Search Flights" />
     </div>
   );
 }

@@ -11,7 +11,6 @@ export default function SearchFields({
   fromQuery,
   setFromQuery,
   filteredFrom,
-  isLoadingFrom,
   showFromDropdown,
   setShowFromDropdown,
   setFrom,
@@ -22,7 +21,6 @@ export default function SearchFields({
   toQuery,
   setToQuery,
   filteredTo,
-  isLoadingTo,
   showToDropdown,
   setShowToDropdown,
   setTo,
@@ -67,48 +65,44 @@ export default function SearchFields({
 
       <CityField
         label="From"
-        city={from}
+        value={from}
         query={fromQuery}
         setQuery={setFromQuery}
         placeholder="Search city or airport..."
         items={filteredFrom}
-        isLoading={isLoadingFrom}
         showDropdown={showFromDropdown}
-        setShowDropdown={setShowFromDropdown}
         fieldRef={fromRef}
         onClick={() => {
           setShowFromDropdown(true);
-          setFromQuery(from.city);
+          setFromQuery("");
         }}
         onSelect={(city) => {
           setFrom(city);
           setShowFromDropdown(false);
         }}
-        getKey={(city) => city.code}
+        getItemKey={(city) => city.code}
       />
 
       <SwapButton onClick={swapCities} />
 
       <CityField
         label="To"
-        city={to}
+        value={to}
         query={toQuery}
         setQuery={setToQuery}
         placeholder="Search city or airport..."
         items={filteredTo}
-        isLoading={isLoadingTo}
         showDropdown={showToDropdown}
-        setShowDropdown={setShowToDropdown}
         fieldRef={toRef}
         onClick={() => {
           setShowToDropdown(true);
-          setToQuery(to.city);
+          setToQuery("");
         }}
         onSelect={(city) => {
           setTo(city);
           setShowToDropdown(false);
         }}
-        getKey={(city) => city.code}
+        getItemKey={(city) => city.code}
       />
 
       <DateField

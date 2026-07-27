@@ -4,44 +4,11 @@
    --transition-*). Root font-size is 62.5% (1rem = 1rem).
    ========================================================================== */
 
-.csb-field-inner {
-  padding: 2.8rem 3.2rem;
-  cursor: pointer;
-  min-height: 16rem;
-  transition: var(--sb-transition-base);
-  box-sizing: border-box;
-  width: 100%;
-  text-align: center;
-}
-
-.csb-field-inner:hover {
-  background: var(--sb-color-hover-bg);
-}
-
-.csb-date-cell .csb-field-inner,
-.csb-time-cell .csb-field-inner {
-  min-height: 16.4rem;
-}
-
 .csb-date-label {
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-
-.csb-native-select {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  font-size: 3.6rem;
-  font-weight: 630;
-  color: var(--sb-color-ink);
-  text-align: center;
-  text-align-last: center;
-  cursor: pointer;
-}
-
 /* -------------------- SWAP BUTTON -------------------- */
 .csb-swap {
   position: absolute;
@@ -154,82 +121,6 @@
   min-width: 32rem;
 }
 
-/* -------------------- CALENDAR -------------------- */
-.csb-calendar-dropdown {
-  min-width: 60rem;
-}
-
-.csb-calendar {
-  padding: 1.6rem;
-}
-
-.csb-calendar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2.4rem;
-  font-weight: 600;
-}
-
-.csb-calendar-header button {
-  background: none;
-  border: none;
-  font-size: 3.84rem;
-  cursor: pointer;
-  padding: 0.8rem 1.6rem;
-  color: var(--sb-color-primary);
-}
-
-.csb-calendar-header button:hover {
-  color: var(--sb-color-primary-hover);
-}
-
-.csb-calendar-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  font-size: 2.72rem;
-  color: var(--sb-color-muted);
-  margin-bottom: 1.2rem;
-}
-
-.csb-calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.8rem;
-}
-
-.csb-calendar-day {
-  padding: 2rem;
-  border: none;
-  background: none;
-  cursor: pointer;
-  border-radius: 1.2rem;
-  font-size: 3.2rem;
-  transition: var(--sb-transition-fast);
-}
-
-.csb-calendar-day:hover {
-  background: var(--sb-color-item-hover-bg);
-}
-
-.csb-calendar-day.csb-selected {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
-  font-weight: 600;
-}
-
-.csb-calendar-day.csb-disabled {
-  opacity: 0.4;
-  color: var(--sb-color-text-lighter);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.csb-calendar-empty {
-  height: 8rem;
-}
-
 /* -------------------- ERROR MESSAGE -------------------- */
 .csb-error {
   display: flex;
@@ -242,24 +133,6 @@
   color: var(--sb-color-danger-text);
   font-size: 2.6rem;
   font-weight: 600;
-}
-
-/* -------------------- POPULAR ROUTES + SEARCH -------------------- */
-.csb-popular-btn {
-  padding: 1.2rem 3.2rem;
-  border-radius: 4rem;
-  border: 0.3rem solid var(--sb-color-border);
-  background: var(--sb-color-white);
-  font-size: 2.6rem;
-  font-weight: 600;
-  color: var(--sb-color-text-strong);
-  cursor: pointer;
-  transition: var(--sb-transition-medium);
-}
-
-.csb-popular-btn:hover {
-  border-color: var(--sb-color-primary);
-  color: var(--sb-color-primary);
 }
 
 /* ==========================================================================
@@ -284,10 +157,6 @@
     padding: 2.4rem 3.2rem;
     gap: 1.6rem;
   }
-  .csb-field-inner {
-    padding: 2.4rem 2.8rem;
-    min-height: 14.4rem;
-  }
 }
 
 /* Below sm (was <=60rem) */
@@ -295,15 +164,6 @@
   .csb-trip-row {
     padding: 2rem 2.4rem;
     gap: 1.6rem;
-  }
-
-  .csb-trip-pill {
-    padding: 1rem 2.4rem;
-    font-size: 2.6rem;
-  }
-  .csb-popular-btn {
-    padding: 1rem 2.4rem;
-    font-size: 2.5rem;
   }
 
   .csb-dropdown {

@@ -20,9 +20,6 @@
 
 /* Header layout rules */
 .offers-section__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
   margin-bottom: 3.6rem;
 }
 
@@ -81,12 +78,15 @@
   transform: translateY(-0.2rem);
 }
 
-/* Category filter navigations bar */
-.offers-section__tabs-nav {
-  margin-bottom: 4rem;
+.offer-section__slider{
+  display: flex;
+  justify-content: space-between;
   border-bottom: 0.1rem solid #eaeaea;
+  padding-bottom: 1rem;
+  margin-bottom: 3rem;
 }
 
+/* Category filter navigations bar */
 .offers-section__tabs-list {
   display: flex;
   list-style: none;
@@ -210,9 +210,6 @@
   }
   
   .offers-section__header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.6rem;
     margin-bottom: 2.8rem;
   }
   

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import "./Calendar.css";
+
 const formatISODate = (date) => {
   const d = new Date(date);
 

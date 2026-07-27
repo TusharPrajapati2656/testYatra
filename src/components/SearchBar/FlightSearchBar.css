@@ -14,7 +14,6 @@
   --sb-fare-border: #d6e3ef;
   --sb-fare-text: #334155;
   --sb-fare-label: #64748b;
-  --fsb-popular-bg: #eef6ff;
 
   --fsb-cal-heading: #102a43;
   --fsb-cal-muted: #7a8da1;
@@ -35,23 +34,6 @@
   --fsb-remove-hover-bg: #f4f7fa;
 }
 
-/* =========================
-   COMMON BUTTON STYLE
-========================= */
-
-.fsb-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  cursor: pointer;
-  transition: var(--sb-transition-base);
-}
-
-.fsb-field-inner:hover {
-  background: var(--sb-color-hover-bg);
-}
-
 /* ==========================
    BOTTOM SECTION
 ========================== */
@@ -61,38 +43,20 @@
   border-color: var(--sb-color-primary);
 }
 
-.fsb-popular-btn {
-  padding: 0.3rem 1.8rem;
-  border: none;
-  border-radius: var(--sb-radius-pill);
-  background: var(--fsb-popular-bg);
-  color: var(--sb-color-primary);
-  font-size: 1.2rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: var(--sb-transition-slow);
-}
 
-.fsb-popular-btn:hover {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
-}
+
 
 /* ==========================
    LEFT CARD
 ========================== */
 
-.fsb-filter-box {
+.common-filter-box {
   flex: 1;
 }
 
 /* ===============================
    DATE
 ================================= */
-
-.fsb-date-cell .fsb-field-inner {
-  min-height: 8.2rem;
-}
 
 .fsb-return-disabled {
   opacity: 0.55;
@@ -156,7 +120,6 @@
 ================================= */
 
 .fsb-traveller-dropdown {
-  right: 0;
   left: auto;
   min-width: 29rem;
   padding: 1.6rem;
@@ -294,39 +257,6 @@
    DROPDOWNS
 ===================================================== */
 
-.fsb-dropdown {
-  position: absolute;
-  top: calc(100% + 0.4rem);
-  left: 0;
-  z-index: 200;
-  min-width: 32rem;
-  max-height: 32rem;
-  overflow-y: auto;
-  background: var(--sb-color-white);
-  border: 0.1rem solid var(--sb-color-border-lighter);
-  border-radius: var(--radius-md);
-  box-shadow: var(--sb-shadow-dropdown);
-  scrollbar-width: thin;
-  scrollbar-color: var(--sb-color-primary) var(--sb-color-scrollbar-track);
-}
-
-.fsb-dropdown::-webkit-scrollbar {
-  width: 0.6rem;
-}
-
-.fsb-dropdown::-webkit-scrollbar-track {
-  background: var(--sb-color-scrollbar-track);
-}
-
-.fsb-dropdown::-webkit-scrollbar-thumb {
-  background: var(--sb-color-primary);
-  border-radius: 0.8rem;
-}
-
-/* =========================
-   SEARCH INPUT
-========================= */
-
 .fsb-dropdown-input {
   width: 100%;
   color: black;
@@ -395,152 +325,6 @@
   font-size: 1.7rem;
   font-weight: 800;
   text-align: right;
-}
-
-/* =====================================================
-   CALENDAR
-===================================================== */
-
-.fsb-calendar-dropdown {
-  width: 62rem;
-  max-height: none;
-  overflow: visible;
-}
-
-.fsb-calendar {
-  border-radius: 1.2rem;
-  padding: 1.8rem;
-  background: var(--sb-color-white);
-}
-
-.fsb-calendar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.6rem;
-  color: var(--fsb-cal-heading);
-  font-weight: 800;
-}
-
-.fsb-calendar-header button {
-  display: grid;
-  place-items: center;
-  width: 3.4rem;
-  height: 3.4rem;
-  border: 0.1rem solid var(--fsb-cal-btn-border);
-  border-radius: 0.9rem;
-  background: var(--fsb-cal-btn-bg);
-  color: var(--sb-color-primary);
-  cursor: pointer;
-  transition: var(--sb-transition-base);
-}
-
-.fsb-calendar-header button:hover {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
-}
-
-.fsb-calendar-months {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.8rem;
-}
-
-.fsb-calendar-month {
-  width: 100%;
-}
-
-.fsb-calendar-title {
-  margin-bottom: 1rem;
-  color: var(--sb-color-ink);
-  font-size: 1.3rem;
-  font-weight: 800;
-}
-
-.fsb-calendar-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  margin-bottom: 0.8rem;
-  text-align: center;
-  color: var(--fsb-cal-muted);
-  font-size: 1.1rem;
-  font-weight: 800;
-}
-
-.fsb-calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.4rem;
-}
-
-.fsb-calendar-day {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.6rem;
-  border: none;
-  border-radius: 0.8rem;
-  background: var(--sb-color-white);
-  color: var(--sb-color-ink);
-  font-size: 1.3rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: var(--sb-transition-fast);
-}
-
-.fsb-calendar-day:hover:not(.fsb-disabled):not(.fsb-selected) {
-  background: var(--fsb-cal-btn-bg);
-  color: var(--sb-color-primary);
-}
-
-.fsb-calendar-day.fsb-selected {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
-}
-
-.fsb-calendar-day.fsb-today:not(.fsb-selected) {
-  color: var(--sb-color-primary);
-  box-shadow: inset 0 0 0 0.1rem var(--fsb-cal-today-ring);
-}
-
-.fsb-calendar-day.fsb-disabled {
-  opacity: 0.4;
-  color: var(--sb-color-text-lighter);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.fsb-calendar-empty {
-  min-height: 3.6rem;
-}
-
-.fsb-calendar-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
-  margin-top: 1.6rem;
-  padding-top: 1.4rem;
-  border-top: 0.1rem solid var(--fsb-cal-footer-border);
-  color: var(--fsb-cal-footer-text);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.fsb-calendar-footer button {
-  padding: 0.7rem 1.4rem;
-  border: 0.1rem solid var(--sb-color-primary);
-  border-radius: 1.8rem;
-  background: var(--sb-color-white);
-  color: var(--sb-color-primary);
-  font-weight: 700;
-  cursor: pointer;
-  transition: var(--sb-transition-base);
-}
-
-.fsb-calendar-footer button:hover {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
 }
 
 /* =====================================================
@@ -679,25 +463,11 @@
 }
 
 /* Below md (was max-width: 76.8rem) */
-@media (max-width: 767.98px) {
-  .fsb-field-inner {
-    min-height: 7.2rem;
-    padding: 1.2rem 1.4rem;
-  }
-
-  .fsb-big-city {
-    font-size: 1.8rem;
-  }
-
+@media (max-width: 767.98px) {.common-sub-city
   .fsb-search-btn {
     width: 100%;
     max-width: 32rem;
   }
-
-  .fsb-calendar-dropdown {
-    width: min(94vw, 36rem);
-  }
-
   .fsb-calendar-months {
     grid-template-columns: 1fr;
   }
@@ -719,11 +489,6 @@
 
 /* Below sm (was max-width: 48rem) */
 @media (max-width: 575.98px) {
-  .fsb-fare-btn,
-  .fsb-popular-btn {
-    padding: 0.5rem 1.2rem;
-    font-size: 1.2rem;
-  }
 
   .fsb-dropdown {
     left: 1rem;

@@ -16,6 +16,7 @@ import { toBarTripType, toAppTripType } from "../../utils/flight/tripUtils";
 import TripTypeSelector from "./common/Dropdown/TripTypeSelector";
 
 import { filterItems } from "./common/Dropdown/utils/dropdownHelpers";
+import "./common.css";
 import "./FlightSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
@@ -34,9 +35,7 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
   const {
     tripType,
     from,
-    setFrom,
     to,
-    setTo,
     departure,
     returnDate,
     travellers,
@@ -69,6 +68,8 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
     setShowReturnCalendar,
     showTravellerDropdown,
     setShowTravellerDropdown,
+    setFrom,
+    setTo,
   } = search;
   const [multiSegments, setMultiSegments] = useState(
     initialSearch?.segments || [

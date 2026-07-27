@@ -75,59 +75,6 @@
   color: var(--sb-color-ink);
 }
 
-/* -------------------- DROPDOWNS -------------------- */
-.hsb-dropdown {
-  position: absolute;
-  top: calc(100% + 0.4rem);
-  left: 0;
-  min-width: 32rem;
-  max-height: 32rem;
-  background: var(--sb-color-white);
-  border-radius: var(--radius-md);
-  box-shadow: var(--sb-shadow-dropdown);
-  z-index: 200;
-  overflow: hidden;
-  border: 0.1rem solid var(--sb-color-border-lighter);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--sb-color-primary) var(--sb-color-scrollbar-track);
-}
-
-.hsb-dropdown::-webkit-scrollbar {
-  width: 0.6rem;
-}
-
-.hsb-dropdown::-webkit-scrollbar-track {
-  background: var(--sb-color-scrollbar-track);
-  border-radius: var(--radius-md);
-}
-
-.hsb-dropdown::-webkit-scrollbar-thumb {
-  background: var(--sb-color-primary);
-  border-radius: var(--radius-md);
-}
-
-.hsb-dropdown-input {
-  width: 100%;
-  border: none;
-  border-bottom: 0.15rem solid var(--sb-color-border-lighter);
-  padding: 1.2rem 1.6rem;
-  font-size: 1.4rem;
-  outline: none;
-  background: var(--sb-color-input-bg);
-}
-
-.hsb-dropdown-item {
-  padding: 1.1rem 1.6rem;
-  cursor: pointer;
-  transition: var(--sb-transition-fast);
-  border-bottom: 0.1rem solid var(--sb-color-divider);
-}
-
-.hsb-dropdown-item:hover {
-  background: var(--sb-color-item-hover-bg);
-}
-
 .hsb-drop-row {
   display: flex;
   justify-content: space-between;
@@ -376,30 +323,3 @@
    Breakpoints follow the Bootstrap grid scale:
    xs (<57.6rem) / sm (>=57.6rem) / md (>=76.8rem) / lg (>=99.2rem) / xl (>=120rem)
    ========================================================================== */
-
-/* Below md (was max-width: 76.8rem) */
-@media (max-width: 767.98px) {
-  .hsb-field-inner {
-    padding: 1.2rem 1.4rem;
-    min-height: 7.2rem;
-  }
-
-  .hsb-big-value {
-    font-size: 1.8rem;
-  }
-}
-
-/* Below sm (was max-width: 48rem) */
-@media (max-width: 575.98px) {
-  .hsb-popular-btn {
-    padding: 0.5rem 1.2rem;
-    font-size: 1.25rem;
-  }
-
-  .hsb-dropdown {
-    min-width: calc(100% - 2rem);
-    left: 1rem;
-    right: 1rem;
-    max-height: 28rem;
-  }
-}

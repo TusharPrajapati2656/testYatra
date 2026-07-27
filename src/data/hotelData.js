@@ -14,6 +14,8 @@ export const AMENITY = {
   BREAKFAST: "breakfast",
   AC: "ac",
   GYM: "gym",
+  SPA: "spa",
+  RESTAURANT: "restaurant",
 };
 
 export const hotelOptions = [

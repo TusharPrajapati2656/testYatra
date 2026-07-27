@@ -3,6 +3,7 @@
    PAGE / CARD WRAPPERS
    ========================================================================== */
 
+
 .home-search-section,
 .sb-cab-search-page,
 .sb-hotel-search-page,
@@ -103,10 +104,33 @@
   color: var(--sb-color-primary);
 }
 
-.fsb-search-box,
-.psb-search-box,
-.hbs-searching-btn,
-.csb-searching-btn {
+/* Shared radio dot + hidden native input for OptionPillGroup (trip type /
+   room type / package type). Previously each page had its own version of
+   this and only Hotel's actually worked (see ANALYSIS.md §4) — this is
+   Hotel's intended design, fixed and shared by all four. */
+.common-option-dot {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: var(--radius-circle);
+  border: 0.1rem solid var(--sb-color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--sb-transition-base);
+  flex-shrink: 0;
+}
+
+.common-radio-label.common-radio-active .common-option-dot {
+  border-color: var(--sb-color-primary);
+  background: var(--sb-color-primary);
+  box-shadow: inset 0 0 0 0.2rem var(--sb-color-white);
+}
+
+.common-radio-hidden {
+  display: none;
+}
+
+.common-searching-btn {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -145,6 +169,10 @@
   width: 100%;
 }
 
+.common-field-inner:hover {
+  background: var(--sb-color-hover-bg);
+}
+
 .common-fields-outer {
   display: flex;
   flex-wrap: wrap;
@@ -157,10 +185,7 @@
   gap: 0;
 }
 
-.fsb-field-label,
-.hsb-field-label,
-.psb-field-label,
-.csb-field-label {
+.common-field-label {
   font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.04rem;
@@ -168,10 +193,10 @@
   color: var(--sb-color-text-light);
 }
 
-.fsb-big-city,
-.hsb-big-value,
-.psb-big-value,
-.csb-big-value {
+.common-big-city {
+  border: none;
+  outline: none;
+  background-color: transparent;
   overflow: hidden;
   color: var(--sb-color-ink);
   font-size: 1.8rem;
@@ -181,10 +206,7 @@
   white-space: nowrap;
 }
 
-.csb-sub-value,
-.psb-sub-value,
-.hsb-sub-value,
-.fsb-sub-city {
+.common-sub-city {
   overflow: hidden;
   color: var(--sb-color-text-light);
   font-size: 1.1rem;
@@ -192,20 +214,13 @@
   white-space: nowrap;
 }
 
-.csb-popular-row,
-.hsb-popular-row,
-.fsb-bottom-section,
-.psb-bottom-section {
+.common-bottom-section {
   display: grid;
   grid-template-columns: 1fr 22rem;
   padding: 1rem 2rem;
 }
 
-.fsb-fare-row,
-.fsb-popular-row,
-.popular-location,
-.psb-popular-row,
-.psb-budget-row {
+.common-fare-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -213,7 +228,15 @@
   margin-bottom: 1rem;
 }
 
+.common-popular-row{
+  display: flex;
+  justify-content: start;
+  gap: 1rem;
+}
+
 .common-section-label {
+  display: flex;
+  align-items: center;
   width: 9rem;
   color: var(--sb-fare-label);
   font-size: 1.3rem;
@@ -221,20 +244,55 @@
   flex-shrink: 0;
 }
 
-.common-fare-btn {
+.common-popular-btn {
   padding: 0.3rem 1.8rem;
-  background: var(--sb-color-white);
-  border: 0.1rem solid var(--sb-fare-border);
+  border: none;
   border-radius: var(--sb-radius-pill);
-  color: var(--sb-fare-text);
-  font-size: 1.3rem;
-  font-weight: 600;
+  background: #eef6ff;
+  color: var(--sb-color-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
   transition: var(--sb-transition-slow);
 }
 
-.common-fare-btn:hover {
-  border-color: var(--sb-color-primary);
-  border-color: var(--sb-color-primary);
+.common-popular-btn:hover {
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
+}
+
+
+/* Base dropdown box, shared by the Dropdown component (via CityField) and
+   by Hotel/Cab/Package's calendar popups, which reuse this exact class on
+   a plain wrapper div. Previously lived only in FlightSearchBar.css, so
+   those three pages' calendar popups were only correctly positioned by
+   coincidence of Flight also being in the bundle — see ANALYSIS.md §4. */
+.fsb-dropdown {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  z-index: 200;
+  min-width: 32rem;
+  max-height: 32rem;
+  overflow-y: auto;
+  background: var(--sb-color-white);
+  border: 0.1rem solid var(--sb-color-border-lighter);
+  border-radius: var(--radius-md);
+  box-shadow: var(--sb-shadow-dropdown);
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-color-primary) var(--sb-color-scrollbar-track);
+}
+
+.fsb-dropdown::-webkit-scrollbar {
+  width: 0.6rem;
+}
+
+.fsb-dropdown::-webkit-scrollbar-track {
+  background: var(--sb-color-scrollbar-track);
+}
+
+.fsb-dropdown::-webkit-scrollbar-thumb {
+  background: var(--sb-color-primary);
+  border-radius: 0.8rem;
 }
 
 /* ==========================================================================
@@ -243,15 +301,6 @@
 
 /* Large Desktop - 120rem and below */
 @media (max-width: 1200px) {
-  .psb-nav-row,
-  .hsb-nav-row,
-  .csb-nav-row,
-  .fsb-nav-row {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.8rem;
-    padding: 1rem 1.5rem;
-  }
-
   .common-fields-outer {
     margin: 0 1.6rem;
   }
@@ -282,14 +331,6 @@
   .hsb-card {
     max-width: 95%;
     border-radius: var(--sb-radius-lg);
-  }
-
-  .psb-nav-row,
-  .hsb-nav-row,
-  .csb-nav-row,
-  .fsb-nav-row {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
   }
 
   .hsb-hotel-options,
@@ -324,14 +365,6 @@
 
 /* Tablet / Small Desktop - 76.8rem and below */
 @media (max-width: 768px) {
-  .psb-nav-row,
-  .hsb-nav-row,
-  .csb-nav-row,
-  .fsb-nav-row {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 0.8rem 1.2rem;
-  }
-
   .common-radio-label {
     font-size: 1.5rem;
     padding: 1rem 1.8rem;
@@ -348,44 +381,19 @@
     border: none;
     margin: 0 1.5rem;
   }
-
-  .fsb-bottom-section,
-  .csb-popular-row,
-  .hsb-popular-row,
-  .psb-bottom-section {
+  .common-bottom-section{
     grid-template-columns: 1fr;
   }
 
-  /* .fsb-fare-row,
-  .fsb-popular-row,
-  .popular-location,
-  .psb-popular-row,
-  .psb-budget-row {
-    justify-self: center;
-  } */
+  .common-popular-btn {
+    padding: 0.5rem 1.2rem;
+    font-size: 1.2rem;
+  }
 }
 
 /* Mobile - 57.6rem and below */
 @media (max-width: 576px) {
-  .csb-nav-tab,
-  .psb-nav-tab,
-  .fsb-nav-tab,
-  .hsb-nav-tab {
-    font-size: 1.45rem;
-    padding: 1.1rem 0.8rem;
-  }
-
-  .csb-nav-active,
-  .psb-nav-active,
-  .fsb-nav-active,
-  .hsb-nav-active {
-    padding-block: 1.1rem;
-  }
-
-  .fsb-bottom-section,
-  .csb-popular-row,
-  .hsb-popular-row,
-  .psb-bottom-section {
+  .common-bottom-section {
     padding: 1rem 1.2rem 0;
   }
 
