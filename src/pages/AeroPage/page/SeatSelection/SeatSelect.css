@@ -305,6 +305,15 @@
   gap: 2rem;
 }
 
+.meal-grid,
+.comfort-option-grid {
+  max-height: 660px;
+  overflow-y: auto;
+  padding-right: 8px;
+  align-content: start;
+  scrollbar-width: thin;
+}
+
 /* ---------- CARD ---------- */
 
 .meal-card {

@@ -1,4 +1,5 @@
 import airIndia from "../assets/airLogo/airIndia.png";
+import airIndiaExpress from "../assets/airLogo/airIndiaExpress.svg";
 import indigo from "../assets/airLogo/indigo.png";
 import vistara from "../assets/airLogo/vistara.png";
 import spiceJet from "../assets/airLogo/spiceJet.png";
@@ -7,6 +8,7 @@ import airAsia from "../assets/airLogo/airAsia.png";
 
 export const AIRLINE_LOGOS = {
   "Air India": airIndia,
+  "Air India Express": airIndiaExpress,
   "IndiGo": indigo,
   "Vistara": vistara,
   "SpiceJet": spiceJet,

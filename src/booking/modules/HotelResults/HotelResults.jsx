@@ -31,6 +31,10 @@ export default function HotelResults({
   const [error, setError] = useState("");
   const popularCities = useInternalLinks(INTERNAL_LINK_SECTIONS.HOTEL_CITIES, { limit: 10 });
 
+  // Pagination states
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
+
   // Browsing results means the guest is choosing a (new) hotel, so any
   // hotel left over from a previous booking attempt should not carry
   // through to the guest-details/review/payment/ticket pages.
@@ -110,15 +114,30 @@ export default function HotelResults({
 
     return list;
   }, [hotels, maxPrice, starFilters, freeBreakfast, sort]);
+
+  // Reset page when filters or sorting change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [maxPrice, starFilters, freeBreakfast, sort]);
+
+  // Pagination Logic
+  const totalPages = Math.ceil(shown.length / itemsPerPage);
+  const paginatedHotels = useMemo(() => {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    return shown.slice(startIndex, startIndex + itemsPerPage);
+  }, [shown, currentPage]);
+
   const toggleStar = (star) =>
     setStarFilters((v) =>
       v.includes(star) ? v.filter((x) => x !== star) : [...v, star],
     );
+
   const openHotel = (hotel) => {
     setHotelSearch(currentSearch);
     sessionStorage.setItem(`hotel-result:${hotel.id}`, JSON.stringify(hotel));
     navigate(`/hotels/${hotel.id}`);
   };
+
   return (
     <div className="sb-app-bg sb-hotel-bg">
       <div className="sb-hotel-bg-overlay" />
@@ -205,8 +224,9 @@ export default function HotelResults({
           </div>
           {loading && <div className="sb-empty"><p>Searching available stays...</p></div>}
           {error && <div className="sb-empty"><h3>Unable to load hotels</h3><p>{error}</p></div>}
+          
           <div className="sb-hotel-grid">
-            {shown.map((hotel) => (
+            {paginatedHotels.map((hotel) => (
               <article
                 className="sb-hotel-tile"
                 key={hotel.id}
@@ -252,6 +272,42 @@ export default function HotelResults({
               </article>
             ))}
           </div>
+
+          {/* Pagination Controls */}
+          {!loading && !error && totalPages > 1 && (
+            <div className="sb-pagination" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "8px", marginTop: "24px" }}>
+              <button
+                className="sb-pagination-btn"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage((prev) => prev - 1)}
+                style={{ padding: "6px 12px", cursor: currentPage === 1 ? "not-allowed" : "pointer" }}
+              >
+                Previous
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  className={`sb-pagination-num ${currentPage === page ? "active" : ""}`}
+                  onClick={() => setCurrentPage(page)}
+                  style={{
+                    padding: "6px 12px",
+                    fontWeight: currentPage === page ? "bold" : "normal",
+                    cursor: "pointer",
+                  }}
+                >
+                  {page}
+                </button>
+              ))}
+              <button
+                className="sb-pagination-btn"
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage((prev) => prev + 1)}
+                style={{ padding: "6px 12px", cursor: currentPage === totalPages ? "not-allowed" : "pointer" }}
+              >
+                Next
+              </button>
+            </div>
+          )}
         </section>
       </main>
 

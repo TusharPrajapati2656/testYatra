@@ -326,7 +326,7 @@ export default function CabPayment({ cabSearch, cabBooking, rider, promo, onConf
           <button
             type="submit"
             className={`cab-payment-pay-btn ${isSubmitting ? "processing" : ""}`}
-            disabled={!isFormValid() || isSubmitting}
+            disabled={isSubmitting}
             onClick={payNow}
           >
             {isSubmitting ? (

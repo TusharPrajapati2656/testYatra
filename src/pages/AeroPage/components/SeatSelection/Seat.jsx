@@ -60,7 +60,7 @@ const Seat = ({ seat, onClick }) => {
     >
       {/* Seat Number */}
       <span className="seat-id">
-        {seat.column}
+        {seat.column || seat.col || seat.id}
       </span>
 
       {/* Passenger Badge */}

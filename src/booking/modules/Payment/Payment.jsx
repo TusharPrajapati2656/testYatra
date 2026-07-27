@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import {
   getTripMultiplier,
@@ -24,6 +24,19 @@ export default function Payment({
   onConfirm,
 }) {
   const navigate = useNavigate();
+
+  const effectiveBooking = useMemo(() => {
+    if (booking?.flight) return booking;
+    try {
+      const stored = sessionStorage.getItem("yt_flight_booking");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed?.flight) return parsed;
+      }
+    } catch {}
+    return booking;
+  }, [booking]);
+
   const [method, setMethod] = useState("upi");
   const [busy, setBusy] = useState(false);
   const [upi, setUpi] = useState("");
@@ -33,14 +46,14 @@ export default function Payment({
     expiry: "",
     cvv: "",
   });
-  if (!booking.flight) return <Navigate to="/flights" replace />;
+  if (!effectiveBooking.flight) return <Navigate to="/flights" replace />;
   const tripMultiplier = getTripMultiplier(search);
   const seatCost = selectedSeats.reduce(
     (sum, seat) => sum + (seat.price || 0),
     0,
   );
   const base =
-      quoteId?.totalPayable ?? ((booking.flight.price + booking.fare.extra) * search.adults * tripMultiplier),
+      quoteId?.totalPayable ?? (((effectiveBooking.flight.price || 0) + (effectiveBooking.fare?.extra || 0)) * search.adults * tripMultiplier),
     total =
       base +
       899 * search.adults * tripMultiplier +
@@ -65,7 +78,7 @@ export default function Payment({
         amount: total,
         description: `Flight booking ${search.from} to ${search.to}`,
         bookingType: "flight",
-        flightId: booking.flight.resultIndex,
+        flightId: effectiveBooking.flight.resultIndex,
       });
       if (!window.Razorpay) {
         await new Promise((resolve, reject) => {
@@ -86,18 +99,31 @@ export default function Payment({
         prefill: { email: contact.email, contact: contact.phone },
         handler: async (paymentResponse) => {
           try {
+            const formattedPassengers = (travellers || []).map((p, idx) => ({
+              Title: p.title || (p.gender === "Female" ? "Ms" : "Mr"),
+              FirstName: (p.first || p.firstName || `Passenger${idx + 1}`).trim(),
+              LastName: (p.last || p.lastName || "Traveler").trim(),
+              PaxType: idx < (search.adults || 1) ? 1 : idx < ((search.adults || 1) + (search.children || 0)) ? 2 : 3,
+              DateOfBirth: p.dateOfBirth ? (p.dateOfBirth.includes("T") ? p.dateOfBirth : `${p.dateOfBirth}T00:00:00`) : "1990-01-01T00:00:00",
+              Gender: p.gender === "Female" || ["Mrs", "Ms", "Miss"].includes(p.title) ? 2 : 1,
+              Nationality: p.nationality === "India" || !p.nationality ? "IN" : p.nationality,
+              ContactNo: idx === 0 ? contact.phone : undefined,
+              Email: idx === 0 ? contact.email : undefined,
+              IsLeadPax: idx === 0,
+              AddressLine1: "India",
+            }));
             const { data: bookingResponse } = await api.post("/api/bookings", {
               bookingType: "flight",
-              passengers: travellers,
+              passengers: formattedPassengers,
               contactEmail: contact.email,
               contactPhone: contact.phone,
-              flightId: booking.flight.resultIndex,
-              returnFlightId: booking.flight.returnResultIndex,
+              flightId: effectiveBooking.flight.resultIndex,
+              returnFlightId: effectiveBooking.flight.returnResultIndex,
               quoteId: quoteId?.quoteId,
               returnQuoteId: quoteId?.returnQuoteId,
               seatDynamic: selectedSeats.map((seat) => seat.raw || seat),
-              mealDynamic: selectedAddons?.meals || [],
-              baggage: selectedAddons?.baggage ? [selectedAddons.baggage] : [],
+              mealDynamic: (selectedAddons?.meals || []).filter((meal) => meal.raw).map((meal) => meal.raw),
+              baggage: selectedAddons?.baggage ? [selectedAddons.baggage.raw || selectedAddons.baggage] : [],
               from: search.from,
               to: search.to,
               date: search.departure,
@@ -334,8 +360,15 @@ export default function Payment({
           />
           <button
             className="sb-primary sb-pay-continue"
-            disabled={!canPay || busy}
-            onClick={pay}
+            disabled={busy}
+            onClick={() => {
+              if (!canPay) {
+                if (method === "upi") alert("Please enter a valid UPI ID (e.g. username@upi).");
+                else if (method === "card") alert("Please complete all card details (16-digit card number, holder name, MM/YY expiry, 3-digit CVV).");
+                return;
+              }
+              pay();
+            }}
           >
             {busy ? (
               <>

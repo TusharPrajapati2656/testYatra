@@ -20,6 +20,8 @@ import {
 } from "../pages/Cab/shared/cabData";
 import { defaultVisaApplicant } from "../pages/Visa/shared/visaData";
 import Footer from "../components/common/Footer/Footer";
+import Bookings from "../pages/Bookings/Bookings";
+import BookingDetail from "../pages/Bookings/BookingDetail";
 import "../pages/Package/shared/flow.css";
 import "./booking.css";
 import "../responsive.css";
@@ -237,6 +239,8 @@ const [quoteId, setQuoteId] = useState(null);
       {routes.map((route) => (
         <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
       ))}
+      <Route path="/bookings" element={<Bookings />} />
+      <Route path="/bookings/:id" element={<BookingDetail />} />
       {packageRoutes.map((route) => (
         <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
       ))}

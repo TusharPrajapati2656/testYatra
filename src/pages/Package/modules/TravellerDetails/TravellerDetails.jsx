@@ -2,12 +2,14 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Stepper from "../../../../components/common/Stepper/Stepper";
 import { defaultTraveller, defaultContact, defaultGst, defaultEmergencyContact, PACKAGE_STEPS } from "../../shared/packageData";
+import { useCountries } from "../../../../hooks/useCountries";
 import "./TravellerDetails.css";
 
 const TABS = ["Lead Traveller", "Adult 1", "Adult 2", "Child", "Infant"];
 
 export default function TravellerDetails({ traveller, setTraveller, contact, setContact, gst, setGst, emergencyContact, setEmergencyContact }) {
   const navigate = useNavigate();
+  const { countries } = useCountries();
   const [activeTab, setActiveTab] = useState(TABS[0]);
   const [error, setError] = useState("");
   const t = traveller || defaultTraveller;
@@ -48,27 +50,40 @@ export default function TravellerDetails({ traveller, setTraveller, contact, set
           <div className="sb-card" style={{ marginBottom: 18 }}>
             <h4><i className="bi bi-person" /> {activeTab}</h4>
             <div className="sb-form-grid">
-              <div className="sb-field-block"><label>Full Name</label><input type="text" value={t.fullName} onChange={(e) => setTraveller({ ...t, fullName: e.target.value })} placeholder="As per ID proof" /></div>
-              <div className="sb-field-block"><label>Date of Birth</label><input type="date" value={t.dob} onChange={(e) => setTraveller({ ...t, dob: e.target.value })} /></div>
-              <div className="sb-field-block"><label>Gender</label><select value={t.gender} onChange={(e) => setTraveller({ ...t, gender: e.target.value })}><option>Female</option><option>Male</option><option>Other</option></select></div>
-              <div className="sb-field-block"><label>ID Type</label><select value={t.idType} onChange={(e) => setTraveller({ ...t, idType: e.target.value })}><option>Aadhaar</option><option>Passport</option><option>Driving Licence</option></select></div>
-              <div className="sb-field-block sb-full"><label>ID Number</label><input type="text" value={t.idNumber} onChange={(e) => setTraveller({ ...t, idNumber: e.target.value })} placeholder="XXXX-XXXX-XXXX" /></div>
+              <div className="sb-field-block"><label>Full Name</label><input type="text" value={t.fullName || ""} onChange={(e) => setTraveller({ ...t, fullName: e.target.value })} placeholder="As per ID proof" /></div>
+              <div className="sb-field-block"><label>Date of Birth</label><input type="date" value={t.dob || ""} onChange={(e) => setTraveller({ ...t, dob: e.target.value })} /></div>
+              <div className="sb-field-block"><label>Gender</label><select value={t.gender || ""} onChange={(e) => setTraveller({ ...t, gender: e.target.value })}><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option></select></div>
+              <div className="sb-field-block"><label>Nationality</label><select value={t.nationality || "India"} onChange={(e) => setTraveller({ ...t, nationality: e.target.value })}>{countries.map((cnt) => <option key={cnt.cca2} value={cnt.name}>{cnt.flag ? `${cnt.flag} ` : ""}{cnt.name}</option>)}</select></div>
+              <div className="sb-field-block"><label>ID Type</label><select value={t.idType || ""} onChange={(e) => setTraveller({ ...t, idType: e.target.value })}><option value="Aadhaar">Aadhaar</option><option value="Passport">Passport</option><option value="Driving Licence">Driving Licence</option></select></div>
+              <div className="sb-field-block sb-full"><label>ID Number</label><input type="text" value={t.idNumber || ""} onChange={(e) => setTraveller({ ...t, idNumber: e.target.value })} placeholder="XXXX-XXXX-XXXX" /></div>
             </div>
           </div>
 
           <div className="sb-card" style={{ marginBottom: 18 }}>
             <h4><i className="bi bi-telephone" /> Contact Information</h4>
             <div className="sb-form-grid">
-              <div className="sb-field-block"><label>Mobile Number</label><input type="tel" value={c.mobile} onChange={(e) => setContact({ ...c, mobile: e.target.value })} placeholder="+91 90000 00000" /></div>
-              <div className="sb-field-block"><label>Email Address</label><input type="email" value={c.email} onChange={(e) => setContact({ ...c, email: e.target.value })} placeholder="you@example.com" /></div>
+              <div className="sb-field-block">
+                <label>Mobile Country Code &amp; Number</label>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <select value={c.countryCode || "+91"} onChange={(e) => setContact({ ...c, countryCode: e.target.value })} style={{ width: "110px", padding: "8px", borderRadius: "6px", border: "1px solid #ced4da" }}>
+                    {countries.map((cnt) => (
+                      <option key={cnt.cca2 + (cnt.dialCode || "")} value={cnt.dialCode || "+91"}>
+                        {cnt.flag ? `${cnt.flag} ` : ""}{cnt.dialCode}
+                      </option>
+                    ))}
+                  </select>
+                  <input type="tel" value={c.mobile || ""} onChange={(e) => setContact({ ...c, mobile: e.target.value })} placeholder="90000 00000" style={{ flex: 1 }} />
+                </div>
+              </div>
+              <div className="sb-field-block"><label>Email Address</label><input type="email" value={c.email || ""} onChange={(e) => setContact({ ...c, email: e.target.value })} placeholder="you@example.com" /></div>
             </div>
           </div>
 
           <div className="sb-card" style={{ marginBottom: 18 }}>
             <h4><i className="bi bi-receipt" /> GST Details <span className="sb-optional-tag">(optional, for business travel)</span></h4>
             <div className="sb-form-grid">
-              <div className="sb-field-block"><label>Company Name</label><input type="text" value={g.company} onChange={(e) => setGst({ ...g, company: e.target.value })} placeholder="Company Pvt. Ltd." /></div>
-              <div className="sb-field-block"><label>GSTIN</label><input type="text" value={g.gstin} onChange={(e) => setGst({ ...g, gstin: e.target.value })} placeholder="22AAAAA0000A1Z5" /></div>
+              <div className="sb-field-block"><label>Company Name</label><input type="text" value={g.company || ""} onChange={(e) => setGst({ ...g, company: e.target.value })} placeholder="Company Pvt. Ltd." /></div>
+              <div className="sb-field-block"><label>GSTIN</label><input type="text" value={g.gstin || ""} onChange={(e) => setGst({ ...g, gstin: e.target.value })} placeholder="22AAAAA0000A1Z5" /></div>
             </div>
           </div>
 
@@ -80,9 +95,9 @@ export default function TravellerDetails({ traveller, setTraveller, contact, set
           <div className="sb-card">
             <h4><i className="bi bi-exclamation-triangle" /> Emergency Contact</h4>
             <div className="sb-form-grid">
-              <div className="sb-field-block"><label>Contact Name</label><input type="text" value={e.name} onChange={(ev) => setEmergencyContact({ ...e, name: ev.target.value })} placeholder="Full name" /></div>
-              <div className="sb-field-block"><label>Relationship</label><input type="text" value={e.relation} onChange={(ev) => setEmergencyContact({ ...e, relation: ev.target.value })} placeholder="e.g. Parent, Spouse" /></div>
-              <div className="sb-field-block sb-full"><label>Contact Number</label><input type="tel" value={e.phone} onChange={(ev) => setEmergencyContact({ ...e, phone: ev.target.value })} placeholder="+91 90000 00000" /></div>
+              <div className="sb-field-block"><label>Contact Name</label><input type="text" value={e.name || ""} onChange={(ev) => setEmergencyContact({ ...e, name: ev.target.value })} placeholder="Full name" /></div>
+              <div className="sb-field-block"><label>Relationship</label><input type="text" value={e.relation || ""} onChange={(ev) => setEmergencyContact({ ...e, relation: ev.target.value })} placeholder="e.g. Parent, Spouse" /></div>
+              <div className="sb-field-block sb-full"><label>Contact Number</label><input type="tel" value={e.phone || ""} onChange={(ev) => setEmergencyContact({ ...e, phone: ev.target.value })} placeholder="+91 90000 00000" /></div>
             </div>
           </div>
         </div>

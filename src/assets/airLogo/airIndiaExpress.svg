@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" role="img" aria-labelledby="title desc">
+  <title id="title">Air India Express</title>
+  <desc id="desc">Air India Express wordmark</desc>
+  <rect width="320" height="96" rx="16" fill="#fff"/>
+  <path d="M24 68c25-31 49-46 74-46 17 0 29 7 37 19-13-6-25-8-36-5-18 5-35 16-51 32z" fill="#ef6b2e"/>
+  <path d="M32 70c27-13 51-17 73-12 11 2 21 7 30 14-18-3-34-3-48 0-18 3-36 3-55-2z" fill="#e3a524"/>
+  <text x="126" y="44" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#e5672c">air india</text>
+  <text x="126" y="68" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#6d1d54">express</text>
+</svg>

@@ -212,6 +212,15 @@ body {
   padding: 0.8rem 1.2rem;
   font-weight: 700;
   box-shadow: 0 0.5rem 1.4rem rgba(8, 125, 209, 0.22);
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease, transform 0.1s ease;
+}
+.sb-primary:hover:not(:disabled) {
+  background: #0056b3;
+  transform: translateY(-1px);
+}
+.sb-primary:active:not(:disabled) {
+  transform: translateY(0);
 }
 .sb-primary:disabled {
   opacity: 0.55;

@@ -32,6 +32,7 @@ export const cities = [
 export const airlines = {
   IndiGo: { code: "6E", color: "#26378a" },
   "Air India": { code: "AI", color: "#d92d55" },
+  "Air India Express": { code: "IX", color: "#d92d55" },
   "Akasa Air": { code: "QP", color: "#ef6c38" },
   SpiceJet: { code: "SG", color: "#d71920" },
 };

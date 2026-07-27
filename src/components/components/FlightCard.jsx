@@ -77,7 +77,7 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
         <div className="fl-airline">
           <div className="fl-airline__logo">
             <img
-              src={AIRLINE_LOGOS[airline.name]}
+              src={AIRLINE_LOGOS[airline.name] || AIRLINE_LOGOS["Air India"]}
               alt={airline.name}
               className="fl-airline__image"
             />

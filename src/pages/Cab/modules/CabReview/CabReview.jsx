@@ -1,24 +1,26 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   MdLocationOn,
   MdDirectionsCar,
   MdPerson,
-  MdTag,
   MdReceipt,
   MdLockOutline,
   MdSecurity,
   MdCurrencyRupee,
   MdAccessTime,
-  MdSupportAgent,
   MdAcUnit,
+  MdPhone,
+  MdEmail,
+  MdWc,
+  MdEdit,
+  MdCheckCircle,
+  MdStickyNote2,
 } from "react-icons/md";
 import Header from "../../../../components/common/Header/Header";
 import {
-  CAB_STEPS,
   defaultCabSearch,
   getCabFareBreakup,
-  money,
 } from "../../shared/cabData";
 import "./CabReview.css";
 
@@ -31,9 +33,53 @@ export default function CabReview({
 }) {
   const navigate = useNavigate();
   const [code, setCode] = useState("");
-  const cab = cabBooking?.cab;
+
+  const effectiveCabBooking = useMemo(() => {
+    if (cabBooking?.cab) return cabBooking;
+    try {
+      const stored = sessionStorage.getItem("yt_cab_booking");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed?.cab) return parsed;
+      }
+    } catch {}
+    return cabBooking;
+  }, [cabBooking]);
+
+  const cab = effectiveCabBooking?.cab;
   const search = cabSearch || defaultCabSearch;
-  const fare = cabBooking?.fare || getCabFareBreakup(cab);
+
+  const rawBaseFare = Number(
+    effectiveCabBooking?.fare?.baseFare ||
+    effectiveCabBooking?.fare?.base ||
+    cab?.fare ||
+    cab?.feeQuote?.baseFare ||
+    cab?.backendRate?.fare?.totalAmount ||
+    cab?.backendRate?.fare?.baseFare ||
+    2450
+  );
+
+  const rawTaxes = Number(
+    effectiveCabBooking?.fare?.taxes ||
+    cab?.feeQuote?.convenienceFeeAndTaxes ||
+    Math.round(rawBaseFare * 0.05) ||
+    144
+  );
+
+  const rawDiscount = Number(effectiveCabBooking?.fare?.discount || 0);
+
+  const fare = {
+    baseFare: rawBaseFare,
+    taxes: rawTaxes,
+    discount: rawDiscount,
+    grandTotal: rawBaseFare + rawTaxes - rawDiscount,
+  };
+
+  const formatMoney = (val) => {
+    const num = Number(val);
+    if (isNaN(num) || num <= 0) return "₹0";
+    return `₹${num.toLocaleString("en-IN")}`;
+  };
 
   const totalSavings = promo ? 100 : 0;
 
@@ -132,11 +178,17 @@ export default function CabReview({
               </div>
 
               <div className="sb-review-route-meta-info">
-                <span>{search.tripType.replace("-", " ")}</span>
+                <span style={{ textTransform: "capitalize", fontWeight: "600" }}>{(search.tripType || "One Way").replace("-", " ")}</span>
                 <span className="sb-meta-bullet">•</span>
                 <span>
-                  {search.pickupDate} at {search.pickupTime}
+                  Departure: {search.pickupDate} at {search.pickupTime}
                 </span>
+                {search.returnDate && (
+                  <>
+                    <span className="sb-meta-bullet">•</span>
+                    <span>Return: {search.returnDate}</span>
+                  </>
+                )}
               </div>
             </section>
 
@@ -165,7 +217,6 @@ export default function CabReview({
 
               <div className="sb-review-cab-row-content">
                 <div className="sb-review-cab-img-wrapper">
-                  {/* <MdDirectionsCar className="sb-review-placeholder-car-svg" /> */}
                   {cab?.image && <img src={cab.image} alt={cab.name || "Cab"} />}
                 </div>
                 <div className="sb-review-cab-details">
@@ -178,214 +229,180 @@ export default function CabReview({
                   </h3>
                   <div className="sb-review-cab-specs-inline">
                     <span>
-                      <MdPerson className="sb-review-spec-icon" />{" "}
-                      {cab?.seats || 0} Seats
+                      <MdPerson className="sb-review-spec-inline-icon" />{" "}
+                      {cab?.seats || 4} Seats
                     </span>
-                    <span className="sb-meta-bullet">•</span>
+                    <span className="sb-review-spec-separator">•</span>
                     <span>
-                      <MdAcUnit className="sb-review-spec-icon" />{" "}
-                      {cab?.ac !== false ? "AC" : "Non-AC"}
-                    </span>
-                    <span className="sb-meta-bullet">•</span>
-                    <span>
-                      <MdAccessTime className="sb-review-spec-icon" /> ETA{" "}
-                      {cab?.eta || ""}
+                      <MdAcUnit className="sb-review-spec-inline-icon" />{" "}
+                      {cab?.ac ? "AC" : "Non-AC"}
                     </span>
                   </div>
-                </div>
-                <div className="sb-review-cab-fare-block">
-                  <span className="sb-review-cab-fare-amount">
-                    {money(cab?.fare || 0)}
-                  </span>
                 </div>
               </div>
             </section>
 
-            {/* Rider Details Card */}
+            {/* Upgraded Rider Details Summary Card */}
             <section
-              className="sb-card sb-review-card"
-              aria-label="Rider Details"
+              className="sb-card sb-review-card sb-review-rider-upgraded-card"
+              aria-label="Rider Details Summary"
             >
               <div className="sb-card-header-group">
                 <div className="review-card-header">
-                  <div className="sb-title-icon-container">
+                  <div className="sb-title-icon-container" style={{ background: "linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)", color: "#1d4ed8" }}>
                     <MdPerson className="sb-title-icon" />
                   </div>
                   <div className="sb-card-header-meta">
-                    <h2 className="sb-card-title">Rider details</h2>
+                    <h2 className="sb-card-title">Rider & Contact Details</h2>
+                    <p className="sb-card-subtitle" style={{ fontSize: "13px", color: "#64748b", margin: "2px 0 0" }}>
+                      Driver & trip updates will be sent to this contact
+                    </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   className="sb-review-btn-outline-action"
-                  onClick={() => navigate(-1)}
+                  onClick={() => navigate("/cab/rider-details")}
+                  style={{ display: "flex", alignItems: "center", gap: "6px" }}
                 >
-                  Edit details
+                  <MdEdit style={{ fontSize: "14px" }} /> Edit
                 </button>
               </div>
 
-              <div className="sb-review-rider-content">
-                <h3 className="sb-review-rider-name">
-                  {rider?.name || ""}
-                </h3>
-                <p className="sb-review-rider-contact">
-                  <span>{rider?.phone || "+91 90000 00000"}</span>
-                  <span className="sb-meta-bullet">•</span>
-                  <span>{rider?.email || ""}</span>
-                </p>
+              {/* Rider Avatar Header */}
+              <div className="sb-review-rider-profile-header">
+                <div className="sb-review-rider-avatar">
+                  {rider?.name ? rider.name.charAt(0).toUpperCase() : "G"}
+                </div>
+                <div className="sb-review-rider-main-info">
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <h3 className="sb-review-rider-name">{rider?.name || "Guest Rider"}</h3>
+                    <span className="sb-review-rider-verified-badge">
+                      <MdCheckCircle style={{ fontSize: "13px" }} /> Primary Contact
+                    </span>
+                  </div>
+                  <span className="sb-review-rider-sub">Passenger details for booking voucher</span>
+                </div>
+              </div>
+
+              {/* Upgraded 2-Column Info Grid */}
+              <div className="sb-review-upgraded-info-grid">
+                <div className="sb-review-info-tile">
+                  <div className="sb-review-tile-icon-box">
+                    <MdPhone />
+                  </div>
+                  <div className="sb-review-tile-content">
+                    <span className="sb-review-tile-label">Phone Number</span>
+                    <strong className="sb-review-tile-value">
+                      {rider?.countryCode || "+91"} {rider?.phone || "Not provided"}
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="sb-review-info-tile">
+                  <div className="sb-review-tile-icon-box">
+                    <MdEmail />
+                  </div>
+                  <div className="sb-review-tile-content">
+                    <span className="sb-review-tile-label">Email Address</span>
+                    <strong className="sb-review-tile-value">
+                      {rider?.email || "Not provided"}
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="sb-review-info-tile">
+                  <div className="sb-review-tile-icon-box">
+                    <MdWc />
+                  </div>
+                  <div className="sb-review-tile-content">
+                    <span className="sb-review-tile-label">Gender</span>
+                    <strong className="sb-review-tile-value">
+                      {rider?.gender || "Not provided"}
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="sb-review-info-tile sb-review-tile-full">
+                  <div className="sb-review-tile-icon-box" style={{ background: "#fef3c7", color: "#d97706" }}>
+                    <MdLocationOn />
+                  </div>
+                  <div className="sb-review-tile-content">
+                    <span className="sb-review-tile-label">Pickup Location</span>
+                    <strong className="sb-review-tile-value">
+                      {rider?.pickupLocation || search.pickup || "Not provided"}
+                    </strong>
+                  </div>
+                </div>
+
                 {rider?.instructions && (
-                  <div className="sb-review-rider-instructions">
-                    <p>
-                      <strong>Instructions:</strong> {rider.instructions}
-                    </p>
+                  <div className="sb-review-info-tile sb-review-tile-full" style={{ background: "#f8fafc" }}>
+                    <div className="sb-review-tile-icon-box" style={{ background: "#e0e7ff", color: "#4338ca" }}>
+                      <MdStickyNote2 />
+                    </div>
+                    <div className="sb-review-tile-content">
+                      <span className="sb-review-tile-label">Special Instructions</span>
+                      <strong className="sb-review-tile-value" style={{ fontWeight: "500", color: "#334155" }}>
+                        {rider.instructions}
+                      </strong>
+                    </div>
                   </div>
                 )}
               </div>
             </section>
-
-            {/* Promo Code Card */}
-            <section className="sb-card sb-review-card" aria-label="Promo Code">
-              <div className="sb-card-header-group">
-                <div className="review-card-header">
-                  <div className="sb-title-icon-container">
-                    <MdTag className="sb-title-icon" />
-                  </div>
-                  <div className="sb-card-header-meta">
-                    <h2 className="sb-card-title">Promo code</h2>
-                  </div>
-                </div>
-              </div>
-
-              <div className="sb-review-coupon-row">
-                <input
-                  value={code}
-                  onChange={(event) => setCode(event.target.value)}
-                  placeholder="Enter promo code"
-                  className="sb-review-coupon-input"
-                />
-                <button
-                  className="sb-review-coupon-apply-btn"
-                  onClick={() => setPromo?.(Boolean(code.trim()))}
-                >
-                  APPLY
-                </button>
-              </div>
-            </section>
           </div>
 
-          {/* Sticky Price Summary Card */}
-          <aside
-            className="sb-card sb-summary-card var-review-summary-card"
-            aria-labelledby="price-summary-heading"
-          >
-            <div className="sb-summary-header">
-              <div className="sb-summary-title-group">
-                <MdReceipt className="sb-summary-heading-icon" />
-                <h4 id="price-summary-heading" className="sb-summary-title">
-                  Price summary
-                </h4>
-              </div>
-            </div>
+          {/* Sidebar Stack */}
+          <aside className="sb-review-sidebar-stack">
+            <div className="sb-card sb-review-fare-card">
+              <h3 className="sb-review-sidebar-heading">
+                <MdReceipt className="sb-review-sidebar-icon" /> Fare Summary
+              </h3>
 
-            <div className="sb-review-price-rows-stack">
-              <div className="sb-summary-row">
-                <span className="sb-row-label">Base fare</span>
-                <span className="sb-row-value">{money(fare.base)}</span>
+              <div className="sb-review-fare-rows">
+                <div className="sb-review-fare-line">
+                  <span>Base Fare</span>
+                  <span>{formatMoney(fare.baseFare)}</span>
+                </div>
+                <div className="sb-review-fare-line">
+                  <span>Taxes & Service Fees</span>
+                  <span>{formatMoney(fare.taxes)}</span>
+                </div>
+                {fare.discount > 0 && (
+                  <div className="sb-review-fare-line sb-review-discount">
+                    <span>Discount</span>
+                    <span>-{formatMoney(fare.discount)}</span>
+                  </div>
+                )}
+                {totalSavings > 0 && (
+                  <div className="sb-review-fare-line sb-review-discount">
+                    <span>Promo Savings</span>
+                    <span>-{formatMoney(totalSavings)}</span>
+                  </div>
+                )}
               </div>
-              <div className="sb-summary-row">
-                <span className="sb-row-label">Taxes</span>
-                <span className="sb-row-value">{money(fare.taxes)}</span>
+
+              <div className="sb-review-divider"></div>
+
+              <div className="sb-review-total-line">
+                <span>Total Amount</span>
+                <strong>{formatMoney(fare.grandTotal - totalSavings)}</strong>
               </div>
-              <div className="sb-summary-row sb-review-row-highlight-green">
-                <span className="sb-row-label">Promo discount</span>
-                <span className="sb-row-value">
-                  {promo ? `-${money(100)}` : money(0)}
-                </span>
+
+              <button
+                type="button"
+                className="sb-continue-btn sb-review-pay-btn"
+                onClick={() => navigate("/cab/payment")}
+              >
+                Proceed to Payment
+              </button>
+
+              <div className="sb-review-secure-tag">
+                <MdLockOutline /> 100% Safe & Encrypted Payment
               </div>
-              <div className="sb-summary-row">
-                <span className="sb-row-label">Convenience fee</span>
-                <span className="sb-row-value">{money(fare.convenience)}</span>
-              </div>
-            </div>
-
-            <hr className="sb-summary-separator" />
-
-            <div className="sb-review-row-total-final">
-              <span className="sb-review-total-label">Total</span>
-              <span className="sb-review-total-amount">
-                {money(fare.total - totalSavings)}
-              </span>
-            </div>
-
-            <div className="sb-review-savings-alert-box">
-              <span className="sb-review-savings-alert-icon-tag">%</span>
-              <div className="sb-review-savings-alert-text">
-                <h6>You saved</h6>
-                <p>{money(totalSavings)} on this booking</p>
-              </div>
-            </div>
-
-            <button
-              className="sb-continue-btn sb-review-pay-now-btn"
-              onClick={() => navigate("/cab/payment")}
-            >
-              <MdLockOutline className="sb-review-btn-lock-icon" />
-              <span>PROCEED TO PAYMENT</span>
-            </button>
-
-            <div className="sb-review-summary-security-footer">
-              <span>Secure payments</span>
-              <span className="sb-meta-bullet">•</span>
-              <span>100% safe & reliable</span>
             </div>
           </aside>
         </div>
-
-        {/* Bottom Trust Section */}
-        <section
-          className="sb-trust-container"
-          aria-label="Trust and reliability features"
-        >
-          <div className="sb-trust-item">
-            <div className="sb-trust-icon-outer">
-              <MdSecurity className="sb-trust-icon" />
-            </div>
-            <div className="sb-trust-meta">
-              <h6>Safe & Secure</h6>
-              <p>Verified drivers & secure rides</p>
-            </div>
-          </div>
-
-          <div className="sb-trust-item">
-            <div className="sb-trust-icon-outer">
-              <MdCurrencyRupee className="sb-trust-icon" />
-            </div>
-            <div className="sb-trust-meta">
-              <h6>Best Price Guarantee</h6>
-              <p>Get the best price, always</p>
-            </div>
-          </div>
-
-          <div className="sb-trust-item">
-            <div className="sb-trust-icon-outer">
-              <MdAccessTime className="sb-trust-icon" />
-            </div>
-            <div className="sb-trust-meta">
-              <h6>On-time Pickup</h6>
-              <p>Reliable & on-time pickups</p>
-            </div>
-          </div>
-
-          <div className="sb-trust-item">
-            <div className="sb-trust-icon-outer">
-              <MdSupportAgent className="sb-trust-icon" />
-            </div>
-            <div className="sb-trust-meta">
-              <h6>24x7 Support</h6>
-              <p>We're here to help you</p>
-            </div>
-          </div>
-        </section>
       </main>
     </>
   );

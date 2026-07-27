@@ -163,9 +163,13 @@ function RideOptionCard({
 
       <div className="ride-card__image">
           <img
-            src={option.image}
-            alt={option.name}
+            src={option.image || Mini}
+            alt={option.name || "Cab"}
             className="ride-card__image-img"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = Mini;
+            }}
             loading="lazy"
           />
       </div>

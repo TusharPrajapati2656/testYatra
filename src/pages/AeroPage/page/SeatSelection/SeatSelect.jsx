@@ -19,7 +19,7 @@ const mealImages = [
   Mealimage,
 ];
 
-const mealOptions = [
+const legacyMealOptions = [
   {
     id: "veg1",
     type: "Veg",
@@ -102,7 +102,7 @@ const mealOptions = [
   },
 ];
 
-const baggageOptions = [
+const legacyBaggageOptions = [
   {
     id: "base",
     title: "Included Baggage",
@@ -148,9 +148,11 @@ const SeatSelection = ({
   onContinue,
   onBack,
   remoteSeats = null,
+  remoteBaggage = [],
+  remoteMeals = [],
 }) => {
   const [selectedMeals, setSelectedMeals] = useState({});
-  const [selectedBaggage, setSelectedBaggage] = useState(baggageOptions[0]);
+  const [selectedBaggage, setSelectedBaggage] = useState(null);
   const [activeComfortTab, setActiveComfortTab] = useState("seat");
 
   // Hook elements
@@ -167,9 +169,34 @@ const SeatSelection = ({
     resetSelection,
   } = useSeatSelection(travellerData, remoteSeats);
 
+  const baggageOptions = useMemo(() => remoteBaggage.map((option, index) => ({
+    id: String(option.Code || option.code || `baggage-${index}`),
+    title: option.Description || `${option.Weight || 0} kg check-in baggage`,
+    desc: option.Origin && option.Destination ? `${option.Origin} to ${option.Destination}` : "Additional baggage",
+    price: Number(option.Price || 0),
+    currency: option.Currency || "INR",
+    raw: option,
+  })), [remoteBaggage]);
+
+  const mealOptions = useMemo(() => {
+    const apiMeals = remoteMeals.map((option, index) => ({
+    id: String(option.Code || option.code || `meal-${index}`),
+    type: /non.?veg|chicken|fish|mutton|egg/i.test(option.Description || option.AirlineDescription || "") ? "Non Veg" : "Veg",
+    title: option.Description || option.AirlineDescription || "Meal",
+    desc: option.AirlineDescription || option.Description || "In-flight meal",
+    price: Number(option.Price || 0),
+    currency: option.Currency || "INR",
+    raw: option,
+    }));
+    return apiMeals;
+  }, [remoteMeals]);
+
+  const selectedBaggageOption = selectedBaggage || baggageOptions[0] || null;
+
   const selectedCount = selectedSeats?.length || 0;
-  const isSeatSelectionComplete = selectedCount === passengers.length;
-  const selectedSeatLabels = selectedSeats
+
+  const isSeatSelectionComplete = selectedSeats?.length === passengers.length;
+  const selectedSeatLabels = (selectedSeats || [])
     .map((seat) => seat.id || seat)
     .join(", ");
 
@@ -180,18 +207,18 @@ const SeatSelection = ({
         const meal = mealOptions.find((m) => m.id === id);
         return { ...meal, qty };
       });
-  }, [selectedMeals]);
+  }, [selectedMeals, mealOptions]);
 
   const totalMealsPrice = useMemo(() => {
     return mealsSummaryList.reduce(
-      (sum, item) => sum + item.price * item.qty,
+      (sum, item) => sum + (item.price || 0) * item.qty,
       0,
     );
   }, [mealsSummaryList]);
 
   const addonsTotal = useMemo(
-    () => totalMealsPrice + selectedBaggage.price * passengers.length,
-    [totalMealsPrice, selectedBaggage, passengers.length],
+    () => totalMealsPrice + (selectedBaggageOption?.price || 0) * passengers.length,
+    [totalMealsPrice, selectedBaggageOption, passengers.length],
   );
 
   const finalTotal = grandTotal + addonsTotal;
@@ -203,34 +230,21 @@ const SeatSelection = ({
   const routeFrom = search.from || flight.from || "--";
   const routeTo = search.to || flight.to || "--";
 
-  const handleIncreaseMeal = (mealId) => {
-    setSelectedMeals((prev) => ({
-      ...prev,
-      [mealId]: (prev[mealId] || 0) + 1,
-    }));
-  };
+  const handleContinue = () => {
+    const seatList = (passengers || [])
+      .filter((p) => p.seat)
+      .map((p) => {
+        const found = (remoteSeats || []).find(
+          (s) => s.id === p.seat || s.code === p.seat,
+        );
+        return found || { id: p.seat, code: p.seat, price: 0 };
+      });
 
-  const handleDecreaseMeal = (mealId) => {
-    setSelectedMeals((prev) => {
-      const currentQty = prev[mealId] || 0;
-      if (currentQty <= 1) {
-        const updated = { ...prev };
-        delete updated[mealId];
-        return updated;
-      }
-      return { ...prev, [mealId]: currentQty - 1 };
+    onContinue?.({
+      seats: seatList,
+      meals: mealsSummaryList,
+      baggage: selectedBaggageOption,
     });
-  };
-
-  const handleProceedCheck = (actionFn) => {
-    if (!isSeatSelectionComplete) {
-      alert(
-        `⚠️ Please select seats for all passengers (${selectedCount}/${passengers.length} Selected) before proceeding!`,
-      );
-      setActiveComfortTab("seat");
-      return;
-    }
-    actionFn?.();
   };
 
   return (
@@ -285,9 +299,7 @@ const SeatSelection = ({
               <button
                 type="button"
                 className="skip-btn"
-                onClick={() =>
-                  handleProceedCheck(() => onContinue?.({ seats: selectedSeats, meals: mealsSummaryList, baggage: selectedBaggage }))
-                }
+                onClick={handleContinue}
               >
                 Skip add-ons
               </button>
@@ -350,12 +362,13 @@ const SeatSelection = ({
 
               {activeComfortTab === "baggage" && (
                 <div className="comfort-option-grid">
+                  {baggageOptions.length === 0 && <p className="comfort-empty">Baggage options are not available for this flight.</p>}
                   {baggageOptions.map((option) => (
                     <button
                       key={option.id}
                       type="button"
                       className={`baggage-card ${
-                        selectedBaggage.id === option.id ? "selected" : ""
+                        selectedBaggageOption?.id === option.id ? "selected" : ""
                       }`}
                       onClick={() => setSelectedBaggage(option)}
                     >
@@ -374,10 +387,10 @@ const SeatSelection = ({
                   ))}
                 </div>
               )}
-
               {/* MEAL MULTI QUANTITY SUB VIEW */}
               {activeComfortTab === "meal" && (
                 <div className="meal-grid">
+                  {mealOptions.length === 0 && <p className="comfort-empty">Meal options are not available for this flight.</p>}
                   {mealOptions.map((meal) => {
                     const quantity = selectedMeals[meal.id] || 0;
 
@@ -412,9 +425,7 @@ const SeatSelection = ({
                                 >
                                   −
                                 </button>
-
                                 <span>{quantity}</span>
-
                                 <button
                                   type="button"
                                   onClick={() => handleIncreaseMeal(meal.id)}
@@ -443,13 +454,11 @@ const SeatSelection = ({
 
           <div className="bottom-actions">
             <button
+              type="button"
               className="continue-btn"
-              onClick={() =>
-                handleProceedCheck(() => onContinue?.({ seats: selectedSeats, meals: mealsSummaryList, baggage: selectedBaggage }))
-              }
-              disabled={!isSeatSelectionComplete}
+              onClick={handleContinue}
             >
-              Continue to payment
+              Continue to payment →
             </button>
             <button type="button" className="back-link" onClick={onBack}>
               Back
@@ -471,8 +480,8 @@ const SeatSelection = ({
                 price: totalMealsPrice,
               },
               {
-                label: selectedBaggage.title,
-                price: selectedBaggage.price * passengers.length,
+                label: selectedBaggageOption?.title || "Baggage",
+                price: (selectedBaggageOption?.price || 0) * passengers.length,
               },
             ]}
             finalTotal={finalTotal}
@@ -535,14 +544,23 @@ const SeatSelection = ({
               <span>Baggage</span>
               <span>
                 <strong>
-                  {selectedBaggage.title}{" "}
-                  {selectedBaggage.price > 0
-                    ? `(₹${selectedBaggage.price})`
+                  {selectedBaggageOption?.title || "No baggage option selected"}{" "}
+                  {(selectedBaggageOption?.price || 0) > 0
+                    ? `(${selectedBaggageOption.currency} ${selectedBaggageOption.price})`
                     : "(Included)"}
                 </strong>
               </span>
             </div>
           </section>
+
+          <button
+            type="button"
+            className="continue-btn"
+            style={{ width: "100%", marginTop: "16px", padding: "14px 20px", fontSize: "1.1rem", fontWeight: "600", borderRadius: "8px" }}
+            onClick={handleContinue}
+          >
+            Continue to payment →
+          </button>
 
           <button
             className="reset-btn"

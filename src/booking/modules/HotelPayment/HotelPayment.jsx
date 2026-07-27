@@ -262,8 +262,15 @@ export default function HotelPayment({ search, booking, setHotelBooking, guest, 
           <PriceSummary type="hotel" search={search} booking={booking} promo={promo} />
           <button
             className="sb-primary sb-pay-continue"
-            disabled={!canPay || busy}
-            onClick={pay}
+            disabled={busy}
+            onClick={() => {
+              if (!canPay) {
+                if (method === "upi") alert("Please enter a valid UPI ID (e.g. username@upi).");
+                else if (method === "card") alert("Please complete all card details (16-digit card number, holder name, MM/YY expiry, 3-digit CVV).");
+                return;
+              }
+              pay();
+            }}
           >
             {busy ? (
               <>

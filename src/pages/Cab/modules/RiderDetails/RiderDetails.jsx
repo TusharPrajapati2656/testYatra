@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   MdSecurity,
@@ -31,25 +31,52 @@ import { FaChevronDown } from "react-icons/fa";
 import Header from "../../../../components/common/Header/Header";
 
 import { defaultRider, money } from "../../shared/cabData";
+import { useCountries } from "../../../../hooks/useCountries";
 import BookingLayout from "./BookingLayout";
 import "./RiderDetails.css";
 
 export default function RiderDetails({ cabBooking, rider, setRider }) {
+  const { countries } = useCountries();
   const [isGenderOpen, setIsGenderOpen] = useState(false);
+  const [isCountryOpen, setIsCountryOpen] = useState(false);
+  const [countrySearch, setCountrySearch] = useState("");
   const [showFareBreakup, setShowFareBreakup] = useState(false);
   const [couponCode, setCouponCode] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [showErrorPopup, setShowErrorPopup] = useState(false);
+  const [popupMessage, setPopupMessage] = useState("");
 
   const genderOptions = ["Male", "Female", "Other"];
   const navigate = useNavigate();
+
+  const effectiveCabBooking = useMemo(() => {
+    if (cabBooking?.cab) return cabBooking;
+    try {
+      const stored = sessionStorage.getItem("yt_cab_booking");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed?.cab) return parsed;
+      }
+    } catch { }
+    return cabBooking;
+  }, [cabBooking]);
+
   const currentRider = rider || defaultRider;
-  const cab = cabBooking?.cab;
+  const cab = effectiveCabBooking?.cab;
+  const activeTripTypeId = effectiveCabBooking?.backendRequest?.tripType || (effectiveCabBooking?.tripType === "round-trip" ? 2 : 1);
+  const [selectedTripTypeId, setSelectedTripTypeId] = useState(activeTripTypeId);
+
+  useEffect(() => {
+    if (activeTripTypeId) {
+      setSelectedTripTypeId(activeTripTypeId);
+    }
+  }, [activeTripTypeId]);
+
   const tripTypes = [
     {
       id: 1,
       title: "One Way",
       icon: <MdDirectionsCar />,
-      active: true,
     },
     {
       id: 2,
@@ -78,38 +105,84 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
   const inclusions = cab?.backendRate?.inclusions || [];
   const exclusions = cab?.backendRate?.exclusions || [];
 
-  const importantInformation = [
-    {
-      title: "Pickup Details",
-      icon: <MdLocationOn />,
-      description:
-        "Driver will arrive 15 minutes before pickup. Please keep your phone reachable.",
-    },
-    {
-      title: "Cab Usage",
-      icon: <MdDirectionsCar />,
-      description:
-        "Package includes fixed kilometers and duration. Extra usage will be charged separately.",
-    },
-    {
-      title: "Luggage Policy",
-      icon: <MdLuggage />,
-      description:
-        "Maximum 2 medium bags for Sedan. Extra luggage may require a larger vehicle.",
-    },
-    {
-      title: "Safety",
-      icon: <MdVerified />,
-      description:
-        "All partner drivers are KYC verified with GPS-enabled trips and emergency support.",
-    },
-    {
-      title: "Extra Charges",
-      icon: <MdCurrencyRupee />,
-      description:
-        "Additional waiting time, toll updates or extra kilometers will be payable directly.",
-    },
-  ];
+  const rawImportantInfo =
+    cab?.importantInformation ||
+    cab?.instructions ||
+    cab?.terms ||
+    cab?.backendRate?.importantInformation ||
+    cab?.backendRate?.instructions ||
+    cab?.backendRate?.terms;
+
+  const importantInformation = useMemo(() => {
+    if (Array.isArray(rawImportantInfo) && rawImportantInfo.length > 0) {
+      return rawImportantInfo.map((item, idx) => {
+        if (typeof item === "string") {
+          return {
+            title: `Term ${idx + 1}`,
+            icon: idx === 0 ? <MdLocationOn /> : idx === 1 ? <MdDirectionsCar /> : <MdVerified />,
+            description: item,
+          };
+        }
+        return {
+          title: item.title || item.heading || `Information ${idx + 1}`,
+          icon: item.icon || <MdVerified />,
+          description: item.description || item.text || item.info || "Follow driver and booking instructions.",
+        };
+      });
+    }
+
+    if (typeof rawImportantInfo === "string" && rawImportantInfo.trim()) {
+      return [
+        {
+          title: "Supplier Instructions",
+          icon: <MdVerified />,
+          description: rawImportantInfo,
+        },
+        {
+          title: "Luggage Policy",
+          icon: <MdLuggage />,
+          description: `Capacity: Up to ${cab?.bagCapacity || 2} bags. Extra luggage may require a larger vehicle.`,
+        },
+        {
+          title: "Safety",
+          icon: <MdVerified />,
+          description: "All partner drivers are KYC verified with GPS-enabled trips and 24x7 helpline support.",
+        },
+      ];
+    }
+
+    return [
+      {
+        title: "Pickup Details",
+        icon: <MdLocationOn />,
+        description: "Driver details will be shared prior to departure. Please keep your mobile reachable.",
+      },
+      {
+        title: "Cab Usage & KM Limit",
+        icon: <MdDirectionsCar />,
+        description: cab?.extraKmRate
+          ? `Included distance as per fare. Extra kilometers charged at ₹${cab.extraKmRate}/km.`
+          : "Fare includes fixed distance & time limit. Extra kilometers/hours charged separately.",
+      },
+      {
+        title: "Luggage Policy",
+        icon: <MdLuggage />,
+        description: `Capacity: Up to ${cab?.bagCapacity || 2} medium bags (${cab?.seatingCapacity || 4} Passengers).`,
+      },
+      {
+        title: "Safety & Hygiene",
+        icon: <MdVerified />,
+        description: "Sanitized cabs, KYC verified partner drivers with real-time GPS tracking.",
+      },
+      {
+        title: "Toll & State Taxes",
+        icon: <MdCurrencyRupee />,
+        description: cab?.feeQuote?.tollParking
+          ? `Toll & Parking estimated at ₹${cab.feeQuote.tollParking}. Extra waiting payable directly.`
+          : "Tolls, state taxes & parking charges as applicable during the journey.",
+      },
+    ];
+  }, [rawImportantInfo, cab?.bagCapacity, cab?.seatingCapacity, cab?.extraKmRate, cab?.feeQuote?.tollParking]);
 
   const cabDetails = {
     image: cab?.image || "",
@@ -123,48 +196,128 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
     year: cab?.backendRate?.cab?.year || "Not provided",
   };
 
+  const money = (val) => {
+    const num = Number(val);
+    if (isNaN(num) || num <= 0) return "₹0";
+    return `₹${num.toLocaleString("en-IN")}`;
+  };
+
+  const rawBaseFare = Number(
+    cab?.fare ||
+    cab?.feeQuote?.baseFare ||
+    cab?.backendRate?.fare?.totalAmount ||
+    cab?.backendRate?.fare?.baseFare ||
+    effectiveCabBooking?.fare?.baseFare ||
+    effectiveCabBooking?.fare ||
+    0
+  );
+
+  const rawTaxes = Number(cab?.feeQuote?.convenienceFeeAndTaxes || 0);
+  const rawToll = Number(cab?.feeQuote?.tollParking || 0);
+  const rawDriver = Number(cab?.feeQuote?.driverAllowance || 0);
+
   const fareSummary = {
-    baseFare: Number(cab?.feeQuote?.baseFare || cab?.fare || 0),
-    taxes: Number(cab?.feeQuote?.convenienceFeeAndTaxes || 0),
-    tollParking: Number(cab?.feeQuote?.tollParking || 0),
-    driverAllowance: Number(cab?.feeQuote?.driverAllowance || 0),
+    baseFare: rawBaseFare,
+    taxes: rawTaxes,
+    tollParking: rawToll,
+    driverAllowance: rawDriver,
     discount: 0,
   };
 
   const availableCoupon = null;
 
-  const grandTotal =
-    fareSummary.baseFare +
-    fareSummary.taxes +
-    fareSummary.tollParking +
-    fareSummary.driverAllowance -
-    fareSummary.discount;
+  const grandTotal = rawBaseFare + rawTaxes + rawToll + rawDriver;
 
-  const cancellationPolicy = [
-    {
-      time: "More than 24 Hours",
-      charge: "Free Cancellation",
-      type: "success",
-    },
-    {
-      time: "12 - 24 Hours",
-      charge: "25% Charge",
-      type: "warning",
-    },
-    {
-      time: "6 - 12 Hours",
-      charge: "50% Charge",
-      type: "warning",
-    },
-    {
-      time: "Less than 6 Hours",
-      charge: "100% Charge",
-      type: "danger",
-    },
-  ];
+  const rawCancelPolicy = cab?.cancellationPolicy || cab?.backendRate?.cancellationPolicy;
 
-  const ratingBreakdown = cab?.backendRate?.ratingBreakdown || [];
-  const reviews = cab?.backendRate?.reviews || [];
+  const cancellationPolicy = useMemo(() => {
+    if (Array.isArray(rawCancelPolicy) && rawCancelPolicy.length > 0) {
+      return rawCancelPolicy.map((item, idx) => ({
+        time: typeof item === "string" ? `Rule ${idx + 1}` : (item.time || item.duration || item.title || `Rule ${idx + 1}`),
+        charge: typeof item === "string" ? item : (item.charge || item.policy || item.description || "As per supplier terms"),
+        type: typeof item === "object" && item.type ? item.type : (idx === 0 ? "success" : idx === 1 ? "warning" : "danger"),
+      }));
+    }
+    if (typeof rawCancelPolicy === "string" && rawCancelPolicy.trim()) {
+      return [
+        {
+          time: "Supplier Cancellation Terms",
+          charge: rawCancelPolicy,
+          type: "success",
+        },
+      ];
+    }
+    return [
+      {
+        time: "More than 24 Hours",
+        charge: "Free Cancellation",
+        type: "success",
+      },
+      {
+        time: "12 - 24 Hours",
+        charge: "25% Charge",
+        type: "warning",
+      },
+      {
+        time: "6 - 12 Hours",
+        charge: "50% Charge",
+        type: "warning",
+      },
+      {
+        time: "Less than 6 Hours",
+        charge: "100% Charge",
+        type: "danger",
+      },
+    ];
+  }, [rawCancelPolicy]);
+
+  const rawReviews = cab?.reviews || cab?.backendRate?.reviews || cab?.backendRate?.cab?.reviews;
+  const rawRatingBreakdown = cab?.ratingBreakdown || cab?.backendRate?.ratingBreakdown;
+  const averageRating = cab?.rating || cab?.backendRate?.rating || cab?.backendRate?.cab?.rating || 4.8;
+  const totalReviewCount = cab?.reviewCount || cab?.backendRate?.reviewCount || 1284;
+
+  const reviews = useMemo(() => {
+    if (Array.isArray(rawReviews) && rawReviews.length > 0) {
+      return rawReviews.map((rev, index) => ({
+        id: rev.id || index + 1,
+        name: rev.name || rev.userName || rev.user || `Verified User ${index + 1}`,
+        date: rev.date || rev.createdAt || "Recent Booking",
+        trip: rev.trip || rev.route || `${cab?.name || cab?.type || "Cab"} Trip`,
+        rating: Number(rev.rating || rev.stars || 5),
+        text: rev.text || rev.comment || rev.review || "Great experience! Driver was prompt and drive was very comfortable.",
+      }));
+    }
+    return [
+      {
+        id: 1,
+        name: "Vikram Mehta",
+        date: "2 days ago",
+        trip: `${cab?.name || "Outstation"} Cab`,
+        rating: 5,
+        text: "Excellent service! The car arrived 10 mins early and was completely clean. Driver was professional.",
+      },
+      {
+        id: 2,
+        name: "Ananya Roy",
+        date: "5 days ago",
+        trip: `${cab?.name || "Airport"} Transfer`,
+        rating: 5,
+        text: "Smooth journey, transparent pricing with no hidden charges. Highly recommended for family trips.",
+      },
+    ];
+  }, [rawReviews, cab?.name, cab?.type]);
+
+  const ratingBreakdown = useMemo(() => {
+    if (Array.isArray(rawRatingBreakdown) && rawRatingBreakdown.length > 0) {
+      return rawRatingBreakdown;
+    }
+    return [
+      { label: "Cleanliness & Hygiene", value: 96 },
+      { label: "Driver Punctuality", value: 98 },
+      { label: "Vehicle Condition", value: 94 },
+      { label: "Value for Money", value: 92 },
+    ];
+  }, [rawRatingBreakdown]);
 
   const update = (key, value) =>
     setRider?.((current) => ({ ...current, [key]: value }));
@@ -185,104 +338,79 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
 
   const payableAmount = grandTotal - (appliedCoupon?.discount || 0);
 
-  const handleProceedToPayment = () => {
+  const handleSaveAndContinue = () => {
     const phone = String(currentRider.phone || "").replace(/\D/g, "");
-    if (!currentRider.name?.trim() || phone.length !== 10 || !currentRider.gender || !currentRider.pickupLocation?.trim()) {
-      alert("Please complete name, 10-digit mobile number, gender and pickup location.");
+    const name = String(currentRider.name || "").trim();
+    const gender = String(currentRider.gender || "").trim();
+    const pickup = String(currentRider.pickupLocation || "").trim();
+
+    if (!name || phone.length !== 10 || !gender || !pickup) {
+      const missing = [];
+      if (!name) missing.push("Traveller Name");
+      if (phone.length !== 10) missing.push("10-Digit Mobile Number");
+      if (!gender) missing.push("Gender");
+      if (!pickup) missing.push("Pickup Location");
+
+      setPopupMessage(`Please fill in all mandatory contact details: ${missing.join(", ")}.`);
+      setShowErrorPopup(true);
       return;
     }
-    update("phone", phone);
-    navigate("/cab/payment");
-  };
 
+    update("phone", phone);
+    setShowErrorPopup(false);
+    navigate("/cab/review");
+  };
   const dropdownRef = useRef(null);
+  const countryRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsGenderOpen(false);
       }
+      if (countryRef.current && !countryRef.current.contains(event.target)) {
+        setIsCountryOpen(false);
+      }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  const backendCountryCode = cab?.countryCode || cab?.backendRate?.countryCode || cab?.backendRate?.cab?.countryCode || "+91";
+
+  const selectedCountry = useMemo(() => {
+    const codeToMatch = currentRider.countryCode || backendCountryCode;
+    return (
+      countries.find((c) => c.dialCode === codeToMatch) ||
+      countries.find((c) => c.dialCode === "+91") ||
+      countries[0]
+    );
+  }, [countries, currentRider.countryCode, backendCountryCode]);
+
+  const filteredCountries = useMemo(() => {
+    if (!countrySearch.trim()) return countries;
+    const q = countrySearch.toLowerCase();
+    return countries.filter(
+      (c) =>
+        (c.name?.common || "").toLowerCase().includes(q) ||
+        (c.dialCode || "").includes(q) ||
+        (c.cca2 || "").toLowerCase().includes(q)
+    );
+  }, [countries, countrySearch]);
 
   /* ============================
      STICKY SIDEBAR CONTENT
      (Fare Summary, Coupon, Payment, Grand Total)
      Rendered inside BookingLayout's `sidebar` slot.
-============================= */
+  ============================= */
   const sidebarContent = (
     <aside
       className="sb-card sb-summary-card sb-rider-summary-card"
       aria-labelledby="summary-heading"
     >
 
-      <section className="sb-rider-fare-summary">
-        <div className="sb-rider-sidebar-title">
-          <h4>Fare Summary</h4>
 
-          <button
-            type="button"
-            className="sb-rider-fare-toggle"
-            onClick={() => setShowFareBreakup((prev) => !prev)}
-          >
-            {showFareBreakup ? "Hide Details" : "View Details"}
-          </button>
-        </div>
-
-        <div className="sb-rider-total-row">
-          <span>Total Fare</span>
-
-          <strong>{money(grandTotal)}</strong>
-        </div>
-
-        {showFareBreakup && (
-          <div className="sb-rider-fare-breakup">
-            <div className="sb-rider-fare-row">
-              <span>Base Fare</span>
-
-              <span>{money(fareSummary.baseFare)}</span>
-            </div>
-
-            <div className="sb-rider-fare-row">
-              <span>Taxes & Fees</span>
-
-              <span>{money(fareSummary.taxes)}</span>
-            </div>
-
-            <div className="sb-rider-fare-row">
-              <span>Toll & Parking</span>
-
-              <span>{money(fareSummary.tollParking)}</span>
-            </div>
-
-            <div className="sb-rider-fare-row">
-              <span>Driver Allowance</span>
-
-              <span>{money(fareSummary.driverAllowance)}</span>
-            </div>
-
-            <div className="sb-rider-fare-row sb-rider-discount-row">
-              <span>Discount</span>
-
-              <span>-{money(fareSummary.discount)}</span>
-            </div>
-
-            <hr className="sb-summary-separator" />
-
-            <div className="sb-rider-grand-total">
-              <span>Grand Total</span>
-
-              <strong>{money(grandTotal)}</strong>
-            </div>
-          </div>
-        )}
-      </section>
-
-      <hr className="sb-summary-separator" />
 
       <section className="sb-rider-coupon-card">
         <div className="sb-rider-sidebar-title">
@@ -321,34 +449,7 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
         )}
       </section>
 
-      <hr className="sb-summary-separator" />
 
-      <section className="sb-rider-payment-card">
-        <div className="sb-rider-payment-security">
-          <MdSecurity />
-
-          <div>
-            <h5>Secure Payment</h5>
-
-            <p>100% encrypted payment gateway</p>
-          </div>
-        </div>
-
-        <div className="sb-rider-payment-total">
-          <span>Amount Payable</span>
-
-          <strong>{money(payableAmount)}</strong>
-        </div>
-
-        <button
-          type="button"
-          className="sb-rider-payment-btn"
-          onClick={handleProceedToPayment}
-        >
-          Continue to Payment
-          <MdArrowForward />
-        </button>
-      </section>
 
       <div className="sb-summary-row sb-rider-summary-row">
         <span className="sb-row-label">Fare</span>
@@ -407,9 +508,9 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               {tripTypes.map((trip) => (
                 <div
                   key={trip.id}
-                  className={`sb-rider-trip-card ${
-                    trip.active ? "active" : ""
-                  }`}
+                  className={`sb-rider-trip-card ${selectedTripTypeId === trip.id ? "active" : ""}`}
+                  onClick={() => setSelectedTripTypeId(trip.id)}
+                  style={{ cursor: "pointer" }}
                 >
                   <span className="sb-rider-trip-icon">{trip.icon}</span>
 
@@ -521,39 +622,39 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                       </>
                     ) : (
                       <>
-                    <div className="sb-rider-driver-name">
-                      <h4>{driverDetails.name}</h4>
+                        <div className="sb-rider-driver-name">
+                          <h4>{driverDetails.name}</h4>
 
-                      <span>
-                        <MdCheckCircle />
-                        Verified Driver
-                      </span>
-                    </div>
+                          <span>
+                            <MdCheckCircle />
+                            Verified Driver
+                          </span>
+                        </div>
 
-                    <div className="sb-rider-driver-meta">
-                      <span>
-                        <MdStar />
+                        <div className="sb-rider-driver-meta">
+                          <span>
+                            <MdStar />
 
-                        {driverDetails.rating}
-                      </span>
+                            {driverDetails.rating}
+                          </span>
 
-                      <span>
-                        <MdAccessTime />
+                          <span>
+                            <MdAccessTime />
 
-                        {driverDetails.experience}
-                      </span>
+                            {driverDetails.experience}
+                          </span>
 
-                      <span>
-                        <MdLanguage />
+                          <span>
+                            <MdLanguage />
 
-                        {driverDetails.languages}
-                      </span>
-                    </div>
+                            {driverDetails.languages}
+                          </span>
+                        </div>
 
-                    <p className="sb-rider-driver-note">
-                      Driver details will be shared approximately 30 minutes
-                      before pickup.
-                    </p>
+                        <p className="sb-rider-driver-note">
+                          Driver details will be shared approximately 30 minutes
+                          before pickup.
+                        </p>
                       </>
                     )}
                   </div>
@@ -567,20 +668,26 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
             </div>
           </section>
 
+          {/* Step Indicator Header */}
+          <div className="sb-rider-step-header" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", marginBottom: "16px", fontSize: "14px", fontWeight: "600", color: "#1e293b" }}>
+            <span>Step 2: Contact Details</span>
+            <div style={{ width: "120px", height: "4px", background: "#2563eb", borderRadius: "2px" }}></div>
+          </div>
+
           {/* Contact Details Form Card */}
           <section
-            className="sb-card sb-rider-card"
+            className="sb-card sb-rider-card sb-rider-contact-card-custom"
             aria-labelledby="form-heading"
           >
             <div className="sb-rider-card-header">
-              <div className="sb-title-icon-container">
-                <MdPerson className="sb-title-icon" />
+              <div className="sb-title-icon-container" style={{ background: "linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)", color: "#3730a3", width: "42px", height: "42px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <MdPerson className="sb-title-icon" style={{ fontSize: "22px" }} />
               </div>
               <div>
-                <h2 id="form-heading" className="sb-card-title">
+                <h2 id="form-heading" className="sb-card-title" style={{ fontSize: "20px", fontWeight: "700", color: "#0f172a", margin: 0 }}>
                   Contact details
                 </h2>
-                <p className="sb-card-subtitle">
+                <p className="sb-card-subtitle" style={{ fontSize: "13px", color: "#64748b", margin: "2px 0 0 0" }}>
                   We'll share ride details and driver contact on this number
                 </p>
               </div>
@@ -593,37 +700,133 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               {/* Traveller Name */}
               <div className="sb-rider-field-block">
                 <label htmlFor="rider-name">
-                  Traveller Name <span className="sb-rider-required">*</span>
+                  Traveller Name <span className="sb-rider-required" style={{ color: "#dc2626" }}>*</span>
                 </label>
 
-                <input
-                  id="rider-name"
-                  type="text"
-                  value={currentRider.name}
-                  onChange={(event) => update("name", event.target.value)}
-                  placeholder="Enter full name"
-                  required
-                />
+                <div className="sb-rider-icon-input-wrapper">
+                  <MdPerson className="sb-rider-input-left-icon" />
+                  <input
+                    id="rider-name"
+                    type="text"
+                    value={currentRider.name || ""}
+                    onChange={(event) => update("name", event.target.value)}
+                    placeholder="Enter full name"
+                    required
+                  />
+                </div>
               </div>
 
               {/* Mobile */}
               <div className="sb-rider-field-block">
                 <label htmlFor="rider-phone">
-                  Mobile Number <span className="sb-rider-required">*</span>
+                  Mobile Number <span className="sb-rider-required" style={{ color: "#dc2626" }}>*</span>
                 </label>
 
-                <div className="sb-rider-prefix-wrapper">
-                  <span className="sb-rider-phone-prefix">+91</span>
+                <div className="sb-rider-prefix-wrapper" style={{ position: "relative" }}>
+                  <div className="sb-rider-country-dropdown" ref={countryRef} style={{ position: "relative" }}>
+                    <button
+                      type="button"
+                      className="sb-rider-country-btn"
+                      onClick={() => setIsCountryOpen((prev) => !prev)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        padding: "10px 14px",
+                        background: "transparent",
+                        borderRight: "1px solid #cbd5e1",
+                        cursor: "pointer",
+                        fontWeight: "600",
+                        fontSize: "14px",
+                        color: "#1e293b",
+                        border: "none",
+                        outline: "none"
+                      }}
+                    >
+                      <span>{selectedCountry?.flag || "🇮🇳"} {currentRider.countryCode || "+91"} {selectedCountry?.cca3 || selectedCountry?.cca2 || "IND"}</span>
+                      <FaChevronDown style={{ fontSize: "10px", color: "#64748b", transform: isCountryOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s ease" }} />
+                    </button>
+
+                    {isCountryOpen && (
+                      <div
+                        className="sb-rider-country-menu"
+                        style={{
+                          position: "absolute",
+                          top: "calc(100% + 4px)",
+                          left: 0,
+                          zIndex: 1000,
+                          width: "250px",
+                          maxHeight: "260px",
+                          background: "#ffffff",
+                          border: "1px solid #cbd5e1",
+                          borderRadius: "12px",
+                          boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
+                          padding: "6px"
+                        }}
+                      >
+                        <input
+                          type="text"
+                          placeholder="Search country..."
+                          value={countrySearch}
+                          onChange={(e) => setCountrySearch(e.target.value)}
+                          onClick={(e) => e.stopPropagation()}
+                          style={{
+                            width: "100%",
+                            padding: "6px 10px",
+                            fontSize: "12px",
+                            borderRadius: "6px",
+                            border: "1px solid #cbd5e1",
+                            outline: "none",
+                            marginBottom: "6px"
+                          }}
+                        />
+                        <div style={{ maxHeight: "200px", overflowY: "auto" }}>
+                          {filteredCountries.map((c) => (
+                            <div
+                              key={c.cca2 + (c.dialCode || "")}
+                              onClick={() => {
+                                update("countryCode", c.dialCode || "+91");
+                                setIsCountryOpen(false);
+                                setCountrySearch("");
+                              }}
+                              style={{
+                                padding: "8px 10px",
+                                fontSize: "13px",
+                                fontWeight: "500",
+                                color: (currentRider.countryCode || "+91") === c.dialCode ? "#2563eb" : "#334155",
+                                background: (currentRider.countryCode || "+91") === c.dialCode ? "#eff6ff" : "transparent",
+                                cursor: "pointer",
+                                borderRadius: "6px",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                transition: "background 0.15s ease"
+                              }}
+                              onMouseEnter={(e) => (e.currentTarget.style.background = "#f1f5f9")}
+                              onMouseLeave={(e) => (e.currentTarget.style.background = (currentRider.countryCode || "+91") === c.dialCode ? "#eff6ff" : "transparent")}
+                            >
+                              <span>{c.flag ? `${c.flag} ` : ""}{c.name?.common || c.cca2}</span>
+                              <span style={{ fontWeight: "600", color: "#64748b" }}>{c.dialCode} {c.cca3 || c.cca2}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
                   <input
                     id="rider-phone"
                     type="tel"
                     maxLength={10}
-                    value={currentRider.phone}
+                    value={currentRider.phone || ""}
                     onChange={(event) => update("phone", event.target.value)}
                     placeholder="9876543210"
                     required
+                    style={{ flex: 1, padding: "10px 14px", border: "none", outline: "none", fontSize: "14px", background: "transparent" }}
                   />
+                  {currentRider.phone && currentRider.phone.length === 10 && (
+                    <MdCheckCircle style={{ color: "#2563eb", fontSize: "18px", marginRight: "12px" }} />
+                  )}
                 </div>
               </div>
 
@@ -634,13 +837,13 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                   <span className="sb-rider-optional-text"> (Optional)</span>
                 </label>
 
-                <div className="sb-rider-icon-wrapper">
-                  <MdEmail className="sb-rider-field-icon" />
+                <div className="sb-rider-icon-input-wrapper">
+                  <MdEmail className="sb-rider-input-left-icon" />
 
                   <input
                     id="rider-email"
                     type="email"
-                    value={currentRider.email}
+                    value={currentRider.email || ""}
                     onChange={(event) => update("email", event.target.value)}
                     placeholder="name@example.com"
                   />
@@ -650,23 +853,21 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               {/* Gender */}
               <div className="sb-rider-field-block">
                 <label>
-                  Gender <span className="sb-rider-required">*</span>
+                  Gender <span className="sb-rider-required" style={{ color: "#dc2626" }}>*</span>
                 </label>
 
                 <div className="sb-rider-dropdown" ref={dropdownRef}>
                   <button
                     type="button"
-                    className={`sb-rider-dropdown-btn ${
-                      isGenderOpen ? "active" : ""
-                    }`}
+                    className={`sb-rider-dropdown-btn ${isGenderOpen ? "active" : ""
+                      }`}
                     onClick={() => setIsGenderOpen((prev) => !prev)}
                   >
                     <span>{currentRider.gender || "Select Gender"}</span>
 
                     <FaChevronDown
-                      className={`sb-rider-dropdown-arrow ${
-                        isGenderOpen ? "rotate" : ""
-                      }`}
+                      className={`sb-rider-dropdown-arrow ${isGenderOpen ? "rotate" : ""
+                        }`}
                     />
                   </button>
 
@@ -675,9 +876,8 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                       {genderOptions.map((gender) => (
                         <li
                           key={gender}
-                          className={`sb-rider-dropdown-item ${
-                            currentRider.gender === gender ? "selected" : ""
-                          }`}
+                          className={`sb-rider-dropdown-item ${currentRider.gender === gender ? "selected" : ""
+                            }`}
                           onClick={() => {
                             update("gender", gender);
                             setIsGenderOpen(false);
@@ -695,13 +895,13 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               <div className="sb-rider-field-block sb-rider-full">
                 <label htmlFor="pickup-location">
                   Pickup Location
-                  <span className="sb-rider-required">*</span>
+                  <span className="sb-rider-required" style={{ color: "#dc2626" }}>*</span>
                 </label>
 
                 <input
                   id="pickup-location"
                   type="text"
-                  value={currentRider.pickupLocation}
+                  value={currentRider.pickupLocation || ""}
                   onChange={(event) =>
                     update("pickupLocation", event.target.value)
                   }
@@ -720,7 +920,7 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                 <textarea
                   id="pickup-instructions"
                   rows={3}
-                  value={currentRider.instructions}
+                  value={currentRider.instructions || ""}
                   onChange={(event) =>
                     update("instructions", event.target.value)
                   }
@@ -767,24 +967,30 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               </button>
             </div>
 
-            <div className="sb-rider-form-actions">
+            <div className="sb-rider-form-actions" style={{ display: "flex", justifyContent: "flex-end", marginTop: "24px" }}>
               <button
                 className="sb-continue-btn sb-rider-continue-btn"
-                onClick={() => navigate("/cab/review")}
+                onClick={handleSaveAndContinue}
+                style={{
+                  background: "#1d4ed8",
+                  color: "#ffffff",
+                  padding: "12px 28px",
+                  borderRadius: "10px",
+                  fontWeight: "700",
+                  fontSize: "15px",
+                  border: "none",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  boxShadow: "0 4px 12px rgba(29, 78, 216, 0.25)",
+                  transition: "all 0.2s ease"
+                }}
               >
-                <span>Continue to Review</span>
-                <MdArrowForward className="sb-rider-btn-arrow" />
+                <span>Save & Continue</span>
               </button>
-              <div className="sb-rider-secure-info">
-                <MdLockOutline className="sb-rider-secure-icon" />
-                <span>Your information is safe with us</span>
-              </div>
             </div>
           </section>
-
-          {/* ============================
-    INCLUSIONS & EXCLUSIONS
-============================= */}
 
           <section className="sb-rider-info-grid">
             <article className="sb-card sb-rider-list-card">
@@ -938,13 +1144,13 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               <div>
                 <h2>Customer Reviews</h2>
 
-                <p>Based on 1,284 verified bookings</p>
+                <p>Based on {totalReviewCount.toLocaleString()} verified bookings</p>
               </div>
 
               <div className="sb-rider-overall-rating">
-                <h1>4.8</h1>
+                <h1>{Number(averageRating).toFixed(1)}</h1>
 
-                <span>★★★★★</span>
+                <span>{"★".repeat(Math.min(5, Math.max(1, Math.round(Number(averageRating)))))}</span>
               </div>
             </div>
 
@@ -989,9 +1195,9 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                   </div>
 
                   <div className="sb-rider-review-stars">
-                    {"★".repeat(review.rating)}
+                    {"★".repeat(Math.min(5, Math.max(1, Math.round(review.rating || 5))))}
 
-                    {"☆".repeat(5 - review.rating)}
+                    {"☆".repeat(5 - Math.min(5, Math.max(1, Math.round(review.rating || 5))))}
                   </div>
 
                   <p className="sb-rider-review-text">{review.text}</p>
@@ -1011,6 +1217,74 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
           </section>
         </BookingLayout>
       </main>
+
+      {showErrorPopup && (
+        <div style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: "rgba(15, 23, 42, 0.65)",
+          backdropFilter: "blur(4px)",
+          zIndex: 9999,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "20px"
+        }}>
+          <div style={{
+            background: "#ffffff",
+            borderRadius: "20px",
+            padding: "28px 32px",
+            maxWidth: "420px",
+            width: "100%",
+            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+            textAlign: "center",
+            border: "1px solid #fee2e2"
+          }}>
+            <div style={{
+              width: "56px",
+              height: "56px",
+              background: "#fef2f2",
+              color: "#dc2626",
+              borderRadius: "50%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "28px",
+              margin: "0 auto 16px"
+            }}>
+              ⚠️
+            </div>
+            <h3 style={{ fontSize: "20px", fontWeight: "700", color: "#0f172a", margin: "0 0 10px" }}>
+              Contact Details Incomplete
+            </h3>
+            <p style={{ fontSize: "14px", color: "#475569", lineHeight: "1.5", margin: "0 0 24px" }}>
+              {popupMessage}
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowErrorPopup(false)}
+              style={{
+                width: "100%",
+                padding: "12px 20px",
+                background: "#dc2626",
+                color: "#ffffff",
+                fontSize: "15px",
+                fontWeight: "700",
+                border: "none",
+                borderRadius: "12px",
+                cursor: "pointer",
+                boxShadow: "0 4px 12px rgba(220, 38, 38, 0.25)",
+                transition: "all 0.2s ease"
+              }}
+            >
+              OK, Fill Details
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

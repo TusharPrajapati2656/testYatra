@@ -4,6 +4,7 @@ import { dateLabel, HOTEL_STEPS } from "../../shared/bookingData";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
+import { useCountries } from "../../../hooks/useCountries";
 import "./HotelGuestDetails.css";
 
 // Maps a free-text amenity label to a Bootstrap icon so the pill list
@@ -52,6 +53,7 @@ export default function HotelGuestDetails({
   setPromo,
 }) {
   const navigate = useNavigate();
+  const { countries } = useCountries();
   const [touched, setTouched] = useState({});
 
   if (!booking.hotel) return <Navigate to="/hotels" replace />;
@@ -81,11 +83,11 @@ export default function HotelGuestDetails({
   };
 
   const valid =
-    guest.title &&
-    guest.first?.trim() &&
-    guest.last?.trim() &&
-    /\S+@\S+\.\S+/.test(contact.email) &&
-    contact.phone?.length >= 10;
+    Boolean(guest?.title) &&
+    Boolean(guest?.first?.trim()) &&
+    Boolean(guest?.last?.trim()) &&
+    /\S+@\S+\.\S+/.test(contact?.email || "") &&
+    Boolean((contact?.phone || "").length >= 10);
 
   const continueToReview = () => {
     if (!valid) {
@@ -122,58 +124,60 @@ export default function HotelGuestDetails({
           </div>
 
           <section className="sb-review-card">
-            <div className="sb-review-title">
-              <div>
-                <span>{booking.hotel.name}</span>
-                <div className="sb-hotel-rating">
-                  {Array.from({ length: booking.hotel.stars || 0 }).map(
-                    (_, i) => (
-                      <i key={i} className="bi bi-star-fill" />
-                    ),
-                  )}
-                </div>
-                <small>
-                  {booking.hotel.area}, {booking.hotel.city} &middot;{" "}
-                  {dateLabel(search.checkIn)} to {dateLabel(search.checkOut)}
-                </small>
-              </div>
-              <em>{booking.hotel.room}</em>
-            </div>
-            <div className="sb-hotel-review-body">
-              <div className="sb-hotel-thumb">
+            {/* Top Layout: Image on top left, Title, Rating, Info and Amenities organized on top */}
+            <div className="sb-hotel-review-header-top" style={{ display: "flex", gap: "16px", padding: "16px" }}>
+              <div className="sb-hotel-thumb" style={{ minWidth: "120px", width: "120px", height: "120px", borderRadius: "8px", overflow: "hidden" }}>
                 <img
                   src={booking.hotel.images?.[0]}
                   alt={booking.hotel.name}
                   className="sb-hotel-thumb-img"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
-              <div>
-                <b>
-                  <span className="sb-stat">
-                    <i className="bi bi-door-open" />
-                    {search.rooms} room{search.rooms > 1 ? "s" : ""}
-                  </span>
-                  <span className="sb-stat-sep">&middot;</span>
-                  <span className="sb-stat">
-                    <i className="bi bi-moon-stars-fill" />
-                    {booking.nights} night{booking.nights > 1 ? "s" : ""}
-                  </span>
-                </b>
-                <p>
-                  <span className="sb-stat">
-                    <i className="bi bi-people-fill" />
-                    {search.adults} adult{search.adults > 1 ? "s" : ""}
-                    {search.children ? `, ${search.children} child` : ""}
-                  </span>
-                  <span className="sb-stat-sep">&middot;</span>
-                  <span className="sb-stat">
-                    <i className="bi bi-star-fill" />
-                    {booking.hotel.stars} star
-                  </span>
-                  <span className="sb-stat-sep">&middot;</span>
-                  <span className="sb-stat">Rating {booking.hotel.rating}</span>
-                </p>
-                <div className="sb-hotel-amenities">
+
+              <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "6px" }}>
+                <div className="sb-review-title" style={{ padding: 0, border: "none" }}>
+                  <div>
+                    <span style={{ fontSize: "1.15rem", fontWeight: "bold" }}>{booking.hotel.name}</span>
+                    <div className="sb-hotel-rating">
+                      {Array.from({ length: booking.hotel.stars || 0 }).map(
+                        (_, i) => (
+                          <i key={i} className="bi bi-star-fill" />
+                        ),
+                      )}
+                    </div>
+                    <small>
+                      {booking.hotel.area}, {booking.hotel.city} &middot;{" "}
+                      {dateLabel(search.checkIn)} to {dateLabel(search.checkOut)}
+                    </small>
+                  </div>
+                  <em>{booking.hotel.room}</em>
+                </div>
+
+                <div className="sb-hotel-stats-row" style={{ marginTop: "4px" }}>
+                  <b>
+                    <span className="sb-stat">
+                      <i className="bi bi-door-open" />
+                      {search.rooms} room{search.rooms > 1 ? "s" : ""}
+                    </span>
+                    <span className="sb-stat-sep">&middot;</span>
+                    <span className="sb-stat">
+                      <i className="bi bi-moon-stars-fill" />
+                      {booking.nights} night{booking.nights > 1 ? "s" : ""}
+                    </span>
+                    <span className="sb-stat-sep">&middot;</span>
+                    <span className="sb-stat">
+                      <i className="bi bi-people-fill" />
+                      {search.adults} adult{search.adults > 1 ? "s" : ""}
+                      {search.children ? `, ${search.children} child` : ""}
+                    </span>
+                    <span className="sb-stat-sep">&middot;</span>
+                    <span className="sb-stat">Rating {booking.hotel.rating}</span>
+                  </b>
+                </div>
+
+                {/* Amenities integrated right in the top section */}
+                <div className="sb-hotel-amenities" style={{ marginTop: "6px" }}>
                   {(booking.hotel.amenities || []).map((item) => (
                     <span key={item}>
                       <i className={`bi ${amenityIcon(item)}`} />
@@ -285,11 +289,11 @@ export default function HotelGuestDetails({
                       }
                       className="sb-country-code"
                     >
-                      <option value="+91">+91 IND</option>
-                      <option value="+1">+1 USA</option>
-                      <option value="+44">+44 UK</option>
-                      <option value="+971">+971 UAE</option>
-                      <option value="+977">+977 NEP</option>
+                      {countries.map((c) => (
+                        <option key={c.cca2 + (c.dialCode || "")} value={c.dialCode || "+91"}>
+                          {c.flag ? `${c.flag} ` : ""}{c.dialCode} ({c.cca3 || c.cca2})
+                        </option>
+                      ))}
                     </select>
                     <div className="sb-input-wrap sb-input-wrap-grow">
                       <input

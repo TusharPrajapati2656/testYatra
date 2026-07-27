@@ -9,11 +9,52 @@ import PopularRoutes from "../../../../components/common/PopularRoutes/PopularRo
 import { useInternalLinks } from "../../../../hooks/useInternalLinks";
 import api from "../../../../services/api";
 import { INTERNAL_LINK_SECTIONS } from "../../../../constants/internalLinkSections";
+import Suv from "../../../../assets/images/logo/suv.png";
+import Luxury from "../../../../assets/images/logo/luxury.png";
+import Sedan from "../../../../assets/images/logo/sedan.png";
+import Mini from "../../../../assets/images/logo/mini.png";
 import "./CabResults.css";
 
-/* ------------------------------------------------------------------ */
-/*  Static config                                                     */
-/* ------------------------------------------------------------------ */
+const getFallbackCabImage = (cab) => {
+  if (
+    cab?.image &&
+    typeof cab.image === "string" &&
+    (cab.image.startsWith("http") ||
+      cab.image.startsWith("data:") ||
+      cab.image.startsWith("/"))
+  ) {
+    return cab.image;
+  }
+  const typeStr =
+    `${cab?.type || ""} ${cab?.name || ""} ${cab?.model || ""} ${cab?.models || ""} ${cab?.sClass || ""}`.toLowerCase();
+  if (
+    typeStr.includes("suv") ||
+    typeStr.includes("innova") ||
+    typeStr.includes("ertiga") ||
+    typeStr.includes("6") ||
+    typeStr.includes("7")
+  ) {
+    return Suv;
+  }
+  if (
+    typeStr.includes("luxury") ||
+    typeStr.includes("camry") ||
+    typeStr.includes("superb") ||
+    typeStr.includes("bmw") ||
+    typeStr.includes("mercedes")
+  ) {
+    return Luxury;
+  }
+  if (
+    typeStr.includes("sedan") ||
+    typeStr.includes("etios") ||
+    typeStr.includes("dzire") ||
+    typeStr.includes("amaze")
+  ) {
+    return Sedan;
+  }
+  return Mini;
+};
 
 const BOOKING_STEPS = [
   { id: "search", label: "Search" },
@@ -659,25 +700,49 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
           routes,
         });
         const rates = data?.data?.cabRate || [];
-      const liveCabs = rates.map((rate, index) => ({
-        id: String(rate.cab?.id ?? rate.cabType ?? rate.id ?? `live-${index}`),
-        name: rate.cab?.type || rate.cab?.category || "",
-        models: rate.cab?.model || rate.cab?.sClass || "",
-        type: rate.cab?.type || rate.cab?.category || "",
-          model: rate.cab?.model || rate.cab?.sClass || "",
-          image: rate.cab?.image || "",
-          seats: rate.cab?.seatingCapacity || 0,
-          bagCapacity: rate.cab?.bagCapacity || 0,
-          bigBagCapacity: rate.cab?.bigBagCapaCity || 0,
-          fuelType: rate.cab?.fuelType || "",
-          instructions: rate.cab?.instructions || [],
-        fare: Number(rate.fare?.totalAmount ?? 0),
-        distance: rate.distance,
-        cancellationPolicy: rate.cancellationPolicy,
-          feeQuote: rate.feeQuote,
-          backendRate: rate,
-          backendRequest: { tripType, routes },
-        })).filter((cab) => cab.fare > 0);
+        const liveCabs = rates
+          .map((rate, index) => {
+            const rawType =
+              rate.cab?.type ||
+              rate.cab?.category ||
+              rate.cab?.model ||
+              rate.cab?.sClass ||
+              "Sedan";
+            const rawModel =
+              rate.cab?.model ||
+              rate.cab?.sClass ||
+              `${rawType} or similar`;
+            const rawImage = rate.cab?.image || "";
+
+            return {
+              id: String(
+                rate.cab?.id ?? rate.cabType ?? rate.id ?? `live-${index}`,
+              ),
+              name: rawType,
+              models: rawModel,
+              type: rawType,
+              model: rawModel,
+              image: getFallbackCabImage({
+                type: rawType,
+                model: rawModel,
+                image: rawImage,
+              }),
+              seats:
+                rate.cab?.seatingCapacity ||
+                (rawType.toLowerCase().includes("suv") ? 6 : 4),
+              bagCapacity: rate.cab?.bagCapacity || 2,
+              bigBagCapacity: rate.cab?.bigBagCapaCity || 1,
+              fuelType: rate.cab?.fuelType || "Petrol/Diesel",
+              instructions: rate.cab?.instructions || [],
+              fare: Number(rate.fare?.totalAmount ?? 0),
+              distance: rate.distance,
+              cancellationPolicy: rate.cancellationPolicy,
+              feeQuote: rate.feeQuote,
+              backendRate: rate,
+              backendRequest: { tripType, routes },
+            };
+          })
+          .filter((cab) => cab.fare > 0);
         if (!liveCabs.length) throw new Error("No cabs available for this route.");
         setCabs(liveCabs);
         setSelectedCabId(liveCabs[0].id);
@@ -760,16 +825,22 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
   }, [status, hasMoreCabs, handleShowMore]);
 
   const handleProceed = useCallback(() => {
-    if (!selectedCab) return;
+    const cabToBook = selectedCab || cabs.find((c) => c.id === selectedCabId) || cabs[0];
+    if (!cabToBook) return;
 
-    setCabBooking?.({
-      cab: selectedCab,
-      fare: getFareBreakdown(selectedCab),
-      backendRequest: selectedCab.backendRequest,
-    });
+    const bookingData = {
+      cab: cabToBook,
+      fare: getFareBreakdown(cabToBook),
+      backendRequest: cabToBook.backendRequest,
+    };
+
+    setCabBooking?.(bookingData);
+    try {
+      sessionStorage.setItem("yt_cab_booking", JSON.stringify(bookingData));
+    } catch {}
 
     navigate("/cab/rider-details");
-  }, [navigate, selectedCab, setCabBooking]);
+  }, [navigate, selectedCab, cabs, selectedCabId, setCabBooking]);
 
   const handleModifySearch = useCallback(
     (values) => {

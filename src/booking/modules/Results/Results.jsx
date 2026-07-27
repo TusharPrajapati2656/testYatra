@@ -24,6 +24,8 @@ export default function Results({ search, setSearch, booking, setBooking }) {
   const navigate = useNavigate();
 
   const [flights, setFlights] = useState([]);
+  const [returnFlights, setReturnFlights] = useState([]);
+  const [selectedReturnId, setSelectedReturnId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -58,28 +60,42 @@ export default function Results({ search, setSearch, booking, setBooking }) {
           class: search.cabin,
           fareType: search.fareType,
           segmentsJson:
-            search.tripType === "multi" ? JSON.stringify(search.segments || []) : undefined,
+            search.tripType === "multi"
+              ? JSON.stringify(search.segments || [])
+              : undefined,
         },
         signal: controller.signal,
       })
       .then(({ data }) => {
         const traceId = data.traceId || "";
-        setFlights((data.flights || data.results || []).map((flight) => ({
+        setFlights(
+          (data.flights || data.results || []).map((flight) => ({
+            ...flight,
+            resultIndex: flight.resultIndex || flight.id,
+            returnResultIndex:
+              flight.returnResultIndex || flight.returnFlightId,
+            traceId: flight.traceId || traceId,
+          })),
+        );
+        const liveReturnFlights = (data.returnFlights || []).map((flight) => ({
           ...flight,
           resultIndex: flight.resultIndex || flight.id,
-          returnResultIndex: flight.returnResultIndex || flight.returnFlightId,
           traceId: flight.traceId || traceId,
-        })));
+        }));
+        setReturnFlights(liveReturnFlights);
+        setSelectedReturnId(liveReturnFlights[0]?.resultIndex || null);
         setError(null);
       })
       .catch((e) => {
         if (e.name === "CanceledError") return;
         setFlights([]);
-        const message = e.code === "ECONNABORTED"
-          ? "Flight search timed out. Please try again in a moment."
-          : e.response?.status === 401
-            ? "Please log in before searching for live flights."
-            : e.response?.data?.error || "Flight search could not be completed. Please try again.";
+        const message =
+          e.code === "ECONNABORTED"
+            ? "Flight search timed out. Please try again in a moment."
+            : e.response?.status === 401
+              ? "Please log in before searching for live flights."
+              : e.response?.data?.error ||
+                "Flight search could not be completed. Please try again.";
         setError(message);
       })
       .finally(() => {
@@ -115,16 +131,36 @@ export default function Results({ search, setSearch, booking, setBooking }) {
     setAirlineFilter((v) =>
       v.includes(a) ? v.filter((x) => x !== a) : [...v, a],
     );
-  const chooseFare = () => {
-    setBooking({
+  const chooseFare = (selectedFareObj) => {
+    const chosenFare =
+      selectedFareObj ||
+      fareOptions.find((f) => f.id === fare) || {
+        id: fare,
+        name: "Standard Fare",
+      };
+
+    const targetResultIndex =
+      activeFlight?.resultIndex || activeFlight?.id || selectedFareObj?.resultIndex;
+    const targetPrice = selectedFareObj?.price || activeFlight?.price;
+
+    const nextBooking = {
       ...booking,
       flight: {
         ...activeFlight,
-        resultIndex: activeFlight.resultIndex || activeFlight.id,
-        traceId: activeFlight.traceId || "",
+        id: targetResultIndex,
+        resultIndex: targetResultIndex,
+        price: targetPrice,
+        returnResultIndex: selectedReturnId || undefined,
+        traceId: activeFlight?.traceId || "",
       },
-      fare: fareOptions.find((f) => f.id === fare),
-    });
+      fare: chosenFare,
+    };
+
+    setBooking(nextBooking);
+    try {
+      sessionStorage.setItem("yt_flight_booking", JSON.stringify(nextBooking));
+    } catch {}
+    setActiveFlight(null);
     navigate("/review");
   };
   return (
@@ -139,9 +175,6 @@ export default function Results({ search, setSearch, booking, setBooking }) {
         />
       </div>
       <main className="sb-results-layout">
-        {loading && <Spinner />}
-        {error && <ErrorMsg message={error} onRetry={() => setRequestVersion((value) => value + 1)} />}
-
         <aside className="sb-filters">
           <div className="sb-filter-head">
             <h3>Filters</h3>
@@ -252,6 +285,35 @@ export default function Results({ search, setSearch, booking, setBooking }) {
               ))}
             </div>
           </div>
+          {search.tripType === "round" && (
+            <section
+              className="sb-return-flight-picker"
+              aria-label="Select return flight"
+            >
+              <div>
+                <h3>Select return flight</h3>
+                <p>
+                  {returnFlights.length
+                    ? `${returnFlights.length} return options available`
+                    : "No return options available"}
+                </p>
+              </div>
+              {returnFlights.length > 0 && (
+                <select
+                  value={selectedReturnId || ""}
+                  onChange={(event) => setSelectedReturnId(event.target.value)}
+                >
+                  {returnFlights.map((flight) => (
+                    <option key={flight.resultIndex} value={flight.resultIndex}>
+                      {flight.airline} {flight.flightNumber} ·{" "}
+                      {flight.departTime} - {flight.arrivalTime} · INR{" "}
+                      {Number(flight.price || 0).toLocaleString("en-IN")}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </section>
+          )}
           {shown.length ? (
             shown.map((f) => {
               // Fallback-safe derived fields — align with actual
@@ -321,6 +383,13 @@ export default function Results({ search, setSearch, booking, setBooking }) {
             </div>
           )}
         </section>
+        {loading && <Spinner />}
+        {error && (
+          <ErrorMsg
+            message={error}
+            onRetry={() => setRequestVersion((value) => value + 1)}
+          />
+        )}
       </main>
 
       <InternalLinkSection
@@ -362,7 +431,9 @@ function ErrorMsg({ message, onRetry }) {
       <i className="bi bi-exclamation-circle" />
       <h3>Flights could not be loaded</h3>
       <p>{message}</p>
-      <button className="sb-primary" onClick={onRetry}>Try again</button>
+      <button className="sb-primary" onClick={onRetry}>
+        Try again
+      </button>
     </div>
   );
 }
