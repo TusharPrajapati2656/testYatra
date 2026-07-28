@@ -38,9 +38,9 @@
    BOTTOM SECTION
 ========================== */
 .fsb-fare-active {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
-  border-color: var(--sb-color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
 }
 
 
@@ -63,7 +63,7 @@
 }
 
 .fsb-add-date {
-  color: var(--sb-color-primary);
+  color: var(--color-primary);
   font-size: 1.8rem;
   font-weight: 800;
 }
@@ -82,9 +82,9 @@
   justify-content: center;
   width: 3.2rem;
   height: 3.2rem;
-  color: var(--sb-color-primary);
-  background: var(--sb-color-white);
-  border: 0.15rem solid var(--sb-color-primary);
+  color: var(--color-primary);
+  background: var(--color-white);
+  border: 0.15rem solid var(--color-primary);
   border-radius: var(--radius-circle);
   cursor: pointer;
   box-shadow: var(--sb-shadow-swap);
@@ -93,8 +93,8 @@
 }
 
 .fsb-swap-btn:hover {
-  color: var(--sb-color-white);
-  background: var(--sb-color-primary-hover);
+  color: var(--color-white);
+  background: var(--color-primary-hover);
   transform: translate(-50%, -50%) rotate(180deg);
 }
 
@@ -171,17 +171,17 @@
   justify-content: center;
   width: 2.8rem;
   height: 2.8rem;
-  color: var(--sb-color-primary);
-  background: var(--sb-color-white);
-  border: 0.15rem solid var(--sb-color-primary);
+  color: var(--color-primary);
+  background: var(--color-white);
+  border: 0.15rem solid var(--color-primary);
   border-radius: var(--radius-circle);
   cursor: pointer;
   transition: var(--sb-transition-base);
 }
 
 .fsb-counter-btn:hover {
-  color: var(--sb-color-white);
-  background: var(--sb-color-primary);
+  color: var(--color-white);
+  background: var(--color-primary);
 }
 
 .fsb-counter-btn:disabled {
@@ -217,7 +217,7 @@
 .fsb-class-btn {
   padding: 0.8rem;
   color: var(--sb-color-text);
-  background: var(--sb-color-white);
+  background: var(--color-white);
   border: 0.1rem solid var(--sb-color-border);
   border-radius: 0.7rem;
   font-size: 1.1rem;
@@ -227,21 +227,21 @@
 }
 
 .fsb-class-btn:hover {
-  color: var(--sb-color-primary);
-  border-color: var(--sb-color-primary);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .fsb-class-active {
-  color: var(--sb-color-white);
-  background: var(--sb-color-primary);
-  border-color: var(--sb-color-primary);
+  color: var(--color-white);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .fsb-apply-btn {
   width: 100%;
   padding: 1.1rem;
-  color: var(--sb-color-white);
-  background: var(--sb-color-primary);
+  color: var(--color-white);
+  background: var(--color-primary);
   border: none;
   font-size: 1.3rem;
   font-weight: 700;
@@ -250,7 +250,7 @@
 }
 
 .fsb-apply-btn:hover {
-  background: var(--sb-color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 /* =====================================================
@@ -260,22 +260,23 @@
 .fsb-dropdown-input {
   width: 100%;
   color: black;
-  padding: 1.2rem 1.6rem;
+  padding: 0.8rem 1.6rem;
   border: none;
   border-bottom: 0.1rem solid var(--sb-color-border-lighter);
-  background: var(--sb-color-input-bg);
-  font-size: 1.4rem;
+  font-size: var(--fs-input);
+  margin-bottom: 1rem;
   outline: none;
 }
 
 .fsb-dropdown-input:focus {
-  background: var(--sb-color-white);
-  border-bottom-color: var(--sb-color-primary);
+  border-bottom-color: var(--color-primary);
 }
 
 /* =========================
    DROPDOWN ITEM
 ========================= */
+
+
 
 .fsb-dropdown-item {
   padding: 1.2rem 1.6rem;
@@ -321,7 +322,7 @@
 
 .fsb-drop-code {
   min-width: 4.4rem;
-  color: var(--sb-color-primary);
+  color: var(--color-primary);
   font-size: 1.7rem;
   font-weight: 800;
   text-align: right;
@@ -360,10 +361,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border: 0.1rem solid var(--sb-color-primary);
+  border: 0.1rem solid var(--color-primary);
   border-radius: 1.8rem;
-  background: var(--sb-color-white);
-  color: var(--sb-color-primary);
+  background: var(--color-white);
+  color: var(--color-primary);
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
@@ -375,8 +376,8 @@
 }
 
 .fsb-multi-head button:hover {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 .fsb-multi-row {
@@ -403,7 +404,7 @@
   padding: 0 1rem;
   border: 0.1rem solid var(--fsb-input-border);
   border-radius: 0.8rem;
-  background: var(--sb-color-white);
+  background: var(--color-white);
   color: var(--sb-color-ink);
   font-size: 1.2rem;
   font-weight: 600;
@@ -413,7 +414,7 @@
 
 .fsb-multi-row input:focus,
 .fsb-multi-row select:focus {
-  border-color: var(--sb-color-primary);
+  border-color: var(--color-primary);
 }
 
 .fsb-multi-row input {

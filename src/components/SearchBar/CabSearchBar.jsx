@@ -15,6 +15,7 @@ import "./common.css";
 import "./CabSearchBar.css";
 
 import useCabSearch, { TIME_SLOTS } from "./hooks/useCabSearch";
+import { getDayName } from "./utils/dateHelpers";
 
 export default function CabSearchBar({
   initialSearch = defaultCabSearch,
@@ -74,7 +75,6 @@ export default function CabSearchBar({
     selectReturnDate,
     selectPopularRoute,
     handleSearch,
-    formatDisplayDate,
     formatDisplayTime,
     minDateToday,
   } = search;
@@ -111,7 +111,7 @@ export default function CabSearchBar({
   };
 
   return (
-    <div className="csb-card">
+    <div className="landing-card">
       {/* SERVICE NAVBAR */}
       <ServiceNavbar activeTab="cabs" />
 
@@ -219,8 +219,7 @@ export default function CabSearchBar({
         <DateField
           label="Pickup date"
           value={pickupDate}
-          formatter={formatDisplayDate}
-          subtitle={dateSubtitle}
+          subtitle={pickupDate ? getDayName(pickupDate) : dateSubtitle}
           placeholder="Select date"
           showCalendar={showPickupCalendar}
           setShowCalendar={setShowPickupCalendar}
@@ -262,8 +261,7 @@ export default function CabSearchBar({
           <DateField
             label="Return date"
             value={returnDate}
-            formatter={formatDisplayDate}
-            subtitle={dateSubtitle}
+            subtitle={returnDate ? getDayName(returnDate) : dateSubtitle}
             placeholder="Select date"
             showCalendar={showReturnCalendar}
             setShowCalendar={setShowReturnCalendar}

@@ -26,8 +26,6 @@
   gap: 0.8rem;
   border: none;
   border-radius: var(--cabresults-radius-pill);
-  padding: 1rem 2rem;
-  font-size: 1.5rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--cabresults-transition-fast), border-color var(--cabresults-transition-fast), color var(--cabresults-transition-fast), transform var(--cabresults-transition-fast);
@@ -125,7 +123,7 @@
 /* ---------------------------------------------------------------- */
 
 .site-header {
-  background-color: var(--cabresults-white);
+  background-color: var(--color-white);
   border-bottom: 0.1rem solid var(--cabresults-border);
   position: sticky;
   top: 0;
@@ -156,7 +154,7 @@
   height: 3.6rem;
   border-radius: var(--cabresults-radius-sm);
   background-color: var(--cabresults-brand-red);
-  color: var(--cabresults-white);
+  color: var(--color-white);
 }
 
 .brand-logo__icon {
@@ -227,13 +225,13 @@
 .progress-steps__item--complete .progress-steps__marker {
   background-color: var(--cabresults-success);
   border-color: var(--cabresults-success);
-  color: var(--cabresults-white);
+  color: var(--color-white);
 }
 
 .progress-steps__item--current .progress-steps__marker {
   background-color: var(--cabresults-brand-blue);
   border-color: var(--cabresults-brand-blue);
-  color: var(--cabresults-white);
+  color: var(--color-white);
 }
 
 .progress-steps__check-icon {
@@ -382,7 +380,7 @@
 
 .sort-control__select {
   appearance: none;
-  background-color: var(--cabresults-white);
+  background-color: var(--color-white);
   border: 0.1rem solid var(--cabresults-border-strong);
   border-radius: var(--cabresults-radius-pill);
   padding: 0.9rem 3.2rem 0.9rem 1.6rem;
@@ -437,7 +435,7 @@
   top: -0.9rem;
   left: 2rem;
   background-color: var(--cabresults-badge-bg);
-  color: var(--cabresults-white);
+  color: var(--color-white);
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.03rem;

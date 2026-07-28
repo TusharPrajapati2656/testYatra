@@ -17,15 +17,15 @@
 }
 
 .hsb-option-label.hsb-option-active .hsb-option-circle {
-  border-color: var(--sb-color-primary);
-  background: var(--sb-color-primary);
-  box-shadow: inset 0 0 0 0.2rem var(--sb-color-white);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: inset 0 0 0 0.2rem var(--color-white);
 }
 
 .hsb-new-badge {
   font-size: 1rem;
   background: var(--sb-color-badge-red);
-  color: var(--sb-color-white);
+  color: var(--color-white);
   padding: 0.2rem 0.6rem;
   border-radius: 1.2rem;
   font-weight: 700;
@@ -140,9 +140,9 @@
   width: 2.8rem;
   height: 2.8rem;
   border-radius: var(--radius-circle);
-  border: 0.15rem solid var(--sb-color-primary);
-  background: var(--sb-color-white);
-  color: var(--sb-color-primary);
+  border: 0.15rem solid var(--color-primary);
+  background: var(--color-white);
+  color: var(--color-primary);
   font-size: 1.7rem;
   cursor: pointer;
   display: flex;
@@ -152,8 +152,8 @@
 }
 
 .hsb-counter-btn:hover {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 .hsb-counter-val {
@@ -183,7 +183,7 @@
   padding: 1rem 1.4rem;
   border-radius: var(--radius-sm);
   border: 0.15rem solid var(--sb-color-border);
-  background: var(--sb-color-white);
+  background: var(--color-white);
   font-size: 1.3rem;
   font-weight: 600;
   color: var(--sb-color-text);
@@ -193,21 +193,26 @@
 }
 
 .hsb-price-option:hover {
-  border-color: var(--sb-color-primary);
-  color: var(--sb-color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.hsb-price-option{
+  width: 100%;
 }
 
 .hsb-price-active {
-  background: var(--sb-color-primary) !important;
-  border-color: var(--sb-color-primary) !important;
-  color: var(--sb-color-white) !important;
+  width: 100%;
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-white) !important;
 }
 
 .hsb-apply-btn {
   width: 100%;
   padding: 1.1rem;
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
   border: none;
   font-size: 1.3rem;
   font-weight: 700;
@@ -217,7 +222,7 @@
 }
 
 .hsb-apply-btn:hover {
-  background: var(--sb-color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 /* -------------------- POPULAR DESTINATIONS -------------------- */
@@ -225,7 +230,7 @@
   padding: 0.6rem 1.6rem;
   border-radius: var(--radius-xl);
   border: 0.15rem solid var(--sb-color-border);
-  background: var(--sb-color-white);
+  background: var(--color-white);
   font-size: 1.3rem;
   font-weight: 600;
   color: var(--sb-color-text-strong);
@@ -234,8 +239,8 @@
 }
 
 .hsb-popular-btn:hover {
-  border-color: var(--sb-color-primary);
-  color: var(--sb-color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 /* -------------------- CALENDAR -------------------- */
@@ -261,11 +266,11 @@
   font-size: 1.2rem;
   cursor: pointer;
   padding: 0.4rem 0.8rem;
-  color: var(--sb-color-primary);
+  color: var(--color-primary);
 }
 
 .hsb-calendar-header button:hover {
-  color: var(--sb-color-primary-hover);
+  color: var(--color-primary-hover);
 }
 
 .hsb-calendar-weekdays {
@@ -298,8 +303,8 @@
 }
 
 .hsb-calendar-day.hsb-selected {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
   font-weight: 600;
 }
 

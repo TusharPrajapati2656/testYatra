@@ -2,7 +2,7 @@
   /* ------------------------------------------------------------------ *
    * 1. BRAND / CORE PALETTE
    * ------------------------------------------------------------------ */
-  --color-primary: #005bbf;
+  --color-primary: #3167a0;
   --color-primary-hover: #00499a;
   --color-primary-active: #003b7d;
   --color-primary-light: #e5f0fb;
@@ -61,18 +61,18 @@
   --fw-black: 900;
 
   /* Sizes (rem, base 10px) — fluid clamps for headings */
-  --fs-h1: clamp(2.6rem, 2vw + 1.6rem, 3.6rem);
-  --fs-h2: clamp(2.2rem, 1.6vw + 1.4rem, 3rem);
-  --fs-h3: clamp(1.9rem, 1vw + 1.4rem, 2.4rem);
-  --fs-h4: 2rem;
+  --fs-h1: 2.2rem;
+  --fs-h2: 2rem;
+  --fs-h3: 1.9rem;
+  --fs-h4: 1.8rem;
   --fs-h5: 1.7rem;
-  --fs-h6: 1.5rem;
-  --fs-body: 1.6rem;
-  --fs-small: 1.4rem;
+  --fs-h6: 1.6rem;
+  --fs-body: 1.5rem;
+  --fs-small: 1.3rem;
   --fs-caption: 1.2rem;
   --fs-label: 1.3rem;
   --fs-button: 1.4rem;
-  --fs-input: 1.5rem;
+  --fs-input: 1.4rem;
 
   /* Line heights */
   --lh-heading: 1.25;
@@ -199,9 +199,6 @@
    * ================================================================== */
 
   /* SearchBar family (Flight/Hotel/Cab/Package search bars) */
-  --sb-color-primary: #087dd1;
-  --sb-color-primary-hover: #055fa5;
-  --sb-color-white: #ffffff;
   --sb-color-ink: #1a1a2e;
   --sb-color-text: #555555;
   --sb-color-text-strong: #444444;
@@ -294,7 +291,6 @@
   --fl-shadow-card: 0 2rem 4rem rgba(15, 23, 42, 0.1);
   --fl-shadow-cta: 0 0.8rem 1.6rem rgba(79, 70, 229, 0.3);
   --fl-shadow-cta-hover: 0 1.2rem 2rem rgba(79, 70, 229, 0.35);
-  --fl-white: #ffffff;
   --fl-text: #172b4d;
   --fl-muted: #6b7280;
   --fl-border: #e5e7eb;
@@ -380,7 +376,6 @@
   --ticket-muted: #667085;
   --ticket-border: #dbe5f0;
   --ticket-bg: #f5f8fc;
-  --ticket-white: #ffffff;
   --ticket-shadow: 0 1rem 3rem rgba(15, 23, 42, 0.08);
   --ticket-radius: 1.8rem;
 
@@ -388,7 +383,6 @@
   --cabresults-brand-red: #e31c23;
   --cabresults-brand-blue: #1a56db;
   --cabresults-brand-blue-dark: #1442ad;
-  --cabresults-white: #ffffff;
   --cabresults-bg-page: #f5f6f9;
   --cabresults-bg-card: #ffffff;
   --cabresults-bg-subtle: #f0f2f7;
@@ -417,7 +411,6 @@
   --cabresults-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   /* Ride Option List (shared by both CabResults route variants) */
-  --ride-white: #ffffff;
   --ride-bg-subtle: #f5f6f9;
   --ride-border: #ebedf2;
   --ride-text-primary: #16192b;
@@ -432,9 +425,7 @@
   --ride-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   /* Cab Payment */
-  --cp-primary: #2563eb;
   --cp-primary-dark: #1d4ed8;
-  --cp-bg: #f8fafc;
   --cp-card: #ffffff;
   --cp-border: #e2e8f0;
   --cp-text: #0f172a;
@@ -491,7 +482,6 @@
   --visa-testi-success: #16a34a;
   --visa-testi-heading: #0f172a;
   --visa-testi-text: #64748b;
-  --visa-testi-white: #ffffff;
   --visa-testi-light: #f8fafc;
   --visa-testi-border: #e2e8f0;
   --visa-testi-star: #fbbf24;

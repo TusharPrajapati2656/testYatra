@@ -6,7 +6,7 @@ export default function Brand({ light = false }) {
   return (
     <div className={`sb-brand ${light ? "sb-brand-light" : ""}`}>
       <span>
-        <img src={light ? logoWhite : logoDark} className="logo" alt="YatraB2B" />
+        <img src={light ? logoWhite : logoWhite} className="logo" alt="YatraB2B" />
       </span>
     </div>
   );

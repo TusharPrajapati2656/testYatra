@@ -14,12 +14,9 @@
   padding-top: 2.75rem;
 }
 
-.csb-card,
-.psb-card,
-.fsb-card,
-.hsb-card {
+.landing-card {
   max-width: min(144rem, 90%);
-  background: var(--sb-color-white);
+  background: var(--color-white);
   margin: 0 auto;
   border-radius: var(--sb-radius-xl);
   box-shadow: var(--sb-shadow-card);
@@ -35,9 +32,9 @@
 .psb-search-btn,
 .hsb-search-btn,
 .fsb-search-btn {
-  background: var(--sb-color-primary);
+  background: var(--color-primary);
   width: 100%;
-  color: var(--sb-color-white);
+  color: var(--color-white);
   border: none;
   padding: 1.2rem 2rem;
   font-size: 1.6rem;
@@ -56,8 +53,8 @@
 .psb-search-btn:hover,
 .hsb-search-btn:hover,
 .fsb-search-btn:hover {
-  background: var(--sb-color-primary-hover);
-  color: var(--sb-color-white);
+  background: var(--color-primary-hover);
+  color: var(--color-white);
   transform: translateY(-0.2rem);
   box-shadow: var(--sb-shadow-btn-hover);
 }
@@ -95,13 +92,13 @@
 }
 
 .common-radio-label:hover {
-  border-color: var(--sb-color-primary);
+  border-color: var(--color-primary);
 }
 
 .common-radio-label.common-radio-active {
-  border-color: var(--sb-color-primary);
-  background: color-mix(in srgb, var(--sb-color-primary) 8%, var(--sb-color-white));
-  color: var(--sb-color-primary);
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-white));
+  color: var(--color-primary);
 }
 
 /* Shared radio dot + hidden native input for OptionPillGroup (trip type /
@@ -121,9 +118,9 @@
 }
 
 .common-radio-label.common-radio-active .common-option-dot {
-  border-color: var(--sb-color-primary);
-  background: var(--sb-color-primary);
-  box-shadow: inset 0 0 0 0.2rem var(--sb-color-white);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: inset 0 0 0 0.2rem var(--color-white);
 }
 
 .common-radio-hidden {
@@ -153,7 +150,6 @@
   flex: 1 1 auto;
   min-width: 16rem;
   border-right: 0.1rem solid var(--sb-color-border-light);
-  padding: 1.2rem 1.6rem;
 }
 
 .common-field-cell:last-child {
@@ -163,7 +159,7 @@
 .common-field-inner {
   text-align: center;
   min-height: 8rem;
-  padding: 1rem;
+  padding: 0.8rem   1rem;
   cursor: pointer;
   transition: var(--sb-transition-base);
   width: 100%;
@@ -186,10 +182,10 @@
 }
 
 .common-field-label {
-  font-size: 1.1rem;
+  font-size: var(--fs-caption);
   font-weight: 600;
   letter-spacing: 0.04rem;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--sb-color-text-light);
 }
 
@@ -199,7 +195,7 @@
   background-color: transparent;
   overflow: hidden;
   color: var(--sb-color-ink);
-  font-size: 1.8rem;
+  font-size: var(--fs-h5);
   font-weight: 800;
   line-height: 1.2;
   text-overflow: ellipsis;
@@ -209,7 +205,7 @@
 .common-sub-city {
   overflow: hidden;
   color: var(--sb-color-text-light);
-  font-size: 1.1rem;
+  font-size: var(--fs-caption);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -229,6 +225,7 @@
 }
 
 .common-popular-row{
+  height: min-content;
   display: flex;
   justify-content: start;
   gap: 1rem;
@@ -249,7 +246,7 @@
   border: none;
   border-radius: var(--sb-radius-pill);
   background: #eef6ff;
-  color: var(--sb-color-primary);
+  color: var(--color-primary);
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
@@ -257,8 +254,8 @@
 }
 
 .common-popular-btn:hover {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 
@@ -274,12 +271,12 @@
   min-width: 32rem;
   max-height: 32rem;
   overflow-y: auto;
-  background: var(--sb-color-white);
+  background: var(--color-white);
   border: 0.1rem solid var(--sb-color-border-lighter);
   border-radius: var(--radius-md);
   box-shadow: var(--sb-shadow-dropdown);
   scrollbar-width: thin;
-  scrollbar-color: var(--sb-color-primary) var(--sb-color-scrollbar-track);
+  scrollbar-color: var(--color-primary) var(--sb-color-scrollbar-track);
 }
 
 .fsb-dropdown::-webkit-scrollbar {
@@ -291,7 +288,7 @@
 }
 
 .fsb-dropdown::-webkit-scrollbar-thumb {
-  background: var(--sb-color-primary);
+  background: var(--color-primary);
   border-radius: 0.8rem;
 }
 
@@ -325,10 +322,7 @@
     margin: 0;
   }
 
-  .csb-card,
-  .psb-card,
-  .fsb-card,
-  .hsb-card {
+  .landing-card {
     max-width: 95%;
     border-radius: var(--sb-radius-lg);
   }

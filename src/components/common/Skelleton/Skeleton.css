@@ -122,77 +122,6 @@ html {
   gap: 0.8rem;
 }
 
-/* Skeleton Hotel Card */
-.skeleton-hotel-card {
-  background: #ffffff;
-  border: 0.1rem solid #e2e8f0;
-  border-radius: 1.2rem;
-  padding: 1.6rem;
-  margin-bottom: 1.6rem;
-  box-shadow: 0 0.4rem 1.6rem -0.2rem rgba(15, 23, 42, 0.05);
-  display: flex;
-  flex-direction: row;
-  gap: 1.6rem;
-  position: relative;
-  overflow: hidden;
-  min-height: 18rem;
-}
-
-.skeleton-hotel-media {
-  width: 24rem;
-  height: 16rem;
-  flex-shrink: 0;
-  border-radius: 0.8rem;
-  overflow: hidden;
-}
-
-.skeleton-hotel-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.2rem;
-}
-
-.skeleton-hotel-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.skeleton-hotel-title-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  width: 80%;
-}
-
-.skeleton-hotel-tags {
-  display: flex;
-  gap: 0.8rem;
-}
-
-.skeleton-hotel-amenities {
-  display: flex;
-  gap: 1rem;
-}
-
-.skeleton-hotel-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  border-top: 0.1rem solid #f1f5f9;
-  padding-top: 1rem;
-  margin-top: auto;
-}
-
-.skeleton-hotel-price {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
 /* Responsive Adjustments */
 @media (max-width: 768px) {
   .skeleton-flight-body {
@@ -204,14 +133,5 @@ html {
     border-left: none;
     padding-left: 0;
     align-items: flex-start;
-  }
-
-  .skeleton-hotel-card {
-    flex-direction: column;
-  }
-
-  .skeleton-hotel-media {
-    width: 100%;
-    height: 18rem;
   }
 }

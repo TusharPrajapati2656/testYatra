@@ -1,46 +1,13 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { filterItems } from "../utils/searchHelpers";
+import { toISODateString } from "../utils/dateHelpers";
 
 const RECENT_STORAGE_KEY = "psb_recent_searches";
 
 const findCityByCode = (cities, code, fallback) =>
   cities.find((c) => c.code === code) || fallback;
 
-// Kept verbatim from the original — see dateHelpers.js for why these aren't
-// the shared formatters (different parsing/month-name strategy than
-// Hotel/Cab's display formatters, even though this one happens to match
-// toISODateString's algorithm for formatISODate specifically).
-const formatISODate = (date) => {
-  const d = new Date(date);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
-
-const formatDisplayDate = (val) => {
-  if (!val) return "";
-  const d = new Date(`${val}T00:00:00`);
-  const day = String(d.getDate()).padStart(2, "0");
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  return `${day}-${month}-${d.getFullYear()}`;
-};
-
-const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-
-const formatShortDate = (val) => {
-  if (!val) return "";
-  const d = new Date(`${val}T00:00:00`);
-  return `${String(d.getDate()).padStart(2, "0")} ${MONTHS[d.getMonth()]}'${String(d.getFullYear()).slice(-2)}`;
-};
-
-/**
- * All of Package's search state and handlers, extracted from what used to
- * be inline in PackageSearchBar.jsx. `cities` is injected (from
- * data/packageDestinations.js) rather than imported directly, keeping the
- * hook free of hardcoded data per the brief.
- */
 export default function usePackageSearch({ initialSearch, cities }) {
   const navigate = useNavigate();
 
@@ -55,7 +22,7 @@ export default function usePackageSearch({ initialSearch, cities }) {
     ),
   );
   const [departureDate, setDepartureDate] = useState(
-    initialSearch?.departureDate || "2026-07-15",
+    initialSearch?.departureDate || toISODateString(new Date()),
   );
   const [rooms, setRooms] = useState(initialSearch?.rooms || 1);
   const [adults, setAdults] = useState(initialSearch?.adults || 2);
@@ -246,8 +213,5 @@ export default function usePackageSearch({ initialSearch, cities }) {
     handleRecentClick,
     handleSearch,
 
-    formatISODate,
-    formatDisplayDate,
-    formatShortDate,
   };
 }

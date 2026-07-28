@@ -24,8 +24,7 @@
 }
 
 .auth-modal-dialog {
-  width: min(96vw, 57.5rem);
-  max-width: 57.5rem;
+  max-width: 95%;
   animation: authDialogIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -65,12 +64,18 @@
 }
 
 .auth-card {
-  width: min(100%, 57.5rem);
+  width: 786px;
   min-height: 40rem;
   position: relative;
   overflow: hidden;
   background-color: transparent;
   border-radius: 0.875rem;
+}
+
+@media screen and (max-width:786px) {
+  .auth-card {
+    width: min(100%, 57.5rem);
+  }
 }
 
 .auth-forms {
@@ -132,10 +137,11 @@
 }
 
 .auth-form span {
-  font-size: 0.9rem;
+  font-size: 1.2rem;
 }
 
 .auth-form .form-control {
+  font-size: var(--fs-body);
   min-height: 2.875rem;
   border: 0.0625rem solid transparent;
   border-radius: 0.5rem;
@@ -168,7 +174,6 @@
   border: 0;
   border-radius: 62.4375rem;
   color: #69707d;
-  font-size: 0.78rem;
   font-weight: 800;
 }
 
@@ -269,13 +274,10 @@
 }
 
 .password-match {
+  text-align: center;
   width: 100%;
-  min-height: 1.125rem;
-  margin-top: -0.375rem;
   color: #69707d;
-  font-size: 0.78rem;
   font-weight: 700;
-  text-align: left;
 }
 
 .password-match.matched {
@@ -293,7 +295,6 @@
   padding: 0.75rem 2.125rem;
   background: linear-gradient(135deg, #ff4b2b, #ff416c);
   color: #fff;
-  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;

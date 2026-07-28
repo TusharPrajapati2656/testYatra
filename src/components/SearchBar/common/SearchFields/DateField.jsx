@@ -1,4 +1,5 @@
 import Calendar from "./Calendar";
+import { formatDateDDMMYYYY } from "../../utils/dateHelpers";
 
 const DEFAULT_CLASS_NAMES = {
   cell: "common-field-cell fsb-date-cell",
@@ -29,7 +30,7 @@ export default function DateField({
   fieldRef,
   disabled = false,
   onDisabledClick,
-  formatter,
+  formatter = formatDateDDMMYYYY,
   className = "",
   classNames,
 }) {
@@ -52,7 +53,9 @@ export default function DateField({
 
         {value ? (
           <>
-            <div className={cx.value}>{formatter ? formatter(value) : value}</div>
+            <div className={cx.value}>
+              {formatter ? formatter(value) : value}
+            </div>
             {subtitle && <div className={cx.subtitle}>{subtitle}</div>}
           </>
         ) : (
@@ -65,7 +68,11 @@ export default function DateField({
 
       {showCalendar && !disabled && (
         <div className={cx.dropdown}>
-          <Calendar selectedDate={value} onDateSelect={onDateSelect} minDate={minDate} />
+          <Calendar
+            selectedDate={value}
+            onDateSelect={onDateSelect}
+            minDate={minDate}
+          />
         </div>
       )}
     </div>

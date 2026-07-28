@@ -8,7 +8,7 @@ export const defaultCabSearch = {
   pickup: "New Delhi Railway Station",
   drop: "Indira Gandhi International Airport",
   tripType: "one-way",
-  pickupDate: addDays(1),
+  pickupDate: addDays(0),
   pickupTime: "09:30",
 };
 

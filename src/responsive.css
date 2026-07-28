@@ -46,6 +46,9 @@ button {
 }
 
 @media (max-width: 1200px) {
+  .sb-search-card {
+    padding: 2rem 2rem 2.8rem;
+  }
   .sb-offer-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -69,6 +72,18 @@ button {
   }
   .sb-header nav {
     gap: 1.4rem;
+  }
+  .sb-search-field {
+    flex: 1 1 30%;
+  }
+  .sb-search-field.sb-date {
+    flex: 1 1 22%;
+  }
+  .sb-search-field:last-child {
+    border-right: 0;
+  }
+  .sb-results-layout {
+    grid-template-columns: 1fr;
   }
   .sb-filters {
     position: static;
@@ -123,6 +138,25 @@ button {
   .sb-hero,
   .sb-app-bg {
     background-size: auto 30rem;
+  }
+  .sb-trip-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .sb-radio-tabs {
+    flex-wrap: wrap;
+    gap: 1rem 1.8rem;
+  }
+  .sb-search-field,
+  .sb-search-field.sb-date {
+    flex: 1 1 calc(50% - 0.1rem);
+  }
+  .sb-search-field:nth-child(even) {
+    border-right: 0;
+  }
+  .sb-search-field:last-child {
+    border-top: 0.1rem solid var(--line);
   }
   .sb-results-top,
   .sb-result-head {
@@ -191,6 +225,25 @@ button {
     margin-block: 2rem;
     padding-inline: 1.6rem;
   }
+  .sb-search-card {
+    border-radius: 0 1.2rem 1.2rem;
+    padding: 1.6rem 1.4rem 2.2rem;
+  }
+  .sb-search-field,
+  .sb-search-field.sb-date {
+    flex-basis: 100%;
+    border-right: 0;
+    border-bottom: 0.1rem solid var(--line);
+  }
+  .sb-search-field:last-child {
+    border-bottom: 0;
+  }
+  .sb-swap {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) rotate(90deg);
+    margin: 0;
+  }
   .sb-offer-grid,
   .sb-confidence,
   .sb-doc-grid {
@@ -206,6 +259,10 @@ button {
   .sb-offer {
     min-height: 18rem;
     padding: 2.2rem;
+  }
+  .sb-results-layout {
+    width: min(100% - 2.4rem, 144rem);
+    margin-block: 1.6rem;
   }
   .sb-results-top {
     padding: 1.4rem 1.6rem;

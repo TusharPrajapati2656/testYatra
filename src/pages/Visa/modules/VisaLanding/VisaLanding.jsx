@@ -44,8 +44,8 @@ export default function VisaLanding() {
 
   return (
     <div className="visa-landing">
-      <Header />
-        <main className="visa-hero--section">
+      <main className="visa-hero--section">
+        <Header />
         <SearchBar
           inputRef={inputRef}
           query={query}
@@ -57,24 +57,24 @@ export default function VisaLanding() {
           onClear={clearQuery}
           onSearch={handleSearch}
         />
-        </main>      
+      </main>
 
-        <section className="vl-container vl-countries">
-          <SectionHeader
-            overline="Popular choices"
-            title="Popular countries"
-            actionLabel="View all countries"
-            onAction={handleViewAllCountries}
-          />
-          <CountryGrid
-            countries={countries}
-            savedIds={savedIds}
-            onToggleSave={toggleSaved}
-            onSelectCountry={selectCountry}
-          />
-        </section>
+      <section className="vl-container vl-countries">
+        <SectionHeader
+          overline="Popular choices"
+          title="Popular countries"
+          actionLabel="View all countries"
+          onAction={handleViewAllCountries}
+        />
+        <CountryGrid
+          countries={countries}
+          savedIds={savedIds}
+          onToggleSave={toggleSaved}
+          onSelectCountry={selectCountry}
+        />
+      </section>
 
-        <VisaAssistant onFocusSearch={focusSearchInput} />
+      <VisaAssistant onFocusSearch={focusSearchInput} />
 
       <section className="why-choose--us">
         <WhyChooseUs pageType="visa" />

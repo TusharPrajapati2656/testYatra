@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { filterItems } from "../components/SearchBar/common/Dropdown/utils/dropdownHelpers";
 import api from "../services/api";
+import { addDays, getToday } from "../utils/flight/dateUtils";
 
 function useFlightSearch({
   initialSearch,
@@ -25,11 +26,11 @@ function useFlightSearch({
   );
 
   const [departure, setDeparture] = useState(
-    initialSearch?.departure || "2026-07-12",
+    initialSearch?.departure || getToday(),
   );
 
   const [returnDate, setReturnDate] = useState(
-    initialSearch?.returnDate || "2026-07-18",
+    initialSearch?.returnDate || addDays(getToday(), 7),
   );
 
   const [travellers, setTravellers] = useState({

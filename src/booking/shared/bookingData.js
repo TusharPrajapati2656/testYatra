@@ -269,6 +269,47 @@ export const defaultSearch = {
   cabin: "Economy",
 };
 
+// Search <-> URL query string — keeps the flight search shareable/bookmarkable
+// (from=DEL&to=BOM&departure=...), the way MakeMyTrip/Yatra encode a search
+// into the address bar instead of hiding it in in-memory state only.
+export const searchToParams = (search) => {
+  const params = new URLSearchParams();
+  if (!search?.from || !search?.to || !search?.departure) return params;
+  params.set("from", search.from);
+  params.set("to", search.to);
+  params.set("departure", search.departure);
+  params.set("tripType", search.tripType || "oneway");
+  if (search.tripType === "round" && search.returnDate) {
+    params.set("returnDate", search.returnDate);
+  }
+  params.set("adults", String(search.adults || 1));
+  if (search.children) params.set("children", String(search.children));
+  if (search.infants) params.set("infants", String(search.infants));
+  params.set("cabin", search.cabin || "Economy");
+  if (search.fareType) params.set("fareType", search.fareType);
+  return params;
+};
+
+export const paramsToSearch = (params) => {
+  const from = params.get("from");
+  const to = params.get("to");
+  const departure = params.get("departure");
+  if (!from || !to || !departure) return null;
+
+  return {
+    from,
+    to,
+    departure,
+    tripType: params.get("tripType") || "oneway",
+    returnDate: params.get("returnDate") || "",
+    adults: Number(params.get("adults")) || 1,
+    children: Number(params.get("children")) || 0,
+    infants: Number(params.get("infants")) || 0,
+    cabin: params.get("cabin") || "Economy",
+    fareType: params.get("fareType") || undefined,
+  };
+};
+
 const normalizeTripType = (tripType) => {
   if (tripType === "round-trip") return "round";
   if (tripType === "multi-city" || tripType === "multicity") return "multi";
@@ -316,8 +357,8 @@ export const getTripMultiplier = (search = defaultSearch) =>
 export const defaultHotelSearch = {
   city: "New Delhi",
   country: "India",
-  checkIn: offsetDate(1),
-  checkOut: offsetDate(2),
+  checkIn: offsetDate(0),
+  checkOut: offsetDate(1),
   rooms: 1,
   adults: 2,
   children: 0,

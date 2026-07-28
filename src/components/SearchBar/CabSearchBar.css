@@ -20,19 +20,19 @@
   justify-content: center;
   width: 3.2rem;
   height: 3.2rem;
-  color: var(--sb-color-primary);
-  background: var(--sb-color-white);
-  border: 0.15rem solid var(--sb-color-primary);
+  color: var(--color-primary);
+  background: var(--color-white);
+  border: 0.15rem solid var(--color-primary);
   border-radius: var(--radius-circle);
   cursor: pointer;
-  box-shadow: var(--sb-shadow-swap);
+  box-shadow: var(--sb-shadow-swap) ;
   transform: translate(-50%, -50%);
   transition: var(--sb-transition-slow);
 }
 
 .csb-swap:hover:not(:disabled) {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
   transform: rotate(180deg);
 }
 
@@ -46,16 +46,14 @@
   position: absolute;
   top: calc(100% + 0.8rem);
   left: 0;
-  min-width: 64rem;
-  max-height: 64rem;
-  background: var(--sb-color-white);
+  background: var(--color-white);
   border-radius: var(--radius-xl);
   box-shadow: 0 1.6rem 6.4rem rgba(0, 0, 0, 0.14);
   z-index: 200;
   border: 0.2rem solid var(--sb-color-border-lighter);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--sb-color-primary) var(--sb-color-scrollbar-track);
+  scrollbar-color: var(--color-primary) var(--sb-color-scrollbar-track);
 }
 
 .csb-dropdown::-webkit-scrollbar {
@@ -68,7 +66,7 @@
 }
 
 .csb-dropdown::-webkit-scrollbar-thumb {
-  background: var(--sb-color-primary);
+  background: var(--color-primary);
   border-radius: var(--radius-xl);
 }
 
@@ -77,7 +75,6 @@
   border: none;
   border-bottom: 0.3rem solid var(--sb-color-border-lighter);
   padding: 2.4rem 3.2rem;
-  font-size: 2.8rem;
   outline: none;
   background: var(--sb-color-input-bg);
   box-sizing: border-box;
@@ -92,12 +89,11 @@
   transition: var(--sb-transition-fast);
   border-bottom: 0.2rem solid var(--sb-color-divider);
   text-align: left;
-  font-size: 2.8rem;
   color: var(--sb-color-ink);
 }
 
 .csb-dropdown-item i {
-  color: var(--sb-color-primary);
+  color: var(--color-primary);
 }
 
 .csb-dropdown-item:hover {
@@ -105,8 +101,8 @@
 }
 
 .csb-dropdown-item.csb-time-active {
-  background: color-mix(in srgb, var(--sb-color-primary) 12%, var(--sb-color-white));
-  color: var(--sb-color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-white));
+  color: var(--color-primary);
   font-weight: 700;
 }
 

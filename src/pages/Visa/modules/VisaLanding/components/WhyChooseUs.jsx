@@ -10,7 +10,7 @@ function FeatureCard({ feature }) {
         <i className="why-card__icon">{feature.icon}</i>
       </div>
       <div className="why-card__title-wrapper">
-        <h3 className="why-card__title">{feature.title}</h3>
+        <h5 className="why-card__title">{feature.title}</h5>
       </div>
     </article>
   );

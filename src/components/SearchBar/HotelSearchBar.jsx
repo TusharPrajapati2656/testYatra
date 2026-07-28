@@ -1,17 +1,28 @@
+import React from "react";
 import { defaultHotelSearch } from "../../booking/shared/bookingData";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import "./common.css";
 import "./HotelSearchBar.css";
 
 import { CityField, DateField, RoomsGuestsField } from "./common/SearchFields";
-import OptionPillGroup from "./common/OptionPillGroup";
-import PopularSuggestions from "./common/PopularSuggestions";
+import OptionPillGroup from "./common//OptionPillGroup/OptionPillGroup";
+import PopularSuggestions from "./common/PopularSuggestions/PopularSuggestions";
 import SearchButton from "./common/SearchButton";
+import Calendar from "./common/SearchFields/Calendar";
 
 import useHotelSearch from "./hooks/useHotelSearch";
 import { HOTEL_CITIES, HOTEL_POPULAR_DESTINATIONS } from "./data/hotelCities";
 import { HOTEL_PRICE_RANGES } from "./data/hotelPriceRanges";
+import { formatDateDDMMYYYY, getDayName } from "./utils/dateHelpers";
 
+/**
+ * HotelSearchBar Component
+ * Renders the hotel search bar with customizable city, date ranges, room/guest configuration, and price filters.
+ *
+ * @param {Object} props
+ * @param {Object} [props.initialSearch=defaultHotelSearch] - Initial search state defaults.
+ * @param {Function} [props.onSearch] - Callback triggered upon executing search.
+ */
 export default function HotelSearchBar({
   initialSearch = defaultHotelSearch,
   onSearch,
@@ -56,11 +67,10 @@ export default function HotelSearchBar({
     updateRooms,
     updateAdults,
     updateChildren,
-    formatDate,
-    getMonthDayName,
     handleSearch,
   } = search;
 
+  // Options for room types / deal modes
   const roomTypeOptions = [
     {
       key: "standard",
@@ -78,6 +88,13 @@ export default function HotelSearchBar({
     },
   ];
 
+  // Options list for the Price Dropdown including the default 'Any Price'
+  const priceOptions = [
+    { label: "Any Price", min: 0, max: Infinity, isAny: true },
+    ...HOTEL_PRICE_RANGES,
+  ];
+
+  // Quick selection handler for popular destinations
   const handlePopularDestination = (dest) => {
     const found = HOTEL_CITIES.find((c) => c.city === dest.city);
     if (found) {
@@ -88,11 +105,11 @@ export default function HotelSearchBar({
   };
 
   return (
-    <div className="hsb-card">
-      {/* TOP NAV */}
+    <div className="landing-card">
+      {/* TOP NAVIGATION */}
       <ServiceNavbar activeTab="hotels" />
 
-      {/* HOTEL OPTIONS */}
+      {/* HOTEL OPTIONS (Standard / Group Deals) */}
       <OptionPillGroup
         options={roomTypeOptions}
         value={groupDeals}
@@ -103,9 +120,9 @@ export default function HotelSearchBar({
         classNames={{ row: "hsb-hotel-options" }}
       />
 
-      {/* FIELDS */}
+      {/* MAIN SEARCH FIELDS CONTAINER */}
       <div className="common-fields-outer">
-        {/* CITY */}
+        {/* CITY SELECTION FIELD */}
         <CityField
           label="City, Property Name Or Location"
           value={city}
@@ -139,7 +156,6 @@ export default function HotelSearchBar({
               ...c,
               cityId: String(c.cityId || c.id || ""),
             });
-
             setShowCityDropdown(false);
           }}
           classNames={{
@@ -152,22 +168,18 @@ export default function HotelSearchBar({
           }}
         />
 
-        {/* CHECK-IN */}
+        {/* CHECK-IN DATE FIELD WITH CALENDAR COMPONENT */}
         <DateField
           label="Check-In"
           value={checkIn}
-          formatter={(v) => formatDate(v).split("-")[0]}
-          subtitle={
-            checkIn
-              ? `${formatDate(checkIn).split("-")[1]} ${getMonthDayName(checkIn).substring(0, 3)}'${checkIn.split("-")[0].slice(-2)}`
-              : ""
-          }
+          subtitle={checkIn ? getDayName(checkIn) : ""}
           placeholder="Select Date"
           showCalendar={showCheckInCalendar}
           setShowCalendar={setShowCheckInCalendar}
           onDateSelect={handleCheckInSelect}
           minDate={new Date().toISOString().split("T")[0]}
           fieldRef={startDateRef}
+          CalendarComponent={Calendar}
           classNames={{
             cell: "common-field-cell hsb-date-cell",
             inner: "common-field-inner hsb-date-label",
@@ -179,22 +191,18 @@ export default function HotelSearchBar({
           }}
         />
 
-        {/* CHECK-OUT */}
+        {/* CHECK-OUT DATE FIELD WITH CALENDAR COMPONENT */}
         <DateField
           label="Check-Out"
           value={checkOut}
-          formatter={(v) => formatDate(v).split("-")[0]}
-          subtitle={
-            checkOut
-              ? `${formatDate(checkOut).split("-")[1]} ${getMonthDayName(checkOut).substring(0, 3)}'${checkOut.split("-")[0].slice(-2)}`
-              : ""
-          }
+          subtitle={checkOut ? getDayName(checkOut) : ""}
           placeholder="Select Date"
           showCalendar={showCheckOutCalendar}
           setShowCalendar={setShowCheckOutCalendar}
           onDateSelect={handleCheckOutSelect}
           minDate={checkIn}
           fieldRef={endDateRef}
+          CalendarComponent={Calendar}
           classNames={{
             cell: "common-field-cell hsb-date-cell",
             inner: "common-field-inner hsb-date-label",
@@ -206,7 +214,7 @@ export default function HotelSearchBar({
           }}
         />
 
-        {/* ROOMS & GUESTS */}
+        {/* ROOMS & GUESTS FIELD */}
         <RoomsGuestsField
           fieldRef={roomsGuestsRef}
           rooms={rooms}
@@ -221,11 +229,11 @@ export default function HotelSearchBar({
           setShowDropdown={setShowRoomsGuestsDropdown}
         />
 
-        {/* PRICE RANGE */}
+        {/* PRICE RANGE DROPDOWN */}
         <div ref={priceRef} className="common-field-cell">
           <div
             className="common-field-inner"
-            onClick={() => setShowPriceDropdown((v) => !v)}
+            onClick={() => setShowPriceDropdown((isOpen) => !isOpen)}
           >
             <div className="common-field-label">Price Per Night</div>
             <div className="common-big-city">
@@ -233,39 +241,38 @@ export default function HotelSearchBar({
             </div>
             <div className="common-sub-city">Select price range</div>
           </div>
+
           {showPriceDropdown && (
             <div className="fsb-dropdown hsb-price-dropdown">
               <div className="hsb-price-options">
-                <button
-                  className={`hsb-price-option ${!priceRange ? "hsb-price-active" : ""}`}
-                  type="button"
-                  onClick={() => {
-                    setPriceRange(null);
-                    setShowPriceDropdown(false);
-                  }}
-                >
-                  Any Price
-                </button>
-                {HOTEL_PRICE_RANGES.map((range, idx) => (
+                {priceOptions.map((range) => {
+                  const isActive = range.isAny
+                    ? !priceRange
+                    : priceRange?.label === range.label;
+
+                  return (
                   <button
-                    key={idx}
-                    className={`hsb-price-option ${priceRange === range ? "hsb-price-active" : ""}`}
+                    key={range.label}
                     type="button"
+                    className={`hsb-price-option ${
+                      isActive ? "hsb-price-active" : ""
+                    }`}
                     onClick={() => {
-                      setPriceRange(range);
+                      setPriceRange(range.isAny ? null : range);
                       setShowPriceDropdown(false);
                     }}
                   >
                     {range.label}
                   </button>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* POPULAR DESTINATIONS + SEARCH */}
+      {/* POPULAR DESTINATIONS & SEARCH ACTION */}
       <div className="common-bottom-section">
         <PopularSuggestions
           items={HOTEL_POPULAR_DESTINATIONS}

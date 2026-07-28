@@ -3,6 +3,7 @@ import { CityField, DateField, RoomsGuestsField, SwapButton } from "./common/Sea
 import OptionPillGroup from "./common/OptionPillGroup";
 import PopularSuggestions from "./common/PopularSuggestions";
 import SearchButton from "./common/SearchButton";
+import { formatDateDDMMYYYY, toISODateString, getDayName } from "./utils/dateHelpers";
 
 import "./common.css";
 import "./PackageSearchBar.css";
@@ -83,13 +84,10 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
     handleRecentClick,
     handleSearch,
 
-    formatISODate,
-    formatDisplayDate,
-    formatShortDate,
   } = search;
 
   return (
-    <div className="psb-card">
+    <div className="landing-card">
       {/* TOP NAV */}
       <ServiceNavbar activeTab="packages" />
 
@@ -158,13 +156,12 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
         <DateField
           label="Departure Date"
           value={departureDate}
-          formatter={formatDisplayDate}
-          subtitle={departureDate ? formatShortDate(departureDate) : ""}
+          subtitle={departureDate ? getDayName(departureDate) : ""}
           placeholder="Select Date"
           showCalendar={showCalendar}
           setShowCalendar={setShowCalendar}
           onDateSelect={handleDateSelect}
-          minDate={formatISODate(new Date())}
+          minDate={toISODateString(new Date())}
           fieldRef={calendarRef}
           classNames={{
             cell: "common-field-cell psb-date-cell",
@@ -276,7 +273,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
                 {entry.fromCity} → {entry.toCity}
                 {entry.departureDate && (
                   <span className="psb-recent-date">
-                    {formatShortDate(entry.departureDate)}
+                    {formatDateDDMMYYYY(entry.departureDate)}
                   </span>
                 )}
               </button>

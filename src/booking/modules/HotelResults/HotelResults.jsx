@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import api from "../../../services/api";
 import { money, defaultHotelSearch, hotelList } from "../../shared/bookingData";
 import { hotelOptions } from "../../../data/hotelData";
-import HotelSearchForm from "../SearchForm/HotelSearchForm";
 import Header from "../../../components/common/Header/Header";
 import InternalLinkSection from "../../../components/common/InternalLinks/InternalLinkSection";
 import PopularLinks from "../../../components/common/PopularLinks/PopularLinks";
@@ -11,6 +10,87 @@ import { useInternalLinks } from "../../../hooks/useInternalLinks";
 import { INTERNAL_LINK_SECTIONS } from "../../../constants/internalLinkSections";
 import { SkeletonHotelCard } from "../../../components/common/Skelleton";
 import "./HotelResults.css";
+import CompactHotelSearchBar from "./CompactHotelSearchBar";
+
+// Static options for dropdown sorting
+const SORT_OPTIONS = [
+  ["recommended", "Recommended"],
+  ["price", "Price: Low to High"],
+  ["price_high", "Price: High to Low"],
+  ["rating", "Guest Rating"],
+];
+
+// Custom Sort Dropdown Component with Outside Click & Animations
+function SortDropdown({ sort, setSort }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  // Retrieve current active label
+  const activeLabel =
+    SORT_OPTIONS.find(([id]) => id === sort)?.[1] || "Recommended";
+
+  // Handle click outside to close the dropdown menu
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  const handleSelect = (id) => {
+    setSort(id);
+    setIsOpen(false);
+  };
+
+  return (
+    <div className="hsb-sort-container" ref={dropdownRef}>
+      <span className="hsb-sort-label">Sort by:</span>
+
+      <div className="hsb-sort-dropdown">
+        {/* Toggle Button */}
+        <button
+          type="button"
+          className={`hsb-sort-trigger ${isOpen ? "hsb-sort-trigger-open" : ""}`}
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-expanded={isOpen}
+          aria-haspopup="listbox"
+        >
+          <span>{activeLabel}</span>
+          <i
+            className={`bi bi-chevron-down hsb-sort-chevron ${
+              isOpen ? "sb-chevron-rotated" : ""
+            }`}
+          />
+        </button>
+
+        {/* Animated Dropdown Menu */}
+        {isOpen && (
+          <ul className="hsb-sort-menu" role="listbox">
+            {SORT_OPTIONS.map(([id, label]) => {
+              const isActive = sort === id;
+              return (
+                <li key={id} role="option" aria-selected={isActive}>
+                  <button
+                    type="button"
+                    className={`hsb-sort-option ${isActive ? "active" : ""}`}
+                    onClick={() => handleSelect(id)}
+                  >
+                    <span>{label}</span>
+                    {isActive && <i className="bi bi-check2 hsb-sort-check" />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
 
 // Lazy loading image component with shimmer placeholder
 function LazyHotelImage({ src, alt }) {
@@ -391,9 +471,6 @@ export default function HotelResults({
         );
       }
 
-      // Fallback to static mock inventory. Wrapped in its own try/catch so a
-      // shape/import problem here can never leave the UI stuck on the
-      // skeleton — worst case we fall through to the "no stays found" state.
       if (fetchedHotels.length === 0) {
         try {
           const cityLower = (search.city || "Mumbai").toLowerCase();
@@ -445,9 +522,6 @@ export default function HotelResults({
       }
     };
 
-    // `.finally()` guarantees the skeleton always clears — on success, on a
-    // caught API error, or on any *uncaught* exception in loadHotels — so
-    // `loading` can never get permanently stuck at `true` again.
     loadHotels().finally(() => {
       if (isSubscribed) {
         setLoading(false);
@@ -732,24 +806,17 @@ export default function HotelResults({
 
       {isFetching && <div className="sb-top-preloader" />}
 
-      <div className="sb-search-header-wrap" style={{ margin: "2rem 0" }}>
-        <HotelSearchForm
-          initialSearch={{
-            destination: currentSearch.city,
-            checkInDate: currentSearch.checkIn,
-            checkOutDate: currentSearch.checkOut,
-            rooms: currentSearch.rooms,
-            guests: currentSearch.adults,
-          }}
+      <div className="sb-search-header-wrap">
+        <CompactHotelSearchBar
+          initialSearch={currentSearch}
           onSearch={handleSearchSubmit}
-          compact={true}
         />
       </div>
 
       <main className="sb-results-layout">
         {/* Expanded 10-Section Professional Sidebar Filter Panel */}
-        <aside className="sb-filters">
-          <div className="sb-filter-head">
+        <aside className="hsb-filters">
+          <div className="hsb-filter-head">
             <h3>Filters</h3>
             <button type="button" onClick={resetFilters}>
               Clear all
@@ -757,9 +824,9 @@ export default function HotelResults({
           </div>
 
           {/* TOP SEARCHBOX */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>Search Hotel</h4>
-            <div className="sb-filter-search-box">
+            <div className="hsb-filter-search-box">
               <i className="bi bi-search" />
               <input
                 type="text"
@@ -771,7 +838,7 @@ export default function HotelResults({
           </section>
 
           {/* 1. PRICE PER ROOM/NIGHT (INCLUDING TAXES) */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>1. Price per Room/Night</h4>
             <input
               className="sb-range"
@@ -789,7 +856,7 @@ export default function HotelResults({
           </section>
 
           {/* 2. USER RATING */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>2. User Rating</h4>
             {[
               { label: "4.5 & Above (Exceptional)", value: 4.5 },
@@ -810,7 +877,7 @@ export default function HotelResults({
           </section>
 
           {/* 3. TOP LOCATIONS */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>3. Top Locations</h4>
             {[
               "City Center",
@@ -831,7 +898,7 @@ export default function HotelResults({
           </section>
 
           {/* 4. ROOM VIEWS */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>4. Room Views</h4>
             {["City View", "Sea View", "Pool View", "Garden View"].map(
               (view) => (
@@ -848,7 +915,7 @@ export default function HotelResults({
           </section>
 
           {/* 5. ROOM AMENITIES */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>5. Room Amenities</h4>
             {["King Bed", "Balcony", "Jacuzzi", "Bathtub", "Mini Bar"].map(
               (ram) => (
@@ -867,7 +934,7 @@ export default function HotelResults({
           </section>
 
           {/* 6. CHAINS */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>6. Hotel Chains</h4>
             {[
               "Taj Hotels",
@@ -889,7 +956,7 @@ export default function HotelResults({
           </section>
 
           {/* 7. AMENITIES */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>7. Amenities</h4>
             {[
               "Free Wi-Fi",
@@ -913,7 +980,7 @@ export default function HotelResults({
           </section>
 
           {/* 8. DEALS & OFFERS */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>8. Deals & Offers</h4>
             {[
               "Free Breakfast Deal",
@@ -933,7 +1000,7 @@ export default function HotelResults({
           </section>
 
           {/* 9. FLEXIBLE CHECK-IN/OUT */}
-          <section className="sb-filter-group">
+          <section className="hsb-filter-group">
             <h4>9. Flexible Check-In/Out</h4>
             {["24-Hour Check-In", "Early Check-In", "Late Check-Out"].map(
               (flex) => (
@@ -950,7 +1017,7 @@ export default function HotelResults({
           </section>
 
           {/* 10. BACK TO TOP BUTTON */}
-          <div className="sb-filter-back-top-wrap">
+          <div className="hsb-filter-back-top-wrap">
             <button
               type="button"
               className="sb-btn-back-to-top"
@@ -973,23 +1040,9 @@ export default function HotelResults({
                 Prices include taxes and MakeMyTrip / Yatra exclusive discounts
               </p>
             </div>
-            <div className="sb-sort">
-              Sort by:
-              {[
-                ["recommended", "Recommended"],
-                ["price", "Price: Low to High"],
-                ["price_high", "Price: High to Low"],
-                ["rating", "Guest Rating"],
-              ].map(([id, label]) => (
-                <button
-                  key={id}
-                  className={sort === id ? "active" : ""}
-                  onClick={() => setSort(id)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+
+            {/* Custom Sort Dropdown */}
+            <SortDropdown sort={sort} setSort={setSort} />
           </div>
 
           {loading && (

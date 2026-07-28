@@ -1,17 +1,9 @@
 import { useEffect, useState } from "react";
+import { toISODateString } from "../../utils/dateHelpers";
 
 import "./Calendar.css";
 
-const formatISODate = (date) => {
-  const d = new Date(date);
-
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
-    2,
-    "0",
-  )}-${String(d.getDate()).padStart(2, "0")}`;
-};
-
-const getToday = () => formatISODate(new Date());
+const getToday = () => toISODateString(new Date());
 
 const getMonthDays = (date) => {
   const year = date.getFullYear();

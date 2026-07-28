@@ -46,15 +46,35 @@ export default function useHotelSearch({ initialSearch, cities }) {
 
   useEffect(() => {
     const handleClick = (e) => {
-      if (cityRef.current && !cityRef.current.contains(e.target))
+      if (cityRef.current && !cityRef.current.contains(e.target)) {
         setShowCityDropdown(false);
-      if (roomsGuestsRef.current && !roomsGuestsRef.current.contains(e.target))
+      }
+
+      if (
+        roomsGuestsRef.current &&
+        !roomsGuestsRef.current.contains(e.target)
+      ) {
         setShowRoomsGuestsDropdown(false);
-      if (priceRef.current && !priceRef.current.contains(e.target))
+      }
+
+      if (priceRef.current && !priceRef.current.contains(e.target)) {
         setShowPriceDropdown(false);
+      }
+
+      if (startDateRef.current && !startDateRef.current.contains(e.target)) {
+        setShowCheckInCalendar(false);
+      }
+
+      if (endDateRef.current && !endDateRef.current.contains(e.target)) {
+        setShowCheckOutCalendar(false);
+      }
     };
+
     document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+    };
   }, []);
 
   // API driven dynamic city query search
@@ -135,30 +155,6 @@ export default function useHotelSearch({ initialSearch, cities }) {
 
   // Kept verbatim from the original — see dateHelpers.js for why this isn't
   // the shared toISODateString-style helper.
-  const formatDate = (val) => {
-    if (!val) return "";
-    const d = new Date(val);
-    const day = String(d.getDate()).padStart(2, "0");
-    const month = String(d.getMonth() + 1).padStart(2, "0");
-    return `${day}-${month}-${d.getFullYear()}`;
-  };
-
-  const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-
-  const getMonthDayName = (val) => {
-    if (!val) return "";
-    const d = new Date(val);
-    return `${days[d.getDay()]}`;
-  };
-
   const handleSearch = (onSearch) => {
     const searchData = {
       city: city.city,
@@ -218,8 +214,6 @@ export default function useHotelSearch({ initialSearch, cities }) {
     updateRooms,
     updateAdults,
     updateChildren,
-    formatDate,
-    getMonthDayName,
     handleSearch,
   };
 }

@@ -80,14 +80,7 @@ export default function VisaDetails() {
 
   return (
     <div className="visa-details">
-      <Header />
       <main className="vd-container">
-        {/* Breadcrumbs */}
-        <nav className="vd-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/visa">Visa</Link>
-          <i className="bi bi-chevron-right" />
-          <span>{visa.name}</span>
-        </nav>
 
         {/* Hero Banner Component */}
         <VisaHero visa={visa} selectedVisaType={selectedVisaType} />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { defaultSearch, defaultHotelSearch } from "./shared/bookingData";
 import { getBookingRoutes } from "./routes/bookingRoutes";
@@ -38,11 +38,6 @@ export default function BookingApp() {
     },
   ]);
   const [contact, setContact] = useState({ phone: "", email: "" });
-
-
-const [quoteId, setQuoteId] = useState(null);
-
-
   const [gst, setGst] = useState({
     enabled: false,
     number: "",
@@ -50,11 +45,13 @@ const [quoteId, setQuoteId] = useState(null);
     email: "",
     address: "",
   });
-  const [insurance, setInsurance] = useState(true);
+  const [insurance, setInsurance] = useState(false);
   const [promo, setPromo] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
   const [selectedSeats, setSelectedSeats] = useState([]);
-  const [selectedAddons, setSelectedAddons] = useState({ meals: [], baggage: null });
+  // { meals: MealSelection[], baggage: BaggageOption|null } — set when
+  // leaving /seats, read on /payment to build the real booking payload.
+  const [bookingAddons, setBookingAddons] = useState({ meals: [], baggage: null });
   const [hotelSearch, setHotelSearch] = useState(defaultHotelSearch);
   const [hotelBooking, setHotelBooking] = useState({ hotel: null, nights: 1 });
   const [hotelGuest, setHotelGuest] = useState({
@@ -82,6 +79,12 @@ const [quoteId, setQuoteId] = useState(null);
   const [visaApplicant, setVisaApplicant] = useState(defaultVisaApplicant);
   const [visaConfirmation, setVisaConfirmation] = useState(null);
   const location = useLocation();
+  // React Router doesn't reset scroll on navigation — without this, going
+  // from a scrolled-down results/flight list to e.g. /review lands the new
+  // page mid-scroll instead of at the top.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
   const updateSearch = (next) => {
     const normalized = {
       ...next,
@@ -120,7 +123,6 @@ const [quoteId, setQuoteId] = useState(null);
         contact,
         gst,
         selectedSeats,
-        selectedAddons,
       }),
     );
   };
@@ -154,9 +156,9 @@ const [quoteId, setQuoteId] = useState(null);
     setPromo,
     confirmation,
     selectedSeats,
-    selectedAddons,
     setSelectedSeats,
-    setSelectedAddons,
+    bookingAddons,
+    setBookingAddons,
     confirm,
     hotelSearch,
     setHotelSearch,
@@ -168,8 +170,6 @@ const [quoteId, setQuoteId] = useState(null);
     setHotelContact,
     hotelPromo,
     setHotelPromo,
-    quoteId,        
-    setQuoteId,
     hotelConfirmation,
     confirmHotel,
   });
@@ -214,12 +214,6 @@ const [quoteId, setQuoteId] = useState(null);
     confirmation: visaConfirmation,
     confirm: setVisaConfirmation,
   });
-
-
-
-  // const [quoteId, setQuoteId] = useState(null);
-
-
 
   // Static SEO/internal-linking routes (About, Support, Corporate, Travel
   // Guides) — no booking state required, so the factory takes no args.

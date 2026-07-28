@@ -1,0 +1,360 @@
+.compact-hsb-wrapper {
+  width: 100%;
+  max-width: 120rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 100;
+}
+
+.compact-hsb-container {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 1.2rem;
+  box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.15);
+  border: 0.1rem solid var(--sb-color-border, #e2e8f0);
+}
+
+.compact-hsb-field {
+  flex: 1;
+  padding: 1rem 1.6rem;
+  position: relative;
+  cursor: pointer;
+  border-right: 0.1rem solid var(--sb-color-border, #e2e8f0);
+  transition: background 0.2s ease;
+}
+
+.compact-hsb-field:hover,
+.compact-hsb-field.active {
+  background-color: #f7fafc;
+}
+
+.compact-hsb-unit {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+/* Search Button Wrap */
+.compact-hsb-btn-wrap {
+  padding: 0.8rem 1.2rem;
+}
+
+.compact-hsb-search-btn {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  padding: 1.2rem 2.8rem;
+  border-radius: 3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.compact-hsb-search-btn:hover {
+  transform: translateY(-0.1rem);
+  box-shadow: 0 0.4rem 1.2rem rgba(6, 90, 243, 0.35);
+}
+
+/* Dropdown Base */
+.compact-hsb-dropdown {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 0;
+  background: #ffffff;
+  border-radius: 0.8rem;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.18);
+  border: 0.1rem solid #e2e8f0;
+  padding: 1.6rem;
+  z-index: 200;
+  min-width: 28rem;
+  cursor: default;
+}
+
+/* City Dropdown */
+.city-dropdown {
+  width: 32rem;
+}
+
+/* SECTION: Main Dropdown Wrapper */
+.compact-hsb-dropdown.city-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  min-width: 32rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(1.2rem);
+  -webkit-backdrop-filter: blur(1.2rem);
+  border: 0.1rem solid rgba(229, 231, 235, 0.8);
+  border-radius: 1.6rem;
+  box-shadow:
+    0 2rem 2.5rem -0.5rem rgba(0, 0, 0, 0.1),
+    0 0.8rem 1rem -0.6rem rgba(0, 0, 0, 0.05);
+  padding: 1.2rem;
+  margin-top: 0.8rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
+  animation: dropdownFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.8rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* SECTION: Search Input Wrap */
+.compact-hsb-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f1f5f9;
+  border-radius: 1.2rem;
+  padding: 0 1.2rem;
+  border: 0.1rem solid transparent;
+  transition: all 0.2s ease;
+}
+
+.compact-hsb-search-input-wrap:focus-within {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.3rem rgba(37, 99, 235, 0.15);
+}
+
+.compact-hsb-search-input-wrap .bi-search {
+  font-size: 1.6rem;
+  color: #6b7280;
+  margin-right: 0.8rem;
+}
+
+.compact-hsb-search-input-wrap input {
+  width: 100%;
+  padding: 1rem 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.compact-hsb-search-input-wrap input::placeholder {
+  color: #9ca3af;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  color: #9ca3af;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.clear-btn:hover {
+  background: #e2e8f0;
+  color: #111827;
+}
+
+/* SECTION: City List Container */
+.compact-hsb-city-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 26rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Custom Scrollbar */
+.compact-hsb-city-list::-webkit-scrollbar {
+  width: 0.5rem;
+}
+
+.compact-hsb-city-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 1rem;
+}
+
+/* SECTION: List Item Styling */
+.compact-hsb-city-list li {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+  outline: none;
+}
+
+.compact-hsb-city-list li:hover,
+.compact-hsb-city-list li:focus-visible {
+  background: #f8fafc;
+}
+
+.compact-hsb-city-list li:active {
+  transform: scale(0.99);
+}
+
+/* SECTION: Icon Badge & Typography */
+.icon-badge {
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.compact-hsb-city-list li:hover .icon-badge {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.compact-hsb-city-list li strong {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.compact-hsb-city-list li small {
+  display: block;
+  font-size: 1.2rem;
+  color: #6b7280;
+  margin-top: 0.2rem;
+}
+
+/* SECTION: Empty State */
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  gap: 0.8rem;
+  color: #6b7280;
+  font-size: 1.3rem;
+}
+
+.no-results i {
+  font-size: 2rem;
+}
+
+/* Rooms & Guests Dropdown */
+.rooms-dropdown {
+  right: 0;
+  left: auto;
+  width: 28rem;
+}
+
+.compact-hsb-counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.compact-hsb-counter-row strong {
+  font-size: 1.3rem;
+  display: block;
+}
+
+.compact-hsb-counter-row p {
+  font-size: 1.1rem;
+  color: #a0aec0;
+  margin: 0;
+}
+
+.compact-hsb-counter-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.compact-hsb-counter-ctrl button {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  border: 0.1rem solid #3182ce;
+  background: #ffffff;
+  color: #3182ce;
+  font-weight: bold;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.compact-hsb-counter-ctrl button:disabled {
+  border-color: #cbd5e0;
+  color: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.compact-hsb-counter-ctrl span {
+  font-size: 1.4rem;
+  font-weight: 700;
+  min-width: 1.6rem;
+  text-align: center;
+}
+
+.compact-hsb-apply-btn {
+  width: 100%;
+  padding: 0.8rem;
+  background: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 992px) {
+  .compact-hsb-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .compact-hsb-field {
+    border-right: none;
+    border-bottom: 0.1rem solid #e2e8f0;
+  }
+
+  .compact-hsb-btn-wrap {
+    width: 100%;
+  }
+
+  .compact-hsb-search-btn {
+    width: 100%;
+  }
+}

@@ -2,6 +2,7 @@ import CityField from "./CityField";
 import SwapButton from "./SwapButton";
 import DateField from "./DateField";
 import TravellerField from "./TravellerField";
+import { getDayName } from "../../utils/dateHelpers";
 
 import "./SearchFields.css";
 
@@ -57,8 +58,6 @@ export default function SearchFields({
   setShowTravellerDropdown,
   updateTraveller,
 
-  /* Utils */
-  formatDate,
 }) {
   return (
     <div className="common-fields-outer">
@@ -108,21 +107,22 @@ export default function SearchFields({
       <DateField
         label="Departure"
         value={departure}
-        subtitle="Flexible fares enabled"
+        subtitle={departure ? getDayName(departure) : "Flexible fares enabled"}
         placeholder="Select Date"
         showCalendar={showDepartureCalendar}
         setShowCalendar={setShowDepartureCalendar}
         onDateSelect={handleDepartureSelect}
         minDate={new Date().toISOString().split("T")[0]}
         fieldRef={startDateRef}
-        formatter={formatDate}
       />
 
       <DateField
         label="Return"
         value={tripType === "round-trip" ? returnDate : null}
         subtitle={
-          tripType === "round-trip"
+          tripType === "round-trip" && returnDate
+            ? getDayName(returnDate)
+            : tripType === "round-trip"
             ? "Best return matrix"
             : "Click to add return"
         }
@@ -132,7 +132,6 @@ export default function SearchFields({
         onDateSelect={handleReturnSelect}
         minDate={departure}
         fieldRef={endDateRef}
-        formatter={formatDate}
         disabled={tripType === "one-way"}
         onDisabledClick={() => handleTripType("round-trip")}
         className={

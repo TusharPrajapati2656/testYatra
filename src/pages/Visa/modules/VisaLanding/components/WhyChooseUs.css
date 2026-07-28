@@ -53,7 +53,7 @@
 
 .why-choose-us__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: 1rem;
 }
 
@@ -141,7 +141,7 @@
 
 .why-card__title {
   text-align: center;
-  font-size: 1.7rem;
+  font-size: var(--fs-h5);
   color: var(--visa-why-text-primary);
   line-height: 1.4;
 }

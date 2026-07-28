@@ -16,13 +16,15 @@ import { toBarTripType, toAppTripType } from "../../utils/flight/tripUtils";
 import TripTypeSelector from "./common/Dropdown/TripTypeSelector";
 
 import { filterItems } from "./common/Dropdown/utils/dropdownHelpers";
-import "./common.css";
+import { useAuth } from "../../context/useAuth";
+import { searchToParams } from "../../booking/shared/bookingData";
 import "./FlightSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
 
 export default function FlightSearchBar({ initialSearch, onSearch }) {
   const navigate = useNavigate();
+  const { user, openAuth } = useAuth();
 
   const search = useFlightSearch({
     initialSearch,
@@ -35,13 +37,14 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
   const {
     tripType,
     from,
+    setFrom,
     to,
+    setTo,
     departure,
     returnDate,
     travellers,
     cabinClass,
     handleTripType,
-    formatDate,
     handleDepartureSelect,
     handleReturnSelect,
     updateTraveller,
@@ -68,8 +71,6 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
     setShowReturnCalendar,
     showTravellerDropdown,
     setShowTravellerDropdown,
-    setFrom,
-    setTo,
   } = search;
   const [multiSegments, setMultiSegments] = useState(
     initialSearch?.segments || [
@@ -119,6 +120,12 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
 
   // Search Button Handler
   const handleSearch = () => {
+    if (!user) {
+      alert("Please login to search flights.");
+      openAuth("login");
+      return;
+    }
+
     const searchData = {
       from: from.code,
       to: to.code,
@@ -140,7 +147,9 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
     };
 
     onSearch?.(searchData);
-    navigate("/flights", { state: searchData });
+    // URL carries the search too (from/to/departure/...), like MMT/Yatra —
+    // shareable and survives a refresh instead of living only in memory.
+    navigate(`/flights?${searchToParams(searchData).toString()}`);
   };
 
   const handlePopularRoute = (route) => {
@@ -174,7 +183,7 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
   };
 
   return (
-    <div className="fsb-card">
+    <div className="landing-card">
       {/* TOP NAV */}
       <ServiceNavbar activeTab="flights" />
 

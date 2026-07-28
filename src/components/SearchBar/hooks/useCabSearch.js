@@ -13,15 +13,6 @@ export const TIME_SLOTS = Array.from({ length: 48 }, (_, i) => {
 // Kept verbatim from the original — see dateHelpers.js for why this isn't
 // the shared formatter (different parsing/month-name strategy than
 // Hotel/Package's display formatters).
-const formatDisplayDate = (value) => {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = date.toLocaleString("default", { month: "short" });
-  return `${day} ${month} '${String(date.getFullYear()).slice(-2)}`;
-};
-
 const formatDisplayTime = (value) => {
   if (!value) return "Select time";
   const [hourStr, minute] = value.split(":");
@@ -224,7 +215,6 @@ export default function useCabSearch({ initialSearch, locations, rentalPackages,
     selectReturnDate,
     selectPopularRoute,
     handleSearch,
-    formatDisplayDate,
     formatDisplayTime,
     minDateToday: toISODateString(new Date()),
   };

@@ -11,7 +11,7 @@
 }
 
 .fsb-calendar {
-  background: var(--sb-color-white);
+  background: var(--color-white);
   border-radius: 1.6rem;
   padding: 2rem;
 
@@ -31,6 +31,7 @@
 
 .fsb-calendar-header span{
     font-size:1.6rem;
+    text-transform: capitalize;
     font-weight:700;
     color:#222;
 }
@@ -50,7 +51,7 @@
 
     background:#f6f7fb;
 
-    color:var(--sb-color-primary);
+    color:var(--color-primary);
 
     transition:.25s;
 
@@ -58,8 +59,8 @@
 }
 
 .fsb-calendar-header button:hover {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 .fsb-calendar-months {
@@ -100,7 +101,7 @@
   min-height: 3.6rem;
   border: none;
   border-radius: 0.8rem;
-  background: var(--sb-color-white);
+  background: var(--color-white);
   color: var(--sb-color-ink);
   font-size: 1.3rem;
   font-weight: 700;
@@ -110,16 +111,16 @@
 
 .fsb-calendar-day:hover:not(.fsb-disabled):not(.fsb-selected) {
   background: var(--fsb-cal-btn-bg);
-  color: var(--sb-color-primary);
+  color: var(--color-primary);
 }
 
 .fsb-calendar-day.fsb-selected {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 .fsb-calendar-day.fsb-today:not(.fsb-selected) {
-  color: var(--sb-color-primary);
+  color: var(--color-primary);
   box-shadow: inset 0 0 0 0.1rem var(--fsb-cal-today-ring);
 }
 
@@ -148,18 +149,18 @@
 
 .fsb-calendar-footer button {
   padding: 0.7rem 1.4rem;
-  border: 0.1rem solid var(--sb-color-primary);
+  border: 0.1rem solid var(--color-primary);
   border-radius: 1.8rem;
-  background: var(--sb-color-white);
-  color: var(--sb-color-primary);
+  background: var(--color-white);
+  color: var(--color-primary);
   font-weight: 700;
   cursor: pointer;
   transition: var(--sb-transition-base);
 }
 
 .fsb-calendar-footer button:hover {
-  background: var(--sb-color-primary);
-  color: var(--sb-color-white);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 /* ==========================================

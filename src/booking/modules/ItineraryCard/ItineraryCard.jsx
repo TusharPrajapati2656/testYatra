@@ -10,6 +10,10 @@ import "./ItineraryCard.css";
 export default function ItineraryCard({ search, booking }) {
   const f = booking.flight;
   const sectors = getFlightSectors(search);
+  // Real fare names (e.g. "Saver Fare") already end in "Fare" — only the
+  // mock tiers that don't (e.g. "Flexi Plus") need it appended.
+  const fareName = booking.fare?.name || "";
+  const fareLabel = /fare$/i.test(fareName) ? fareName : `${fareName} fare`;
 
   return (
     <section className="sb-review-card">
@@ -30,7 +34,7 @@ export default function ItineraryCard({ search, booking }) {
             {stopLabel(f.stops)}
           </small>
         </div>
-        <em>{booking.fare.name} fare</em>
+        <em>{fareLabel}</em>
       </div>
 
       {sectors.map((sector) => (
@@ -43,8 +47,8 @@ export default function ItineraryCard({ search, booking }) {
             <div className="sb-sector-time">
               <b>{f.depart}</b>
               <small>
-                {cities.find((c) => c.code === sector.from)?.city} -{" "}
-                {f.depTerminal}
+                {cities.find((c) => c.code === sector.from)?.city || sector.from}
+                {f.depTerminal ? ` - ${f.depTerminal}` : ""}
               </small>
             </div>
           </div>
@@ -62,8 +66,8 @@ export default function ItineraryCard({ search, booking }) {
             <div className="sb-sector-time">
               <b>{f.arrive}</b>
               <small>
-                {cities.find((c) => c.code === sector.to)?.city} -{" "}
-                {f.arrTerminal}
+                {cities.find((c) => c.code === sector.to)?.city || sector.to}
+                {f.arrTerminal ? ` - ${f.arrTerminal}` : ""}
               </small>
             </div>
           </div>
