@@ -26,7 +26,12 @@ import "../responsive.css";
 
 export default function BookingApp() {
   const [search, setSearch] = useState(defaultSearch);
-  const [booking, setBooking] = useState({ flight: null, fare: null });
+  const [booking, setBooking] = useState({
+    flight: null,
+    fare: null,
+    returnFlight: null,
+    returnFare: null,
+  });
   const [travellers, setTravellers] = useState([
     {
       title: "",
@@ -48,19 +53,41 @@ export default function BookingApp() {
   const [insurance, setInsurance] = useState(false);
   const [promo, setPromo] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
-  const [selectedSeats, setSelectedSeats] = useState([]);
-  // { meals: MealSelection[], baggage: BaggageOption|null } — set when
-  // leaving /seats, read on /payment to build the real booking payload.
-  const [bookingAddons, setBookingAddons] = useState({ meals: [], baggage: null });
+  // Per-leg seats/meals/baggage picked on /seats, read on /payment to build
+  // the real booking payload. `.return` stays at its empty default for a
+  // one-way booking.
+  const [legSelections, setLegSelections] = useState({
+    outbound: { seats: [], meals: [], baggage: null },
+    return: { seats: [], meals: [], baggage: null },
+  });
   const [hotelSearch, setHotelSearch] = useState(defaultHotelSearch);
-  const [hotelBooking, setHotelBooking] = useState({ hotel: null, nights: 1 });
+  // `room` is the real HotelRoom picked on the detail page; `prebook` is the
+  // POST /hotels/prebook response for that room (fresh bookingCode + real
+  // PAN/GST requirement flags) — read by the guest-details form to decide
+  // which optional fields to show.
+  const [hotelBooking, setHotelBooking] = useState({
+    hotel: null,
+    room: null,
+    prebook: null,
+    nights: 1,
+  });
   const [hotelGuest, setHotelGuest] = useState({
     title: "",
     first: "",
     last: "",
+    pan: "",
   });
   const [hotelContact, setHotelContact] = useState({ phone: "", email: "" });
-  const [hotelPromo, setHotelPromo] = useState(false);
+  const [hotelGst, setHotelGst] = useState({
+    enabled: false,
+    number: "",
+    company: "",
+    email: "",
+    address: "",
+  });
+  // A real coupon code, validated server-side at payment time (POST
+  // /payments/create-order's couponCode param) — not a fake instant-applied flag.
+  const [hotelPromo, setHotelPromo] = useState("");
   const [hotelConfirmation, setHotelConfirmation] = useState(null);
   const [packageSearch, setPackageSearch] = useState(defaultPackageSearch);
   const [packageBooking, setPackageBooking] = useState({ packageId: null, title: null });
@@ -122,7 +149,7 @@ export default function BookingApp() {
         travellers,
         contact,
         gst,
-        selectedSeats,
+        legSelections,
       }),
     );
   };
@@ -155,10 +182,8 @@ export default function BookingApp() {
     promo,
     setPromo,
     confirmation,
-    selectedSeats,
-    setSelectedSeats,
-    bookingAddons,
-    setBookingAddons,
+    legSelections,
+    setLegSelections,
     confirm,
     hotelSearch,
     setHotelSearch,
@@ -168,6 +193,8 @@ export default function BookingApp() {
     setHotelGuest,
     hotelContact,
     setHotelContact,
+    hotelGst,
+    setHotelGst,
     hotelPromo,
     setHotelPromo,
     hotelConfirmation,

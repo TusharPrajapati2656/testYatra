@@ -128,7 +128,7 @@
   background:var(--color-white);
   border-radius:var(--results-radius);
   box-shadow:var(--results-shadow);
-  padding:2rem;
+  padding:1rem;
   position:sticky;
   top:2rem;
   height:max-content;
@@ -142,7 +142,7 @@
 }
 
 .sb-filters section{
-  margin-bottom:2.2rem;
+  margin-bottom:0.8rem;
 }
 
 .sb-filters label{

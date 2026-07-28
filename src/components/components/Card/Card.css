@@ -29,6 +29,9 @@
   font-family: var(--card-font-body, var(--font-family-base));
   transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
+.card--hover {
+    box-shadow: var(--card-shadow-hover, var(--shadow-md));
+}
 
 .card--border {
   border: 0.1rem solid var(--card-border, var(--color-border));
@@ -303,7 +306,7 @@
   --card-shadow-hover: 0 1.6rem 3.2rem rgba(16, 42, 67, 0.12);
   --card-ink: #16324f;
   --card-ink-muted: #8a9bab;
-  --card-font-body: 'Manrope', 'Segoe UI', sans-serif;
+  --card-font-body: 'Roboto', 'Segoe UI', sans-serif;
   --card-accent: #087dd1;
   --card-accent-deep: #055fa5;
   --card-badge-ink: #16324f;

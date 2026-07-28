@@ -10,7 +10,7 @@ enable Memory in Settings._
   and is passed down as props)
 - `bootstrap-icons` for all icons (`<i className="bi bi-xxx" />`) — no emoji,
   no icon library like lucide
-- Fonts: **DM Sans** (body/UI), **Manrope** (some display use) via Google Fonts import
+- Fonts: **Roboto** (body/UI and display use) via Google Fonts import
 
 ## Design tokens (from `booking/booking.css`)
 ```css

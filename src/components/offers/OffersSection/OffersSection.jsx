@@ -19,6 +19,7 @@ export default function OffersSection() {
     realOffersCount,
     handleNext,
     handlePrev,
+    goToIndex,
     setIsPaused,
     touchHandlers,
   } = useOffersSlider(offersData, 4500);
@@ -128,7 +129,7 @@ export default function OffersSection() {
                 }`}
                 onClick={() => {
                   setIsPaused(false);
-                  setCurrentIndex(index);
+                  goToIndex(index);
                 }}
               />
             ))}

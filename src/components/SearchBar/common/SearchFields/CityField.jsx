@@ -1,4 +1,5 @@
 import Dropdown from "./Dropdown";
+import useFieldFloating from "../useFieldFloating";
 
 function CityField({
   label,
@@ -13,15 +14,19 @@ function CityField({
   fieldRef,
   onClick,
 }) {
+  const { referenceRef, floatingRef, floatingStyles } = useFieldFloating(fieldRef);
+
   return (
-    <div ref={fieldRef} className="common-field-cell">
+    <div ref={referenceRef} className="common-field-cell">
       <div className="common-field-inner" onClick={onClick}>
         <div className="fsb-field-label">{label}</div>
 
-        <div className="fsb-big-city">{city.city}</div>
+        <div className="fsb-big-city">{city.city || city.code}</div>
 
         <div className="fsb-sub-city">
-          {city.code}, {city.country}
+          {city.code && city.airport
+            ? `${city.code}, ${city.airport}`
+            : city.airport || "Loading airport..."}
         </div>
       </div>
 
@@ -33,6 +38,8 @@ function CityField({
           items={items}
           onSelect={onSelect}
           getKey={(city) => city.code}
+          floatingRef={floatingRef}
+          floatingStyles={floatingStyles}
           renderItem={(item) => (
             <div className="fsb-drop-row">
               <div>

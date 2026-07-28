@@ -49,7 +49,7 @@
   /* ------------------------------------------------------------------ *
    * 4. TYPOGRAPHY
    * ------------------------------------------------------------------ */
-  --font-family-base: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-family-base: "Roboto", "Segoe UI", sans-serif;
   --font-family-mono: "IBM Plex Mono", "Courier New", monospace;
 
   /* Weights */
@@ -281,7 +281,7 @@
   --dest-trending-ink: #fbbf24;
   --dest-danger-bg: #fdeaea;
   --dest-danger-ink: #b3261e;
-  --dest-font-display: "Manrope", "Segoe UI", sans-serif;
+  --dest-font-display: "Roboto", "Segoe UI", sans-serif;
   --dest-font-body: "Inter", "Segoe UI", sans-serif;
   --dest-font-mono: "IBM Plex Mono", "Courier New", monospace;
   --dest-radius-lg: 1.6rem;

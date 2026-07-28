@@ -269,7 +269,7 @@
 }
 
 .fsb-class-active {
-  color: var(--sb-color-white);
+  color: var(--sb-color-white) !important;
   background: var(--sb-color-primary);
   border-color: var(--sb-color-primary);
 }
@@ -395,6 +395,20 @@
   font-size: 1.7rem;
   font-weight: 800;
   text-align: right;
+}
+
+/* =====================================================
+   COMPACT (results page "Modify Search") CARD
+===================================================== */
+
+.fsb-card-compact .fsb-search-box {
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+}
+
+.fsb-card-compact .fsb-search-btn {
+  width: auto;
+  padding: 1.2rem 3rem;
 }
 
 /* =====================================================

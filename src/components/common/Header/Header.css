@@ -1,1 +1,52 @@
-/* Header component styles live in ../../booking.css. */
+/* Sliding hover pill for the header's real nav links (Offers/Support) —
+   ported from a KnifeNavbar reference's getBoundingClientRect-positioned
+   floating card, minus the knife/blade decoration. The rest of the header
+   (.sb-header, .sb-logo-button, .sb-account, .sb-login, ...) is already
+   styled in booking.css. */
+.sb-nav-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sb-nav-tabs-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  border-radius: 999rem;
+  background: rgba(8, 125, 209, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1),
+    width 0.3s cubic-bezier(0.34, 1.1, 0.64, 1),
+    opacity 0.2s ease;
+}
+
+.sb-nav-tabs a {
+  position: relative;
+  z-index: 1;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999rem;
+}
+
+.sb-nav-tab-active {
+  font-weight: 800;
+}
+
+/* Transparent/hero header sits over a photo — the tinted-blue pill would
+   disappear, so it switches to a translucent white highlight instead. */
+.sb-header-hero .sb-nav-tabs-pill {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Once a hero header has scrolled to its solid white/dark-text look, the
+   pill needs to go back to the blue tint — this rule sits after the hero
+   one above so it wins the (equal-specificity) tie when both classes are
+   present at once. */
+.sb-header-scrolled .sb-nav-tabs-pill {
+  background: rgba(8, 125, 209, 0.1);
+}

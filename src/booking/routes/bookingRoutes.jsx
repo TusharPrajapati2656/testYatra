@@ -28,10 +28,8 @@ export const getBookingRoutes = ({
   setInsurance,
   promo,
   setPromo,
-  selectedSeats,
-  setSelectedSeats,
-  bookingAddons,
-  setBookingAddons,
+  legSelections,
+  setLegSelections,
   confirm,
   confirmation,
   hotelSearch,
@@ -42,18 +40,23 @@ export const getBookingRoutes = ({
   setHotelGuest,
   hotelContact,
   setHotelContact,
+  hotelGst,
+  setHotelGst,
   hotelPromo,
   setHotelPromo,
   hotelConfirmation,
   confirmHotel,
 }) => {
-  // Committing to a different flight/fare starts the downstream steps
-  // (passenger details, contact, GST, seat picks) fresh — carrying another
-  // flight's filled-in data or seat selections into a new booking is stale,
-  // not a convenience. Re-confirming the *same* flight (e.g. just clicking
-  // back and forward) leaves everything the user already typed alone.
-  const chooseFlight = (flight, fare) => {
-    if (booking.flight?.id !== flight?.id) {
+  // Committing to a different flight/fare (or return flight/fare) starts the
+  // downstream steps (passenger details, contact, GST, seat picks) fresh —
+  // carrying another flight's filled-in data or seat selections into a new
+  // booking is stale, not a convenience. Re-confirming the *same* flight(s)
+  // (e.g. just clicking back and forward) leaves everything typed alone.
+  const chooseFlight = (flight, fare, returnFlight, returnFare) => {
+    if (
+      booking.flight?.id !== flight?.id ||
+      booking.returnFlight?.id !== (returnFlight?.id ?? null)
+    ) {
       setTravellers(
         Array.from({ length: search.adults || 1 }, () => ({
           title: "",
@@ -66,10 +69,12 @@ export const getBookingRoutes = ({
       );
       setContact({ phone: "", email: "" });
       setGst({ enabled: false, number: "", company: "", email: "", address: "" });
-      setSelectedSeats([]);
-      setBookingAddons({ meals: [], baggage: null });
+      setLegSelections({
+        outbound: { seats: [], meals: [], baggage: null },
+        return: { seats: [], meals: [], baggage: null },
+      });
     }
-    setBooking({ flight, fare });
+    setBooking({ flight, fare, returnFlight: returnFlight ?? null, returnFare: returnFare ?? null });
   };
 
   return [
@@ -115,6 +120,8 @@ export const getBookingRoutes = ({
         setGuest={setHotelGuest}
         contact={hotelContact}
         setContact={setHotelContact}
+        gst={hotelGst}
+        setGst={setHotelGst}
         promo={hotelPromo}
         setPromo={setHotelPromo}
       />
@@ -128,6 +135,7 @@ export const getBookingRoutes = ({
         booking={hotelBooking}
         guest={hotelGuest}
         contact={hotelContact}
+        gst={hotelGst}
         promo={hotelPromo}
         setPromo={setHotelPromo}
       />
@@ -139,6 +147,9 @@ export const getBookingRoutes = ({
       <HotelPayment
         search={hotelSearch}
         booking={hotelBooking}
+        guest={hotelGuest}
+        contact={hotelContact}
+        gst={hotelGst}
         promo={hotelPromo}
         onConfirm={confirmHotel}
       />
@@ -195,8 +206,7 @@ export const getBookingRoutes = ({
         contact={contact}
         insurance={insurance}
         promo={promo}
-        onSeats={setSelectedSeats}
-        onAddons={setBookingAddons}
+        onComplete={setLegSelections}
       />
     ),
   },
@@ -211,8 +221,7 @@ export const getBookingRoutes = ({
         gst={gst}
         insurance={insurance}
         promo={promo}
-        selectedSeats={selectedSeats}
-        bookingAddons={bookingAddons}
+        legSelections={legSelections}
         onConfirm={confirm}
       />
     ),
@@ -226,7 +235,7 @@ export const getBookingRoutes = ({
         travellers={travellers}
         contact={contact}
         confirmation={confirmation}
-        selectedSeats={selectedSeats}
+        legSelections={legSelections}
       />
     ),
   },

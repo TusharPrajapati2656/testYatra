@@ -48,19 +48,26 @@ export default function Payment({
   gst,
   insurance,
   promo,
-  selectedSeats = [],
-  bookingAddons = { meals: [], baggage: null },
+  legSelections = {
+    outbound: { seats: [], meals: [], baggage: null },
+    return: { seats: [], meals: [], baggage: null },
+  },
   onConfirm,
 }) {
   const navigate = useNavigate();
-  const [feeQuote, setFeeQuote] = useState(null);
+  const isRoundTrip = !!booking.returnFlight;
+  // Two independent real quotes (each its own quoteId, required separately
+  // by POST /bookings) for a round trip — kept apart so both can be sent to
+  // the booking call, merged into one object only for on-screen totals.
+  const [outboundQuote, setOutboundQuote] = useState(null);
+  const [returnQuote, setReturnQuote] = useState(null);
   const [quoteStatus, setQuoteStatus] = useState("loading"); // loading | ready | error
   const [quoteError, setQuoteError] = useState(null);
   const [busy, setBusy] = useState(false);
   const [payError, setPayError] = useState(null);
 
-  // Real, backend-computed fare — base + markup + gateway fee + GST — the
-  // same number Razorpay will actually be asked to charge. Re-quoted if the
+  // Real, backend-computed fare(s) — base + markup + gateway fee + GST — the
+  // same numbers Razorpay will actually be asked to charge. Re-quoted if the
   // user navigates back and forth, since TekTravels fares can move.
   useEffect(() => {
     if (!booking.flight) return;
@@ -69,17 +76,25 @@ export default function Payment({
     setQuoteStatus("loading");
     setQuoteError(null);
 
-    api
-      .post("/fees/quote", {
-        bookingType: "flight",
-        resultIndex: booking.flight.id,
-        traceId: booking.flight.traceId,
-        adults: search.adults || 1,
-        scope: "global",
-      })
-      .then(({ data }) => {
+    const quoteFor = (flight) =>
+      api
+        .post("/fees/quote", {
+          bookingType: "flight",
+          resultIndex: flight.id,
+          traceId: flight.traceId,
+          adults: search.adults || 1,
+          scope: "global",
+        })
+        .then(({ data }) => data);
+
+    Promise.all([
+      quoteFor(booking.flight),
+      booking.returnFlight ? quoteFor(booking.returnFlight) : Promise.resolve(null),
+    ])
+      .then(([outQuote, retQuote]) => {
         if (cancelled) return;
-        setFeeQuote(data);
+        setOutboundQuote(outQuote);
+        setReturnQuote(retQuote);
         setQuoteStatus("ready");
       })
       .catch((err) => {
@@ -93,14 +108,38 @@ export default function Payment({
     return () => {
       cancelled = true;
     };
-  }, [booking.flight?.id, booking.flight?.traceId, search.adults]);
+  }, [
+    booking.flight?.id,
+    booking.flight?.traceId,
+    booking.returnFlight?.id,
+    booking.returnFlight?.traceId,
+    search.adults,
+  ]);
 
   if (!booking.flight) return <Navigate to="/flights" replace />;
 
-  const seatCost = selectedSeats.reduce((sum, seat) => sum + (seat.price || 0), 0);
-  const mealsList = bookingAddons.meals || [];
-  const mealsCost = mealsList.reduce((sum, m) => sum + m.price * m.qty, 0);
-  const baggageCost = (bookingAddons.baggage?.price || 0) * Math.max(1, travellers.length);
+  // Sum of both legs' real quotes for on-screen totals — the actual booking
+  // call still sends outboundQuote.quoteId/returnQuote.quoteId separately.
+  const feeQuote = outboundQuote
+    ? {
+        baseFare: outboundQuote.baseFare + (returnQuote?.baseFare || 0),
+        gstAmount: outboundQuote.gstAmount + (returnQuote?.gstAmount || 0),
+        markupAmount: outboundQuote.markupAmount + (returnQuote?.markupAmount || 0),
+        gatewayFeeAmount: outboundQuote.gatewayFeeAmount + (returnQuote?.gatewayFeeAmount || 0),
+        totalPayable: outboundQuote.totalPayable + (returnQuote?.totalPayable || 0),
+      }
+    : null;
+
+  const outboundSel = legSelections.outbound || { seats: [], meals: [], baggage: null };
+  const returnSel = legSelections.return || { seats: [], meals: [], baggage: null };
+  const seatCostOf = (sel) => sel.seats.reduce((sum, seat) => sum + (seat.price || 0), 0);
+  const mealsCostOf = (sel) => (sel.meals || []).reduce((sum, m) => sum + m.price * m.qty, 0);
+  const mealsQty = (sel) => (sel.meals || []).reduce((sum, m) => sum + m.qty, 0);
+  const baggageCostOf = (sel) => (sel.baggage?.price || 0) * Math.max(1, travellers.length);
+
+  const seatCost = seatCostOf(outboundSel) + (isRoundTrip ? seatCostOf(returnSel) : 0);
+  const mealsCost = mealsCostOf(outboundSel) + (isRoundTrip ? mealsCostOf(returnSel) : 0);
+  const baggageCost = baggageCostOf(outboundSel) + (isRoundTrip ? baggageCostOf(returnSel) : 0);
   const insuranceCost = insurance ? 249 * (search.adults || 1) : 0;
   const discount = promo ? 500 : 0;
   const total = feeQuote
@@ -117,7 +156,9 @@ export default function Payment({
     try {
       const { data: order } = await api.post("/payments/create-order", {
         amount: total,
-        description: `AirDunia flight ${search.from}-${search.to}`,
+        description: isRoundTrip
+          ? `AirDunia flight ${search.from}-${search.to}-${search.from}`
+          : `AirDunia flight ${search.from}-${search.to}`,
         bookingType: "flight",
         flightId: booking.flight.id,
       });
@@ -144,22 +185,25 @@ export default function Payment({
         theme: { color: "#087dd1" },
         handler: async (response) => {
           try {
-            const seatDynamic = selectedSeats.map((s) => s.raw).filter(Boolean);
-            const mealDynamic = mealsList
-              .flatMap((m) => Array.from({ length: m.qty }, () => m.raw))
-              .filter(Boolean);
-            const baggageArr = bookingAddons.baggage?.raw
-              ? Array.from({ length: Math.max(1, travellers.length) }, () => bookingAddons.baggage.raw)
-              : [];
+            const rawArraysOf = (sel) => ({
+              seatDynamic: sel.seats.map((s) => s.raw).filter(Boolean),
+              mealDynamic: (sel.meals || [])
+                .flatMap((m) => Array.from({ length: m.qty }, () => m.raw))
+                .filter(Boolean),
+              baggage: sel.baggage?.raw
+                ? Array.from({ length: Math.max(1, travellers.length) }, () => sel.baggage.raw)
+                : [],
+            });
+            const outboundRaw = rawArraysOf(outboundSel);
 
-            const { data: result } = await api.post("/bookings", {
+            const bookingPayload = {
               bookingType: "flight",
               passengers: buildPassengers(travellers, contact, gst),
               contactEmail: contact.email,
               contactPhone: contact.phone,
               flightId: booking.flight.id,
               traceId: booking.flight.traceId,
-              quoteId: feeQuote.quoteId,
+              quoteId: outboundQuote.quoteId,
               from: search.from,
               to: search.to,
               date: search.departure,
@@ -167,17 +211,30 @@ export default function Payment({
               children: String(search.children || 0),
               infants: String(search.infants || 0),
               class: search.cabin || "Economy",
-              seatDynamic,
-              mealDynamic,
-              baggage: baggageArr,
+              seatDynamic: outboundRaw.seatDynamic,
+              mealDynamic: outboundRaw.mealDynamic,
+              baggage: outboundRaw.baggage,
               paymentsRowId: order.paymentsRowId,
               razorpayOrderId: response.razorpay_order_id,
               razorpayPaymentId: response.razorpay_payment_id,
               razorpaySignature: response.razorpay_signature,
-            });
+            };
+
+            if (isRoundTrip) {
+              const returnRaw = rawArraysOf(returnSel);
+              bookingPayload.returnFlightId = booking.returnFlight.id;
+              bookingPayload.returnQuoteId = returnQuote.quoteId;
+              bookingPayload.returnDate = search.returnDate;
+              bookingPayload.returnSeatDynamic = returnRaw.seatDynamic;
+              bookingPayload.returnMealDynamic = returnRaw.mealDynamic;
+              bookingPayload.returnBaggage = returnRaw.baggage;
+            }
+
+            const { data: result } = await api.post("/bookings", bookingPayload);
 
             onConfirm({
               pnr: result.pnr,
+              returnPnr: result.returnPnr,
               bookingId: result.bookingRef,
               status: result.status,
               total: result.amount,
@@ -278,14 +335,28 @@ export default function Payment({
             insurance={insurance}
             promo={promo}
             feeQuote={feeQuote}
-            addons={[
-              { label: "Seat selection", price: seatCost },
-              {
-                label: `Meals (${mealsList.reduce((a, b) => a + b.qty, 0)})`,
-                price: mealsCost,
-              },
-              { label: bookingAddons.baggage?.title || "Baggage", price: baggageCost },
-            ]}
+            addons={
+              isRoundTrip
+                ? [
+                    { label: "Outbound seat selection", price: seatCostOf(outboundSel) },
+                    { label: "Return seat selection", price: seatCostOf(returnSel) },
+                    {
+                      label: `Outbound meals (${mealsQty(outboundSel)})`,
+                      price: mealsCostOf(outboundSel),
+                    },
+                    {
+                      label: `Return meals (${mealsQty(returnSel)})`,
+                      price: mealsCostOf(returnSel),
+                    },
+                    { label: `Outbound ${outboundSel.baggage?.title || "baggage"}`, price: baggageCostOf(outboundSel) },
+                    { label: `Return ${returnSel.baggage?.title || "baggage"}`, price: baggageCostOf(returnSel) },
+                  ]
+                : [
+                    { label: "Seat selection", price: seatCost },
+                    { label: `Meals (${mealsQty(outboundSel)})`, price: mealsCost },
+                    { label: outboundSel.baggage?.title || "Baggage", price: baggageCost },
+                  ]
+            }
           />
           <button className="sb-primary sb-pay-continue" disabled={!canPay} onClick={pay}>
             {busy ? (

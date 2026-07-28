@@ -4,6 +4,9 @@ import useSeatSelection from "../../hooks/useSeatSelection";
 import { useFlightSSR } from "../../../../hooks/useFlightSSR";
 import ItineraryCard from "../../../../booking/modules/ItineraryCard/ItineraryCard";
 import PriceSummary from "../../../../components/common/PriceSummary/PriceSummary";
+import vegMealImg from "../../../../assets/images/meals/veg-meal.jpg";
+import nonVegMealImg from "../../../../assets/images/meals/non-veg-meal.jpg";
+import baggageImg from "../../../../assets/images/buggage/buggage.jpg";
 
 import PassengerList from "../../components/SeatSelection/PassengerList";
 import Legend from "../../components/SeatSelection/Legend";
@@ -49,6 +52,9 @@ const NO_EXTRA_BAGGAGE = { id: "none", title: "Included baggage only", price: 0,
 const SeatSelection = ({
   search = {},
   booking = {},
+  flight: flightOverride,
+  fare: fareOverride,
+  legLabel,
   insurance = false,
   promo = false,
   travellerData = [],
@@ -59,8 +65,10 @@ const SeatSelection = ({
   const [activeComfortTab, setActiveComfortTab] = useState("seat");
   const [showFlightDetail, setShowFlightDetail] = useState(false);
 
-  const flight = booking.flight || {};
-  const fare = booking.fare || {};
+  // Round trip: SeatPage passes the currently-active leg's flight/fare
+  // explicitly; one-way callers fall back to booking.flight/booking.fare.
+  const flight = flightOverride || booking.flight || {};
+  const fare = fareOverride || booking.fare || {};
 
   // Real seat map / baggage / meals for this exact flight — needs the
   // ResultIndex + TraceId that rode along on booking.flight since Results.jsx.
@@ -122,8 +130,10 @@ const SeatSelection = ({
   const airlineCode =
     flight.code?.split(" ")?.[0] || flight.airline?.slice(0, 2) || "--";
   const checkInKg = fare.id === "value" ? 15 : fare.id === "flex" ? 20 : 25;
-  const routeFrom = search.from || flight.from || "--";
-  const routeTo = search.to || flight.to || "--";
+  // Prefer the leg's own from/to (correct for both outbound and a swapped
+  // return leg) over search.from/to, which only ever reflects the outbound.
+  const routeFrom = flight.from || search.from || "--";
+  const routeTo = flight.to || search.to || "--";
 
   const handleIncreaseMeal = (mealId) => {
     setSelectedMeals((prev) => ({
@@ -166,7 +176,7 @@ const SeatSelection = ({
           {/* Comfort Add-ons Structure */}
           <section className="comfort-card">
             <div className="comfort-heading">
-              <h2>Comfort on your Trip</h2>
+              <h2>Comfort on your {legLabel ? `${legLabel} Trip` : "Trip"}</h2>
               <div className="comfort-heading-actions">
                 <button
                   type="button"
@@ -207,7 +217,7 @@ const SeatSelection = ({
                       <i className="bi bi-x-lg" />
                     </button>
                   </div>
-                  <ItineraryCard search={search} booking={booking} />
+                  <ItineraryCard search={search} booking={booking} flight={flight} fare={fare} label={legLabel} />
                 </div>
               </div>
             )}
@@ -301,8 +311,8 @@ const SeatSelection = ({
                             onClick={() => setSelectedBaggage(option)}
                           >
                             <div className="baggage-card-image">
-                              {option.image ? (
-                                <img src={option.image} alt={option.title} />
+                              {option.image || option.id !== "none" ? (
+                                <img src={option.image || baggageImg} alt={option.title} />
                               ) : (
                                 <i className="bi bi-suitcase2-fill baggage-fallback-icon" />
                               )}
@@ -340,15 +350,10 @@ const SeatSelection = ({
                             >
                               {/* Image Section */}
                               <div className="meal-card-image">
-                                {meal.image ? (
-                                  <img src={meal.image} alt={meal.title} />
-                                ) : (
-                                  <i
-                                    className={`bi ${
-                                      meal.type === "Veg" ? "bi-egg" : "bi-egg-fried"
-                                    } meal-fallback-icon`}
-                                  />
-                                )}
+                                <img
+                                  src={meal.image || (meal.type === "Veg" ? vegMealImg : nonVegMealImg)}
+                                  alt={meal.title}
+                                />
 
                                 <span
                                   className={`meal-type ${

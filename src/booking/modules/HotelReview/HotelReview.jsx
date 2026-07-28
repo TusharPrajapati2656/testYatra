@@ -1,11 +1,5 @@
 import { Navigate, useNavigate } from "react-router-dom";
-import {
-  FaBed,
-  FaSwimmingPool,
-  FaWifi,
-  FaUmbrellaBeach,
-  FaLock,
-} from "react-icons/fa";
+import { FaBed, FaLock } from "react-icons/fa";
 
 import {
   MdLocationOn,
@@ -22,11 +16,22 @@ import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 
 import "./HotelReview.css";
 
+// Real per-room/hotel fields derived into short badges — no fabricated
+// amenities list (the real Hotel object's `amenities` array is always empty).
+function realFeatureTags(hotel, room) {
+  const tags = [];
+  if (hotel?.category) tags.push(hotel.category);
+  if (room?.mealType) tags.push(room.mealType);
+  if (room?.isRefundable) tags.push("Free Cancellation");
+  return tags;
+}
+
 export default function HotelReview({
   search,
   booking,
   guest,
   contact,
+  gst,
   promo,
   setPromo,
 }) {
@@ -81,7 +86,7 @@ export default function HotelReview({
             <div className="hr-image-wrapper">
 
               <img
-                src={booking.hotel.images[0]}
+                src={booking.hotel.imageUrl}
                 alt={booking.hotel.name}
               />
 
@@ -107,9 +112,7 @@ export default function HotelReview({
 
                     <MdLocationOn />
 
-                    {booking.hotel.area},
-                    {" "}
-                    {booking.hotel.city}
+                    {booking.hotel.location}
 
                   </p>
 
@@ -117,7 +120,7 @@ export default function HotelReview({
 
                 <span className="hr-room-tag">
 
-                  {booking.hotel.room}
+                  {booking.room?.name}
 
                 </span>
 
@@ -177,67 +180,28 @@ export default function HotelReview({
 
                 </div>
 
-                <div>
+                {booking.hotel.starRating > 0 && (
+                  <div>
 
-                  ⭐
+                    ⭐
 
-                  {booking.hotel.stars}
-                  {" "}
-                  Star Hotel
+                    {booking.hotel.starRating}
+                    {" "}
+                    Star Hotel
 
-                </div>
+                  </div>
+                )}
 
               </div>
 
               <div className="hr-amenities">
 
-                {booking.hotel.amenities.includes("Breakfast") && (
-
-                  <span>
-
+                {realFeatureTags(booking.hotel, booking.room).map((tag) => (
+                  <span key={tag}>
                     <FaBed />
-
-                    Breakfast
-
+                    {tag}
                   </span>
-
-                )}
-
-                {booking.hotel.amenities.includes("Pool") && (
-
-                  <span>
-
-                    <FaSwimmingPool />
-
-                    Pool
-
-                  </span>
-
-                )}
-
-                {booking.hotel.amenities.includes("Sea View") && (
-
-                  <span>
-
-                    <FaUmbrellaBeach />
-
-                    Sea View
-
-                  </span>
-
-                )}
-
-                {booking.hotel.amenities.includes("Free WiFi") && (
-
-                  <span>
-
-                    <FaWifi />
-
-                    Free Wi-Fi
-
-                  </span>
-
-                )}
+                ))}
 
               </div>
 
@@ -334,6 +298,28 @@ export default function HotelReview({
 
           </section>
 
+          {gst?.enabled && (
+            <section className="hr-card">
+              <div className="hr-card-header">
+                <h3>GST details</h3>
+                <button className="hr-edit-btn" onClick={() => navigate("/hotel-guest-details")}>
+                  <MdEdit />
+                  Edit
+                </button>
+              </div>
+              <div className="hr-info">
+                <div className="hr-row">
+                  <span>Company name</span>
+                  <strong>{gst.company || "—"}</strong>
+                </div>
+                <div className="hr-row">
+                  <span>GSTIN</span>
+                  <strong>{gst.number || "—"}</strong>
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* Security */}
 
           <section className="hr-card hr-security">
@@ -389,16 +375,18 @@ export default function HotelReview({
             <div className="hr-promo">
 
               <input
-                placeholder="Enter promo code"
+                placeholder="Enter coupon code"
+                value={promo}
+                onChange={(e) => setPromo(e.target.value.toUpperCase())}
               />
 
-              <button
-                onClick={() => setPromo(true)}
-              >
-                {promo ? "Applied" : "Apply"}
-              </button>
-
             </div>
+
+            {promo && (
+              <small className="hr-note">
+                Coupon verified when you pay
+              </small>
+            )}
 
           </section>
 

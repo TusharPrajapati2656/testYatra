@@ -103,6 +103,27 @@
   color: var(--sb-color-primary);
 }
 
+.common-radio-label.common-radio-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.common-radio-label.common-radio-disabled:hover {
+  border-color: var(--sb-color-border);
+}
+
+.fsb-trip-upcoming {
+  font-style: normal;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sb-color-text-light);
+  background: var(--sb-color-border-light, #eef1f4);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--sb-radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.03rem;
+}
+
 .fsb-search-box,
 .psb-search-box,
 .hbs-searching-btn,
@@ -129,7 +150,6 @@
   flex: 1 1 auto;
   min-width: 16rem;
   border-right: 0.1rem solid var(--sb-color-border-light);
-  padding: 1.2rem 1.6rem;
 }
 
 .common-field-cell:last-child {
@@ -234,7 +254,20 @@
 
 .common-fare-btn:hover {
   border-color: var(--sb-color-primary);
-  border-color: var(--sb-color-primary);
+}
+
+.fsb-fare-info {
+  font-size: 1.2rem;
+  color: var(--sb-fare-label);
+  vertical-align: middle;
+  margin-left: 0.4rem;
+}
+
+.warning-tooltip {
+  font-family: inherit;
+  font-size: 1.3rem;
+  text-align: left;
+  white-space: normal;
 }
 
 /* ==========================================================================

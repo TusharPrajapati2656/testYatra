@@ -1,0 +1,126 @@
+.warning-tooltip-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.warning-tooltip-container:hover {
+  cursor: pointer;
+}
+
+.warning-tooltip {
+  position: absolute;
+  z-index: 999;
+
+  padding: 10px 14px;
+
+  background: #fff;
+  color: #222;
+
+  border: 1px solid #000;
+  border-radius: 6px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Positions — each opens with a smooth grow (0 -> 100% height) via the
+   matching @keyframes below, which bakes in the same translate used for
+   centering so the grow doesn't fight with it mid-animation. */
+
+.warning-tooltip.right {
+  left: calc(100% + 10px);
+  top: 50%;
+  transform-origin: center left;
+  animation: tooltip-grow-y 0.22s ease-out forwards;
+}
+
+.warning-tooltip.left {
+  right: calc(100% + 10px);
+  top: 50%;
+  transform-origin: center right;
+  animation: tooltip-grow-y 0.22s ease-out forwards;
+}
+
+.warning-tooltip.top {
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform-origin: bottom center;
+  animation: tooltip-grow-x 0.22s ease-out forwards;
+}
+
+.warning-tooltip.bottom {
+  top: calc(100% + 10px);
+  left: 50%;
+  transform-origin: top center;
+  animation: tooltip-grow-x 0.22s ease-out forwards;
+}
+
+@keyframes tooltip-grow-x {
+  from {
+    transform: translateX(-50%) scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tooltip-grow-y {
+  from {
+    transform: translateY(-50%) scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-50%) scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Pointer — a rotated square showing only the two edges that face the
+   trigger, so it reads as a small triangle "pointing" at whichever option
+   the open tooltip belongs to. */
+.warning-tooltip::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: 1px solid #000;
+  transform: rotate(45deg);
+}
+
+.warning-tooltip.bottom::before {
+  top: -6px;
+  left: 50%;
+  margin-left: -5px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.warning-tooltip.top::before {
+  bottom: -6px;
+  left: 50%;
+  margin-left: -5px;
+  border-left: none;
+  border-top: none;
+}
+
+.warning-tooltip.right::before {
+  left: -6px;
+  top: 50%;
+  margin-top: -5px;
+  border-top: none;
+  border-right: none;
+}
+
+.warning-tooltip.left::before {
+  right: -6px;
+  top: 50%;
+  margin-top: -5px;
+  border-bottom: none;
+  border-left: none;
+}

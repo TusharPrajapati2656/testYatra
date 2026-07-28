@@ -236,6 +236,15 @@
   height: 1rem;
 }
 
+.fl-stop-badge--hoverable {
+  cursor: help;
+  border-bottom: 0.1rem dashed var(--fl-badge-green-text);
+}
+
+.fl-stop-tooltip div + div {
+  margin-top: 0.5rem;
+}
+
 /* ---- Price + CTA ---- */
 
 .fl-divider {
@@ -287,8 +296,8 @@
   cursor: pointer;
   background: linear-gradient(
     135deg,
-    var(--fl-gradient-start),
-    var(--fl-gradient-end)
+    var(--sb-color-primary ),
+    #8ccfff
   );
   border: none;
   border-radius: 99.9rem;
@@ -484,6 +493,58 @@
     display: none;
   }
 } */
+
+/* Only below 500px does the fixed-width .fl-main grid (13.5rem + 1fr +
+   0.1rem + 13rem) no longer fit, clipping the arrival/price/CTA off-screen
+   because .fl-card has overflow:hidden — desktop/tablet keep the original
+   horizontal layout untouched above this width. */
+@media (width <= 500px) {
+  .fl-main {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .fl-airline {
+    justify-content: center;
+  }
+
+  .fl-route {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .fl-route__point,
+  .fl-route__point--end {
+    align-items: center;
+    text-align: center;
+  }
+
+  .fl-route__path {
+    transform: rotate(90deg);
+    width: 6rem;
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  .fl-divider {
+    width: 100%;
+    height: 0.1rem;
+  }
+
+  .fl-price {
+    align-items: center;
+    text-align: center;
+  }
+
+  .fl-amenities {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 1.6rem;
+  }
+
+  .fl-amenities > span:not(:last-child)::after {
+    display: none;
+  }
+}
 
 @media (width <= 400px) {
   .fl-badges {

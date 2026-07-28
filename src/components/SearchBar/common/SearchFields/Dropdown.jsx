@@ -9,9 +9,15 @@ export default function Dropdown({
   renderItem,
   getKey,
   className = "",
+  floatingRef,
+  floatingStyles,
 }) {
   return (
-    <div className={`fsb-dropdown ${className}`}>
+    <div
+      ref={floatingRef}
+      style={floatingStyles}
+      className={`fsb-dropdown ${className}`}
+    >
       <input
         autoFocus
         className="fsb-dropdown-input"

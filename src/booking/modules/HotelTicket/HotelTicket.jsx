@@ -6,6 +6,16 @@ import jsPDF from "jspdf";
 import "./HotelTicket.css";
 import { money, dateLabel } from "../../shared/bookingData";
 
+// Real per-room/hotel fields derived into short badges — no fabricated
+// amenities list (the real Hotel object's `amenities` array is always empty).
+function realFeatureTags(hotel, room) {
+  const tags = [];
+  if (hotel?.category) tags.push(hotel.category);
+  if (room?.mealType) tags.push(room.mealType);
+  if (room?.isRefundable) tags.push("Free Cancellation");
+  return tags;
+}
+
 export default function HotelTicket({
   search,
   booking,
@@ -84,7 +94,7 @@ export default function HotelTicket({
         <section className="hotel-header">
           <div className="hotel-left">
             <div className="hotel-image">
-              <img src={booking.hotel.images[0]} alt={booking.hotel.name} />
+              <img src={booking.hotel.imageUrl} alt={booking.hotel.name} />
             </div>
 
             <div className="hotel-content">
@@ -92,17 +102,21 @@ export default function HotelTicket({
 
               <div className="hotel-location">
                 <i className="bi bi-geo-alt" />
-                {booking.hotel.area}, {booking.hotel.city}
+                {booking.hotel.location}
               </div>
 
               <div className="hotel-tags">
-                <span className="tag-yellow">
-                  ⭐ {booking.hotel.stars} Star Hotel
-                </span>
+                {booking.hotel.starRating > 0 && (
+                  <span className="tag-yellow">
+                    ⭐ {booking.hotel.starRating} Star Hotel
+                  </span>
+                )}
 
-                <span className="tag-blue">
-                  Rating {booking.hotel.rating}/5
-                </span>
+                {booking.hotel.rating > 0 && (
+                  <span className="tag-blue">
+                    Rating {booking.hotel.rating}/5
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -209,16 +223,15 @@ export default function HotelTicket({
         <section className="stay-card">
           <div className="stay-top">
             <div className="stay-badge">
-              ⭐ {booking.hotel.stars} Star • Rating {booking.hotel.rating}
+              {booking.hotel.starRating > 0 ? `⭐ ${booking.hotel.starRating} Star` : "Hotel"}
+              {booking.hotel.rating > 0 ? ` • Rating ${booking.hotel.rating}` : ""}
             </div>
 
-            <div className="stay-check">
-              Check-in from <b>2:00 PM</b>, Check-out by <b>11:00 AM</b>
-            </div>
+            <div className="stay-check">Check-in/check-out times as per hotel policy</div>
 
             <div className="stay-booked">
               <i className="bi bi-calendar3" />
-              Booked on {dateLabel(new Date().toISOString().slice(0, 10))}
+              Booked on {dateLabel((confirmation.paidAt || "").slice(0, 10))}
             </div>
           </div>
 
@@ -230,11 +243,9 @@ export default function HotelTicket({
 
               <h3>{booking.hotel.name}</h3>
 
-              <p>
-                {booking.hotel.area}, {booking.hotel.city}
-              </p>
+              <p>{booking.hotel.location}</p>
 
-              <span className="room-name">{booking.hotel.room}</span>
+              <span className="room-name">{booking.room?.name}</span>
             </div>
 
             {/* Center */}
@@ -278,7 +289,7 @@ export default function HotelTicket({
           <h3>Inclusions</h3>
 
           <div className="inclusion-list">
-            {booking.hotel.amenities.map((item, index) => (
+            {realFeatureTags(booking.hotel, booking.room).map((item, index) => (
               <div key={item} className="inclusion-row">
                 <div className="inclusion-left">
                   <div className="check-circle">

@@ -1,16 +1,28 @@
 import { useState, useRef, useEffect } from "react";
-import { filterItems } from "../components/SearchBar/common/Dropdown/utils/dropdownHelpers";
 import api from "../services/api";
+import usePopularCities from "./usePopularCities";
 
-// Debounced GET /flights/cities lookup, merged on top of the bundled CITIES
-// list so the dropdown works instantly offline and gets wider than the
-// bundled ~15 airports once the backend responds.
-function useCitySuggestions(query, localMatches) {
+const emptyCity = { code: "", city: "", country: "", airport: "" };
+
+function toCity(item) {
+  return {
+    code: item.city_code,
+    city: item.city_name,
+    country: item.country_code,
+    // Backend has no airport_name column yet — placeholder until it's backfilled.
+    airport: item.airport_name || `${item.city_name} Airport`,
+  };
+}
+
+// While the traveller hasn't typed anything, show the cached popular-cities
+// list (still sourced from the backend). Once they type, switch to a live
+// backend search for that query.
+function useCitySuggestions(query, excludedCodes, popularCities) {
   const [remote, setRemote] = useState([]);
+  const trimmed = query.trim();
 
   useEffect(() => {
-    const trimmed = query.trim();
-    if (trimmed.length < 2) {
+    if (!trimmed) {
       setRemote([]);
       return;
     }
@@ -18,28 +30,20 @@ function useCitySuggestions(query, localMatches) {
     const timer = setTimeout(() => {
       api
         .get("/flights/cities", { params: { query: trimmed } })
-        .then(({ data }) => setRemote(data?.cities || []))
+        .then(({ data }) => setRemote((data?.cities || []).map(toCity)))
         .catch(() => setRemote([]));
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [trimmed]);
 
-  if (!remote.length) return localMatches;
-
-  const seen = new Set(localMatches.map((c) => c.code));
-  const extra = remote
-    .filter((c) => !seen.has(c.city_code))
-    .map((c) => ({ code: c.city_code, city: c.city_name, country: c.country_code, airport: "" }));
-
-  return [...localMatches, ...extra];
+  const base = trimmed ? remote : popularCities;
+  return base.filter((city) => !excludedCodes.has(city.code));
 }
 
 function useFlightSearch({
   initialSearch,
-  CITIES,
   addDays,
-  findCityByCode,
   toBarTripType,
 }) {
   // -----------------------------
@@ -50,11 +54,11 @@ function useFlightSearch({
   );
 
   const [from, setFrom] = useState(
-    findCityByCode(initialSearch?.from, CITIES, CITIES[0]),
+    { ...emptyCity, code: initialSearch?.from || "DEL" },
   );
 
   const [to, setTo] = useState(
-    findCityByCode(initialSearch?.to, CITIES, CITIES[1]),
+    { ...emptyCity, code: initialSearch?.to || "BOM" },
   );
 
   const [departure, setDeparture] = useState(
@@ -147,9 +151,9 @@ function useFlightSearch({
 
     setTripType(toBarTripType(initialSearch.tripType));
 
-    setFrom(findCityByCode(initialSearch.from, CITIES, CITIES[0]));
+    setFrom({ ...emptyCity, code: initialSearch.from || "DEL" });
 
-    setTo(findCityByCode(initialSearch.to, CITIES, CITIES[1]));
+    setTo({ ...emptyCity, code: initialSearch.to || "BOM" });
 
     setDeparture(initialSearch.departure || "2026-07-12");
 
@@ -162,17 +166,33 @@ function useFlightSearch({
     });
 
     setCabinClass(initialSearch.cabin || "Economy");
-  }, [initialSearch]);
+  }, [initialSearch, toBarTripType]);
+
+  // Load labels for preselected or programmatically changed airport codes
+  // from the backend too.
+  useEffect(() => {
+    const loadAirport = async (code, setCity) => {
+      try {
+        const { data } = await api.get("/flights/cities", { params: { query: code } });
+        const match = data?.cities?.find((city) => city.city_code === code);
+        if (match) setCity(toCity(match));
+      } catch {
+        // Keep the code available for a search if airport lookup is unavailable.
+      }
+    };
+
+    if (from.code && !from.airport) loadAirport(from.code, setFrom);
+    if (to.code && !to.airport) loadAirport(to.code, setTo);
+  }, [from.code, from.airport, to.code, to.airport]);
 
   // -----------------------------
   // Derived Values
   // -----------------------------
 
-  const localFrom = filterItems(CITIES, fromQuery, ["city", "code"]);
-  const localTo = filterItems(CITIES, toQuery, ["city", "code"]);
-
-  const filteredFrom = useCitySuggestions(fromQuery, localFrom);
-  const filteredTo = useCitySuggestions(toQuery, localTo);
+  const popularCities = usePopularCities();
+  const excludedCodes = new Set([from.code, to.code].filter(Boolean));
+  const filteredFrom = useCitySuggestions(fromQuery, excludedCodes, popularCities);
+  const filteredTo = useCitySuggestions(toQuery, excludedCodes, popularCities);
 
   const totalTravellers =
     travellers.adults + travellers.children + travellers.infants;
@@ -226,16 +246,16 @@ function useFlightSearch({
 
     if (
       tripType === "round-trip" &&
-      (!returnDate || new Date(date) > new Date(returnDate))
+      (!returnDate || new Date(returnDate) <= new Date(date))
     ) {
-      setReturnDate(date);
+      setReturnDate(addDays(date, 1));
     }
   };
 
   const handleReturnSelect = (date) => {
     setReturnDate(date);
 
-    setShowEndDateCalendar(false);
+    setShowReturnCalendar(false);
   };
 
   return {

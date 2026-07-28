@@ -22,7 +22,7 @@ export default function Home({ search, setSearch }) {
   return (
     <>
       <main className="pb-page">
-        <Header />
+        <Header transparent />
         <section className="home-search-section">
           <PackageSearchBar initialSearch={search} onSearch={setSearch} />
         </section>

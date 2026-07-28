@@ -74,6 +74,7 @@ export default function FareDrawer({
   traceId,
   cachedFares,
   onFaresLoaded,
+  legLabel = "ONWARD",
 }) {
   const [liveFares, setLiveFares] = useState(null);
   const [fareStatus, setFareStatus] = useState("idle"); // idle | loading | ready | unavailable
@@ -195,7 +196,7 @@ export default function FareDrawer({
           </button>
         </div>
         <div className="sb-fare-flight-strip">
-          <b>ONWARD</b>
+          <b>{legLabel}</b>
           <span className="sb-fare-airline-mark">{airlineCode}</span>
           <strong>
             {flightNo} &nbsp; {from} → {to} &nbsp; {flight.depart} -{" "}

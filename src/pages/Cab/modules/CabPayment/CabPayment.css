@@ -2,10 +2,7 @@
 body {
   background-color: var(--cp-bg);
   color: var(--cp-text);
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: var(--font-family-base);
 }
 
 .cab-payment-hero {

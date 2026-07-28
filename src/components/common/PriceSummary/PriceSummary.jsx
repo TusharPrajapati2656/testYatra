@@ -45,11 +45,15 @@ export default function PriceSummary({
   if (type === "hotel") {
     const nights = booking.nights || 1;
     const rooms = search.rooms || 1;
-    const base = booking.hotel.price * nights * rooms;
-    const taxes = Math.round(base * 0.12);
-    const convenience = 299;
-    const discount = promo ? 500 : 0;
-    const total = base + taxes + convenience - discount;
+    // The selected room's real price once one's picked; falls back to the
+    // hotel's cheapest-room price (from search) before that. Once a real
+    // feeQuote exists (POST /fees/quote on the payment step), its numbers
+    // are used instead so the total always matches what's actually charged.
+    const roomPrice = booking.room?.price ?? booking.hotel.price;
+    const base = feeQuote ? feeQuote.baseFare : roomPrice * nights * rooms;
+    const taxes = feeQuote ? feeQuote.gstAmount : Math.round(base * 0.12);
+    const convenience = feeQuote ? feeQuote.markupAmount + feeQuote.gatewayFeeAmount : 299;
+    const total = feeQuote ? feeQuote.totalPayable : base + taxes + convenience;
     return (
       <aside className="sb-price-card">
         <h3>Hotel summary</h3>
@@ -70,14 +74,14 @@ export default function PriceSummary({
         </div>
         {promo && (
           <div className="sb-discount">
-            <span>Promo discount</span>
-            <b>-{money(discount)}</b>
+            <span>Coupon "{promo}"</span>
+            <small>Verified when you pay</small>
           </div>
         )}
         <hr />
         <div className="sb-total">
           <span>
-            Total amount<small>including all taxes</small>
+            Total amount<small>before any coupon, including taxes</small>
           </span>
           <b>{money(total)}</b>
         </div>
@@ -92,10 +96,19 @@ export default function PriceSummary({
     );
   }
 
-  const tripMultiplier = getTripMultiplier(search);
+  // Once a real return flight is selected, use its real price instead of the
+  // placeholder tripMultiplier (which just doubled the outbound price).
+  const hasReturnLeg = !!booking.returnFlight;
+  const tripMultiplier = hasReturnLeg ? 2 : getTripMultiplier(search);
+  const outboundBase = booking.flight.price + booking.fare.extra;
+  const returnBase = hasReturnLeg
+    ? booking.returnFlight.price + (booking.returnFare?.extra || 0)
+    : 0;
   const base = feeQuote
     ? feeQuote.baseFare
-    : (booking.flight.price + booking.fare.extra) * search.adults * tripMultiplier;
+    : hasReturnLeg
+      ? (outboundBase + returnBase) * search.adults
+      : outboundBase * search.adults * tripMultiplier;
   const taxes = feeQuote ? feeQuote.gstAmount : 899 * search.adults * tripMultiplier;
   const convenience = feeQuote
     ? feeQuote.markupAmount + feeQuote.gatewayFeeAmount

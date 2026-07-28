@@ -6,23 +6,6 @@ import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
 import "./HotelGuestDetails.css";
 
-// Maps a free-text amenity label to a Bootstrap icon so the pill list
-// picks up an icon automatically without changing the underlying data.
-const AMENITY_ICON_MAP = [
-  [/breakfast/i, "bi-cup-hot-fill"],
-  [/wi-?fi/i, "bi-wifi"],
-  [/airport|transfer|shuttle/i, "bi-airplane-fill"],
-  [/parking/i, "bi-p-circle-fill"],
-  [/pool/i, "bi-water"],
-  [/gym|fitness/i, "bi-heart-pulse-fill"],
-  [/spa/i, "bi-flower1"],
-];
-
-const amenityIcon = (label) => {
-  const match = AMENITY_ICON_MAP.find(([pattern]) => pattern.test(label));
-  return match ? match[1] : "bi-check2-circle";
-};
-
 const TRUST_ITEMS = [
   {
     icon: "bi-patch-check-fill",
@@ -41,6 +24,16 @@ const TRUST_ITEMS = [
   },
 ];
 
+// Real per-room/hotel fields derived into short badges — no fabricated
+// amenities list (the real Hotel object's `amenities` array is always empty).
+function realFeatureTags(hotel, room) {
+  const tags = [];
+  if (hotel?.category) tags.push(hotel.category);
+  if (room?.mealType) tags.push(room.mealType);
+  if (room?.isRefundable) tags.push("Free Cancellation");
+  return tags;
+}
+
 export default function HotelGuestDetails({
   search,
   booking,
@@ -48,6 +41,8 @@ export default function HotelGuestDetails({
   setGuest,
   contact,
   setContact,
+  gst,
+  setGst,
   promo,
   setPromo,
 }) {
@@ -55,6 +50,9 @@ export default function HotelGuestDetails({
   const [touched, setTouched] = useState({});
 
   if (!booking.hotel) return <Navigate to="/hotels" replace />;
+
+  const panRequired = !!booking.prebook?.panMandatory;
+  const gstAllowed = !!booking.prebook?.gstAllowed;
 
   const handleBlur = (fieldKey) => {
     setTouched((prev) => ({ ...prev, [fieldKey]: true }));
@@ -84,6 +82,7 @@ export default function HotelGuestDetails({
     guest.title &&
     guest.first?.trim() &&
     guest.last?.trim() &&
+    (!panRequired || guest.pan?.trim()) &&
     /\S+@\S+\.\S+/.test(contact.email) &&
     contact.phone?.length >= 10;
 
@@ -93,6 +92,7 @@ export default function HotelGuestDetails({
         "guest-title": true,
         "guest-first": true,
         "guest-last": true,
+        "guest-pan": true,
         "contact-phone": true,
         "contact-email": true,
       });
@@ -126,23 +126,23 @@ export default function HotelGuestDetails({
               <div>
                 <span>{booking.hotel.name}</span>
                 <div className="sb-hotel-rating">
-                  {Array.from({ length: booking.hotel.stars || 0 }).map(
+                  {Array.from({ length: booking.hotel.starRating || 0 }).map(
                     (_, i) => (
                       <i key={i} className="bi bi-star-fill" />
                     ),
                   )}
                 </div>
                 <small>
-                  {booking.hotel.area}, {booking.hotel.city} &middot;{" "}
-                  {dateLabel(search.checkIn)} to {dateLabel(search.checkOut)}
+                  {booking.hotel.location} &middot; {dateLabel(search.checkIn)} to{" "}
+                  {dateLabel(search.checkOut)}
                 </small>
               </div>
-              <em>{booking.hotel.room}</em>
+              <em>{booking.room?.name}</em>
             </div>
             <div className="sb-hotel-review-body">
               <div className="sb-hotel-thumb">
                 <img
-                  src={booking.hotel.images?.[0]}
+                  src={booking.hotel.imageUrl}
                   alt={booking.hotel.name}
                   className="sb-hotel-thumb-img"
                 />
@@ -165,18 +165,17 @@ export default function HotelGuestDetails({
                     {search.adults} adult{search.adults > 1 ? "s" : ""}
                     {search.children ? `, ${search.children} child` : ""}
                   </span>
-                  <span className="sb-stat-sep">&middot;</span>
-                  <span className="sb-stat">
-                    <i className="bi bi-star-fill" />
-                    {booking.hotel.stars} star
-                  </span>
-                  <span className="sb-stat-sep">&middot;</span>
-                  <span className="sb-stat">Rating {booking.hotel.rating}</span>
+                  {booking.hotel.rating > 0 && (
+                    <>
+                      <span className="sb-stat-sep">&middot;</span>
+                      <span className="sb-stat">Rating {booking.hotel.rating}</span>
+                    </>
+                  )}
                 </p>
                 <div className="sb-hotel-amenities">
-                  {booking.hotel.amenities.map((item) => (
+                  {realFeatureTags(booking.hotel, booking.room).map((item) => (
                     <span key={item}>
-                      <i className={`bi ${amenityIcon(item)}`} />
+                      <i className="bi bi-check2-circle" />
                       {item}
                     </span>
                   ))}
@@ -267,8 +266,78 @@ export default function HotelGuestDetails({
                     <span className="error-text">Last name is required</span>
                   )}
                 </div>
+
+                {panRequired && (
+                  <div
+                    className={`sb-field ${isFieldInvalid("pan", guest.pan) ? "sb-error" : ""}`}
+                  >
+                    <label>PAN Number</label>
+                    <div className="sb-input-wrap">
+                      <input
+                        value={guest.pan || ""}
+                        onChange={(e) => setGuest({ ...guest, pan: e.target.value.toUpperCase() })}
+                        onBlur={() => handleBlur("guest-pan")}
+                        placeholder="ABCDE1234F"
+                        maxLength={10}
+                      />
+                      {isGuestFieldValid("pan", guest.pan) && (
+                        <i className="bi bi-check-circle-fill sb-valid-icon" />
+                      )}
+                    </div>
+                    {isFieldInvalid("pan", guest.pan) && (
+                      <span className="error-text">
+                        PAN is required for this hotel&apos;s rate plan
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
+
+            {gstAllowed && (
+              <div className={`sb-gst-panel ${gst.enabled ? "selected" : ""}`}>
+                <label className="sb-gst-toggle">
+                  <input
+                    type="checkbox"
+                    checked={gst.enabled || false}
+                    onChange={(e) => setGst({ ...gst, enabled: e.target.checked })}
+                  />
+                  <span className="sb-icon">
+                    <i className="bi bi-receipt-cutoff" />
+                  </span>
+                  <div className="sb-gst-info">
+                    <b>
+                      Add GST details <span className="sb-gst-optional">(Optional)</span>
+                    </b>
+                    <small>Use company GSTIN for business travel</small>
+                  </div>
+                  <em className="sb-badge">{gst.enabled ? "Enabled" : "Optional"}</em>
+                </label>
+
+                {gst.enabled && (
+                  <div className="sb-form-grid sb-gst-fields">
+                    <div className="sb-field">
+                      <label>Company Name</label>
+                      <input
+                        type="text"
+                        placeholder="Enter company name"
+                        value={gst.company || ""}
+                        onChange={(e) => setGst({ ...gst, company: e.target.value })}
+                      />
+                    </div>
+                    <div className="sb-field">
+                      <label>GST Registration Number</label>
+                      <input
+                        type="text"
+                        placeholder="Enter GSTIN"
+                        value={gst.number || ""}
+                        onChange={(e) => setGst({ ...gst, number: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="sb-contact sb-detail-panel">
               <h3>Booking updates will be sent to</h3>
@@ -358,14 +427,16 @@ export default function HotelGuestDetails({
           <div className="sb-promo">
             <b>Have a promo code?</b>
             <div>
-              <input placeholder="Enter code (e.g. HOTEL500)" />
-              <button onClick={() => setPromo(true)}>
-                {promo ? "Applied" : "Apply"}
-              </button>
+              <input
+                placeholder="Enter coupon code"
+                value={promo}
+                onChange={(e) => setPromo(e.target.value.toUpperCase())}
+              />
             </div>
             {promo && (
               <small>
-                <i className="bi bi-check-circle-fill" /> HOTEL500 applied
+                <i className="bi bi-info-circle-fill" /> Applied at payment — checked when
+                you pay
               </small>
             )}
           </div>

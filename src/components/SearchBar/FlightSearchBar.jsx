@@ -4,40 +4,39 @@ import useFlightSearch from "../../hooks/useFlightSearch";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import SearchFields from "./common/SearchFields";
 import FareSection from "./common/FareSection/FareSection";
+import SearchButton from "./common/FareSection/SearchButton";
 import MultiCityPanel from "./common/MultiCityPanel";
 
-import { CITIES } from "../../constants/flight/cities";
+import { CITIES as MULTI_CITY_CITIES } from "../../constants/flight/cities";
 import { FARE_TYPES } from "../../constants/flight/fareTypes";
 import { POPULAR_ROUTES } from "../../constants/flight/popularRoutes";
 import { addDays, getToday } from "../../utils/flight/dateUtils";
-import { findCityByCode } from "../../utils/flight/cityUtils";
 
 import { toBarTripType, toAppTripType } from "../../utils/flight/tripUtils";
 import TripTypeSelector from "./common/Dropdown/TripTypeSelector";
 
-import { filterItems } from "./common/Dropdown/utils/dropdownHelpers";
 import { useAuth } from "../../context/AuthContext";
 import { searchToParams } from "../../booking/shared/bookingData";
 import "./FlightSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
 
-export default function FlightSearchBar({ initialSearch, onSearch }) {
+export default function FlightSearchBar({ initialSearch, onSearch, compact = false }) {
   const navigate = useNavigate();
   const { user, openAuth } = useAuth();
 
   const search = useFlightSearch({
     initialSearch,
-    CITIES,
     addDays,
-    findCityByCode,
     toBarTripType,
   });
 
   const {
     tripType,
     from,
+    setFrom,
     to,
+    setTo,
     departure,
     returnDate,
     travellers,
@@ -106,7 +105,7 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
         ...segments,
         {
           from: last.to,
-          to: CITIES.find((city) => city.code !== last.to)?.code || "DEL",
+          to: last.to === "DEL" ? "BOM" : "DEL",
           date: addDays(last.date || departure, 1),
         },
       ];
@@ -152,14 +151,10 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
   };
 
   const handlePopularRoute = (route) => {
-    const fromCity = CITIES.find((city) => city.code === route.from);
-    const toCity = CITIES.find((city) => city.code === route.to);
-
-    if (!fromCity || !toCity) return;
-
-    // Update From & To
-    setFrom({ ...fromCity });
-    setTo({ ...toCity });
+    // Only codes are needed here; the hook resolves their airport labels from
+    // the backend when the selector is opened.
+    setFrom({ code: route.from, city: route.from, country: "", airport: "" });
+    setTo({ code: route.to, city: route.to, country: "", airport: "" });
 
     // Close dropdowns if they are open
     setShowFromDropdown(false);
@@ -172,14 +167,40 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
           index === 0
             ? {
                 ...segment,
-                from: fromCity.code,
-                to: toCity.code,
+                from: route.from,
+                to: route.to,
               }
             : segment,
         ),
       );
     }
   };
+
+  // Changing trip type here throws away an existing search's results, so
+  // confirm first rather than switching instantly like on the home page.
+  const handleCompactTripType = (type) => {
+    if (
+      type !== tripType &&
+      !window.confirm("Are you sure you want to change the trip type?")
+    ) {
+      return;
+    }
+    handleTripType(type);
+  };
+
+  if (compact) {
+    return (
+      <div className="fsb-card fsb-card-compact">
+        {/* TRIP TYPE */}
+        <TripTypeSelector tripType={tripType} handleTripType={handleCompactTripType} />
+
+        {/* FIELDS */}
+        <SearchFields {...search} />
+
+        <SearchButton onSearch={handleSearch} label="Modify Search" />
+      </div>
+    );
+  }
 
   return (
     <div className="fsb-card">
@@ -196,7 +217,7 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
       {tripType === "multi-city" && (
         <MultiCityPanel
           segments={multiSegments}
-          cities={CITIES}
+          cities={MULTI_CITY_CITIES}
           getToday={getToday}
           addSegment={addSegment}
           removeSegment={removeSegment}

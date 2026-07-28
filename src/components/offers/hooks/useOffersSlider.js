@@ -42,6 +42,12 @@ export function useOffersSlider(originalOffers, autoScrollInterval = 4500) {
     setCurrentIndex((prev) => prev + 1);
   }, [filteredOffers.length]);
 
+  // Lets pagination dots jump straight to a real (non-clone) offer index.
+  const goToIndex = useCallback((index) => {
+    setIsTransitioning(true);
+    setCurrentIndex(index);
+  }, []);
+
   const handlePrev = useCallback(() => {
     if (filteredOffers.length <= 1) return;
 
@@ -104,6 +110,7 @@ export function useOffersSlider(originalOffers, autoScrollInterval = 4500) {
     realOffersCount: filteredOffers.length,
     handleNext,
     handlePrev,
+    goToIndex,
     setIsPaused,
     touchHandlers: {
       onTouchStart: handleTouchStart,

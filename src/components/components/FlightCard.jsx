@@ -2,7 +2,15 @@ import { Plane } from "lucide-react";
 import {  ICONS } from "./icon-maps";
 import { formatINR } from "../../utils/formatCurrency";
 import { AIRLINE_LOGOS } from "../../data/airlineLogos";
+import Tooltip from "../common/Tooltip/Tooltip";
 import "./FlightCard.css";
+
+const formatLayover = (mins) => {
+  if (!mins) return "";
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m > 0 ? `${h}h ${m}m` : `${h}h`;
+};
 
 /**
  * FlightCard.jsx
@@ -28,6 +36,7 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
     arrival,
     durationLabel,
     stopLabel,
+    stopDetails,
     price,
     checkinBaggage,
     mealAvailable,
@@ -124,10 +133,32 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
             <span className="fl-route__path" aria-hidden="true">
               <Plane className="fl-route__plane" />
             </span>
-            <small className="fl-stop-badge">
-              <StopCheckIcon aria-hidden="true" />
-              {stopLabel}
-            </small>
+            {stopDetails?.length ? (
+              <Tooltip
+                width={240}
+                position="bottom"
+                message={
+                  <div className="fl-stop-tooltip">
+                    {stopDetails.map((s, i) => (
+                      <div key={i}>
+                        Stop at <b>{s.cityName || s.airport}</b> ({s.airport})
+                        {s.layoverMins ? ` — ${formatLayover(s.layoverMins)} layover` : ""}
+                      </div>
+                    ))}
+                  </div>
+                }
+              >
+                <small className="fl-stop-badge fl-stop-badge--hoverable">
+                  <StopCheckIcon aria-hidden="true" />
+                  {stopLabel}
+                </small>
+              </Tooltip>
+            ) : (
+              <small className="fl-stop-badge">
+                <StopCheckIcon aria-hidden="true" />
+                {stopLabel}
+              </small>
+            )}
           </div>
 
           <div className="fl-route__point fl-route__point--end">

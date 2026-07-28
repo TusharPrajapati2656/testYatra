@@ -506,8 +506,6 @@
 /* ---------- CARD ---------- */
 
 .baggage-card {
-  width: 7.5rem;
-  height: 7.5rem;
 
   display: flex;
   flex-direction: column;
@@ -578,7 +576,7 @@
 .baggage-card-copy b {
   margin: 0;
 
-  font-size: 0.625rem;
+  font-size: 1rem;
   font-weight: 600;
 
   white-space: nowrap;
@@ -606,7 +604,7 @@
 .baggage-price {
   margin-top: 0.25rem;
 
-  font-size: 0.625rem;
+  font-size: 1rem;
   font-weight: 700;
 
   color: #ff4b2b;

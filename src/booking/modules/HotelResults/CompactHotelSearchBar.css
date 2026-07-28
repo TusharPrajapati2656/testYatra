@@ -1,0 +1,219 @@
+.compact-hsb-wrapper {
+  width: 100%;
+  max-width: 120rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 100;
+}
+
+.compact-hsb-container {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 1.2rem;
+  box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.15);
+  border: 0.1rem solid var(--sb-color-border, #e2e8f0);
+}
+
+.compact-hsb-field {
+  flex: 1;
+  padding: 1rem 1.6rem;
+  position: relative;
+  cursor: pointer;
+  border-right: 0.1rem solid var(--sb-color-border, #e2e8f0);
+  transition: background 0.2s ease;
+}
+
+.compact-hsb-field:hover,
+.compact-hsb-field.active {
+  background-color: #f7fafc;
+}
+
+.compact-hsb-unit {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+/* Search Button Wrap */
+.compact-hsb-btn-wrap {
+  padding: 0.8rem 1.2rem;
+}
+
+.compact-hsb-search-btn {
+  background: linear-gradient(93deg, #53b2fe, #065af3);
+  color: #ffffff;
+  border: none;
+  padding: 1.2rem 2.8rem;
+  border-radius: 3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.compact-hsb-search-btn:hover {
+  transform: translateY(-0.1rem);
+  box-shadow: 0 0.4rem 1.2rem rgba(6, 90, 243, 0.35);
+}
+
+/* Dropdown Base */
+.compact-hsb-dropdown {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 0;
+  background: #ffffff;
+  border-radius: 0.8rem;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.18);
+  border: 0.1rem solid #e2e8f0;
+  padding: 1.6rem;
+  z-index: 200;
+  min-width: 28rem;
+  cursor: default;
+}
+
+/* City Dropdown */
+.city-dropdown {
+  width: 32rem;
+}
+
+.compact-hsb-search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 0.1rem solid #cbd5e0;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.compact-hsb-search-input-wrap input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1.3rem;
+}
+
+.compact-hsb-city-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.compact-hsb-city-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.compact-hsb-city-list li:hover {
+  background-color: #ebf8ff;
+}
+
+.compact-hsb-city-list li div {
+  display: flex;
+  flex-direction: column;
+}
+
+.compact-hsb-city-list li strong {
+  font-size: 1.3rem;
+  color: #2d3748;
+}
+
+.compact-hsb-city-list li small {
+  font-size: 1.1rem;
+  color: #718096;
+}
+
+/* Rooms & Guests Dropdown */
+.rooms-dropdown {
+  right: 0;
+  left: auto;
+  width: 28rem;
+}
+
+.compact-hsb-counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.compact-hsb-counter-row strong {
+  font-size: 1.3rem;
+  display: block;
+}
+
+.compact-hsb-counter-row p {
+  font-size: 1.1rem;
+  color: #a0aec0;
+  margin: 0;
+}
+
+.compact-hsb-counter-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.compact-hsb-counter-ctrl button {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  border: 0.1rem solid #3182ce;
+  background: #ffffff;
+  color: #3182ce;
+  font-weight: bold;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.compact-hsb-counter-ctrl button:disabled {
+  border-color: #cbd5e0;
+  color: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.compact-hsb-counter-ctrl span {
+  font-size: 1.4rem;
+  font-weight: 700;
+  min-width: 1.6rem;
+  text-align: center;
+}
+
+.compact-hsb-apply-btn {
+  width: 100%;
+  padding: 0.8rem;
+  background: #3182ce;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 992px) {
+  .compact-hsb-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .compact-hsb-field {
+    border-right: none;
+    border-bottom: 0.1rem solid #e2e8f0;
+  }
+
+  .compact-hsb-btn-wrap {
+    width: 100%;
+  }
+
+  .compact-hsb-search-btn {
+    width: 100%;
+  }
+}

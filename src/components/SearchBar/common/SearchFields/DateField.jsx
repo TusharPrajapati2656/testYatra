@@ -1,4 +1,5 @@
 import Calendar from "./Calendar";
+import useFieldFloating from "../useFieldFloating";
 
 export default function DateField({
   label,
@@ -15,9 +16,11 @@ export default function DateField({
   formatter,
   className = "",
 }) {
+  const { referenceRef, floatingRef, floatingStyles } = useFieldFloating(fieldRef);
+
   return (
     <div
-      ref={fieldRef}
+      ref={referenceRef}
       className={`common-field-cell fsb-date-cell ${className}`}
       onClick={() => {
         if (disabled) {
@@ -48,7 +51,11 @@ export default function DateField({
       </div>
 
       {showCalendar && !disabled && (
-        <div className="fsb-dropdown fsb-calendar-dropdown">
+        <div
+          ref={floatingRef}
+          style={floatingStyles}
+          className="fsb-dropdown fsb-calendar-dropdown"
+        >
           <Calendar
             selectedDate={value}
             onDateSelect={onDateSelect}

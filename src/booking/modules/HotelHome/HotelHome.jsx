@@ -12,7 +12,7 @@ export default function HotelHome({ hotelSearch, setHotelSearch }) {
       <div
         className="sb-app-bg sb-hotel-home-bg"
       >
-        <Header />
+        <Header transparent />
         <main className="sb-hotel-search-page">
           <HotelSearchBar
             initialSearch={hotelSearch}

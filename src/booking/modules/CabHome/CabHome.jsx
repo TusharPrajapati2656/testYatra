@@ -16,7 +16,7 @@ export default function CabHome({ cabSearch, setCabSearch }) {
           backgroundImage: `linear-gradient(105deg, rgba(10, 35, 31, .88), rgba(151, 91, 34, .48)), url(${heroImage})`,
         }}
       >
-        <Header />
+        <Header transparent />
         <main className="sb-cab-search-page">
           <CabSearchBar
             initialSearch={cabSearch || defaultCabSearch}

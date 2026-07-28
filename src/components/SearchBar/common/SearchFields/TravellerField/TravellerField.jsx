@@ -1,5 +1,6 @@
 import TravellerCounter from "./TravellerCounter";
 import CabinClass from "./CabinClass";
+import useFieldFloating from "../../useFieldFloating";
 
 export default function TravellerField({
   travellerRef,
@@ -11,8 +12,10 @@ export default function TravellerField({
   setCabinClass,
   updateTraveller,
 }) {
+  const { referenceRef, floatingRef, floatingStyles } = useFieldFloating(travellerRef);
+
   return (
-    <div ref={travellerRef} className="common-field-cell">
+    <div ref={referenceRef} className="common-field-cell">
       <div
         className="common-field-inner"
         onClick={() => setShowDropdown((prev) => !prev)}
@@ -31,7 +34,11 @@ export default function TravellerField({
       </div>
 
       {showDropdown && (
-        <div className="fsb-dropdown fsb-traveller-dropdown">
+        <div
+          ref={floatingRef}
+          style={floatingStyles}
+          className="fsb-dropdown fsb-traveller-dropdown"
+        >
           <div className="fsb-traveller-section">
             <TravellerCounter
               label="Adults"

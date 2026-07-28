@@ -3,6 +3,18 @@
    Depends on tokens defined in common.css (--color-*, --radius-*, --shadow-*,
    --transition-*). Root font-size is 62.5% (1rem = 1rem).
    ========================================================================== */
+
+/* Compact "Modify Search" bar (results page) — button hugs its content
+   instead of stretching full width, matching the flight bar's compact mode. */
+.hsb-card-compact .hbs-searching-btn {
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+}
+
+.hsb-card-compact .hsb-search-btn {
+  width: auto;
+  padding: 1.2rem 3rem;
+}
 /* -------------------- HOTEL OPTIONS -------------------- */
 .hsb-option-circle {
   width: 1.6rem;

@@ -356,6 +356,10 @@ export const getTripMultiplier = (search = defaultSearch) =>
 
 export const defaultHotelSearch = {
   city: "New Delhi",
+  // Real hotel_cities.city_id for New Delhi — lets an unmodified default
+  // search resolve against the live backend without picking a city first.
+  cityId: "130443",
+  cityName: "New Delhi",
   country: "India",
   checkIn: offsetDate(1),
   checkOut: offsetDate(2),
