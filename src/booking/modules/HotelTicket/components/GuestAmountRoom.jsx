@@ -1,10 +1,7 @@
-import { money } from "../../../shared/bookingData";
-
 export default function GuestAmountRoom({
   primaryGuest,
   occupancyLabel,
   additionalGuests,
-  totalPaid,
   room,
 }) {
   return (
@@ -50,14 +47,6 @@ export default function GuestAmountRoom({
             </span>
           )}
         </div>
-      </div>
-      
-      <div className="ht-panel ht-panel--amount">
-        <h3>
-          <i className="bi bi-wallet2" aria-hidden="true" /> Amount paid
-        </h3>
-        <p className="ht-amount">{money(totalPaid)}</p>
-        <p className="ht-panel__sub">Inclusive of taxes</p>
       </div>
     </section>
   );

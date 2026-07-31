@@ -167,13 +167,9 @@
   margin-bottom: 1rem;
 }
 
-.sb-hd-section-header {
-  margin-bottom: 0.8rem;
-}
-
 .sb-hd-title {
-  font-size: 2.2rem;
-  font-weight: 800;
+  font-size: var(--fs-h3);
+  font-weight: 700;
   color: #0f172a;
   margin: 0 0 0.4rem 0;
   letter-spacing: -0.03rem;
@@ -200,9 +196,10 @@
 
 /* Description Block */
 .sb-hd-desc {
-  font-size: 1.5rem;
+  font-size: var(--fs-caption);
   line-height: 1.7;
   color: #64748b;
+  margin: 0;
   max-height: 7.2rem;
   overflow: hidden;
   position: relative;
@@ -306,7 +303,7 @@
 
 .sb-hd-card-head h3 {
   font-size: var(--fs-h3);
-  font-weight: 700;
+  font-weight: 600;
   color: #0f172a;
   display: flex;
   align-items: center;
@@ -336,7 +333,7 @@
 }
 
 .sb-hd-interactive-card p {
-  font-size: 1.3rem;
+  font-size: var(--fs-caption);
   color: #64748b;
   line-height: 1.5;
   margin-bottom: 1.6rem;
@@ -377,7 +374,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 1.3rem;
+  font-size: var(--fs-caption);
   font-weight: 500;
   color: #0f172a;
   background: rgba(248, 250, 252, 0.8);
@@ -437,7 +434,7 @@
 }
 
 .sb-hd-dining-details p {
-  font-size: 1.2rem;
+  font-size: var(--fs-caption);
   color: #64748b;
   margin: 0 0 0.8rem 0;
 }

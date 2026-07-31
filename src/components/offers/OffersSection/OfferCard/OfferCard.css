@@ -184,22 +184,6 @@
   color: var(--color-text-title);
 }
 
-.offer-card__primary-btn {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--color-white);
-  background-color: var(--color-primary);
-  padding: 1rem 2rem;
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-  transition: var(--transition-smooth);
-}
-
-.offer-card__primary-btn:hover {
-  transform: translateY(-0.1rem);
-  background-color: var(--color-primary-hover);
-}
-
 @media (max-width: 768px) {
   .offer-card__content {
     padding: 2rem 1.4rem 1.4rem 1.4rem;

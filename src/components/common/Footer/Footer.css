@@ -2,7 +2,6 @@
    PREMIUM CORPORATE FOOTER DESIGN SYSTEM
    ========================================================================== */
 
-/* Master wrapper */
 .premium-footer {
   background-color: #003049;
   color: var(--pb-text-secondary);
@@ -11,11 +10,10 @@
   border-top: 0.1rem solid var(--pb-border-subtle);
 }
 
-/* Global Container Box */
 .footer-container {
   max-width: 132rem;
   margin: 0 auto;
-  padding: 0 3rem; /* Original 2rem * 10 * 1.5x */
+  padding: 0 3rem;
 }
 
 /* ==========================================================================
@@ -27,16 +25,17 @@
   grid-template-columns: 1.2fr 1.8fr 1fr;
   gap: 2rem;
   border-bottom: 0.1rem solid var(--pb-border-subtle);
+  padding-bottom: 3rem;
 }
 
-/* Brand Meta Info Block */
+/* Brand */
 .brand-column {
   display: flex;
   flex-direction: column;
 }
 
 .logo-wrapper {
-  margin-bottom: 2.25rem; /* Original 1.5rem * 10 * 1.5x */
+  margin-bottom: 2.25rem;
 }
 
 .footer-logo {
@@ -47,29 +46,29 @@
 
 .brand-desc {
   color: var(--pb-text-muted);
-  font-size: 1.7rem; /* Original 0.95rem * 10 * 1.5x */
+  font-size: 1.7rem;
   line-height: 1.65;
-  margin: 0 0 3rem 0; /* Original 2rem * 10 * 1.5x */
+  margin: 0 0 3rem 0;
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem; /* Original 1rem * 10 * 1.5x */
-  margin-bottom: 3rem; /* Original 2rem * 10 * 1.5x */
+  gap: 1.5rem;
+  margin-bottom: 3rem;
 }
 
 .contact-meta {
   display: flex;
   align-items: center;
-  gap: 1.2rem; /* Original 0.8rem * 10 * 1.5x */
-  font-size: 1.7rem; /* Original 0.95rem * 10 * 1.5x */
+  gap: 1.2rem;
+  font-size: 1.7rem;
   color: var(--pb-text-secondary);
 }
 
 .meta-icon {
   color: var(--color-primary);
-  font-size: 1.65rem; /* Original 1.1rem * 10 * 1.5x */
+  font-size: 1.65rem;
   flex-shrink: 0;
 }
 
@@ -83,10 +82,11 @@
   color: var(--color-primary-hover);
 }
 
-/* Circular Social Buttons */
+/* Social */
 .social-button-row {
   display: flex;
-  gap: 1.2rem; /* Original 0.8rem * 10 * 1.5x */
+  flex-wrap: wrap;
+  gap: 1.2rem;
 }
 
 .social-circular-btn {
@@ -105,20 +105,21 @@
 
 .social-circular-btn:hover {
   background-color: var(--color-primary-hover);
+  color: var(--color-white);
   transform: translateY(-0.4rem);
   box-shadow: 0 0.6rem 1.5rem rgba(8, 125, 209, 0.25);
 }
 
-/* Links Columns Navigation Wrapper */
+/* Nav columns */
 .navigation-links-wrapper {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem; /* Original 2rem * 10 * 1.5x */
+  gap: 2rem;
 }
 
 .section-heading {
   color: var(--color-white);
-  margin: 0 0 2.7rem 0; /* Original 1.8rem * 10 * 1.5x */
+  margin: 0 0 2.7rem 0;
   position: relative;
   text-transform: uppercase;
   letter-spacing: 0.05rem;
@@ -130,13 +131,13 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem; /* Original 1rem * 10 * 1.5x */
+  gap: 1.5rem;
 }
 
 .footer-nav-anchor {
   text-decoration: none;
   color: var(--pb-text-muted);
-  font-size: 1.425rem; /* Original 0.95rem * 10 * 1.5x */
+  font-size: 1.425rem;
   transition: var(--pb-transition-smooth);
   display: inline-block;
 }
@@ -146,68 +147,95 @@
   transform: translateX(0.4rem);
 }
 
-/* Payments and App Cards Wrapper */
+/* Payments */
 .payment-info-text {
   color: var(--pb-text-muted);
-  font-size: 1.7rem; /* Original 0.9rem * 10 * 1.5x */
+  font-size: 1.7rem;
   line-height: 1.5;
-  margin: 0 0 1.8rem 0; /* Original 1.2rem * 10 * 1.5x */
+  margin: 0 0 1.8rem 0;
 }
 
 .payment-badges {
   display: flex;
-  gap: 1.125rem; /* Original 0.75rem * 10 * 1.5x */
-  margin-bottom: 2rem; /* Original 2rem * 10 * 1.5x */
+  flex-wrap: wrap;
+  gap: 1.125rem;
+  margin-bottom: 2.4rem;
 }
 
-.badge-placeholder {
+.payment-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--pb-bg-surface);
   border: 0.1rem solid var(--pb-border-subtle);
-  padding: 0.6rem 1.5rem; /* Original 0.4rem 1rem * 10 * 1.5x */
-  font-size: 1.2rem; /* Original 0.8rem * 10 * 1.5x */
-  font-weight: 500;
+  padding: 0.8rem 1.4rem;
   border-radius: var(--pb-radius-sm);
   color: var(--color-white);
-  letter-spacing: 0.05rem;
+  transition: var(--pb-transition-smooth);
+  min-width: 6.4rem;
+  min-height: 4rem;
 }
 
-/* App Download Embedded Card Layout */
+.payment-badge:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-0.2rem);
+}
+
+.payment-badge__icon {
+  font-size: 3.2rem;
+  line-height: 1;
+  display: block;
+}
+
+/* Brand-tinted payment icons */
+.payment-icon--visa .payment-badge__icon {
+  color: white;
+}
+
+.payment-icon--mastercard .payment-badge__icon {
+  color: white;
+}
+
+.payment-icon--paypal .payment-badge__icon {
+  color: white;
+}
+
+/* App download card */
 .app-download-card {
   background-color: var(--pb-bg-surface);
   border: 0.1rem solid var(--pb-border-subtle);
-  padding: 2.25rem; /* Original 1.5rem * 10 * 1.5x */
+  padding: 2.25rem;
   border-radius: var(--pb-radius-md);
 }
 
 .app-download-card h4 {
   color: var(--color-primary);
-  font-size: 1.5rem; /* Original 1rem * 10 * 1.5x */
-  margin: 0 0 0.75rem 0; /* Original 0.5rem * 10 * 1.5x */
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem 0;
 }
 
 .app-download-card p {
   color: var(--pb-text-muted);
-  font-size: 1.275rem; /* Original 0.85rem * 10 * 1.5x */
+  font-size: 1.275rem;
   line-height: 1.5;
-  margin: 0 0 1.8rem 0; /* Original 1.2rem * 10 * 1.5x */
+  margin: 0 0 1.8rem 0;
 }
 
 .store-buttons-container {
   display: flex;
   flex-direction: column;
-  gap: 1.125rem; /* Original 0.75rem * 10 * 1.5x */
+  gap: 1.125rem;
 }
 
 .market-btn {
   display: flex;
   flex-direction: row;
-  gap: 0.5rem;
+  gap: 1.2rem;
   align-items: center;
-  justify-content: center;
   background-color: var(--color-primary);
   color: var(--color-white);
   text-decoration: none;
-  padding: 0.9rem 1.8rem; /* Original 0.6rem 1.2rem * 10 * 1.5x */
+  padding: 1rem 1.6rem;
   border-radius: var(--pb-radius-sm);
   transition: var(--pb-transition-smooth);
 }
@@ -217,49 +245,62 @@
   transform: translateY(-0.2rem);
 }
 
+.market-btn__icon {
+  font-size: 2.8rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.market-btn__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+}
+
 .btn-subtitle {
   font-size: 1rem;
-  opacity: 0.8;
+  opacity: 0.85;
   text-transform: capitalize;
   display: block;
 }
 
 .btn-title {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: 600;
   display: block;
 }
 
 /* ==========================================================================
-   SECTION 4: DESTINATION HUB (PILL TAGS)
+   DESTINATION HUB / POPULAR DESTINATIONS
    ========================================================================== */
 
 .destination-hub-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6rem; /* Original 4rem * 10 * 1.5x */
-  padding: 4.5rem 0; /* Original 3rem * 10 * 1.5x */
+  gap: 6rem;
+  padding: 4.5rem 0;
 }
 
 .hub-heading {
   color: var(--color-primary);
-  font-size: 1.65rem; /* Original 1.1rem * 10 * 1.5x */
+  font-size: 1.65rem;
   font-weight: 600;
-  margin: 0 0 2.25rem 0; /* Original 1.5rem * 10 * 1.5x */
+  margin: 0 0 2.25rem 0;
 }
 
 .pill-tags-cloud {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.05rem; /* Original 0.7rem * 10 * 1.5x */
+  gap: 1.05rem;
 }
 
 .pill-tag-anchor {
   text-decoration: none;
   background-color: var(--pb-bg-surface);
   color: var(--pb-text-muted);
-  padding: 0.75rem 1.65rem; /* Original 0.5rem 1.1rem * 10 * 1.5x */
-  font-size: 1.275rem; /* Original 0.85rem * 10 * 1.5x */
+  padding: 0.75rem 1.65rem;
+  font-size: 1.275rem;
   border-radius: 3rem;
   border: 0.1rem solid var(--pb-border-subtle);
   transition: var(--pb-transition-smooth);
@@ -271,12 +312,8 @@
   border-color: var(--color-primary);
 }
 
-/* ==========================================================================
-   SECTION 4.5: POPULAR DESTINATIONS (internal-linking strip)
-   ========================================================================== */
-
 .popular-destinations-section {
-  padding: 2.4rem 3rem;
+  padding: 2.4rem 0;
   border-top: 0.1rem solid var(--pb-border-subtle);
 }
 
@@ -284,8 +321,6 @@
   margin-bottom: 1.6rem;
 }
 
-/* Override PopularLinks' default light-theme pill colors to sit correctly
-   on the footer's dark navy background — layout/spacing is untouched. */
 .footer-popular-links .popular-links__pill {
   background-color: var(--pb-bg-surface);
   border-color: var(--pb-border-subtle);
@@ -299,7 +334,7 @@
 }
 
 /* ==========================================================================
-   SECTION 5: LEGAL FOOTER NOTE BAR
+   LEGAL FOOTNOTE
    ========================================================================== */
 
 .legal-footnote-bar {
@@ -312,25 +347,27 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 3rem; /* Original 2rem * 10 * 1.5x */
+  gap: 3rem;
+  flex-wrap: wrap;
 }
 
 .copyright-text {
   color: var(--pb-text-muted);
-  font-size: 1.7rem; /* Original 0.85rem * 10 * 1.5x */
+  font-size: 1.7rem;
   margin: 0;
 }
 
 .legal-nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem; /* Original 1rem * 10 * 1.5x */
+  flex-wrap: wrap;
+  gap: 1.5rem;
 }
 
 .legal-nav-links a {
   text-decoration: none;
   color: var(--pb-text-muted);
-  font-size: 1.7rem; /* Original 0.85rem * 10 * 1.5x */
+  font-size: 1.7rem;
   transition: var(--pb-transition-smooth);
 }
 
@@ -340,31 +377,174 @@
 
 .divider-dot {
   color: rgba(255, 255, 255, 0.15);
-  font-size: 1.2rem; /* Original 0.8rem * 10 * 1.5x */
+  font-size: 1.2rem;
 }
 
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
 
-@media (width <= 1200px) {
-  html{
-    font-size: 56.25% !important;
+@media (max-width: 1200px) {
+  .main-grid {
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 2.4rem;
+  }
+
+  .navigation-links-wrapper {
+    gap: 1.6rem;
   }
 }
 
-@media (width <= 992px) {
-  html{
-    font-size: 50% !important;
-  }  
-}
+@media (max-width: 992px) {
+  .footer-container {
+    padding: 0 2.4rem;
+  }
 
-@media (width <= 785px){
-  .main-grid{
+  .main-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 3.2rem;
+  }
+
+  .payment-app-column {
+    grid-column: 1 / -1;
+  }
+
+  .store-buttons-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .market-btn {
+    flex: 1 1 22rem;
+    max-width: 28rem;
   }
 }
 
-@media (width <= 576px) {
-  .main-grid{
+@media (max-width: 768px) {
+  .premium-footer {
+    padding-top: 2.4rem;
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+    padding-bottom: 2.4rem;
+  }
+
+  .navigation-links-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1.8rem;
+    font-size: 1.5rem;
+  }
+
+  .brand-desc,
+  .payment-info-text,
+  .contact-meta {
+    font-size: 1.5rem;
+  }
+
+  .footer-logo {
+    height: 4.2rem;
+  }
+
+  .payment-badge__icon {
+    font-size: 2.8rem;
+  }
+
+  .store-buttons-container {
+    flex-direction: column;
+  }
+
+  .market-btn {
+    max-width: none;
+  }
+
+  .footnote-flex-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+
+  .legal-nav-links {
+    gap: 1.2rem;
+  }
+
+  .copyright-text,
+  .legal-nav-links a {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-container {
+    padding: 0 1.6rem;
+  }
+
+  .navigation-links-wrapper {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4rem 1.6rem;
+  }
+
+  .navigation-links-wrapper > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .social-circular-btn {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .payment-badges {
+    gap: 0.8rem;
+  }
+
+  .payment-badge {
+    padding: 0.6rem 1.2rem;
+    min-width: 5.6rem;
+    min-height: 3.6rem;
+  }
+
+  .payment-badge__icon {
+    font-size: 2.4rem;
+  }
+
+  .app-download-card {
+    padding: 1.6rem;
+  }
+
+  .market-btn__icon {
+    font-size: 2.4rem;
+  }
+
+  .btn-title {
+    font-size: 1.3rem;
+  }
+
+  .divider-dot {
+    display: none;
+  }
+
+  .legal-nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .popular-destinations-section {
+    padding: 2rem 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .navigation-links-wrapper {
     grid-template-columns: 1fr;
   }
-}
 
+  .navigation-links-wrapper > :last-child {
+    grid-column: auto;
+  }
+}

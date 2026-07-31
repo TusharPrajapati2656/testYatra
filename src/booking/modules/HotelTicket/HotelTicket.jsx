@@ -7,11 +7,12 @@ import VoucherBrand from "./components/VoucherBrand";
 import BookingIdsStrip from "./components/BookingIdsStrip";
 import HotelStaySection from "./components/HotelStaySection";
 import GuestAmountRoom from "./components/GuestAmountRoom";
+import AmountPaidBar from "./components/AmountPaidBar";
 import ImportantInfoSection from "./components/ImportantInfoSection";
 import AmenitiesSection from "./components/AmenitiesSection";
+import AdvertisementSection from "./components/AdvertisementSection";
 import VoucherFooter from "./components/VoucherFooter";
 import "./HotelTicket.css";
-import AdvertisementSection from "./components/AdvertisementSection";
 
 export default function HotelTicket({ booking, search, guest, contact }) {
   const navigate = useNavigate();
@@ -36,15 +37,11 @@ export default function HotelTicket({ booking, search, guest, contact }) {
       <TicketToolbar onHome={handleHome} onPrint={handlePrint} />
 
       <main className="ht-voucher" ref={printRef}>
-        <VoucherBrand />
-
-        <BookingIdsStrip
+        <VoucherBrand
           bookingId={data.bookingId}
           hotelConfirmationNo={data.hotelConfirmationNo}
-          paymentDate={data.paymentDate}
-          paymentMode={data.paymentMode}
         />
-
+        
         <HotelStaySection
           hotel={data.hotel}
           hotelImage={data.hotelImage}
@@ -60,16 +57,16 @@ export default function HotelTicket({ booking, search, guest, contact }) {
           primaryGuest={data.primaryGuest}
           occupancyLabel={data.occupancyLabel}
           additionalGuests={data.additionalGuests}
-          totalPaid={data.totalPaid}
           room={data.room}
         />
+
+        <AmountPaidBar totalPaid={data.totalPaid} />
 
         <ImportantInfoSection />
         <AmenitiesSection />
 
-        <VoucherFooter paymentDate={data.paymentDate} />
-
         <AdvertisementSection />
+        <VoucherFooter paymentDate={data.paymentDate} />
       </main>
     </div>
   );

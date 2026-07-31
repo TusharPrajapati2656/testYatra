@@ -14,7 +14,7 @@ export default function Header({ transparent = false }) {
 
   const homePaths = ["/", "/hotels", "/package", "/packages", "/visa", "/cabs"];
   const isHomePage = homePaths.includes(location.pathname);
-  const useLightTheme = transparent || isHomePage;
+  const useLightTheme = (transparent || isHomePage) && !hasScrolled;
   const showServiceLinks = !isHomePage || hasScrolled;
 
   const serviceLinks = [

@@ -1,7 +1,7 @@
 import brandLogo from "../../../../assets/images/logo/logo-dark.png";
 import { COMPANY } from "../constants";
 
-export default function VoucherBrand() {
+export default function VoucherBrand({ bookingId, hotelConfirmationNo }) {
   return (
     <header className="ht-brand">
       <div className="ht-brand__logo">
@@ -21,9 +21,16 @@ export default function VoucherBrand() {
         <span>{COMPANY.email}</span>
         <span>{COMPANY.phoneDisplay}</span>
       </div>
-      <span className="ht-badge">
-        <i className="bi bi-patch-check-fill" /> Confirmed
-      </span>
+      <div className="ht-ids" aria-label="Booking identifiers">
+        <div>
+          <span>Booking ID</span>
+          <strong>{bookingId}</strong>
+        </div>
+        <div>
+          <span>Hotel confirmation</span>
+          <strong className="ht-ids__accent">{hotelConfirmationNo}</strong>
+        </div>
+      </div>
     </header>
   );
 }

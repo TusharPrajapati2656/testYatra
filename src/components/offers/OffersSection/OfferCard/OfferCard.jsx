@@ -70,22 +70,15 @@ export default function OfferCard({ offer }) {
           </button>
         </div>
 
-        <p className="offer-card__validity">📅 {validity}</p>
-
         <div className="offer-card__actions">
+          <p className="offer-card__validity">📅 {validity}</p>
+
           <a
             href={detailsUrl}
             className="offer-card__link-btn"
             aria-label={`View terms and details for ${title}`}
           >
             T&amp;C Apply
-          </a>
-          <a
-            href={bookUrl}
-            className="offer-card__primary-btn"
-            aria-label={`Book now using offer ${title}`}
-          >
-            Book Now
           </a>
         </div>
       </div>
