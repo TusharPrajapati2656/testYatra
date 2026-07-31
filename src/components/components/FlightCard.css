@@ -328,7 +328,7 @@
 
 .fl-amenities {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.1rem;
   padding: 0.5rem 1.5rem;
   background: var(--fl-amenity-bg);
@@ -370,16 +370,6 @@
   font-size: 0.85rem;
   font-weight: 400;
   color: var(--fl-muted);
-}
-
-.fl-amenity-badge {
-  padding: 0.55rem 1rem !important;
-  background: var(--fl-badge-green-bg);
-  border-radius: 0.7rem;
-}
-
-.fl-amenity-badge svg {
-  color: var(--fl-badge-green-text);
 }
 
 /* =======================

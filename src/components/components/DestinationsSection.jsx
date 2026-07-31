@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import DestinationCard from './DestinationCard';
+import ExploreFlightModal from './ExploreFlightModal';
 import { useDestinations } from '../../hooks/useDestinations';
-import api from '../../services/api';
 import './DestinationsSection.css';
 
 /**
@@ -12,12 +13,7 @@ import './DestinationsSection.css';
  */
 function DestinationsSection() {
   const destinationOptions = useDestinations();
-
-  const handleExplore = async (destination) => {
-    await api.get('/flights/cities', {
-      params: { query: destination.destinationCode },
-    });
-  };
+  const [activeDestination, setActiveDestination] = useState(null);
 
   return (
     <section className="destinations" aria-labelledby="destinations-heading">
@@ -30,10 +26,17 @@ function DestinationsSection() {
           <DestinationCard
             key={destination.id}
             destination={destination}
-            onExplore={handleExplore}
+            onExplore={setActiveDestination}
           />
         ))}
       </div>
+
+      {activeDestination && (
+        <ExploreFlightModal
+          destination={activeDestination}
+          onClose={() => setActiveDestination(null)}
+        />
+      )}
     </section>
   );
 }

@@ -1,0 +1,164 @@
+.efm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 24, 39, 0.65);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.efm-modal {
+  width: min(46rem, 100%);
+  background: var(--sb-color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2.5rem 8rem rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.efm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2rem 2.2rem;
+  border-bottom: 0.1rem solid var(--sb-color-border-lighter);
+}
+
+.efm-head span {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--sb-color-primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04rem;
+}
+
+.efm-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.3rem 0 0;
+  font: 800 1.9rem "Roboto";
+  color: var(--sb-color-ink);
+}
+
+.efm-head h2 i {
+  font-size: 1.5rem;
+  color: var(--sb-color-text-lighter);
+}
+
+.efm-head button {
+  flex-shrink: 0;
+  border: 0;
+  background: #f3f6f8;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: var(--radius-circle);
+  cursor: pointer;
+  transition: var(--sb-transition-base);
+}
+
+.efm-head button:hover {
+  background: #e6ecf1;
+}
+
+.efm-body {
+  padding: 2rem 2.2rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.efm-trip-toggle {
+  display: flex;
+  gap: 1rem;
+}
+
+.efm-trip-toggle button {
+  flex: 1;
+  padding: 0.9rem 1rem;
+  border: 0.15rem solid var(--sb-color-border-lighter);
+  border-radius: 0.8rem;
+  background: var(--sb-color-white);
+  color: var(--sb-color-ink);
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--sb-transition-base);
+}
+
+.efm-trip-toggle button.active {
+  border-color: var(--sb-color-primary);
+  background: #eaf4fd;
+  color: var(--sb-color-primary);
+}
+
+.efm-date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.efm-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.efm-date-field span {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--sb-color-ink);
+}
+
+.efm-date-field input {
+  padding: 0.9rem 1rem;
+  border: 0.15rem solid var(--sb-color-border-lighter);
+  border-radius: 0.6rem;
+  font-size: 1.2rem;
+  color: var(--sb-color-ink);
+  font-family: inherit;
+}
+
+.efm-date-field input:disabled {
+  background: #f7f8fb;
+  color: var(--sb-color-text-lighter);
+  cursor: not-allowed;
+}
+
+.efm-travellers {
+  padding: 1.4rem 1.6rem;
+  border: 0.1rem solid var(--sb-color-border-lighter);
+  border-radius: 0.8rem;
+}
+
+.efm-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  height: 4.8rem;
+  border: none;
+  border-radius: 0.6rem;
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--sb-transition-base);
+}
+
+.efm-submit:hover {
+  background: var(--sb-color-primary-hover);
+}
+
+@media (max-width: 480px) {
+  .efm-date-row {
+    grid-template-columns: 1fr;
+  }
+}

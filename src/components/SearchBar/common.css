@@ -242,6 +242,9 @@
 }
 
 .common-fare-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.3rem 1.8rem;
   background: var(--sb-color-white);
   border: 0.1rem solid var(--sb-fare-border);

@@ -15,6 +15,7 @@ export default function FareType({ fareTypes, fareType, setFareType }) {
             }`}
             onClick={() => setFareType(item)}
           >
+            {fareType === item && <i className="bi bi-check-circle-fill fsb-fare-check" />}
             {item}
             {/* {FARE_TYPE_INFO[item] && (
               <i className="bi bi-info-circle-fill fsb-fare-info" />

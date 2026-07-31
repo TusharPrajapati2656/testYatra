@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Brand from "../../../booking/modules/Brand/Brand";
 import { useAuth } from "../../../context/AuthContext";
+import flightIcon from "../../../assets/images/svg/flight.svg";
+import hotelIcon from "../../../assets/images/svg/hotel.svg";
+import cabIcon from "../../../assets/images/svg/cab.svg";
+import holidayIcon from "../../../assets/images/svg/holiday.svg";
 import "./Header.css";
 
 // Real nav destinations only — "My Trips"/Login/Account are actions, not
@@ -13,12 +17,14 @@ const UTIL_LINKS = [
 
 // The site's real top-level sections. "Holiday" links to /packages — the
 // route itself is still packages/packageRoutes.jsx, only the label changes.
+// No `icon` for Visa — there's no matching SVG for it yet, so that link
+// just renders its label like before.
 const SITE_LINKS = [
-  { key: "flights", label: "Flights", to: "/" },
-  { key: "hotels", label: "Hotels", to: "/hotels" },
-  { key: "cabs", label: "Cabs", to: "/cabs" },
+  { key: "flights", label: "Flights", to: "/", icon: flightIcon },
+  { key: "hotels", label: "Hotels", to: "/hotels", icon: hotelIcon },
+  { key: "cabs", label: "Cabs", to: "/cabs", icon: cabIcon },
   { key: "visa", label: "Visa", to: "/visa" },
-  { key: "holiday", label: "Holiday", to: "/packages" },
+  { key: "holiday", label: "Holiday", to: "/packages", icon: holidayIcon },
 ];
 
 // Which SITE_LINKS entry the current URL belongs to — prefix-matched so
@@ -64,18 +70,32 @@ function useSlidingPill(activeIndex = null) {
   return { containerRef, itemRefs, style, setHoverIndex };
 }
 
-export default function Header({ transparent = false }) {
+export default function Header({ transparent = false, disableScrollFixed = false }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, openAuth, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
-  const utilPill = useSlidingPill(null);
+  // Destructured immediately (rather than kept as `utilPill.x`/`sitePill.x`)
+  // so the react-hooks/refs lint rule can track each value independently —
+  // property access on a hook-returned object that contains a ref gets
+  // conservatively flagged as "accessing a ref during render" otherwise.
+  const {
+    containerRef: utilContainerRef,
+    itemRefs: utilItemRefs,
+    style: utilPillStyle,
+    setHoverIndex: setUtilHoverIndex,
+  } = useSlidingPill(null);
   const activeSiteIndex = SITE_LINKS.findIndex(
     (link) => link.key === activeSiteKey(location.pathname),
   );
-  const sitePill = useSlidingPill(activeSiteIndex);
+  const {
+    containerRef: siteContainerRef,
+    itemRefs: siteItemRefs,
+    style: sitePillStyle,
+    setHoverIndex: setSiteHoverIndex,
+  } = useSlidingPill(activeSiteIndex);
 
   // Once scrolled a little, the header switches to a solid white/dark-text
   // look (and a dark logo) and becomes position:fixed to the viewport.
@@ -106,11 +126,20 @@ export default function Header({ transparent = false }) {
   }, []);
 
   useEffect(() => {
-    const measure = () => setHeaderHeight(headerRef.current?.offsetHeight || 0);
+    const measure = () => {
+      const height = headerRef.current?.offsetHeight || 0;
+      setHeaderHeight(height);
+      // Exposed so any page can offset something (e.g. a sticky sidebar)
+      // below the fixed header instead of guessing a static px value —
+      // see .sb-checkout-side in booking.css.
+      document.documentElement.style.setProperty("--sb-header-height", `${height}px`);
+    };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, []);
+    // Re-measures when `scrolled` flips too — the nav row (SITE_LINKS) only
+    // renders once scrolled, which changes the header's actual height.
+  }, [scrolled]);
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -142,7 +171,7 @@ export default function Header({ transparent = false }) {
       ref={headerRef}
       className={`sb-header ${transparent ? "sb-header-hero" : ""} ${
         scrolled ? "sb-header-scrolled" : ""
-      }`}
+      } ${disableScrollFixed ? "sb-header-scroll-static" : ""}`}
     >
       <button className="sb-logo-button" onClick={() => navigate("/")}>
         <Brand light={transparent && !scrolled} />
@@ -151,17 +180,18 @@ export default function Header({ transparent = false }) {
         {/* Only rendered once scrolled — hidden entirely at the top of the
             page, as requested. */}
         {scrolled && (
-          <div className="sb-nav-tabs" ref={sitePill.containerRef}>
-            <span className="sb-nav-tabs-pill" style={sitePill.style} aria-hidden="true" />
+          <div className="sb-nav-tabs sb-site-nav-tabs" ref={siteContainerRef}>
+            <span className="sb-nav-tabs-pill" style={sitePillStyle} aria-hidden="true" />
             {SITE_LINKS.map((link, index) => (
               <Link
                 key={link.key}
                 to={link.to}
-                ref={(el) => (sitePill.itemRefs.current[index] = el)}
-                onMouseEnter={() => sitePill.setHoverIndex(index)}
-                onMouseLeave={() => sitePill.setHoverIndex(null)}
+                ref={(el) => (siteItemRefs.current[index] = el)}
+                onMouseEnter={() => setSiteHoverIndex(index)}
+                onMouseLeave={() => setSiteHoverIndex(null)}
                 className={activeSiteIndex === index ? "sb-nav-tab-active" : ""}
               >
+                {link.icon && <img src={link.icon} alt="" className="sb-nav-icon" />}
                 {link.label}
               </Link>
             ))}
@@ -170,16 +200,16 @@ export default function Header({ transparent = false }) {
 
         <div
           className="sb-nav-tabs"
-          ref={utilPill.containerRef}
-          onMouseLeave={() => utilPill.setHoverIndex(null)}
+          ref={utilContainerRef}
+          onMouseLeave={() => setUtilHoverIndex(null)}
         >
-          <span className="sb-nav-tabs-pill" style={utilPill.style} aria-hidden="true" />
+          <span className="sb-nav-tabs-pill" style={utilPillStyle} aria-hidden="true" />
           {UTIL_LINKS.map((link, index) => (
             <a
               key={link.key}
               href={link.href}
-              ref={(el) => (utilPill.itemRefs.current[index] = el)}
-              onMouseEnter={() => utilPill.setHoverIndex(index)}
+              ref={(el) => (utilItemRefs.current[index] = el)}
+              onMouseEnter={() => setUtilHoverIndex(index)}
             >
               {link.label}
             </a>
@@ -232,8 +262,11 @@ export default function Header({ transparent = false }) {
       </nav>
     </header>
     {/* Reserves the header's own height once it goes position:fixed, so the
-        rest of the page doesn't jump up underneath it. */}
-    <div className="sb-header-spacer" style={{ height: scrolled ? headerHeight : 0 }} aria-hidden="true" />
+        rest of the page doesn't jump up underneath it — not needed when
+        disableScrollFixed keeps the header in normal flow instead. */}
+    {!disableScrollFixed && (
+      <div className="sb-header-spacer" style={{ height: scrolled ? headerHeight : 0 }} aria-hidden="true" />
+    )}
     </>
   );
 }

@@ -44,6 +44,16 @@ body {
   box-shadow: 0 0.4rem 1.6rem rgba(15, 23, 42, 0.1);
   border-radius: 0;
 }
+/* Flights results page: the header keeps its scrolled color/nav-reveal but
+   stays in normal document flow — the compact search bar below it becomes
+   the sticky element instead (see .sb-modify-wrap in Results.css). */
+.sb-header.sb-header-scrolled.sb-header-scroll-static {
+  position: static;
+  width: 100vw;
+  max-width: 144rem;
+  margin: 0 auto;
+  border-radius: 0 0 1.2rem 1.2rem;
+}
 .sb-logo-button {
   border: 0;
   background: transparent;
@@ -515,10 +525,10 @@ body {
      grid item next to the (usually taller) results column — naturally stops
      sticking once its own bottom edge reaches the grid row's bottom. */
   position: sticky;
-  top: 2rem;
+  top: 9rem;
   /* Own scroller once the sticky panel's content is taller than the space
      left under the sticky offset, instead of overflowing past the viewport. */
-  max-height: calc(100vh - 4rem);
+  max-height: calc(100vh - 10rem);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -988,6 +998,15 @@ body {
   font-weight: 800;
   font-size: 1.2rem;
 }
+.sb-airline-logo-img {
+  width: 3.8rem;
+  height: 3.8rem;
+  object-fit: contain;
+  border-radius: 0.8rem;
+  flex-shrink: 0;
+  background: var(--color-white);
+  border: 0.1rem solid var(--booking-line);
+}
 .sb-airline > div {
   display: flex;
   flex-direction: column;
@@ -998,6 +1017,34 @@ body {
 .sb-airline small {
   font-size: 1rem;
   color: var(--booking-muted);
+}
+.sb-airline-flightno {
+  display: inline-block;
+  width: max-content;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.9rem;
+  border: 0.1rem solid var(--booking-blue);
+  border-radius: 99.9rem;
+  color: var(--booking-blue);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+/* Bigger logo tile + name inside the itinerary card only — Ticket.jsx and
+   Results.jsx's compact flight row reuse the same .sb-airline/FlightLogo
+   markup at their own (smaller) size, so the bump is scoped here. */
+.sb-itinerary .sb-airline-logo-img,
+.sb-itinerary .sb-airline > span {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 1rem;
+}
+.sb-itinerary .sb-airline b {
+  font-size: 1.7rem;
+}
+.sb-itinerary .sb-airline-flightno {
+  margin-top: 0.7rem;
+  padding: 0.25rem 1.1rem;
+  font-size: 1.05rem;
 }
 .sb-route-time {
   display: grid;
@@ -1025,42 +1072,20 @@ body {
   text-align: center !important;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
 }
-.sb-duration span {
-  position: relative;
-  height: 1.2rem;
-  border-bottom: 0.1rem solid #9db2c3;
-}
-.sb-duration span:before,
-.sb-duration span:after {
-  content: "";
-  position: absolute;
-  bottom: -0.3rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--radius-circle);
-  background: #9db2c3;
-}
-.sb-duration span:before {
-  left: 0;
-}
-.sb-duration span:after {
-  right: 0;
-}
-.sb-duration i {
-  position: absolute;
-  bottom: -0.7rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--color-white);
-  padding: 0 0.4rem;
+.sb-duration > span {
+  display: block;
   color: var(--booking-blue);
-  font-size: 1.2rem;
+  font-size: 2rem;
+  transform: rotate(90deg);
+  margin: 0.2rem 0;
 }
 .sb-duration small {
-  margin-top: 0.6rem;
-  font-size: 0.9rem !important;
+  font-size: 1.1rem !important;
   color: var(--booking-muted);
+  font-weight: 600;
 }
 .sb-flight-price {
   display: flex;
@@ -1362,6 +1387,76 @@ body {
   border: 0;
   border-radius: 0;
 }
+
+.sb-addons-prompt-modal {
+  width: min(52rem, 94vw);
+}
+.sb-addons-prompt-body {
+  padding: 2rem 2.4rem;
+}
+.sb-addons-prompt-body > p {
+  margin: 0 0 1.6rem;
+  color: var(--booking-muted);
+  font-size: 1.2rem;
+}
+.sb-addons-prompt-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.sb-addons-prompt-option {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem;
+  border: 0.1rem solid var(--booking-line);
+  border-radius: 0.8rem;
+  background: var(--color-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.sb-addons-prompt-option:hover {
+  border-color: var(--booking-blue);
+  background: #f2f8fc;
+}
+.sb-addons-prompt-option i {
+  font-size: 2rem;
+  color: var(--booking-blue);
+}
+.sb-addons-prompt-option span {
+  display: flex;
+  flex-direction: column;
+}
+.sb-addons-prompt-option b {
+  font-size: 1.3rem;
+}
+.sb-addons-prompt-option small {
+  color: var(--booking-muted);
+  font-size: 1.05rem;
+}
+.sb-addons-prompt-actions {
+  padding: 1.6rem 2.4rem;
+  border-top: 0.1rem solid var(--booking-line);
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+.sb-price-change-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-top: 0.1rem solid var(--booking-line);
+}
+.sb-price-change-row:first-of-type {
+  border-top: 0;
+}
+@media (max-width: 620px) {
+  .sb-addons-prompt-options {
+    grid-template-columns: 1fr;
+  }
+}
 .sb-review-title {
   padding: 1rem 2rem;
   border-bottom: 0.1rem solid var(--booking-line);
@@ -1384,10 +1479,12 @@ body {
   background: #eaf6ff;
   color: var(--booking-blue);
   font-style: normal;
-  border-radius: 0.5rem;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.9rem;
+  border: 0.1rem solid #bfe0f8;
+  border-radius: 0.6rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1.1rem;
   font-weight: 800;
+  letter-spacing: 0.03rem;
   text-transform: uppercase;
 }
 .sb-review-flightno {
@@ -1418,6 +1515,34 @@ body {
 .sb-itinerary > div:last-child {
   text-align: right;
 }
+.sb-itin-sector {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+.sb-itinerary > div:last-child.sb-itin-sector {
+  align-items: flex-end;
+}
+.sb-itin-time {
+  font: 800 2.4rem "Roboto";
+  letter-spacing: -0.05rem;
+}
+.sb-itin-date {
+  color: var(--booking-muted);
+  font-size: 1.1rem;
+}
+.sb-itin-city {
+  color: #1b1f28;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sb-itin-code {
+  color: var(--booking-muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.05rem;
+}
 .sb-itinerary-stops {
   display: flex;
   flex-direction: column;
@@ -1427,13 +1552,21 @@ body {
 .sb-itinerary-stop {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  color: var(--booking-muted);
-  font-size: 0.95rem;
   text-align: center;
 }
+.sb-itinerary-stop span {
+  border-bottom: 0.1rem dashed var(--booking-blue);
+  color: var(--booking-blue);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding-bottom: 0.1rem;
+}
 .sb-itinerary-stop i {
-  color: var(--fl-badge-green-text, var(--booking-blue));
+  color: var(--booking-green);
+  font-size: 1.1rem;
 }
 .sb-inclusions {
   display: flex;
@@ -1598,7 +1731,11 @@ body {
 }
 .sb-checkout-side {
   position: sticky;
-  top: 1.8rem;
+  /* --sb-header-height is the real, JS-measured height of the fixed header
+     (see Header.jsx) — without it the sidebar's own 1.8rem sticky offset
+     put it right at the viewport top, sliding it in behind (under) the
+     fixed header instead of stopping below it. */
+  top: calc(var(--sb-header-height, 8rem) + 1.8rem);
   height: max-content;
 }
 @media screen and (min-width:902px) {
@@ -1734,6 +1871,29 @@ body {
 }
 .sb-safe small {
   font-size: 0.9rem;
+}
+.sb-price-continue-btn {
+  width: 100%;
+  height: 4.6rem;
+  margin-top: 1.4rem;
+
+  border: none;
+  border-radius: 0.8rem;
+
+  background: var(--booking-blue);
+  color: var(--color-white);
+
+  font: 800 1.4rem "Roboto";
+
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.sb-price-continue-btn:hover:not(:disabled) {
+  background: var(--booking-blue2);
+}
+.sb-price-continue-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 .sb-promo > b {
   font-size: 1.2rem;
@@ -1904,6 +2064,225 @@ body {
 .sb-payment-security i {
   color: var(--booking-green);
   margin-right: 0.7rem;
+}
+
+/* ---------------- Payment page: booking summary (flight) ---------------- */
+
+.sb-payment-itineraries {
+  margin-bottom: 0.4rem;
+}
+
+.sb-payment-section {
+  margin-bottom: 2rem;
+}
+
+.sb-payment-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.2rem;
+  font: 800 1.4rem "Roboto";
+}
+
+.sb-payment-section h3 i {
+  color: var(--booking-blue);
+}
+
+.sb-traveller-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.sb-traveller-head h3 {
+  margin: 0;
+}
+
+.sb-traveller-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.4rem;
+  background: #eaf6ff;
+  color: var(--booking-blue);
+  border-radius: 999rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sb-payment-traveller-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sb-payment-traveller-list li {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.4rem 1.6rem;
+  border: 0.1rem solid var(--booking-line);
+  border-left: 0.4rem solid var(--booking-blue);
+  border-radius: 0.8rem;
+  font-size: 1.2rem;
+}
+
+.sb-traveller-avatar {
+  flex-shrink: 0;
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: var(--radius-circle);
+  background: #eaf1fb;
+  color: var(--booking-blue);
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+}
+
+.sb-traveller-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.sb-traveller-name {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--booking-ink, #1b1f28);
+}
+
+.sb-traveller-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  padding: 0.3rem 0.9rem;
+  background: var(--fl-badge-green-bg, #e8f7f0);
+  color: var(--fl-badge-green-text, var(--booking-green));
+  border-radius: 999rem;
+  font-style: normal;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sb-traveller-divider {
+  align-self: stretch;
+  width: 0;
+  border-left: 0.15rem dashed var(--booking-line);
+  margin: 0 0.4rem;
+}
+
+.sb-traveller-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.sb-traveller-meta-icon {
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 0.8rem;
+  background: #eaf1fb;
+  color: var(--booking-blue);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.sb-traveller-meta small {
+  display: block;
+  color: var(--booking-muted);
+  font-size: 0.95rem;
+}
+
+.sb-traveller-meta b {
+  display: block;
+  font-size: 1.15rem;
+  letter-spacing: 0.02rem;
+}
+
+.sb-payment-fare-list {
+  border: 0.1rem solid var(--booking-line);
+  border-radius: 0.8rem;
+  padding: 0.4rem 1.4rem;
+}
+
+.sb-payment-fare-row {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1rem 0;
+  font-size: 1.2rem;
+  border-bottom: 0.1rem dashed var(--booking-line);
+}
+
+.sb-payment-fare-row:last-child {
+  border-bottom: 0;
+}
+
+.sb-fare-row-icon {
+  flex-shrink: 0;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: var(--radius-circle);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+
+.sb-fare-row-icon--blue {
+  background: #eaf1fb;
+  color: var(--booking-blue);
+}
+
+.sb-fare-row-icon--green {
+  background: var(--fl-badge-green-bg, #e8f7f0);
+  color: var(--fl-badge-green-text, var(--booking-green));
+}
+
+.sb-fare-row-icon--amber {
+  background: #fdf3e3;
+  color: #b7791f;
+}
+
+.sb-fare-row-icon--purple {
+  background: #f1eaff;
+  color: #7c3aed;
+}
+
+.sb-payment-fare-row span {
+  flex: 1;
+  color: var(--booking-muted);
+}
+
+.sb-payment-fare-row--discount span,
+.sb-payment-fare-row--discount b {
+  color: var(--booking-green);
+}
+
+.sb-payment-fare-row--total {
+  margin: 0.6rem -1.4rem -0.4rem;
+  padding: 1.2rem 1.4rem;
+  background: #eaf6ff;
+  border-radius: 0 0 0.7rem 0.7rem;
+  border-bottom: 0;
+}
+
+.sb-payment-fare-row--total span,
+.sb-payment-fare-row--total b {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--booking-blue);
 }
 .sb-card-fields {
   display: grid;
@@ -2705,7 +3084,7 @@ body {
   color: #5e7182;
   font-size: 1rem;
   font-weight: 800;
-  text-transform: uppercase;
+  /* text-transform: uppercase; */
 }
 
 .sb-field input,
@@ -2715,7 +3094,10 @@ body {
 .sb-form-grid input,
 .sb-form-grid select {
   width: 100%;
-  min-height: 4.4rem;
+  /* `height` (not `min-height`) — forces every field to the exact same
+     pixel height regardless of native UA differences between <input>,
+     <select> and the DobPicker's <div> trigger below. */
+  height: 4.4rem;
   padding: 1.1rem 1.2rem;
   border: 0.1rem solid #ced9e2;
   border-radius: 0.8rem;
@@ -2743,6 +3125,29 @@ body {
 
 .sb-error input,
 .sb-error select {
+  border-color: #e04444;
+}
+
+/* DobPicker's own trigger is a div, not an <input>, so it needs the same
+   look spelled out explicitly instead of picking it up via the tag
+   selectors above. */
+.sb-dob-trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 4.4rem;
+  padding: 1.1rem 1.2rem;
+  border: 0.1rem solid #ced9e2;
+  border-radius: 0.8rem;
+  background: var(--color-white);
+  color: var(--booking-ink);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+.sb-dob-trigger:hover {
+  border-color: var(--booking-blue);
+}
+.sb-error .sb-dob-trigger {
   border-color: #e04444;
 }
 
@@ -3047,6 +3452,9 @@ body {
   margin-top: 0.5rem;
   text-transform: uppercase;
 }
+.status-badge--pending {
+  background: #9aa5b1;
+}
 
 .ticket-section {
   margin: 1.5rem 0;
@@ -3071,7 +3479,7 @@ body {
 
 .journey-matrix {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   margin: 1.5rem 0;
   background: #f8fafc;
@@ -3114,6 +3522,21 @@ body {
   font-weight: 700;
   border-radius: 0.4rem;
   font-size: 1.3rem;
+}
+
+.flight-badge-with-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.flight-badge-logo {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  border-radius: 0.3rem;
+  background: var(--color-white);
+  flex-shrink: 0;
 }
 
 .close-time {
@@ -3227,6 +3650,91 @@ body {
   line-height: 1.4;
 }
 
+.fare-type-badge {
+  margin-left: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  background: #fff3e0;
+  color: #b45309;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: 0.4rem;
+  text-transform: uppercase;
+}
+
+.ticket-summary-block {
+  border-bottom: 0;
+}
+
+.payment-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  background: #f8fafc;
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.payment-info-grid small {
+  display: block;
+  color: #65778a;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.payment-info-grid b {
+  font-size: 1.5rem;
+  color: #102a43;
+}
+
+.promo-applied-note {
+  margin-top: 1rem;
+}
+
+.promo-applied-note i {
+  color: var(--booking-green, #14865c);
+  margin-right: 0.5rem;
+}
+
+.travel-info-list {
+  margin: 0;
+  padding-left: 1.8rem;
+  font-size: 1.2rem;
+  color: #152536;
+  line-height: 1.7;
+}
+
+.prohibited-items-row {
+  line-height: 1.6;
+}
+
+.contact-us-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.contact-us-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: #087dd1;
+  font-weight: 600;
+}
+
+.contact-us-row i {
+  color: #087dd1;
+}
+
+@media (max-width: 620px) {
+  .journey-matrix,
+  .payment-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+}
+
 .legal-notes ol {
   padding-left: 2rem;
   margin: 0.5rem 0;
@@ -3269,10 +3777,7 @@ body {
 }
 
 .sb-traveller-head > span {
-  display: grid;
   place-items: center;
-  width: 3.6rem;
-  height: 3.6rem;
   border-radius: var(--radius-md);
   background: var(--booking-sky);
   color: var(--booking-blue);
@@ -3306,7 +3811,13 @@ body {
 }
 
 .sb-segmented button {
-  min-height: 3.6rem;
+  /* .sb-segmented (the wrapper) already adds 0.4rem padding + 0.1rem border
+     on top/bottom (1rem total) — this button's own height is set so that
+     PLUS the wrapper's chrome lands on exactly 4.4rem, matching every other
+     field in the row (First Name/Last Name/DOB/Nationality/Passport). A
+     min-height equal to 4.4rem here would make the whole Title control
+     5.4rem, visibly taller than its siblings. */
+  height: 3.4rem;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -3386,6 +3897,23 @@ body {
 }
 .sb-add-traveller-btn:hover {
   background: #eaf6ff;
+}
+.sb-traveller-type-group {
+  margin-top: 2.2rem;
+}
+.sb-traveller-type-group:first-child {
+  margin-top: 0;
+}
+.sb-passport-heading {
+  margin: 0.4rem 0 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--booking-muted);
+}
+.sb-passport-heading small {
+  font-weight: 500;
+  text-transform: none;
 }
 
 .sb-detail-panel {
@@ -3467,6 +3995,11 @@ body {
   color: var(--booking-muted);
   font-weight: 600;
   font-size: 1.1rem;
+}
+
+.sb-required-asterisk {
+  color: #dc2626 !important;
+  font-weight: 800;
 }
 
 .sb-gst-fields {
@@ -3676,6 +4209,12 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1.8rem;
+}
+
+.boarding-pass-barcode {
+  max-width: 22rem;
+  width: 100%;
+  height: auto;
 }
 
 @media print {

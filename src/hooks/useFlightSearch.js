@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import api from "../services/api";
 import usePopularCities from "./usePopularCities";
+import { getToday } from "../utils/flight/dateUtils";
+import { getTravellerLimits, getTravellerMessage, applyTravellerDelta } from "../utils/flight/travellerRules";
 
 const emptyCity = { code: "", city: "", country: "", airport: "" };
 
@@ -62,11 +64,11 @@ function useFlightSearch({
   );
 
   const [departure, setDeparture] = useState(
-    initialSearch?.departure || "2026-07-12",
+    initialSearch?.departure || getToday(),
   );
 
   const [returnDate, setReturnDate] = useState(
-    initialSearch?.returnDate || "2026-07-18",
+    initialSearch?.returnDate || addDays(getToday(), 1),
   );
 
   const [travellers, setTravellers] = useState({
@@ -74,6 +76,11 @@ function useFlightSearch({
     children: initialSearch?.children || 0,
     infants: initialSearch?.infants || 0,
   });
+
+  // Only show a traveller-count validation message once the user has
+  // actually touched the counters — a fresh 1-adult default is valid, not
+  // something to warn about.
+  const [travellerTouched, setTravellerTouched] = useState(false);
 
   const [cabinClass, setCabinClass] = useState(
     initialSearch?.cabin || "Economy",
@@ -155,15 +162,16 @@ function useFlightSearch({
 
     setTo({ ...emptyCity, code: initialSearch.to || "BOM" });
 
-    setDeparture(initialSearch.departure || "2026-07-12");
+    setDeparture(initialSearch.departure || getToday());
 
-    setReturnDate(initialSearch.returnDate || "2026-07-18");
+    setReturnDate(initialSearch.returnDate || addDays(getToday(), 1));
 
     setTravellers({
       adults: initialSearch.adults || 1,
       children: initialSearch.children || 0,
       infants: initialSearch.infants || 0,
     });
+    setTravellerTouched(false);
 
     setCabinClass(initialSearch.cabin || "Economy");
   }, [initialSearch, toBarTripType]);
@@ -197,6 +205,9 @@ function useFlightSearch({
   const totalTravellers =
     travellers.adults + travellers.children + travellers.infants;
 
+  const travellerLimits = getTravellerLimits(travellers);
+  const travellerMessage = travellerTouched ? getTravellerMessage(travellers) : "";
+
   // -----------------------------
   // Handlers
   // -----------------------------
@@ -207,16 +218,8 @@ function useFlightSearch({
   };
 
   const updateTraveller = (type, delta) => {
-    setTravellers((prev) => {
-      const next = {
-        ...prev,
-        [type]: Math.max(0, prev[type] + delta),
-      };
-
-      if (next.adults < 1) next.adults = 1;
-
-      return next;
-    });
+    setTravellerTouched(true);
+    setTravellers((prev) => applyTravellerDelta(prev, type, delta));
   };
 
   const formatDate = (value) => {
@@ -290,6 +293,8 @@ function useFlightSearch({
     filteredTo,
 
     totalTravellers,
+    travellerLimits,
+    travellerMessage,
 
     showFromDropdown,
     setShowFromDropdown,

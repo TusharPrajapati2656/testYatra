@@ -1,4 +1,5 @@
 import { Navigate } from "react-router-dom";
+import { buildTravellers } from "../shared/bookingData";
 import Home from "../modules/Home/Home";
 import HotelHome from "../modules/HotelHome/HotelHome";
 import HotelResults from "../modules/HotelResults/HotelResults";
@@ -57,16 +58,7 @@ export const getBookingRoutes = ({
       booking.flight?.id !== flight?.id ||
       booking.returnFlight?.id !== (returnFlight?.id ?? null)
     ) {
-      setTravellers(
-        Array.from({ length: search.adults || 1 }, () => ({
-          title: "",
-          gender: "",
-          first: "",
-          last: "",
-          dateOfBirth: "",
-          nationality: "",
-        })),
-      );
+      setTravellers(buildTravellers(search));
       setContact({ phone: "", email: "" });
       setGst({ enabled: false, number: "", company: "", email: "", address: "" });
       setLegSelections({
@@ -183,6 +175,7 @@ export const getBookingRoutes = ({
       <Review
         search={search}
         booking={booking}
+        setBooking={setBooking}
         travellers={travellers}
         setTravellers={setTravellers}
         contact={contact}
@@ -202,10 +195,12 @@ export const getBookingRoutes = ({
       <SeatPage
         search={search}
         booking={booking}
+        setBooking={setBooking}
         travellers={travellers}
         contact={contact}
         insurance={insurance}
         promo={promo}
+        legSelections={legSelections}
         onComplete={setLegSelections}
       />
     ),
@@ -236,6 +231,8 @@ export const getBookingRoutes = ({
         contact={contact}
         confirmation={confirmation}
         legSelections={legSelections}
+        insurance={insurance}
+        promo={promo}
       />
     ),
   },

@@ -12,6 +12,8 @@ import {
   FaHeadset,
   FaUndoAlt,
   FaAward,
+  FaGooglePlay,
+  FaApple,
 } from "react-icons/fa";
 
 // Logo placeholder - replace with your actual asset path
@@ -142,12 +144,18 @@ export default function Footer() {
             <p>Book faster and manage your trips and client accounts on the go.</p>
             <div className="store-buttons-container">
               <a href="#" className="market-btn google-play">
-                <span className="btn-subtitle">Get it on</span>
-                <span className="btn-title">Google Play</span>
+                <FaGooglePlay className="market-btn-icon" />
+                <span className="market-btn-text">
+                  <span className="btn-subtitle">Get it on</span>
+                  <span className="btn-title">Google Play</span>
+                </span>
               </a>
               <a href="#" className="market-btn app-store">
-                <span className="btn-subtitle">Download on the</span>
-                <span className="btn-title">App Store</span>
+                <FaApple className="market-btn-icon" />
+                <span className="market-btn-text">
+                  <span className="btn-subtitle">Download on the</span>
+                  <span className="btn-title">App Store</span>
+                </span>
               </a>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
-import { defaultSearch, defaultHotelSearch } from "./shared/bookingData";
+import { defaultSearch, defaultHotelSearch, buildTravellers } from "./shared/bookingData";
 import { getBookingRoutes } from "./routes/bookingRoutes";
 import { getPackageRoutes } from "../pages/Package/routes/packageRoutes";
 import { getCabRoutes } from "../pages/Cab/routes/cabRoutes";
@@ -32,16 +32,7 @@ export default function BookingApp() {
     returnFlight: null,
     returnFare: null,
   });
-  const [travellers, setTravellers] = useState([
-    {
-      title: "",
-      gender: "",
-      first: "",
-      last: "",
-      dateOfBirth: "",
-      nationality: "",
-    },
-  ]);
+  const [travellers, setTravellers] = useState(() => buildTravellers(defaultSearch));
   const [contact, setContact] = useState({ phone: "", email: "" });
   const [gst, setGst] = useState({
     enabled: false,
@@ -123,20 +114,7 @@ export default function BookingApp() {
             : next.tripType || "oneway",
     };
     setSearch(normalized);
-    setTravellers((current) =>
-      Array.from(
-        { length: normalized.adults },
-        (_, i) =>
-          current[i] || {
-            title: "",
-            gender: "",
-            first: "",
-            last: "",
-            dateOfBirth: "",
-            nationality: "",
-          },
-      ),
-    );
+    setTravellers((current) => buildTravellers(normalized, current));
   };
   const confirm = (data) => {
     setConfirmation(data);

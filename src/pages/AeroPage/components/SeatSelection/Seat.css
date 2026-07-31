@@ -5,11 +5,15 @@
 .seat {
   position: relative;
 
-  width: 3.4rem;
-  height: 3.4rem;
+  /* Matches its grid cell exactly at every breakpoint — --seat-track is
+     defined on .aircraft-assembly (see SeatMap.css) and shrinks in each
+     responsive tier, so the button and the track it sits in never drift
+     out of sync. */
+  width: var(--seat-track, 4rem);
+  height: var(--seat-track, 4rem);
 
-  border-radius: 0.4rem;
-  border: 0.1rem solid #b7c6d7;
+  border-radius: 0.8rem;
+  border: 0.1rem solid #d6dee7;
 
   background: var(--color-white);
 
@@ -19,49 +23,71 @@
   align-items: center;
   justify-content: center;
 
-  transition: all .25s ease;
+  box-shadow: 0 0.1rem 0.3rem rgba(15, 23, 42, 0.04);
+
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 
   overflow: visible;
 }
 
 /* -----------------------
-   Seat Letter
+   Seat Letter / Status Icon
 ------------------------ */
+
+.seat-id-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
 
 .seat-id {
   font-size: 1rem;
   font-weight: 700;
-  color: #2b3440;
+  color: #47566b;
+}
+
+.seat-inline-price {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #8592a3;
+}
+
+.seat.premium .seat-inline-price {
+  color: #a16207;
+}
+
+.seat.exit .seat-inline-price {
+  color: #059669;
+}
+
+.seat-selected-icon {
+  color: white;
+  font-size: 1.3rem;
+}
+
+.seat-occupied-icon {
+  color: #9aa7b8;
+  font-size: 1.1rem;
 }
 
 /* -----------------------
-   Hover
+   Hover / Focus
 ------------------------ */
 
 .seat:hover:not(:disabled) {
-  transform: translateY(-0.3rem) scale(1.06);
-  box-shadow: 0 1rem 1.8rem rgba(0,0,0,.12);
-}
-
-/* -----------------------
-   Focus
------------------------- */
-
-.seat:focus-visible {
-  outline: 0.3rem solid #ff4b2b;
-  outline-offset: 0.2rem;
-}
-
-/* -----------------------
-   Available
------------------------- */
-
-.seat.available {
-  background: var(--color-white);
+  transform: translateY(-0.3rem) scale(1.12);
+  box-shadow: 0 0.8rem 1.6rem rgba(15, 23, 42, 0.14);
+  z-index: 2;
 }
 
 .seat.available:hover {
-  border-color: #ff4b2b;
+  border-color: var(--booking-blue, #087dd1);
+}
+
+.seat:focus-visible {
+  outline: 0.2rem solid var(--booking-blue, #087dd1);
+  outline-offset: 0.2rem;
 }
 
 /* -----------------------
@@ -69,12 +95,10 @@
 ------------------------ */
 
 .seat.selected {
-  background: #ff4b2b;
-  border-color: #ff4b2b;
-}
-
-.seat.selected .seat-id {
-  color: white;
+  background: linear-gradient(135deg, var(--booking-blue, #087dd1), #0b63ce);
+  border-color: #0b63ce;
+  box-shadow: 0 0.6rem 1.4rem rgba(8, 125, 209, 0.4);
+  transform: translateY(-0.2rem) scale(1.1);
 }
 
 /* -----------------------
@@ -82,14 +106,11 @@
 ------------------------ */
 
 .seat.occupied {
-  background: #cfd8dc;
-  border-color: #cfd8dc;
-
+  background: #eef1f5;
+  border-color: #e2e7ee;
+  box-shadow: none;
   cursor: not-allowed;
-}
-
-.seat.occupied .seat-id {
-  color: #6b7280;
+  opacity: 0.75;
 }
 
 /* -----------------------
@@ -97,17 +118,8 @@
 ------------------------ */
 
 .seat.premium.available {
-  background: #fff8e1;
-  border-color: #ffb300;
-}
-
-.seat.premium.selected {
-  background: #ff4b2b;
-  border-color: #ff4b2b;
-}
-
-.seat.premium.selected .seat-id {
-  color: white;
+  background: linear-gradient(160deg, #fef3c7, #fde68a);
+  border-color: #f5c451;
 }
 
 /* -----------------------
@@ -115,35 +127,8 @@
 ------------------------ */
 
 .seat.exit.available {
-  background: #ffebee;
-  border-color: #ef5350;
-}
-
-.seat.exit.selected {
-  background: #ff4b2b;
-  border-color: #ff4b2b;
-}
-
-.seat.exit.selected .seat-id {
-  color: white;
-}
-
-/* -----------------------
-   Extra Legroom
------------------------- */
-
-.seat.extra-legroom.available {
-  background: #f3e5f5;
-  border-color: #8e24aa;
-}
-
-.seat.extra-legroom.selected {
-  background: #ff4b2b;
-  border-color: #ff4b2b;
-}
-
-.seat.extra-legroom.selected .seat-id {
-  color: white;
+  background: #ecfdf5;
+  border: 0.15rem solid #34d399;
 }
 
 /* -----------------------
@@ -162,9 +147,9 @@
   border-radius: var(--radius-circle);
 
   background: white;
-  border: 0.2rem solid #ff4b2b;
+  border: 0.2rem solid var(--booking-blue, #087dd1);
 
-  color: #ff4b2b;
+  color: var(--booking-blue, #087dd1);
 
   display: flex;
   align-items: center;
@@ -197,68 +182,15 @@
 
   font-size: 1rem;
 
-  box-shadow: 0 0.2rem 0.8rem rgba(0,0,0,.15);
+  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.15);
 }
 
 .seat.premium .seat-category-icon {
-  color: #ff9800;
+  color: #d97706;
 }
 
 .seat.exit .seat-category-icon {
-  color: #d32f2f;
-}
-
-.seat.extra-legroom .seat-category-icon {
-  color: #8e24aa;
-}
-
-/* -----------------------
-   Price Tooltip
------------------------- */
-
-.seat-price {
-  position: absolute;
-
-  bottom: calc(100% + 1rem);
-  left: 50%;
-
-  transform: translateX(-50%) scale(.9);
-
-  background: #1f2937;
-  color: white;
-
-  padding: 0.5rem 0.8rem;
-
-  border-radius: var(--radius-sm);
-
-  font-size: 1.1rem;
-  font-weight: 600;
-
-  white-space: nowrap;
-
-  opacity: 0;
-  pointer-events: none;
-
-  transition: .2s;
-}
-
-.seat-price::after {
-  content: "";
-
-  position: absolute;
-
-  left: 50%;
-  top: 100%;
-
-  transform: translateX(-50%);
-
-  border: 0.6rem solid transparent;
-  border-top-color: #1f2937;
-}
-
-.seat:hover .seat-price {
-  opacity: 1;
-  transform: translateX(-50%) scale(1);
+  color: #10b981;
 }
 
 /* -----------------------
@@ -266,48 +198,34 @@
 ------------------------ */
 
 @keyframes seatPulse {
-
   0% {
-    transform: scale(.95);
+    transform: scale(0.95);
   }
 
   50% {
-    transform: scale(1.05);
+    transform: scale(1.16);
   }
 
   100% {
-    transform: scale(1);
+    transform: scale(1.1);
   }
-
 }
 
 .seat.selected {
-  animation: seatPulse .25s ease;
+  animation: seatPulse 0.3s ease;
 }
 
 /* -----------------------
    Responsive
 ------------------------ */
 
-@media (max-width:768px) {
-
-  .seat {
-    width: 4rem;
-    height: 4rem;
-  }
-
-}
-
-@media (max-width:480px) {
-
-  .seat {
-    width: 3.8rem;
-    height: 3.8rem;
-    border-radius: var(--radius-md);
+@media (max-width: 480px) {
+  .seat-inline-price {
+    font-size: 0.55rem;
   }
 
   .seat-id {
-    font-size: 1.3rem;
+    font-size: 0.9rem;
   }
 
   .passenger-badge {
@@ -316,4 +234,9 @@
     font-size: 1rem;
   }
 
+  .seat-category-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.85rem;
+  }
 }

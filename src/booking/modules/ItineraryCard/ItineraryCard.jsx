@@ -1,4 +1,10 @@
-import { cities, stopLabel, dateLabel } from "../../shared/bookingData";
+import {
+  cities,
+  stopLabel,
+  dateLabel,
+  checkinBaggageLabel,
+  cabinBaggageLabel,
+} from "../../shared/bookingData";
 import FlightLogo from "../FlightLogo/FlightLogo";
 import "./ItineraryCard.css";
 
@@ -37,13 +43,8 @@ export default function ItineraryCard({ search, booking, flight, fare, label }) 
               month: "short",
               year: "numeric",
             })}{" "}
-            - {stopLabel(f.stops)}
+            · {stopLabel(f.stops)}
           </small>
-          {(f.airlineCode || f.flightNumber) && (
-            <small className="sb-review-flightno">
-              {[f.airlineCode, f.flightNumber].filter(Boolean).join(" ")}
-            </small>
-          )}
         </div>
         <div className="sb-review-badges">
           {f.onlineRefundAllowed !== undefined && (
@@ -61,17 +62,15 @@ export default function ItineraryCard({ search, booking, flight, fare, label }) 
 
       <div className="sb-itinerary">
         <FlightLogo flight={f} />
-        <div>
-          <div className="sb-sector-date">
+        <div className="sb-itin-sector">
+          <b className="sb-itin-time">{f.depart}</b>
+          <small className="sb-itin-date">
             {dateLabel(date, { day: "2-digit", month: "short" })}
-          </div>
-          <div className="sb-sector-time">
-            <b>{f.depart}</b>
-            <small>
-              {cities.find((c) => c.code === f.from)?.city || f.from}
-              {f.depTerminal ? ` - ${f.depTerminal}` : ""}
-            </small>
-          </div>
+          </small>
+          <small className="sb-itin-city">
+            {cities.find((c) => c.code === f.from)?.city || f.from}
+          </small>
+          <small className="sb-itin-code">{f.from}</small>
         </div>
         <div className="sb-duration">
           <small>{isReturn ? "Return" : "Going"}</small>
@@ -83,41 +82,38 @@ export default function ItineraryCard({ search, booking, flight, fare, label }) 
             <div className="sb-itinerary-stops">
               {f.stopDetails.map((s, idx) => (
                 <div className="sb-itinerary-stop" key={idx}>
-                  <i className="bi bi-geo-alt-fill" aria-hidden="true" />
                   <span>
                     {s.cityName || s.airport} ({s.airport})
                     {s.layoverMins ? ` · ${formatLayover(s.layoverMins)} layover` : ""}
                   </span>
+                  <i className="bi bi-geo-alt-fill" aria-hidden="true" />
                 </div>
               ))}
             </div>
           )}
         </div>
-        <div>
-          <div className="sb-sector-date">
+        <div className="sb-itin-sector">
+          <b className="sb-itin-time">{f.arrive}</b>
+          <small className="sb-itin-date">
             {dateLabel(date, { day: "2-digit", month: "short" })}
-          </div>
-          <div className="sb-sector-time">
-            <b>{f.arrive}</b>
-            <small>
-              {cities.find((c) => c.code === f.to)?.city || f.to}
-              {f.arrTerminal ? ` - ${f.arrTerminal}` : ""}
-            </small>
-          </div>
+          </small>
+          <small className="sb-itin-city">
+            {cities.find((c) => c.code === f.to)?.city || f.to}
+          </small>
+          <small className="sb-itin-code">{f.to}</small>
         </div>
       </div>
 
       <div className="sb-inclusions">
         <span>
-          <i className="bi bi-backpack2" /> Cabin 7 kg
+          <i className="bi bi-backpack2" /> Cabin Baggage {cabinBaggageLabel(legFare)}
         </span>
         <span>
-          <i className="bi bi-suitcase2" /> Check-in{" "}
-          {legFare.id === "value" ? 15 : legFare.id === "flex" ? 20 : 25} kg
+          <i className="bi bi-suitcase2" /> Check-in Baggage {checkinBaggageLabel(legFare)}
         </span>
         <span>
           <i className="bi bi-cup-hot" />{" "}
-          {legFare.id === "comfort" ? "Meal included" : "Meal chargeable"}
+          Meal {legFare.id === "comfort" ? "Included" : "Chargeable"}
         </span>
       </div>
     </section>

@@ -52,6 +52,8 @@ export default function SearchFields({
   travellerRef,
   travellers,
   totalTravellers,
+  travellerLimits,
+  travellerMessage,
   cabinClass,
   setCabinClass,
   showTravellerDropdown,
@@ -142,6 +144,7 @@ export default function SearchFields({
             setShowCalendar={setShowReturnCalendar}
             onDateSelect={handleReturnSelect}
             minDate={departure ? addDays(departure, 1) : departure}
+            rangeStart={tripType === "round-trip" ? departure : null}
             fieldRef={endDateRef}
             formatter={formatDate}
             disabled={tripType === "one-way"}
@@ -161,6 +164,8 @@ export default function SearchFields({
         setShowDropdown={setShowTravellerDropdown}
         travellers={travellers}
         totalTravellers={totalTravellers}
+        travellerLimits={travellerLimits}
+        travellerMessage={travellerMessage}
         cabinClass={cabinClass}
         setCabinClass={setCabinClass}
         updateTraveller={updateTraveller}

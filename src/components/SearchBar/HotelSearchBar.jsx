@@ -468,6 +468,10 @@ export default function HotelSearchBar({
   if (compact) {
     return (
       <div className="hsb-card hsb-card-compact">
+        {/* TOP NAV — lets you jump straight to another vertical (Flights,
+            Cabs, ...) without going back to the home page first. */}
+        <ServiceNavbar activeTab="hotels" />
+
         {fieldsRow}
         <div className="hbs-searching-btn justify-content-center">
           <button className="hsb-search-btn" onClick={handleSearch}>

@@ -41,6 +41,13 @@ export default function PriceSummary({
   passengers,
   selectedSeats,
   feeQuote,
+  // Optional — lets a caller (currently just the seat-selection page) put a
+  // "Continue" action right in the fare card instead of only at the bottom
+  // of the page. Left undefined everywhere else, so Review/Payment/Hotel
+  // callers render exactly as before.
+  onContinue,
+  continueLabel = "Continue to payment",
+  continueDisabled = false,
 }) {
   if (type === "hotel") {
     const nights = booking.nights || 1;
@@ -209,6 +216,17 @@ export default function PriceSummary({
           <small>256-bit encrypted payments</small>
         </span>
       </div>
+
+      {onContinue && (
+        <button
+          type="button"
+          className="sb-price-continue-btn"
+          onClick={onContinue}
+          disabled={continueDisabled}
+        >
+          {continueLabel}
+        </button>
+      )}
     </aside>
   );
 }

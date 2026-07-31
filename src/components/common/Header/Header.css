@@ -37,6 +37,19 @@
   font-weight: 800;
 }
 
+.sb-site-nav-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sb-nav-icon {
+  width: 3.8rem;
+  height: 3.8rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 /* Transparent/hero header sits over a photo — the tinted-blue pill would
    disappear, so it switches to a translucent white highlight instead. */
 .sb-header-hero .sb-nav-tabs-pill {

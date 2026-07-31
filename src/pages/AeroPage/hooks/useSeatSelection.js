@@ -1,32 +1,60 @@
 import { useEffect, useMemo, useState } from "react";
 
-const buildPassengers = (travellerData) =>
-  travellerData.map((traveller, index) => ({
-    id: index + 1,
-    name: traveller.first ? `${traveller.first} ${traveller.last}` : `Adult ${index + 1}`,
-    type: "Adult",
-    seat: null,
-  }));
+// `segmentSeatLists` may already carry `selected`/`passengerId` on some
+// seats — SeatSelect.jsx pre-marks them from a prior visit's saved
+// selection (e.g. coming back from Payment) via normalizeSeatList. This
+// reads that back into each passenger's own seatsBySegment map instead of
+// starting everyone blank.
+const buildPassengers = (travellerData, segmentSeatLists = []) =>
+  travellerData.map((traveller, index) => {
+    const passengerId = index + 1;
+    const seatsBySegment = {};
+    segmentSeatLists.forEach((segSeats, segIndex) => {
+      const seat = segSeats.find((s) => s.selected && s.passengerId === passengerId);
+      if (seat) seatsBySegment[segIndex] = seat.id;
+    });
+    return {
+      id: passengerId,
+      name: traveller.first
+        ? `${traveller.first} ${traveller.last}`
+        : `${traveller.paxType || "Adult"} ${index + 1}`,
+      type: traveller.paxType || "Adult",
+      // One seat pick per flight leg (segment) — a connecting flight needs a
+      // separate seat chosen on each physical aircraft, not just one overall.
+      seatsBySegment,
+    };
+  });
 
 const clearSelection = (seats) =>
   seats.map((seat) => ({ ...seat, selected: false, passengerId: null }));
 
-// `seatList` — normalized real seats from useFlightSSR (id, row, column,
-// category, occupied, price, ...), or [] while the SSR fetch hasn't
-// resolved yet / isn't available for this flight.
-const useSeatSelection = (travellerData = [], seatList = []) => {
-  const [seats, setSeats] = useState(seatList);
-  const [passengers, setPassengers] = useState(() => buildPassengers(travellerData));
+// `segmentSeatLists` — one normalized seat list (from useFlightSSR's
+// segments, via normalizeSeatList) per physical flight leg: index 0 is the
+// departure leg, index 1+ are the legs after each stop. A non-stop flight
+// just has a single-entry array, so everything below collapses back to the
+// old single-segment behaviour.
+const useSeatSelection = (travellerData = [], segmentSeatLists = []) => {
+  const [activeSegmentIndex, setActiveSegmentIndex] = useState(0);
+  // Trusts whatever selected/passengerId flags segmentSeatLists already
+  // carries (a genuinely fresh flight has none set, a restored one does) —
+  // no clearSelection() here, that's reserved for the explicit Reset button.
+  const [seatsBySegment, setSeatsBySegment] = useState(segmentSeatLists);
+  const [passengers, setPassengers] = useState(() =>
+    buildPassengers(travellerData, segmentSeatLists),
+  );
   const [activePassengerId, setActivePassengerId] = useState(1);
 
   // Real seat data resolves after an async fetch, later than this hook's
   // first render — resync once it (or a fresh flight's map) lands.
   useEffect(() => {
-    setSeats(clearSelection(seatList));
-    setPassengers(buildPassengers(travellerData));
+    setSeatsBySegment(segmentSeatLists);
+    setPassengers(buildPassengers(travellerData, segmentSeatLists));
     setActivePassengerId(1);
+    setActiveSegmentIndex(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- travellerData is only re-read when the seat map itself changes
-  }, [seatList]);
+  }, [segmentSeatLists]);
+
+  const activeSeats = seatsBySegment[activeSegmentIndex] || [];
 
   // Active Passenger
   const activePassenger = useMemo(() => {
@@ -40,15 +68,17 @@ const useSeatSelection = (travellerData = [], seatList = []) => {
     setActivePassengerId(id);
   };
 
-  // Seat Selection
+  // Seat Selection — always applies to the currently active leg/segment
   const selectSeat = (seatId) => {
-    const clickedSeat = seats.find((seat) => seat.id === seatId);
+    const segIndex = activeSegmentIndex;
+    const segSeats = seatsBySegment[segIndex] || [];
+    const clickedSeat = segSeats.find((seat) => seat.id === seatId);
 
     if (!clickedSeat) return;
 
     if (clickedSeat.occupied) return;
 
-    // Seat already belongs to another passenger
+    // Seat already belongs to another passenger on this leg
     if (
       clickedSeat.passengerId &&
       clickedSeat.passengerId !== activePassengerId
@@ -56,116 +86,115 @@ const useSeatSelection = (travellerData = [], seatList = []) => {
       return;
     }
 
-    // Remove previous seat of active passenger
-    const previousSeat = seats.find(
+    // Remove previous seat this passenger held on this leg
+    const previousSeat = segSeats.find(
       (seat) => seat.passengerId === activePassengerId
     );
 
-    let updatedSeats = [...seats];
+    let updatedSegSeats = segSeats;
 
     if (previousSeat) {
-      updatedSeats = updatedSeats.map((seat) =>
+      updatedSegSeats = updatedSegSeats.map((seat) =>
         seat.id === previousSeat.id
-          ? {
-              ...seat,
-              selected: false,
-              passengerId: null,
-            }
+          ? { ...seat, selected: false, passengerId: null }
           : seat
       );
     }
 
     // Clicking same seat again removes it
-    if (
-      previousSeat &&
-      previousSeat.id === clickedSeat.id
-    ) {
-      setSeats(updatedSeats);
+    const deselecting = previousSeat && previousSeat.id === clickedSeat.id;
 
-      setPassengers((prev) =>
-        prev.map((passenger) =>
-          passenger.id === activePassengerId
-            ? {
-                ...passenger,
-                seat: null,
-              }
-            : passenger
-        )
+    if (!deselecting) {
+      updatedSegSeats = updatedSegSeats.map((seat) =>
+        seat.id === clickedSeat.id
+          ? { ...seat, selected: true, passengerId: activePassengerId }
+          : seat
       );
-
-      return;
     }
 
-    // Assign new seat
-    updatedSeats = updatedSeats.map((seat) =>
-      seat.id === clickedSeat.id
-        ? {
-            ...seat,
-            selected: true,
-            passengerId: activePassengerId,
-          }
-        : seat
+    setSeatsBySegment((prev) =>
+      prev.map((seats, i) => (i === segIndex ? updatedSegSeats : seats))
     );
-
-    setSeats(updatedSeats);
 
     setPassengers((prev) =>
       prev.map((passenger) =>
         passenger.id === activePassengerId
           ? {
               ...passenger,
-              seat: clickedSeat.id,
+              seatsBySegment: {
+                ...passenger.seatsBySegment,
+                [segIndex]: deselecting ? null : clickedSeat.id,
+              },
             }
           : passenger
       )
     );
   };
 
-  // Remove seat manually
+  // Remove seat manually — on the currently active leg
   const removeSeat = (passengerId) => {
-    const passenger = passengers.find(
-      (item) => item.id === passengerId
-    );
+    const segIndex = activeSegmentIndex;
+    const passenger = passengers.find((item) => item.id === passengerId);
+    const seatId = passenger?.seatsBySegment?.[segIndex];
 
-    if (!passenger?.seat) return;
+    if (!seatId) return;
 
-    setSeats((prev) =>
-      prev.map((seat) =>
-        seat.id === passenger.seat
-          ? {
-              ...seat,
-              selected: false,
-              passengerId: null,
-            }
-          : seat
+    setSeatsBySegment((prev) =>
+      prev.map((seats, i) =>
+        i === segIndex
+          ? seats.map((seat) =>
+              seat.id === seatId
+                ? { ...seat, selected: false, passengerId: null }
+                : seat
+            )
+          : seats
       )
     );
 
     setPassengers((prev) =>
       prev.map((item) =>
         item.id === passengerId
-          ? {
-              ...item,
-              seat: null,
-            }
+          ? { ...item, seatsBySegment: { ...item.seatsBySegment, [segIndex]: null } }
           : item
       )
     );
   };
 
-  // Reset seat selections (keeps the real seat map, just clears picks)
+  // Reset seat selections on every leg (keeps the real seat maps, just clears picks)
   const resetSelection = () => {
-    setSeats(clearSelection(seatList));
-
-    setPassengers(buildPassengers(travellerData));
-
+    const cleared = segmentSeatLists.map(clearSelection);
+    setSeatsBySegment(cleared);
+    setPassengers(buildPassengers(travellerData, cleared));
     setActivePassengerId(1);
+    setActiveSegmentIndex(0);
   };
 
-  // Selected Seats
-  const selectedSeats = useMemo(() => {
-    return seats.filter((seat) => seat.selected);
-  }, [seats]);
+  // Passengers as seen from the active leg — `seat` reflects this leg's pick
+  // only, which is what PassengerList/Seat (badge) render.
+  const passengersForActiveSegment = useMemo(
+    () =>
+      passengers.map((passenger) => ({
+        ...passenger,
+        seat: passenger.seatsBySegment[activeSegmentIndex] ?? null,
+      })),
+    [passengers, activeSegmentIndex]
+  );
+
+  // Selected seats across every leg — this is what pricing and the final
+  // booking payload (flat seatDynamic array) need, not just the active tab.
+  // Tagged with the segment it came from: different physical aircraft can
+  // reuse the same seat code (e.g. "3E" on both the departure leg and the
+  // leg after a stop), so restoring a saved selection has to know which
+  // segment each pick belongs to, not just match on code.
+  const selectedSeats = useMemo(
+    () =>
+      seatsBySegment.flatMap((segSeats, segIndex) =>
+        segSeats
+          .filter((seat) => seat.selected)
+          .map((seat) => ({ ...seat, segmentIndex: segIndex })),
+      ),
+    [seatsBySegment]
+  );
 
   // Total Price
   const totalAmount = useMemo(() => {
@@ -185,21 +214,35 @@ const useSeatSelection = (travellerData = [], seatList = []) => {
     return totalAmount + gst;
   }, [totalAmount, gst]);
 
-  // Seats grouped by row
+  // Active leg's seats grouped by row, for <SeatMap>
   const seatRows = useMemo(() => {
     const rows = {};
 
-    seats.forEach((seat) => {
+    activeSeats.forEach((seat) => {
       if (!rows[seat.row]) rows[seat.row] = [];
       rows[seat.row].push(seat);
     });
 
     return rows;
-  }, [seats]);
+  }, [activeSeats]);
+
+  // A leg with no real seat map (empty list) has nothing to require; a leg
+  // that does needs every passenger seated before the whole selection counts
+  // as complete.
+  const segmentCompletion = useMemo(
+    () =>
+      seatsBySegment.map((segSeats) => {
+        if (!segSeats.length) return true;
+        return segSeats.filter((seat) => seat.selected).length === passengers.length;
+      }),
+    [seatsBySegment, passengers.length]
+  );
+
+  const isSeatSelectionComplete = segmentCompletion.every(Boolean);
 
   return {
-    seats,
-    passengers,
+    seats: activeSeats,
+    passengers: passengersForActiveSegment,
     activePassenger,
     activePassengerId,
     seatRows,
@@ -207,6 +250,10 @@ const useSeatSelection = (travellerData = [], seatList = []) => {
     totalAmount,
     gst,
     grandTotal,
+    activeSegmentIndex,
+    setActiveSegmentIndex,
+    segmentCompletion,
+    isSeatSelectionComplete,
     selectPassenger,
     selectSeat,
     removeSeat,

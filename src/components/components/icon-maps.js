@@ -83,7 +83,6 @@ export const ICONS = {
   checkin: Briefcase,
   meal: Utensils,
   comfort: Armchair,
-  onTime: ShieldCheck,
   baggageTag: Tag,
   fares: Tag,
   freeCancellation: CircleCheck,

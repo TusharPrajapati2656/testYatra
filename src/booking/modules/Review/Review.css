@@ -228,7 +228,7 @@
 
 .sb-gst-panel.selected {
   border-color: #3b82f6;
-  background: #43b4ff;;
+  background: var(--sb-blue);
 }
 
 .sb-gst-toggle {
@@ -261,6 +261,21 @@
 .sb-gst-info small {
   font-size: 0.8rem;
   color: #64748b;
+}
+
+/* Dark navy text on the blue "selected" background is barely readable —
+   switch it to white (and the "(Optional)" tag to a translucent white) once
+   GST is enabled. */
+.sb-gst-panel.selected .sb-gst-info b {
+  color: #fff;
+}
+
+.sb-gst-panel.selected .sb-gst-info small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sb-gst-panel.selected .sb-gst-optional {
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* Insurance Card */

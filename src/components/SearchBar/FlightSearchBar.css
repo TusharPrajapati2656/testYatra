@@ -61,6 +61,10 @@
   border-color: var(--sb-color-primary);
 }
 
+.fsb-fare-check {
+  font-size: 1.3rem;
+}
+
 .fsb-popular-btn {
   padding: 0.3rem 1.8rem;
   border: none;
@@ -232,6 +236,46 @@
   color: var(--sb-color-ink);
   font-size: 1.6rem;
   font-weight: 700;
+}
+
+.fsb-traveller-summary {
+  margin-bottom: 0.6rem;
+  color: var(--sb-color-text-lighter);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.fsb-traveller-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: #fff4e5;
+  border: 0.1rem solid #f5c451;
+  border-radius: 0.6rem;
+  color: #92620a;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  animation: fsbTravellerMessageIn 0.2s ease;
+}
+
+.fsb-traveller-message i {
+  margin-top: 0.15rem;
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+@keyframes fsbTravellerMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ===============================
@@ -411,6 +455,20 @@
   padding: 1.2rem 3rem;
 }
 
+/* Only the field row (From/To/Departure/Return/Travellers) pins to the top
+   once scrolled — the service-nav tabs and trip-type radios above it (and
+   the Modify Search button below it) scroll away normally. Position/left/
+   width are set inline (measured in JS, see FlightSearchBar.jsx) since
+   plain CSS `position: sticky` can't keep it pinned for the whole page —
+   its stick range is bounded by its own short parent. This class only
+   carries the static visual styling for the pinned state. */
+.fsb-compact-fields-pinned {
+  z-index: 30;
+  background: var(--sb-color-white);
+  box-shadow: 0 0.4rem 1.2rem rgba(15, 23, 42, 0.08);
+  border-radius: 0 0 var(--sb-radius-sm) var(--sb-radius-sm);
+}
+
 /* =====================================================
    CALENDAR
 ===================================================== */
@@ -498,6 +556,7 @@
   color: var(--sb-color-ink);
   font-size: 1.3rem;
   font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   cursor: pointer;
   transition: var(--sb-transition-fast);
 }
@@ -522,6 +581,20 @@
   color: var(--sb-color-text-lighter);
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* Round-trip return calendar: the departure date anchoring the range, and
+   the (hover-previewed or actually-selected) days between it and the
+   return date — see rangeStart/hoveredDate in Calendar.jsx. */
+.fsb-calendar-day.fsb-range-start:not(.fsb-selected) {
+  background: var(--sb-color-primary);
+  color: var(--sb-color-white);
+}
+
+.fsb-calendar-day.fsb-in-range:not(.fsb-selected):not(.fsb-range-start) {
+  background: color-mix(in srgb, var(--sb-color-primary) 14%, var(--sb-color-white));
+  color: var(--sb-color-primary);
+  border-radius: 0.4rem;
 }
 
 .fsb-calendar-empty {

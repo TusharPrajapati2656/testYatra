@@ -6,6 +6,7 @@ import {
   FaTimesCircle,
   FaCheckCircle,
 } from "react-icons/fa";
+import { money } from "../../../../booking/shared/bookingData";
 
 const PassengerList = ({
   passengers,
@@ -51,6 +52,10 @@ const PassengerList = ({
                       <FaChair />
 
                       <span>{passenger.seat}</span>
+
+                      {passenger.seatPrice > 0 && (
+                        <em className="seat-chip-price">{money(passenger.seatPrice)}</em>
+                      )}
                     </div>
 
                     <button

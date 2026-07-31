@@ -21,6 +21,13 @@
   margin:2.4rem auto;
 }
 
+/* Only the From/To/Departure/Return/Travellers row inside the compact
+   search bar pins to the top once scrolled — the service-nav tabs and
+   trip-type radios above it scroll away normally, see
+   .fsb-card-compact .common-fields-outer in FlightSearchBar.css. Header
+   itself stays in normal flow on this page (disableScrollFixed on
+   <Header/> above). */
+
 /* =======================
    HEADER
 ======================= */

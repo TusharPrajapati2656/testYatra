@@ -1,11 +1,10 @@
 import React from "react";
 import "./Seat.css";
-import {
-  FaCrown,
-  FaDoorOpen,
-  FaExpandArrowsAlt,
-} from "react-icons/fa";
+import { FaCrown, FaDoorOpen, FaCheck, FaTimes } from "react-icons/fa";
 
+// `seat.category` only ever comes back as 'exit' | 'premium' | 'standard'
+// from the backend (see travel_backend/app/api/flights/ssr/route.ts) — no
+// "extraLegroom" tier actually exists in the real data.
 const Seat = ({ seat, onClick }) => {
   const getSeatClass = () => {
     let classes = "seat";
@@ -18,35 +17,16 @@ const Seat = ({ seat, onClick }) => {
       classes += " available";
     }
 
-    if (seat.category === "premium") {
-      classes += " premium";
-    }
-
-    if (seat.category === "exit") {
-      classes += " exit";
-    }
-
-    if (seat.category === "extraLegroom") {
-      classes += " extra-legroom";
-    }
+    if (seat.category === "premium") classes += " premium";
+    if (seat.category === "exit") classes += " exit";
 
     return classes;
   };
 
   const getCategoryIcon = () => {
-    switch (seat.category) {
-      case "premium":
-        return <FaCrown />;
-
-      case "exit":
-        return <FaDoorOpen />;
-
-      case "extraLegroom":
-        return <FaExpandArrowsAlt />;
-
-      default:
-        return null;
-    }
+    if (seat.category === "premium") return <FaCrown />;
+    if (seat.category === "exit") return <FaDoorOpen />;
+    return null;
   };
 
   return (
@@ -58,29 +38,26 @@ const Seat = ({ seat, onClick }) => {
       aria-label={`Seat ${seat.id}`}
       title={`${seat.id} • ₹${seat.price}`}
     >
-      {/* Seat Number */}
-      <span className="seat-id">
-        {seat.column}
-      </span>
+      {seat.occupied ? (
+        <FaTimes className="seat-occupied-icon" />
+      ) : seat.selected ? (
+        <FaCheck className="seat-selected-icon" />
+      ) : (
+        <span className="seat-id-stack">
+          <span className="seat-id">{seat.column}</span>
+          <span className="seat-inline-price">₹{seat.price}</span>
+        </span>
+      )}
 
       {/* Passenger Badge */}
       {seat.selected && (
-        <div className="passenger-badge">
-          {seat.passengerId}
-        </div>
+        <div className="passenger-badge">{seat.passengerId}</div>
       )}
 
-      {/* Premium / Exit / Extra Legroom */}
-      {seat.category !== "standard" && (
-        <div className="seat-category-icon">
-          {getCategoryIcon()}
-        </div>
+      {/* Premium / Exit */}
+      {!seat.occupied && !seat.selected && seat.category !== "standard" && (
+        <div className="seat-category-icon">{getCategoryIcon()}</div>
       )}
-
-      {/* Price Tooltip */}
-      <div className="seat-price">
-        ₹{seat.price}
-      </div>
     </button>
   );
 };

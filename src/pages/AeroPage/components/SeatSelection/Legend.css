@@ -49,36 +49,29 @@
 /* Selected */
 
 .legend-seat.selected {
-  background: #ff4b2b;
-  border-color: #ff4b2b;
+  background: linear-gradient(135deg, var(--booking-blue, #087dd1), #0b63ce);
+  border-color: #0b63ce;
 }
 
 /* Occupied */
 
 .legend-seat.occupied {
-  background: #c8ced8;
-  border-color: #c8ced8;
+  background: #eef1f5;
+  border-color: #e2e7ee;
 }
 
 /* Premium */
 
 .legend-seat.premium {
-  background: #ffb300;
-  border-color: #ffb300;
+  background: linear-gradient(160deg, #fef3c7, #fde68a);
+  border-color: #f5c451;
 }
 
 /* Exit */
 
 .legend-seat.exit {
-  background: #ef5350;
-  border-color: #ef5350;
-}
-
-/* Extra Legroom */
-
-.legend-seat.extra-legroom {
-  background: #8e24aa;
-  border-color: #8e24aa;
+  background: #ecfdf5;
+  border-color: #34d399;
 }
 
 .legend-item span {

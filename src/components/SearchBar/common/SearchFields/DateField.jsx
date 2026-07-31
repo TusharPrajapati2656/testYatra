@@ -10,6 +10,7 @@ export default function DateField({
   setShowCalendar,
   onDateSelect,
   minDate,
+  rangeStart,
   fieldRef,
   disabled = false,
   onDisabledClick,
@@ -60,6 +61,7 @@ export default function DateField({
             selectedDate={value}
             onDateSelect={onDateSelect}
             minDate={minDate}
+            rangeStart={rangeStart}
           />
         </div>
       )}

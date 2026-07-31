@@ -188,6 +188,36 @@ export const fareOptions = [
   },
 ];
 
+// Real check-in baggage allowance, straight from TBO (fare.baggage, e.g.
+// "15 KG" — set in FareDrawer.jsx from the live /flights/fares response)
+// when a live fare was actually selected. The bundled mock fare tiers above
+// (fareOptions) are the only case with no real field to read — they only
+// ever show up when there's no live search context at all — so their
+// known per-tier weight is used strictly as a fallback for those ids, never
+// as a stand-in for a real fare's real allowance.
+export const checkinBaggageLabel = (fare) => {
+  if (fare?.baggage) return fare.baggage;
+  const kg = fare?.id === "value" ? 15 : fare?.id === "flex" ? 20 : 25;
+  return `${kg} KG`;
+};
+
+// Real cabin/hand baggage allowance (fare.cabinBaggage, e.g. "7 KG" — TBO's
+// Segment.CabinBaggage, set in FareDrawer.jsx alongside baggage above).
+// "7 KG" is the only fallback here (not a per-tier guess like check-in
+// above) because that's the universal domestic-economy standard this app
+// already assumed everywhere before real data existed for it.
+export const cabinBaggageLabel = (fare) => fare?.cabinBaggage || "7 KG";
+
+// search.cabin holds the cabin-class picker's own label (see CabinClass.jsx —
+// bcbp.js also depends on that exact spelling for the boarding pass barcode,
+// so it can't just be changed at the source). Both the search backend's
+// CABIN_CLASS_CODE map (travel_backend/types/flight.ts) and the booking
+// backend's mapCabinClass (travel_backend/types/booking.ts) only strip
+// whitespace before matching, expecting "First" — "First Class" strips to
+// "FirstClass", which isn't a key in either and silently falls back to
+// Economy. Fix it only at the API boundary, not in the stored search state.
+export const cabinClassParam = (cabin) => (cabin === "First Class" ? "First" : cabin);
+
 export const fareServiceRows = [
   {
     icon: "bi-clock-history",
@@ -268,6 +298,46 @@ export const defaultSearch = {
   adults: 1,
   cabin: "Economy",
 };
+
+const blankTraveller = (paxType) => ({
+  paxType,
+  title: "",
+  gender: "",
+  first: "",
+  last: "",
+  dateOfBirth: "",
+  nationality: "",
+  passportNo: "",
+  passportExpiry: "",
+});
+
+// One traveller form per head — adults, then children, then infants, in the
+// order TekTravels' Passengers array is sent in (see Payment.jsx). `existing`
+// (if given) is matched back by paxType + position within that type, so
+// resizing one count (e.g. adults 1 -> 2) doesn't wipe out already-typed
+// data for the others.
+export const buildTravellers = (search = defaultSearch, existing = []) => {
+  const counts = {
+    Adult: search.adults || 1,
+    Child: search.children || 0,
+    Infant: search.infants || 0,
+  };
+
+  return ["Adult", "Child", "Infant"].flatMap((paxType) => {
+    const existingOfType = existing.filter((t) => t.paxType === paxType);
+    return Array.from(
+      { length: counts[paxType] },
+      (_, i) => existingOfType[i] || blankTraveller(paxType),
+    );
+  });
+};
+
+// Infants travel on an adult's lap — they never get their own seat, so the
+// seat picker (useSeatSelection) and the ticket's seat/boarding-pass info
+// both need this same filtered+ordered list to keep passengerId numbering
+// consistent between the two.
+export const getSeatEligibleTravellers = (travellers = []) =>
+  travellers.filter((t) => t.paxType !== "Infant");
 
 // Search <-> URL query string — keeps the flight search shareable/bookmarkable
 // (from=DEL&to=BOM&departure=...), the way MakeMyTrip/Yatra encode a search
@@ -594,38 +664,6 @@ export const hotelList = [
 export const getHotelByCode = (code) =>
   hotelList.find((hotel) => hotel.code === code);
 
-export const formatDobDisplay = (value) => {
-  if (!value) return "";
-  const [year, month, day] = value.split("-");
-  if (!year || !month || !day) return value;
-  return `${day}-${month}-${year}`;
-};
-
-export const parseDobDisplay = (value) => {
-  const cleaned = value.replace(/[^\d]/g, "").slice(0, 8);
-  if (cleaned.length !== 8) return null;
-  const day = cleaned.slice(0, 2);
-  const month = cleaned.slice(2, 4);
-  const year = cleaned.slice(4, 8);
-  const candidate = `${year}-${month}-${day}`;
-  const date = new Date(`${candidate}T00:00:00`);
-  if (
-    Number.isNaN(date.getTime()) ||
-    String(date.getFullYear()) !== year ||
-    String(date.getMonth() + 1).padStart(2, "0") !== month ||
-    String(date.getDate()).padStart(2, "0") !== day
-  ) {
-    return null;
-  }
-  return candidate;
-};
-
-export const maskDobInput = (value) => {
-  const cleaned = value.replace(/[^\d]/g, "").slice(0, 8);
-  if (cleaned.length <= 2) return cleaned;
-  if (cleaned.length <= 4) return `${cleaned.slice(0, 2)}-${cleaned.slice(2)}`;
-  return `${cleaned.slice(0, 2)}-${cleaned.slice(2, 4)}-${cleaned.slice(4)}`;
-};
 
 export const FLIGHT_STEPS = [
   "Traveller details",

@@ -8,6 +8,7 @@ import {
   searchToParams,
   paramsToSearch,
   getFlightSectors,
+  cabinClassParam,
 } from "../../shared/bookingData";
 import api from "../../../services/api";
 import Header from "../../../components/common/Header/Header";
@@ -30,6 +31,13 @@ const formatLayover = (mins) => {
   const h = Math.floor(mins / 60);
   const m = mins % 60;
   return m > 0 ? `${h}h ${m}m` : `${h}h`;
+};
+
+// "HH:MM" (real departTime from the backend, see mapApiFlight below) -> minutes
+// since midnight, so departure-time sorting is a plain numeric compare.
+const toMinutes = (hhmm) => {
+  const [h, m] = (hhmm || "").split(":").map(Number);
+  return (h || 0) * 60 + (m || 0);
 };
 
 // Normalizes a GET /flights/search result into the flat shape the filters
@@ -175,7 +183,7 @@ export default function Results({ search, setSearch, chooseFlight }) {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [sort, setSort] = useState("recommended");
+  const [sort, setSort] = useState("Departure");
   const [airlineFilter, setAirlineFilter] = useState([]);
   const [stopFilters, setStopFilters] = useState([]);
   const [maxPrice, setMaxPrice] = useState(7000);
@@ -296,7 +304,7 @@ export default function Results({ search, setSearch, chooseFlight }) {
       adults: search.adults || 1,
       children: search.children || 0,
       infants: search.infants || 0,
-      class: search.cabin || "Economy",
+      class: cabinClassParam(search.cabin || "Economy"),
     };
     if (params.tripType === "roundtrip" && search.returnDate) {
       params.returnDate = search.returnDate;
@@ -384,7 +392,7 @@ export default function Results({ search, setSearch, chooseFlight }) {
             adults: search.adults || 1,
             children: search.children || 0,
             infants: search.infants || 0,
-            class: search.cabin || "Economy",
+            class: cabinClassParam(search.cabin || "Economy"),
           },
         })
         .then(({ data }) => {
@@ -557,8 +565,10 @@ export default function Results({ search, setSearch, chooseFlight }) {
           )) &&
         (!airlineFilter.length || airlineFilter.includes(f.airline)),
     );
-    if (sort === "cheapest") out = [...out].sort((a, b) => a.price - b.price);
-    if (sort === "fastest")
+    if (sort === "Departure")
+      out = [...out].sort((a, b) => toMinutes(a.depart) - toMinutes(b.depart));
+    if (sort === "Cheapest") out = [...out].sort((a, b) => a.price - b.price);
+    if (sort === "Fastest")
       out = [...out].sort((a, b) => parseInt(a.duration) - parseInt(b.duration));
     return out;
   };
@@ -603,11 +613,21 @@ export default function Results({ search, setSearch, chooseFlight }) {
     // needing to stay mounted. Multi-city has a distinct traceId per leg
     // (N independent searches) rather than the single shared one.
     const activeTraceId = isMultiCity ? multiLegTraceIds[activeLegIndex] : traceId;
-    const pickedFlight = activeFlight ? { ...activeFlight, traceId: activeTraceId } : activeFlight;
-    // The review/payment flow beyond this point is still demo-only, so a
-    // live fare id (not present in the bundled fareOptions) falls back to
-    // the first mock tier rather than leaving `fare` undefined.
-    const pickedFare = fareOptions.find((f) => f.id === fare) || fareOptions[0];
+    // The real fare-family bundle the traveller picked in FareDrawer (see
+    // fareCache, populated from GET /flights/fares) — falls back to the
+    // bundled mock tiers only when there's no live search context at all,
+    // same fallback FareDrawer.jsx itself uses.
+    const liveFares = activeFlight ? fareCache[activeFlight.id] : undefined;
+    const liveFareOption = liveFares?.find((f) => f.id === fare);
+    const pickedFare = liveFareOption
+      ? { ...liveFareOption, extra: liveFareOption.price - activeFlight.price }
+      : fareOptions.find((f) => f.id === fare) || fareOptions[0];
+    // TBO requires the chosen fare bundle's own ResultIndex (not the base
+    // search result's) to flow into FareQuote/Book/Ticket unchanged to
+    // actually book that bundle — see travel_backend/app/api/flights/fares/route.ts.
+    const pickedFlight = activeFlight
+      ? { ...activeFlight, id: liveFareOption ? liveFareOption.id : activeFlight.id, traceId: activeTraceId }
+      : activeFlight;
 
     if (isMultiCity) {
       // Booking flow beyond Results isn't wired for multi-city yet (see the
@@ -732,6 +752,15 @@ export default function Results({ search, setSearch, chooseFlight }) {
   const buildFlightCardFlight = (f, fromCode, toCode) => {
     const flightNumber = f.flightNumber ?? f.id;
     const airlineCode = f.code ?? f.airline?.slice(0, 2).toUpperCase();
+    // `cities` only covers the routes this app's search bar suggests (real
+    // IATA code -> city name pairs) — any other airport code falls back to
+    // showing the code itself rather than guessing a city name.
+    const cityNameOf = (code) => cities.find((c) => c.code === code)?.city || code;
+    // Real per-fare data from the same live /flights/fares prefetch that
+    // backs the "N fares" badge (fareCache) — cheapest bundle stands in for
+    // the card-level summary since no fare has been picked yet. Left
+    // null/false (never guessed) until that prefetch resolves.
+    const cheapestFare = fareCache[f.id]?.[0];
     return {
       id: f.id,
       badgeLabel: f.tag,
@@ -750,24 +779,23 @@ export default function Results({ search, setSearch, chooseFlight }) {
         time: f.depart,
         airportCode: f.from || fromCode,
         terminal: f.depTerminal,
-        city: f.from || fromCode,
+        city: cityNameOf(f.from || fromCode),
       },
       arrival: {
         time: f.arrive,
         airportCode: f.to || toCode,
         terminal: f.arrTerminal,
-        city: f.to || toCode,
+        city: cityNameOf(f.to || toCode),
       },
       durationLabel: f.duration,
       stopLabel: stopLabel(f.stops),
       stopDetails: f.stopDetails,
       price: f.price,
-      checkinBaggage: "15 kg",
-      mealAvailable: true,
-      legroomLabel: "Good legroom",
-      onTimePercent: 92,
-      baggageIncluded: true,
-      freeCancellation: true,
+      checkinBaggage: cheapestFare?.baggage || null,
+      mealAvailable: cheapestFare ? !!cheapestFare.meal : null,
+      cabinClassLabel: search.cabin || "Economy",
+      baggageIncluded: !!cheapestFare?.baggage,
+      freeCancellation: !!cheapestFare?.refundable,
     };
   };
 
@@ -868,7 +896,7 @@ export default function Results({ search, setSearch, chooseFlight }) {
 
   return (
     <div className="sb-app-bg">
-      <Header />
+      <Header disableScrollFixed />
         <div className="sb-modify-wrap">
           <FlightSearchBar initialSearch={search} onSearch={setSearch} compact />
         </div>
@@ -894,30 +922,9 @@ export default function Results({ search, setSearch, chooseFlight }) {
         <aside className="sb-filters">{filterContent}</aside>
         <section className="sb-flight-results">
           <div className="sb-result-head">
-            <button
-              type="button"
-              className="sb-mobile-filter-btn"
-              onClick={() => setShowMobileFilters(true)}
-            >
-              <i className="bi bi-sliders" /> Filters
-            </button>
-            <div className={isRoundTrip ? "sb-roundtrip-mobile-only" : ""}>
-              <h2>
-                {isLoading
-                  ? `Searching flights from ${originCity}…`
-                  : `${shown.length} flights from ${originCity}`}
-              </h2>
-              <p>
-                {isMultiCity
-                  ? `Leg ${activeLegIndex + 1} of ${multiLegs.length} — ${legFrom} → ${legTo}`
-                  : isRoundTrip && legStage === "return"
-                    ? "Now choose your return flight"
-                    : "Prices include taxes and fees"}
-              </p>
-            </div>
             <div className="sb-sort">
               Sort by{" "}
-              {["recommended", "cheapest", "fastest"].map((s) => (
+              {["Departure", "Cheapest", "Fastest"].map((s) => (
                 <button
                   key={s}
                   className={sort === s ? "active" : ""}

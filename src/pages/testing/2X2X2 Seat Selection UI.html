@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Seat Selection - AeroLux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        },
+                        plane: {
+                            body: '#ffffff', // White fuselage
+                            border: '#cbd5e1', // slate-300
+                            bg: '#f8fafc', // slate-50
+                        }
+                    },
+                    boxShadow: {
+                        'glass-light': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'plane-body-light': 'inset 0 0 40px rgba(0,0,0,0.03), 0 20px 40px rgba(0,0,0,0.08)',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base page styling just to center the widget for preview */
+        body {
+            background-color: #e2e8f0;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar for the embeddable widget */
+        .widget-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .widget-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 8px;
+        }
+        .widget-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 8px;
+        }
+        .widget-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Aircraft specific shapes (Colorful Theme) */
+        .nose-shape {
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            background: linear-gradient(to bottom, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+        }
+        .tail-shape {
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            background: linear-gradient(to top, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+        }
+        
+        .wing-left {
+            clip-path: polygon(100% 0, 100% 100%, 0 85%, 15% 20%);
+            background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+        }
+        .wing-right {
+            clip-path: polygon(0 0, 0 100%, 100% 85%, 85% 20%);
+            background: linear-gradient(225deg, #2563eb 0%, #1e3a8a 100%);
+        }
+        
+        .stabilizer-left {
+            clip-path: polygon(100% 0, 100% 100%, 0 100%, 30% 40%);
+            background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+        }
+        .stabilizer-right {
+            clip-path: polygon(0 0, 0 100%, 100% 100%, 70% 40%);
+            background: linear-gradient(225deg, #3b82f6 0%, #1e3a8a 100%);
+        }
+
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Seat Base Styles */
+        .seat {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .seat::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            right: 15%;
+            bottom: 40%;
+            border-radius: 4px;
+            background: rgba(0,0,0,0.04);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- WIDGET CONTAINER: Drop this section into your website -->
+    <section class="relative w-full max-w-5xl mx-auto h-[85vh] min-h-[600px] max-h-[900px] bg-slate-50 rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+        
+        <!-- Sticky Header Inside Widget -->
+        <header class="shrink-0 z-40 glass-panel-light shadow-sm border-b border-slate-200">
+            <div class="px-4 sm:px-8 py-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-md">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">AI-302</h1>
+                            <p class="text-sm text-slate-500 font-medium">DEL <span class="text-brand-500">✈</span> BOM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-6 text-sm">
+                        <div class="hidden md:block text-right">
+                            <p class="text-slate-500 text-xs uppercase tracking-wide">Passenger</p>
+                            <p class="font-semibold text-slate-800">Aarav Sharma</p>
+                        </div>
+                        <div class="hidden sm:block text-right">
+                        <p class="text-slate-500 text-xs uppercase tracking-wide">Aircraft</p>
+                        <p class="font-semibold text-slate-800">Airbus A330</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Legend -->
+            <div class="bg-slate-100/80 border-t border-slate-200 py-2 px-4 overflow-x-auto">
+                <div class="max-w-4xl mx-auto flex gap-4 sm:gap-6 text-xs sm:text-sm whitespace-nowrap justify-start sm:justify-center font-medium text-slate-600">
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded bg-white border border-slate-300"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded bg-brand-500 shadow-sm border border-brand-600"></div>
+                        <span class="text-brand-700 font-semibold">Selected</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded bg-gradient-to-br from-amber-200 to-amber-300 border border-amber-400"></div>
+                        <span>Premium (₹1500)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded bg-emerald-100 border-2 border-emerald-400"></div>
+                        <span>XL/Exit (₹800)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded bg-slate-200 border border-slate-300 opacity-60 relative flex items-center justify-center">
+                            <span class="absolute w-full h-[1px] bg-slate-400 rotate-45"></span>
+                        </div>
+                        <span class="text-slate-400">Occupied</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Area -->
+        <main class="flex-1 overflow-y-auto widget-scroll pt-8 pb-64 px-2 sm:px-4 flex justify-center opacity-0 animate-fade-in-up">
+            
+            <!-- The Airplane Assembly -->
+            <div class="relative w-full max-w-[360px] sm:max-w-[500px] flex flex-col items-center">
+                
+                <!-- Labels above plane -->
+                <div class="text-center mb-6 animate-pulse-slow">
+                    <svg class="w-8 h-8 mx-auto text-brand-500 mb-2 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    <span class="text-xs tracking-[0.3em] text-slate-400 uppercase font-bold">Front of Aircraft</span>
+                </div>
+
+                <!-- IMPROVED COCKPIT / NOSE DESIGN -->
+                <div class="nose-shape w-full h-36 sm:h-44 relative z-10 border-x-4 border-t-4 border-[#1e3a8a] shadow-plane-body-light overflow-hidden flex flex-col items-center pt-8 sm:pt-10">
+                    <!-- Radome (Nose Cone Tip) -->
+                    <div class="absolute top-0 w-40 h-8 rounded-b-[100%] bg-slate-900/30 border-b border-white/10 blur-[1px]"></div>
+                    
+                    <!-- Modern A350-style "Racoon Mask" Cockpit Windshield -->
+                    <div class="relative z-20 w-40 sm:w-56 h-10 sm:h-12 bg-slate-900 rounded-[50%] flex justify-center items-center p-[3px] shadow-[0_5px_15px_rgba(0,0,0,0.5)] border-b border-slate-700/50">
+                        <div class="w-full h-full flex gap-[2px] justify-center items-stretch rounded-[40%] overflow-hidden bg-black/60 px-[2px] py-[1px]">
+                            <!-- Left Window -->
+                            <div class="flex-1 bg-sky-200/90 rounded-tl-full rounded-bl-sm skew-x-[20deg] shadow-[inset_0_0_10px_rgba(0,0,0,0.8)] border-r border-slate-800 opacity-90"></div>
+                            <!-- Center Windows -->
+                            <div class="w-6 sm:w-8 bg-sky-200/90 rounded-t-sm shadow-[inset_0_0_10px_rgba(0,0,0,0.8)] border-x border-slate-800 opacity-90"></div>
+                            <div class="w-6 sm:w-8 bg-sky-200/90 rounded-t-sm shadow-[inset_0_0_10px_rgba(0,0,0,0.8)] border-x border-slate-800 opacity-90 hidden sm:block"></div>
+                            <!-- Right Window -->
+                            <div class="flex-1 bg-sky-200/90 rounded-tr-full rounded-br-sm -skew-x-[20deg] shadow-[inset_0_0_10px_rgba(0,0,0,0.8)] border-l border-slate-800 opacity-90"></div>
+                        </div>
+                    </div>
+
+                    <!-- Aerodynamic contour lines -->
+                    <div class="absolute top-[40%] w-full flex justify-between px-6 sm:px-10">
+                        <div class="w-[2px] h-20 bg-white/20 rounded-full blur-[1px] rotate-[25deg] shadow-[0_0_5px_rgba(255,255,255,0.3)]"></div>
+                        <div class="w-[2px] h-20 bg-white/20 rounded-full blur-[1px] -rotate-[25deg] shadow-[0_0_5px_rgba(255,255,255,0.3)]"></div>
+                    </div>
+
+                    <!-- Detail line near fuselage -->
+                    <div class="absolute bottom-4 w-4/5 h-[2px] bg-blue-400/50 rounded-full shadow-[0_0_8px_rgba(96,165,250,0.8)]"></div>
+                    <div class="absolute bottom-2 w-3/5 h-[1px] bg-blue-300/30 rounded-full"></div>
+                </div>
+
+                <div class="relative w-full z-10 flex flex-col">
+                    
+                    <!-- Left Wing -->
+                    <div class="absolute top-[30%] right-[98%] w-[150px] sm:w-[250px] h-[300px] sm:h-[400px] wing-left border-l-4 border-t-4 border-[#1e3a8a] -z-10 shadow-xl">
+                        <!-- Engine -->
+                        <div class="absolute right-[40%] top-[40%] w-8 h-16 bg-slate-800 rounded-full border border-slate-900 shadow-xl flex items-center justify-center overflow-hidden">
+                            <div class="w-6 h-6 bg-slate-900 rounded-full shadow-[inset_0_0_5px_rgba(255,255,255,0.1)] border border-slate-700"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Wing -->
+                    <div class="absolute top-[30%] left-[98%] w-[150px] sm:w-[250px] h-[300px] sm:h-[400px] wing-right border-r-4 border-t-4 border-[#1e3a8a] -z-10 shadow-xl">
+                        <!-- Engine -->
+                        <div class="absolute left-[40%] top-[40%] w-8 h-16 bg-slate-800 rounded-full border border-slate-900 shadow-xl flex items-center justify-center overflow-hidden">
+                            <div class="w-6 h-6 bg-slate-900 rounded-full shadow-[inset_0_0_5px_rgba(255,255,255,0.1)] border border-slate-700"></div>
+                        </div>
+                    </div>
+
+                    <!-- Main Body (Fuselage) -->
+                    <div class="bg-plane-body border-x-4 border-plane-border w-full pt-8 pb-16 shadow-plane-body-light relative flex flex-col gap-y-3 sm:gap-y-4 px-3 sm:px-6 z-20">
+                        
+                        <!-- Column Letters (A B   C D   E F) -->
+                        <div class="flex justify-between items-center mb-2 px-2 sm:px-4">
+                            <div class="w-6 sm:w-8 text-transparent text-xs">R</div>
+                            <div class="flex flex-1 justify-between">
+                                <div class="flex gap-1 sm:gap-2 w-[28%] justify-center text-slate-400 font-bold text-[10px] sm:text-xs">
+                                    <div class="w-8 sm:w-10 text-center">A</div>
+                                    <div class="w-8 sm:w-10 text-center">B</div>
+                                </div>
+                                <div class="flex gap-1 sm:gap-2 w-[28%] justify-center text-slate-400 font-bold text-[10px] sm:text-xs">
+                                    <div class="w-8 sm:w-10 text-center">C</div>
+                                    <div class="w-8 sm:w-10 text-center">D</div>
+                                </div>
+                                <div class="flex gap-1 sm:gap-2 w-[28%] justify-center text-slate-400 font-bold text-[10px] sm:text-xs">
+                                    <div class="w-8 sm:w-10 text-center">E</div>
+                                    <div class="w-8 sm:w-10 text-center">F</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seats Container populated by JS -->
+                        <div id="seat-map" class="flex flex-col gap-y-3 sm:gap-y-4"></div>
+
+                    </div>
+                </div>
+
+                <div class="tail-shape w-full h-40 sm:h-48 relative z-10 border-x-4 border-b-4 border-[#1e3a8a] shadow-plane-body-light mt-[-1px] flex justify-center pt-8">
+                    <!-- Stabilizers (Small back wings) -->
+                    <div class="absolute top-10 right-[98%] w-[80px] sm:w-[120px] h-[100px] sm:h-[120px] stabilizer-left border-l-4 border-t-4 border-[#1e3a8a] -z-10 shadow-md"></div>
+                    <div class="absolute top-10 left-[98%] w-[80px] sm:w-[120px] h-[100px] sm:h-[120px] stabilizer-right border-r-4 border-t-4 border-[#1e3a8a] -z-10 shadow-md"></div>
+                    
+                    <div class="w-16 h-24 bg-blue-400/30 rounded-t-full border-t border-blue-300/50 absolute bottom-4 backdrop-blur-md"></div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer / Summary Card (Absolute to container) -->
+        <footer id="summary-card" class="absolute bottom-0 left-0 right-0 z-50 glass-panel-light border-t border-slate-200 shadow-[0_-10px_30px_rgba(0,0,0,0.05)] transform translate-y-full transition-transform duration-500 ease-out">
+            <div class="px-4 sm:px-8 py-4 sm:py-6">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    
+                    <div class="flex-1 w-full flex items-center justify-between sm:justify-start sm:gap-10">
+                        <div>
+                            <p class="text-slate-500 text-xs sm:text-sm uppercase font-bold tracking-wider mb-1">Selected Seat</p>
+                            <p id="selected-seat-label" class="text-2xl sm:text-3xl font-bold text-slate-900">--</p>
+                        </div>
+                        <div class="h-12 w-[2px] bg-slate-200 hidden sm:block"></div>
+                        <div>
+                            <p class="text-slate-500 text-xs sm:text-sm uppercase font-bold tracking-wider mb-1">Total Price</p>
+                            <p class="text-xl sm:text-2xl font-bold text-brand-600">₹<span id="total-price">0</span><span class="text-sm text-slate-500 font-medium"> INR</span></p>
+                        </div>
+                    </div>
+
+                    <div class="w-full sm:w-auto flex gap-3 mt-2 sm:mt-0">
+                        <button onclick="deselectSeat()" id="btn-cancel" class="hidden px-5 py-3 rounded-xl bg-slate-100 border border-slate-300 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors font-semibold text-sm">
+                            Cancel
+                        </button>
+                        <button id="btn-continue" class="flex-1 sm:flex-none px-8 py-3 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-500 shadow-[0_4px_14px_0_rgba(37,99,235,0.39)] hover:shadow-[0_6px_20px_rgba(37,99,235,0.23)] transition-all transform hover:-translate-y-[1px] active:scale-95 flex items-center justify-center gap-2">
+                            Confirm Selection
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <script>
+        // Updated config for INR pricing and realistic setup
+        const CONFIG = {
+            rows: 25,
+            seatsPerRow: 6, // 2x2x2 layout
+            letters: ['A', 'B', 'C', 'D', 'E', 'F'],
+            pricing: {
+                standard: 0, 
+                premium: 1500, // INR
+                exit: 800      // INR
+            },
+            exitRows: [10, 11],
+            premiumRows: [1, 2, 3]
+        };
+
+        // State variables
+        let seatsData = [];
+        let currentSelection = null; 
+
+        // DOM Elements
+        const seatMapEl = document.getElementById('seat-map');
+        const summaryCard = document.getElementById('summary-card');
+        const selectedSeatLabel = document.getElementById('selected-seat-label');
+        const totalPriceLabel = document.getElementById('total-price');
+        const btnCancel = document.getElementById('btn-cancel');
+
+        function generateSeatData() {
+            for (let r = 1; r <= CONFIG.rows; r++) {
+                const rowSeats = [];
+                for (let c = 0; c < CONFIG.letters.length; c++) {
+                    const letter = CONFIG.letters[c];
+                    const id = `${r}${letter}`;
+                    
+                    // Determine seat classification
+                    let type = 'standard';
+                    let price = CONFIG.pricing.standard;
+                    
+                    if (CONFIG.premiumRows.includes(r)) {
+                        type = 'premium';
+                        price = CONFIG.pricing.premium;
+                    } else if (CONFIG.exitRows.includes(r)) {
+                        type = 'exit';
+                        price = CONFIG.pricing.exit;
+                    }
+
+                    // Random occupation generation (approx 45% full)
+                    let isOccupied = false;
+                    if (r > 2 && Math.random() < 0.45) {
+                        isOccupied = true;
+                    }
+
+                    rowSeats.push({
+                        id,
+                        row: r,
+                        letter,
+                        type,
+                        price,
+                        status: isOccupied ? 'occupied' : 'available'
+                    });
+                }
+                seatsData.push({ rowNumber: r, seats: rowSeats });
+            }
+        }
+
+        function renderSeats() {
+            seatMapEl.innerHTML = '';
+
+            seatsData.forEach((rowData, index) => {
+                
+                // Add Emergency Exit row indicators
+                if (CONFIG.exitRows.includes(rowData.rowNumber)) {
+                    const exitMarker = document.createElement('div');
+                    exitMarker.className = 'w-full flex items-center justify-between text-[10px] sm:text-xs font-bold text-emerald-600 uppercase tracking-widest my-2 px-1';
+                    exitMarker.innerHTML = `
+                        <div class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg> Exit</div>
+                        <div class="h-[2px] flex-1 mx-3 bg-emerald-200"></div>
+                        <div class="flex items-center gap-1">Exit <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg></div>
+                    `;
+                    seatMapEl.appendChild(exitMarker);
+                }
+
+                const rowContainer = document.createElement('div');
+                rowContainer.className = 'flex items-center w-full group relative';
+
+                // Row Number Indicator
+                const rowNum = document.createElement('div');
+                rowNum.className = 'w-6 sm:w-8 text-xs sm:text-sm font-bold text-slate-400 flex-shrink-0 group-hover:text-slate-800 transition-colors z-20 flex items-center';
+                rowNum.textContent = rowData.rowNumber;
+                rowContainer.appendChild(rowNum);
+
+                // Seat Block Wrapper (Twin Aisle)
+                const seatsWrapper = document.createElement('div');
+                seatsWrapper.className = 'flex flex-1 justify-between relative z-20';
+
+                const leftBlock = document.createElement('div');
+                leftBlock.className = 'flex gap-1 sm:gap-2 w-[28%] justify-center';
+                
+                const centerBlock = document.createElement('div');
+                centerBlock.className = 'flex gap-1 sm:gap-2 w-[28%] justify-center';
+
+                const rightBlock = document.createElement('div');
+                rightBlock.className = 'flex gap-1 sm:gap-2 w-[28%] justify-center';
+
+                rowData.seats.forEach((seat, i) => {
+                    const seatBtn = createSeatElement(seat);
+                    if (i < 2) {
+                        leftBlock.appendChild(seatBtn);
+                    } else if (i < 4) {
+                        centerBlock.appendChild(seatBtn);
+                    } else {
+                        rightBlock.appendChild(seatBtn);
+                    }
+                });
+
+                seatsWrapper.appendChild(leftBlock);
+                seatsWrapper.appendChild(centerBlock);
+                seatsWrapper.appendChild(rightBlock);
+
+                // Twin Aisle backgrounds
+                const aisle1 = document.createElement('div');
+                aisle1.className = 'absolute top-0 bottom-0 left-[28%] right-[64%] bg-slate-100 -z-10 rounded-sm shadow-[inset_0_0_10px_rgba(0,0,0,0.03)] border-x border-slate-200/50';
+                
+                const aisle2 = document.createElement('div');
+                aisle2.className = 'absolute top-0 bottom-0 left-[64%] right-[28%] bg-slate-100 -z-10 rounded-sm shadow-[inset_0_0_10px_rgba(0,0,0,0.03)] border-x border-slate-200/50';
+
+                seatsWrapper.appendChild(aisle1);
+                seatsWrapper.appendChild(aisle2);
+
+                rowContainer.appendChild(seatsWrapper);
+                seatMapEl.appendChild(rowContainer);
+            });
+        }
+
+        function createSeatElement(seat) {
+            const btn = document.createElement('button');
+            btn.id = `seat-${seat.id}`;
+            // Base rounded card styling
+            btn.className = `seat w-8 h-8 sm:w-10 sm:h-10 rounded-md sm:rounded-lg flex items-center justify-center text-[10px] sm:text-xs font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 group shadow-sm `;
+            
+            if (seat.status === 'occupied') {
+                // Occupied seats
+                btn.className += `bg-slate-200 border border-slate-300 text-slate-400 cursor-not-allowed opacity-70`;
+                btn.disabled = true;
+                btn.innerHTML = `<svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            } else {
+                // Available distinct types
+                if (seat.type === 'premium') {
+                    btn.className += `bg-gradient-to-br from-amber-100 to-amber-200 text-amber-900 border border-amber-300 hover:scale-[1.15] hover:shadow-[0_4px_12px_rgba(251,191,36,0.3)] hover:-translate-y-1 z-10`;
+                } else if (seat.type === 'exit') {
+                    btn.className += `bg-emerald-50 text-emerald-800 border-2 border-emerald-400 hover:scale-[1.15] hover:shadow-[0_4px_12px_rgba(52,211,153,0.3)] hover:-translate-y-1 z-10`;
+                } else {
+                    // Standard free seating
+                    btn.className += `bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:scale-[1.15] hover:shadow-md hover:-translate-y-1 hover:border-brand-400 hover:text-brand-600 z-10`;
+                }
+                
+                // Show letter on hover
+                btn.innerHTML = `<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-200">${seat.letter}</span>`;
+                
+                // Attach Event
+                btn.addEventListener('click', () => handleSeatSelect(seat));
+            }
+
+            return btn;
+        }
+
+        function handleSeatSelect(seat) {
+            if (seat.status === 'occupied') return;
+
+            // Deselect previous
+            if (currentSelection) {
+                const prevBtn = document.getElementById(`seat-${currentSelection.id}`);
+                if (prevBtn) {
+                    resetSeatStyle(prevBtn, currentSelection);
+                }
+            }
+
+            // Toggle off if same seat clicked
+            if (currentSelection && currentSelection.id === seat.id) {
+                currentSelection = null;
+                updateSummaryUI();
+                return;
+            }
+
+            // Select new seat
+            currentSelection = seat;
+            const newBtn = document.getElementById(`seat-${seat.id}`);
+            
+            if (newBtn) {
+                // Apply Active Selected Style (Brand color)
+                newBtn.className = `seat w-8 h-8 sm:w-10 sm:h-10 rounded-md sm:rounded-lg flex items-center justify-center text-white font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 bg-brand-500 shadow-[0_4px_15px_rgba(59,130,246,0.4)] scale-[1.15] -translate-y-1 border border-brand-600 z-30`;
+                
+                newBtn.innerHTML = `
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 drop-shadow-md animate-[pulse_2s_ease-in-out_infinite]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                `;
+            }
+
+            updateSummaryUI();
+        }
+
+        function resetSeatStyle(btn, seat) {
+            const tempBtn = createSeatElement(seat);
+            btn.className = tempBtn.className;
+            btn.innerHTML = tempBtn.innerHTML;
+        }
+
+        function deselectSeat() {
+            if (currentSelection) {
+                const btn = document.getElementById(`seat-${currentSelection.id}`);
+                if (btn) resetSeatStyle(btn, currentSelection);
+                currentSelection = null;
+                updateSummaryUI();
+            }
+        }
+
+        function updateSummaryUI() {
+            if (currentSelection) {
+                selectedSeatLabel.textContent = currentSelection.id;
+                totalPriceLabel.style.opacity = '0';
+                setTimeout(() => {
+                    // Format INR with commas if needed
+                    totalPriceLabel.textContent = currentSelection.price.toLocaleString('en-IN');
+                    totalPriceLabel.style.opacity = '1';
+                }, 150);
+                
+                // Show footer card
+                summaryCard.classList.remove('translate-y-full');
+                btnCancel.classList.remove('hidden');
+            } else {
+                // Hide footer card
+                summaryCard.classList.add('translate-y-full');
+            }
+        }
+
+        // Initialize component data on load
+        document.addEventListener('DOMContentLoaded', () => {
+            generateSeatData();
+            renderSeats();
+            
+            // Staggered entrance animation for rows
+            const rows = document.querySelectorAll('#seat-map > div');
+            rows.forEach((row, i) => {
+                row.style.opacity = '0';
+                row.style.animation = `fadeInUp 0.5s ease-out forwards`;
+                row.style.animationDelay = `${0.1 + (i * 0.04)}s`;
+            });
+        });
+
+    </script>
+</body>
+</html>

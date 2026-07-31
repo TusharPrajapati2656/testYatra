@@ -1,6 +1,9 @@
 import React from "react";
 import "./Legend.css";
 
+// Only categories the backend actually returns (SeatCategory in
+// travel_backend/app/api/flights/ssr/route.ts is 'exit' | 'premium' |
+// 'standard') — no fabricated "Extra Legroom" tier.
 const legendItems = [
   {
     label: "Available",
@@ -21,10 +24,6 @@ const legendItems = [
   {
     label: "Exit Row",
     className: "exit",
-  },
-  {
-    label: "Extra Legroom",
-    className: "extra-legroom",
   },
 ];
 

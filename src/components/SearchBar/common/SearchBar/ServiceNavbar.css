@@ -83,6 +83,12 @@
   transition: transform 0.25s ease;
 }
 
+.service-nav-svg-icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  object-fit: contain;
+}
+
 /* Responsive */
 
 @media (max-width: 768px) {

@@ -1,30 +1,39 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { money, FLIGHT_STEPS, parseDobDisplay } from "../../shared/bookingData";
+import { money, FLIGHT_STEPS, cabinClassParam } from "../../shared/bookingData";
 import { NATIONALITY_ISO } from "../../../constants/countries";
 import api from "../../../services/api";
 import { loadRazorpayScript } from "../../../utils/loadRazorpay";
 import Header from "../../../components/common/Header/Header";
 import Stepper from "../../../components/common/Stepper/Stepper";
 import PriceSummary from "../../../components/common/PriceSummary/PriceSummary";
+import ItineraryCard from "../ItineraryCard/ItineraryCard";
 import "./Payment.css";
 
 // Review.jsx's traveller shape -> TekTravels' TKPassenger shape (types/flight.ts
-// on the backend). This app's passenger form only collects adults (no
-// child/infant type picker), so PaxType is always 1 (Adult).
-const buildPassengers = (travellers, contact, gst) =>
-  travellers.map((t, i) => {
-    const dob = parseDobDisplay(t.dateOfBirth || "");
+// on the backend). PaxType/Title now come straight from the passenger form
+// (Adult/Child/Infant each pick from their own real Title options there).
+const PAX_TYPE_CODE = { Adult: 1, Child: 2, Infant: 3 };
+
+const buildPassengers = (travellers, contact, gst) => {
+  // Children/Infants travel on the lead adult's nationality — Review.jsx
+  // doesn't even show them their own nationality field.
+  const leadAdultNationality = travellers.find((t) => t.paxType === "Adult")?.nationality || "";
+
+  return travellers.map((t, i) => {
+    // t.dateOfBirth is already a real 'YYYY-MM-DD' value from DobPicker
+    // (Review.jsx) — no display-format parsing needed.
+    const nationality = t.paxType === "Adult" ? t.nationality : leadAdultNationality;
     return {
-      Title: t.gender === "Female" ? "Ms" : "Mr",
+      Title: t.title || (t.gender === "Female" ? "Ms" : "Mr"),
       FirstName: (t.first || "").trim(),
       LastName: (t.last || "").trim(),
-      PaxType: 1,
-      DateOfBirth: dob ? `${dob}T00:00:00` : "",
+      PaxType: PAX_TYPE_CODE[t.paxType] || 1,
+      DateOfBirth: t.dateOfBirth ? `${t.dateOfBirth}T00:00:00` : "",
       Gender: t.gender === "Female" ? 2 : 1,
-      Nationality: NATIONALITY_ISO[t.nationality] || "IN",
-      PassportNo: "",
-      PassportExpiry: "",
+      Nationality: NATIONALITY_ISO[nationality] || "IN",
+      PassportNo: t.passportNo || "",
+      PassportExpiry: t.passportExpiry ? `${t.passportExpiry}T00:00:00` : "",
       AddressLine1: "",
       AddressLine2: "",
       ContactNo: i === 0 ? contact.phone || "" : "",
@@ -39,6 +48,7 @@ const buildPassengers = (travellers, contact, gst) =>
       GSTCompanyContactNumber: "",
     };
   });
+};
 
 export default function Payment({
   search,
@@ -146,6 +156,14 @@ export default function Payment({
     ? feeQuote.totalPayable + insuranceCost + seatCost + mealsCost + baggageCost - discount
     : null;
 
+  // Real traveller counts by pax type, for the "who this booking is for"
+  // summary — travellers[] is already ordered Adults, then Children, then
+  // Infants (see buildTravellers in bookingData.js).
+  const travellerCounts = travellers.reduce(
+    (acc, t) => ({ ...acc, [t.paxType]: (acc[t.paxType] || 0) + 1 }),
+    {},
+  );
+
   const canPay = quoteStatus === "ready" && !busy;
 
   const pay = async () => {
@@ -210,7 +228,7 @@ export default function Payment({
               adults: String(search.adults || 1),
               children: String(search.children || 0),
               infants: String(search.infants || 0),
-              class: search.cabin || "Economy",
+              class: cabinClassParam(search.cabin || "Economy"),
               seatDynamic: outboundRaw.seatDynamic,
               mealDynamic: outboundRaw.mealDynamic,
               baggage: outboundRaw.baggage,
@@ -294,25 +312,148 @@ export default function Payment({
             )}
             {quoteStatus === "ready" && (
               <div className="sb-gateway-panel">
-                <h2>Pay securely with Razorpay</h2>
-                <p>
-                  Clicking "Pay" opens Razorpay's secure checkout — choose UPI, card,
-                  netbanking or a wallet there.
-                </p>
-                <div className="sb-gateway-methods">
-                  <span>
-                    <i className="bi bi-phone" /> UPI
-                  </span>
-                  <span>
-                    <i className="bi bi-credit-card" /> Cards
-                  </span>
-                  <span>
-                    <i className="bi bi-bank" /> Netbanking
-                  </span>
-                  <span>
-                    <i className="bi bi-wallet2" /> Wallets
-                  </span>
+                <h2>Booking Summary</h2>
+                <p>Review your trip, travellers and fare before you pay.</p>
+
+                <div className="sb-payment-itineraries">
+                  <ItineraryCard
+                    search={search}
+                    booking={booking}
+                    label={isRoundTrip ? "Departure" : undefined}
+                  />
+                  {isRoundTrip && (
+                    <ItineraryCard
+                      search={search}
+                      booking={booking}
+                      flight={booking.returnFlight}
+                      fare={booking.returnFare}
+                      label="Return"
+                    />
+                  )}
                 </div>
+
+                <div className="sb-payment-section">
+                  <div className="sb-traveller-head">
+                    <h3>
+                      <i className="bi bi-people-fill" /> Travellers ({travellers.length})
+                    </h3>
+                    <span className="sb-traveller-count-pill">
+                      <i className="bi bi-person-fill" />
+                      {[
+                        travellerCounts.Adult > 0 &&
+                          `${travellerCounts.Adult} Adult${travellerCounts.Adult > 1 ? "s" : ""}`,
+                        travellerCounts.Child > 0 &&
+                          `${travellerCounts.Child} Child${travellerCounts.Child > 1 ? "ren" : ""}`,
+                        travellerCounts.Infant > 0 &&
+                          `${travellerCounts.Infant} Infant${travellerCounts.Infant > 1 ? "s" : ""}`,
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </span>
+                  </div>
+                  <ul className="sb-payment-traveller-list">
+                    {travellers.map((t, i) => (
+                      <li key={i}>
+                        <div className="sb-traveller-avatar">
+                          <i className="bi bi-person-fill" />
+                        </div>
+                        <div className="sb-traveller-info">
+                          <span className="sb-traveller-name">
+                            {[t.title, t.first, t.last].filter(Boolean).join(" ") || `Traveller ${i + 1}`}
+                          </span>
+                          <em className="sb-traveller-type-badge">
+                            <i className="bi bi-check-circle-fill" /> {t.paxType}
+                          </em>
+                        </div>
+                        <div className="sb-traveller-divider" />
+                        <div className="sb-traveller-meta">
+                          <div className="sb-traveller-meta-icon">
+                            <i className="bi bi-person-vcard-fill" />
+                          </div>
+                          <div>
+                            <small>Passenger Type</small>
+                            <b>{t.paxType.toUpperCase()}</b>
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="sb-payment-section">
+                  <h3>
+                    <i className="bi bi-receipt" /> Fare Breakdown
+                  </h3>
+                  <div className="sb-payment-fare-list">
+                    <div className="sb-payment-fare-row">
+                      <div className="sb-fare-row-icon sb-fare-row-icon--blue">
+                        <i className="bi bi-receipt" />
+                      </div>
+                      <span>Base fare & airline taxes</span>
+                      <b>{money(feeQuote.baseFare + feeQuote.gstAmount)}</b>
+                    </div>
+                    <div className="sb-payment-fare-row">
+                      <div className="sb-fare-row-icon sb-fare-row-icon--green">
+                        <i className="bi bi-wallet2" />
+                      </div>
+                      <span>Convenience fee</span>
+                      <b>{money(feeQuote.markupAmount + feeQuote.gatewayFeeAmount)}</b>
+                    </div>
+                    {insuranceCost > 0 && (
+                      <div className="sb-payment-fare-row">
+                        <div className="sb-fare-row-icon sb-fare-row-icon--blue">
+                          <i className="bi bi-shield-check" />
+                        </div>
+                        <span>Travel insurance</span>
+                        <b>{money(insuranceCost)}</b>
+                      </div>
+                    )}
+                    {seatCost > 0 && (
+                      <div className="sb-payment-fare-row">
+                        <div className="sb-fare-row-icon sb-fare-row-icon--amber">
+                          <i className="bi bi-person-square" />
+                        </div>
+                        <span>Seat selection</span>
+                        <b>{money(seatCost)}</b>
+                      </div>
+                    )}
+                    {mealsCost > 0 && (
+                      <div className="sb-payment-fare-row">
+                        <div className="sb-fare-row-icon sb-fare-row-icon--purple">
+                          <i className="bi bi-cup-hot" />
+                        </div>
+                        <span>Meals</span>
+                        <b>{money(mealsCost)}</b>
+                      </div>
+                    )}
+                    {baggageCost > 0 && (
+                      <div className="sb-payment-fare-row">
+                        <div className="sb-fare-row-icon sb-fare-row-icon--amber">
+                          <i className="bi bi-suitcase2" />
+                        </div>
+                        <span>Extra baggage</span>
+                        <b>{money(baggageCost)}</b>
+                      </div>
+                    )}
+                    {discount > 0 && (
+                      <div className="sb-payment-fare-row sb-payment-fare-row--discount">
+                        <div className="sb-fare-row-icon sb-fare-row-icon--green">
+                          <i className="bi bi-tag-fill" />
+                        </div>
+                        <span>Promo discount</span>
+                        <b>-{money(discount)}</b>
+                      </div>
+                    )}
+                    <div className="sb-payment-fare-row sb-payment-fare-row--total">
+                      <div className="sb-fare-row-icon sb-fare-row-icon--blue">
+                        <i className="bi bi-wallet2" />
+                      </div>
+                      <span>Total payable</span>
+                      <b>{total != null ? money(total) : "--"}</b>
+                    </div>
+                  </div>
+                </div>
+
                 {payError && (
                   <div className="sb-search-notice sb-search-notice--error">
                     <i className="bi bi-info-circle" />

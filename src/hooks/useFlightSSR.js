@@ -80,6 +80,12 @@ export function useFlightSSR(resultIndex, traceId) {
   const [meals, setMeals] = useState([]);
   const [baggage, setBaggage] = useState([]);
   const [error, setError] = useState(null);
+  // 410 specifically means the search session expired (see
+  // travel_backend/app/api/flights/ssr/route.ts) — distinct from a 422,
+  // where the airline just genuinely has no SSR to offer. Continuing past
+  // seat selection is fine for the latter; for the former it isn't, since
+  // the stale session will fail again at booking.
+  const [errorStatus, setErrorStatus] = useState(null);
 
   useEffect(() => {
     if (!resultIndex || !traceId) {
@@ -90,6 +96,7 @@ export function useFlightSSR(resultIndex, traceId) {
     let cancelled = false;
     setStatus("loading");
     setError(null);
+    setErrorStatus(null);
 
     api
       .post("/flights/ssr", { resultIndex, traceId })
@@ -106,6 +113,7 @@ export function useFlightSSR(resultIndex, traceId) {
         setMeals([]);
         setBaggage([]);
         setError(err.response?.data?.error || "Seat map not available for this flight.");
+        setErrorStatus(err.response?.status || null);
         setStatus("unavailable");
       });
 
@@ -114,5 +122,5 @@ export function useFlightSSR(resultIndex, traceId) {
     };
   }, [resultIndex, traceId]);
 
-  return { status, segments, meals, baggage, error };
+  return { status, segments, meals, baggage, error, errorStatus };
 }

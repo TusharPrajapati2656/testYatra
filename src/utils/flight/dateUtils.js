@@ -17,6 +17,14 @@ export const addDays = (dateValue, days) => {
   return formatISODate(d);
 };
 
+export const addMonths = (dateValue, months) => {
+  const d = new Date(`${dateValue}T00:00:00`);
+
+  d.setMonth(d.getMonth() + months);
+
+  return formatISODate(d);
+};
+
 export const getToday = () => formatISODate(new Date());
 
 export const getMonthDays = (date) => {

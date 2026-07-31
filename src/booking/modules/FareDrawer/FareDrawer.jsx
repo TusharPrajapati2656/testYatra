@@ -148,6 +148,7 @@ export default function FareDrawer({
         name: f.name,
         price: f.price,
         baggage: f.baggage,
+        cabinBaggage: f.cabinBaggage,
         meal: f.meal,
         refundable: f.refundable,
         features: f.features || [],

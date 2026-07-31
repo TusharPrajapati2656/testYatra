@@ -28,10 +28,28 @@ const getMonthDays = (date) => {
   return dates;
 };
 
-export default function Calendar({ selectedDate, onDateSelect, minDate }) {
+export default function Calendar({ selectedDate, onDateSelect, minDate, rangeStart }) {
   const [currentMonth, setCurrentMonth] = useState(
     new Date(selectedDate || Date.now()),
   );
+
+  // Round-trip return calendar: while hovering a date, preview the range
+  // from `rangeStart` (the departure date) up to whatever's hovered —
+  // falls back to the already-selected date once the pointer leaves.
+  const [hoveredDate, setHoveredDate] = useState(null);
+  const rangeEnd = hoveredDate || selectedDate;
+
+  const isInRange = (date) => {
+    if (!rangeStart || !rangeEnd || rangeStart === rangeEnd) return false;
+
+    const d = new Date(`${date}T00:00:00`);
+    const start = new Date(`${rangeStart}T00:00:00`);
+    const end = new Date(`${rangeEnd}T00:00:00`);
+    const lo = start <= end ? start : end;
+    const hi = start <= end ? end : start;
+
+    return d > lo && d < hi;
+  };
 
   useEffect(() => {
     if (selectedDate) {
@@ -102,12 +120,15 @@ export default function Calendar({ selectedDate, onDateSelect, minDate }) {
                     ${selectedDate === date ? "fsb-selected" : ""}
                     ${today === date ? "fsb-today" : ""}
                     ${isDisabled(date) ? "fsb-disabled" : ""}
+                    ${rangeStart === date ? "fsb-range-start" : ""}
+                    ${isInRange(date) ? "fsb-in-range" : ""}
                 `}
                 onClick={(e) => {
                   e.stopPropagation();
 
                   handleClick(date);
                 }}
+                onMouseEnter={() => setHoveredDate(date)}
               >
                 {day}
               </button>
@@ -119,7 +140,7 @@ export default function Calendar({ selectedDate, onDateSelect, minDate }) {
   };
 
   return (
-    <div className="fsb-calendar">
+    <div className="fsb-calendar" onMouseLeave={() => setHoveredDate(null)}>
       <div className="fsb-calendar-header">
         <button onClick={previousMonth}>
           <i className="bi bi-chevron-left" />

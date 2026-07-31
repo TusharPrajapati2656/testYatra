@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useFlightSearch from "../../hooks/useFlightSearch";
 
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
@@ -75,17 +75,21 @@ export default function FlightSearchBar({ initialSearch, onSearch, compact = fal
       {
         from: initialSearch?.from || "DEL",
         to: initialSearch?.to || "BOM",
-        date: initialSearch?.departure || "2026-07-12",
+        date: initialSearch?.departure || getToday(),
       },
       {
         from: initialSearch?.to || "BOM",
         to: "BLR",
-        date: addDays(initialSearch?.departure || "2026-07-12", 2),
+        date: addDays(initialSearch?.departure || getToday(), 2),
       },
     ],
   );
 
-  const [fareType, setFareType] = useState("Regular");
+  // Defaults to Regular on a fresh search, but keeps whatever was already
+  // selected if this bar is re-mounting with a prior search (e.g. the
+  // compact bar on the results page) — otherwise picking Student/Senior
+  // Citizen/Corporate would silently reset back to Regular.
+  const [fareType, setFareType] = useState(initialSearch?.fareType || "Regular");
 
   const updateSegment = (index, key, value) => {
     setMultiSegments((segments) =>
@@ -122,6 +126,19 @@ export default function FlightSearchBar({ initialSearch, onSearch, compact = fal
       alert("Please login to search flights.");
       openAuth("login");
       return;
+    }
+
+    // Multi-city validates/edits its own per-segment from/to elsewhere — this
+    // bar's own from/to fields only drive one-way/round-trip searches.
+    if (tripType !== "multi-city") {
+      if (!from?.code || !to?.code) {
+        alert("Please choose both departure and destination cities.");
+        return;
+      }
+      if (from.code === to.code) {
+        alert("Departure and destination cities can't be the same.");
+        return;
+      }
     }
 
     const searchData = {
@@ -188,16 +205,100 @@ export default function FlightSearchBar({ initialSearch, onSearch, compact = fal
     handleTripType(type);
   };
 
+  // The compact "Modify Search" bar (results page) only makes sense to show
+  // once something actually differs from the currently active search —
+  // otherwise it's just a button sitting there that re-runs the same search.
+  const isSearchDirty =
+    from.code !== (initialSearch?.from || "") ||
+    to.code !== (initialSearch?.to || "") ||
+    departure !== (initialSearch?.departure || "") ||
+    toAppTripType(tripType) !== (initialSearch?.tripType || "oneway") ||
+    (tripType === "round-trip" &&
+      returnDate !== (initialSearch?.returnDate || "")) ||
+    travellers.adults !== (initialSearch?.adults || 1) ||
+    travellers.children !== (initialSearch?.children || 0) ||
+    travellers.infants !== (initialSearch?.infants || 0) ||
+    cabinClass !== (initialSearch?.cabin || "Economy") ||
+    fareType !== (initialSearch?.fareType || "Regular");
+
+  // Pins the field row to the top once scrolled past its natural position —
+  // plain CSS `position: sticky` can't do this here because its "stick
+  // range" is bounded by its own immediate parent (.fsb-card-compact),
+  // which is barely taller than the row itself (ServiceNavbar/TripType
+  // above it are short), so it would run out of room and unstick again
+  // after a few pixels. `sentinelRef` stays in normal flow permanently
+  // (even once the row itself goes position:fixed) so scroll position can
+  // still be measured reliably; `fieldsBoxRef` is measured for the pinned
+  // width/left/height so the fixed copy lines up exactly with the
+  // unpinned one instead of guessing the page's max-width formula.
+  const sentinelRef = useRef(null);
+  const fieldsBoxRef = useRef(null);
+  const [pinned, setPinned] = useState(false);
+  const [pinnedRect, setPinnedRect] = useState(null);
+  const [fieldsHeight, setFieldsHeight] = useState(0);
+
+  useEffect(() => {
+    if (!compact) return;
+
+    const measure = () => {
+      if (!fieldsBoxRef.current) return;
+      setFieldsHeight(fieldsBoxRef.current.offsetHeight);
+      if (!pinned) {
+        const rect = fieldsBoxRef.current.getBoundingClientRect();
+        setPinnedRect({ left: rect.left, width: rect.width });
+      }
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [compact, pinned, isSearchDirty]);
+
+  useEffect(() => {
+    if (!compact) return;
+
+    const onScroll = () => {
+      if (!sentinelRef.current) return;
+      setPinned(sentinelRef.current.getBoundingClientRect().top <= 0);
+    };
+
+    onScroll();
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", onScroll, true);
+  }, [compact]);
+
   if (compact) {
     return (
-      <div className="fsb-card fsb-card-compact">
-        {/* TRIP TYPE */}
+      <div className="fsb-card fsb-card-compact pb-3">
+        {/* TOP NAV — lets you jump straight to another vertical (Hotels,
+            Cabs, ...) without going back to the home page first. Scrolls
+            away normally, not part of the pinned bar below. */}
+        <ServiceNavbar activeTab="flights" />
+
+        {/* TRIP TYPE — also scrolls away normally. */}
         <TripTypeSelector tripType={tripType} handleTripType={handleCompactTripType} />
 
-        {/* FIELDS */}
-        <SearchFields {...search} />
+        <div ref={sentinelRef} aria-hidden="true" />
 
-        <SearchButton onSearch={handleSearch} label="Modify Search" />
+        {/* FIELDS + Modify Search button — the part that pins to the top
+            once scrolled (button included, so it stays attached right
+            under the fields instead of scrolling off on its own). */}
+        <div
+          ref={fieldsBoxRef}
+          className={pinned ? "fsb-compact-fields-pinned" : ""}
+          style={
+            pinned && pinnedRect
+              ? { position: "fixed", top: 0, left: pinnedRect.left, width: pinnedRect.width }
+              : undefined
+          }
+        >
+          <SearchFields {...search} />
+
+          {isSearchDirty && (
+            <SearchButton onSearch={handleSearch} label="Modify Search" />
+          )}
+        </div>
+        {pinned && <div style={{ height: fieldsHeight }} aria-hidden="true" />}
       </div>
     );
   }

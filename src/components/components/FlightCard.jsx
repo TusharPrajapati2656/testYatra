@@ -40,8 +40,7 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
     price,
     checkinBaggage,
     mealAvailable,
-    legroomLabel,
-    onTimePercent,
+    cabinClassLabel,
     baggageIncluded,
     freeCancellation,
   } = flight;
@@ -55,7 +54,6 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
   const CheckinIcon = ICONS.checkin;
   const MealIcon = ICONS.meal;
   const ComfortIcon = ICONS.comfort;
-  const OnTimeIcon = ICONS.onTime;
   const BaggageTagIcon = ICONS.baggageTag;
   const FreeCancellationIcon = ICONS.freeCancellation;
   const DetailsChevronIcon = ICONS.detailsChevron;
@@ -122,10 +120,9 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
         <div className="fl-route">
           <div className="fl-route__point">
             <b>{departure.time}</b>
-            <small>
-              {departure.airportCode} · {departure.terminal}
+            <small className="fl-route__city">
+              {departure.city}({departure.airportCode})
             </small>
-            <small className="fl-route__city">{departure.city}</small>
           </div>
 
           <div className="fl-route__duration">
@@ -163,10 +160,9 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
 
           <div className="fl-route__point fl-route__point--end">
             <b>{arrival.time}</b>
-            <small>
-              {arrival.airportCode} · {arrival.terminal}
+            <small className="fl-route__city">
+              {arrival.city}({arrival.airportCode})
             </small>
-            <small className="fl-route__city">{arrival.city}</small>
           </div>
         </div>
 
@@ -196,21 +192,19 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
       <div className="fl-amenities">
         <span>
           <CheckinIcon aria-hidden="true" />
-          {checkinBaggage} <small>Check-in</small>
+          {checkinBaggage || "See fare"} <small>Check-in</small>
         </span>
         <span>
           <MealIcon aria-hidden="true" />
-          Meal <small>{mealAvailable ? "Available" : "Not included"}</small>
+          {mealAvailable == null ? (
+            <>See fare <small>Meal</small></>
+          ) : (
+            <>Meal <small>{mealAvailable ? "Available" : "Not included"}</small></>
+          )}
         </span>
         <span>
           <ComfortIcon aria-hidden="true" />
-          Comfort <small>{legroomLabel}</small>
-        </span>
-        <span className="fl-amenity-badge">
-          <OnTimeIcon aria-hidden="true" />
-          <span>
-            On-time <small>{onTimePercent}% flights</small>
-          </span>
+          {cabinClassLabel} <small>Cabin class</small>
         </span>
       </div>
 
@@ -232,14 +226,14 @@ export default function FlightCard({ flight, onViewFares, onToggleDetails }) {
             </span>
           )}
         </div>
-        <button
+        {/* <button
           type="button"
           className="fl-details-toggle"
           onClick={() => onToggleDetails?.(id)}
         >
           Flight Details
           <DetailsChevronIcon aria-hidden="true" />
-        </button>
+        </button> */}
       </div>
     </article>
   );
