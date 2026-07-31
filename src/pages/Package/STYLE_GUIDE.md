@@ -20,7 +20,7 @@ enable Memory in Settings._
   --blue2: #055fa5;    /* hover/darker */
   --sky: #eaf6ff;      /* light tint bg */
   --coral: #ff5b4d;    /* accent/badges */
-  --ink: #152536;      /* body text */
+  --booking-int: #152536;      /* body text */
   --muted: #21262b;
   --line: #dfe7ef;      /* borders */
   --bg: #f4f7fa;        /* page background */

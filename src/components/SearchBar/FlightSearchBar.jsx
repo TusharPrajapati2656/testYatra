@@ -147,7 +147,6 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
     };
 
     onSearch?.(searchData);
-    // URL carries the search too (from/to/departure/...), like MMT/Yatra —
     // shareable and survives a refresh instead of living only in memory.
     navigate(`/flights?${searchToParams(searchData).toString()}`);
   };

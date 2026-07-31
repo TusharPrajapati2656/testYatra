@@ -41,6 +41,6 @@ export default function PopularSuggestions({
   return (
     <div className={rowClassName}>
       {innerClassName ? <div className={innerClassName}>{content}</div> : content}
-    </div>
+    </div>  
   );
 }

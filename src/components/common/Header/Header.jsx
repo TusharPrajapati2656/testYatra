@@ -1,14 +1,37 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Brand from "../../../booking/modules/Brand/Brand";
 import { useAuth } from "../../../context/useAuth";
 import "./Header.css";
 
 export default function Header({ transparent = false }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, openAuth, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(() => window.scrollY > 24);
   const menuRef = useRef(null);
+
+  const homePaths = ["/", "/hotels", "/package", "/packages", "/visa", "/cabs"];
+  const isHomePage = homePaths.includes(location.pathname);
+  const useLightTheme = transparent || isHomePage;
+  const showServiceLinks = !isHomePage || hasScrolled;
+
+  const serviceLinks = [
+    { label: "Flights", to: "/", active: location.pathname === "/" || location.pathname === "/flights" },
+    { label: "Hotels", to: "/hotels", active: location.pathname.startsWith("/hotel") },
+    { label: "Packages", to: "/package", active: location.pathname.startsWith("/package") || location.pathname === "/packages" },
+    { label: "Visa", to: "/visa", active: location.pathname.startsWith("/visa") },
+    { label: "Cabs", to: "/cabs", active: location.pathname.startsWith("/cab") },
+  ];
+
+  useEffect(() => {
+    const updateScrolledState = () => setHasScrolled(window.scrollY > 24);
+
+    updateScrolledState();
+    window.addEventListener("scroll", updateScrolledState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolledState);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -35,11 +58,28 @@ export default function Header({ transparent = false }) {
   };
 
   return (
-    <header className={`sb-header ${transparent ? "sb-header-hero" : ""}`}>
+    <header
+      className={`sb-header ${useLightTheme ? "sb-header-hero" : ""} ${hasScrolled ? "is-sticky" : ""}`}
+    >
       <button className="sb-logo-button" onClick={() => navigate("/")}>
-        <Brand light={transparent} />
+        <Brand light={useLightTheme} />
       </button>
       <nav>
+        {showServiceLinks && (
+          <div className="sb-service-links" aria-label="Travel services">
+            {serviceLinks.map(({ label, to, active }) => (
+              <button
+                key={to}
+                type="button"
+                className={`sb-service-link ${active ? "is-active" : ""}`}
+                onClick={() => navigate(to)}
+                aria-current={active ? "page" : undefined}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <a href="#offers">Offers</a>
         <a href="#support">Support</a>
         <button className="sb-mytrips">

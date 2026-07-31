@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Luxury Destination Chip Cards (Horizontal Compact Rail)
+   Width: ~350px (35rem) | Height: 60px (6rem)
+   ========================================================================== */
+
+/* 1. Main Container (Background Removed for Clean Integration) */
+.dest-cards {
+  padding: var(--space-10) 2rem;
+  background-color: transparent; /* Background removed as requested */
+}
+
+.dest-cards__inner {
+  max-width: var(--container-lg, 128rem);
+  margin: 0 auto;
+}
+
+.dest-cards__header {
+  margin-bottom: var(--space-4, 1.6rem);
+}
+
+.dest-cards__title {
+  margin: 0;
+  font-size: 2.4rem;
+  text-transform: capitalize;
+  font-weight: var(--fw-bold, 700);
+  color: var(--color-ink-900, #0f172a);
+  letter-spacing: var(--ls-tight, -0.01em);
+  line-height: var(--lh-heading, 1.25);
+}
+
+.dest-cards__subtitle {
+  margin: var(--space-1, 0.4rem) 0 0;
+  font-size: var(--fs-small, 1.3rem);
+  color: var(--color-ink-500, #64748b);
+  font-weight: var(--fw-medium, 500);
+}
+
+.dest-cards__rail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem 1.2rem;
+  margin-inline: 5rem;
+}
+
+/* ==========================================================================
+   2. Luxury Compact Card Surface
+   ========================================================================== */
+
+.dest-card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.6rem 1.2rem 0.6rem 0.6rem;
+  background: var(--color-surface, #ffffff);
+  cursor: pointer;
+  transition:
+    transform var(--transition-medium),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-medium),
+    background-color var(--transition-fast);
+}
+
+/* Luxury Glow & Lift on Hover */
+.dest-card:hover {
+  transform: translateY(-0.2rem);
+  border-color: var(--hotel-gold, #c9a227);
+  background: var(--color-surface, #ffffff);
+  box-shadow: var(
+    --hotel-shadow-hover,
+    0 0.64rem 1.92rem rgba(31, 42, 36, 0.12)
+  );
+}
+
+.dest-card:focus-visible {
+  outline: 0.2rem solid var(--hotel-gold, #c9a227);
+  outline-offset: 0.2rem;
+}
+
+.dest-card:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Luxury Gold Left Edge Accent (Appears on Hover) */
+.dest-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.3rem;
+  background: linear-gradient(
+    180deg,
+    var(--hotel-gold, #c9a227) 0%,
+    var(--color-primary, #3a7ca5) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.dest-card:hover::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. Architectural Image Thumbnail
+   ========================================================================== */
+
+.dest-card__thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: var(--radius-sm, 0.6rem);
+  overflow: hidden;
+  background: var(--color-surface-alt, #f5f7fa);
+  border: var(--border-width-sm, 0.1rem) solid
+    var(--color-border-light, #edf0f5);
+}
+
+.dest-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+/* Zoom animation on image hover */
+.dest-card:hover .dest-card__thumb img {
+  transform: scale(1.15);
+}
+
+/* Direct image fallback protection */
+.dest-card__thumb img[src=""],
+.dest-card__thumb img:not([src]) {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   4. Content Typography & Layout
+   ========================================================================== */
+
+.dest-card__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.dest-card__row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.dest-card__city {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: 1.4rem;
+  font-weight: var(--fw-bold, 700);
+  color: var(--color-ink-900, #0f172a);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Elegant Muted Location Badge */
+.dest-card__pin {
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: var(--fw-semibold, 600);
+  color: var(--color-primary-active, #003b7d);
+  background: var(--color-primary-soft, #eef5fc);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid rgba(8, 125, 209, 0.1);
+}
+
+/* Categories String */
+.dest-card__types {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: var(--fw-medium, 500);
+  color: var(--color-ink-500, #64748b);
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   5. Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .dest-cards__rail {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .dest-card {
+    width: 100%;
+    max-width: 100%;
+  }
+  .dest-cards__rail {
+    margin: 0;
+  }
+}
+
+@media (max-width: 580px) {
+
+  .dest-cards__rail{
+    grid-template-columns: 1fr;
+  }
+
+}

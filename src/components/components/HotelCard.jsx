@@ -1,188 +1,251 @@
-import PropTypes from 'prop-types';
-import { useHotelCard } from '../../hooks/useHotelCard';
-import { AMENITY_META } from "./amenityIcons";
-import { Card, CardFooter, CardPrice, WishlistToggle, CtaButton } from "./Card";
-import './HotelCard.css';
+import PropTypes from "prop-types";
+import { useMemo } from "react";
+import { useNavigate } from "react-router-dom";
+import "./HotelCard.css";
+
+const TAX_RATE = 0.12;
 
 /**
- * HotelCard.jsx
- * -----------------------------------------------------------------------
- * Presentational card for a single hotel on the booking landing page.
- * All state/logic lives in useHotelCard — this component only renders markup,
- * composed from the shared <Card> primitive system.
- *
- * @param {object} props
- * @param {object} props.hotel - hotel record (see propTypes below)
- * @param {(hotel: object) => Promise<void>} [props.onSelect] - async handler, called on "View deal"
+ * Compact premium landing card.
+ * Essentials only: image · state · rating · price · % off · taxes / night
+ * View Deal → /hotels/:code with sessionStorage + location.state for HotelDetail.
  */
-function HotelCard({ hotel, onSelect }) {
-  const {
-    formattedPrice,
-    formattedOriginalPrice,
-    discountPercent,
-    ratingTone,
-    reviewSummary,
-    distanceLabel,
-    urgencyLabel,
-    isWishlisted,
-    toggleWishlist,
-    selectState,
-    error,
-    handleSelect,
-  } = useHotelCard(hotel, { onSelect });
+export default function HotelCard({ hotel }) {
+  const navigate = useNavigate();
 
-  const isLoading = selectState === 'loading';
+  const hotelCode = String(hotel?.code || hotel?.id || "property");
+  const name = hotel?.name || "Exclusive Luxury Resort";
+
+  const displayState =
+    hotel?.state || hotel?.location || hotel?.address || "Location available";
+
+  const displayImage =
+    hotel?.hotelImage ||
+    hotel?.image ||
+    hotel?.imageUrl ||
+    "https://images.unsfplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80";
+
+  const rating = Number(hotel?.rating ?? 4.5);
+
+  const currency = hotel?.pricePerNight?.currency ?? "₹";
+
+  const displayPrice = Number(
+    hotel?.pricePerNight?.amount ??
+      hotel?.price ??
+      hotel?.rate ??
+      hotel?.amount ??
+      hotel?.basePrice ??
+      0,
+  );
+
+  const originalPrice = Number(
+    hotel?.originalPricePerNight?.amount ?? hotel?.originalPrice ?? 0,
+  );
+
+  const discountPercent = useMemo(() => {
+    if (
+      hotel?.priceOff != null &&
+      hotel.priceOff !== "" &&
+      hotel.priceOff !== 0
+    ) {
+      const n = Number(String(hotel.priceOff).replace("%", ""));
+      if (Number.isFinite(n) && n > 0) return Math.round(n);
+    }
+    if (originalPrice > displayPrice && displayPrice > 0) {
+      return Math.round(((originalPrice - displayPrice) / originalPrice) * 100);
+    }
+    return null;
+  }, [hotel?.priceOff, originalPrice, displayPrice]);
+
+  const displayTaxes = useMemo(() => {
+    const explicit = Number(
+      hotel?.taxes ?? hotel?.tax ?? hotel?.taxesAndFees ?? 0,
+    );
+    if (explicit > 0) return explicit;
+    return displayPrice > 0 ? Math.round(displayPrice * TAX_RATE) : 0;
+  }, [hotel, displayPrice]);
+
+  const handleViewDeal = (e) => {
+    e?.stopPropagation?.();
+
+    const cityToken = displayState.includes(",")
+      ? displayState
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .at(-1)
+      : displayState;
+
+    const normalizedHotel = {
+      ...hotel,
+      id: hotelCode,
+      code: hotelCode,
+      name,
+      price: displayPrice,
+      originalPrice: originalPrice > 0 ? originalPrice : undefined,
+      taxes: displayTaxes,
+      rating,
+      ratingLabel: hotel?.ratingLabel,
+      reviewCount: hotel?.reviewCount,
+      state: displayState,
+      location: displayState,
+      address: displayState,
+      city: cityToken,
+      hotelImage: displayImage,
+      image: displayImage,
+      imageUrl: displayImage,
+      pricePerNight: hotel?.pricePerNight ?? { amount: displayPrice, currency },
+      originalPricePerNight:
+        hotel?.originalPricePerNight ??
+        (originalPrice > 0 ? { amount: originalPrice, currency } : undefined),
+      discountPercent,
+      amenities: hotel?.amenities ?? [],
+      tags: hotel?.tags ?? [],
+    };
+
+    try {
+      sessionStorage.setItem(
+        `hotel-result:${hotelCode}`,
+        JSON.stringify(normalizedHotel),
+      );
+    } catch (err) {
+      console.warn("Could not cache hotel data:", err);
+    }
+
+    navigate(`/hotels/${hotelCode}`, {
+      state: {
+        hotel: normalizedHotel,
+        city: cityToken,
+        destination: cityToken,
+        checkIn: "2026-06-01",
+        checkInDate: "2026-06-01",
+        checkOut: "2026-06-02", // +1 day → 1 night
+        checkOutDate: "2026-06-02",
+        nights: 1, // explicit
+        rooms: 1,
+        guests: 2,
+        adults: 2,
+      },
+    });
+  };
 
   return (
-    <Card
-      variant="hotel"
-      className="hotel-card"
-      ariaLabelledBy={`hotel-name-${hotel.id}`}
-      media={
-        <div className="hotel-card__media">
-          <img
-            className="hotel-card__image"
-            src={hotel.image}
-            alt={`${hotel.name} exterior`}
-            loading="lazy"
-          />
-
-          {discountPercent && (
-            <span className="hotel-card__ribbon">{discountPercent}% off</span>
-          )}
-
-          <WishlistToggle
-            className="hotel-card__wishlist"
-            isActive={isWishlisted}
-            onToggle={toggleWishlist}
-          />
-
-          {hotel.photoCount && (
-            <span className="hotel-card__photo-count">
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
-                <path d="M4 6h3l1.5-2h7L17 6h3a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zm8 3a5 5 0 100 10 5 5 0 000-10z" />
-              </svg>
-              {hotel.photoCount}
-            </span>
-          )}
-
-          <div className={`hotel-card__rating-plaque hotel-card__rating-plaque--${ratingTone}`}>
-            <span className="hotel-card__rating-score">{hotel.rating.toFixed(1)}</span>
-          </div>
-        </div>
-      }
+    <article
+      className="premium-hotel-card"
+      onClick={handleViewDeal}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleViewDeal(e);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`View deal for ${name}`}
     >
-      <div className="hotel-card__body">
-        {/* Header: name, location, rating summary */}
-        <header className="hotel-card__header">
-          <div className="hotel-card__title-block">
-            <h3 id={`hotel-name-${hotel.id}`} className="hotel-card__name">
-              {hotel.name}
-            </h3>
-            <p className="hotel-card__location">
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
-                <path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" />
-              </svg>
-              {hotel.location}
-              {distanceLabel && <span className="hotel-card__distance"> · {distanceLabel}</span>}
-            </p>
-          </div>
+      <div className="premium-hotel-card__media">
+        <img
+          src={displayImage}
+          alt={`${name} exterior`}
+          className="premium-hotel-card__image"
+          loading="lazy"
+          decoding="async"
+        />
 
-          <div className="hotel-card__review-summary">
-            <span className={`hotel-card__rating-label hotel-card__rating-label--${ratingTone}`}>
-              {hotel.ratingLabel}
-            </span>
-            <span className="hotel-card__review-count">{reviewSummary}</span>
-          </div>
-        </header>
-
-        {/* Tags: free cancellation, best seller, etc. */}
-        {hotel.tags?.length > 0 && (
-          <ul className="hotel-card__tags">
-            {hotel.tags.map((tag) => (
-              <li key={tag} className="hotel-card__tag">
-                {tag}
-              </li>
-            ))}
-          </ul>
+        {discountPercent != null && discountPercent > 0 && (
+          <span className="premium-hotel-card__badge">
+            {discountPercent}% OFF
+          </span>
         )}
 
-        {/* Amenities strip */}
-        <ul className="hotel-card__amenities" aria-label="Amenities">
-          {hotel.amenities.map((key) => {
-            const meta = AMENITY_META[key];
-            if (!meta) return null;
-            return (
-              <li key={key} className="hotel-card__amenity" title={meta.label}>
-                {meta.icon}
-                <span className="hotel-card__amenity-label">{meta.label}</span>
-              </li>
-            );
-          })}
-        </ul>
-
-        {/* Footer: urgency, price, CTA */}
-        <CardFooter
-          className="hotel-card__footer"
-          rowClassName="hotel-card__footer-row"
-          stacked
-          beforeContent={urgencyLabel && <p className="hotel-card__urgency">{urgencyLabel}</p>}
-        >
-          <CardPrice
-            className="hotel-card__price-block"
-            oldPrice={formattedOriginalPrice || undefined}
-            oldPriceClassName="hotel-card__original-price"
-            price={formattedPrice}
-            priceClassName="hotel-card__price"
-            suffix="per night"
-            suffixClassName="hotel-card__price-suffix"
-          />
-
-          <CtaButton
-            className="hotel-card__cta"
-            label="View deal"
-            loadingLabel="Loading…"
-            isLoading={isLoading}
-            disabled={isLoading}
-            onClick={handleSelect}
-          />
-        </CardFooter>
-
-        {error && (
-          <p className="hotel-card__error" role="alert">
-            {error}
-          </p>
-        )}
+        <div className="premium-hotel-card__rating">
+          <i className="bi bi-star-fill" aria-hidden="true" />
+          <span>{rating.toFixed(1)}</span>
+        </div>
       </div>
-    </Card>
+
+      <div className="premium-hotel-card__body">
+        <div className="premium-hotel-card__info">
+          <h3 className="premium-hotel-card__title" title={name}>
+            {name}
+          </h3>
+
+          <p className="premium-hotel-card__state">
+            <i className="bi bi-geo-alt-fill" aria-hidden="true" />
+            <span>{displayState}</span>
+          </p>
+        </div>
+
+        <div className="premium-hotel-card__footer">
+          <div className="premium-hotel-card__pricing">
+            {originalPrice > displayPrice && (
+              <span className="premium-hotel-card__original">
+                {currency}
+                {originalPrice.toLocaleString("en-IN")}
+              </span>
+            )}
+            <div className="premium-hotel-card__price-row">
+              <span className="premium-hotel-card__currency">{currency}</span>
+              <span className="premium-hotel-card__amount">
+                {displayPrice.toLocaleString("en-IN")}
+              </span>
+              <span className="premium-hotel-card__unit">/ night</span>
+            </div>
+
+            {displayTaxes > 0 && (
+              <span className="premium-hotel-card__taxes">
+                + {currency}
+                {displayTaxes.toLocaleString("en-IN")} taxes / night
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="premium-hotel-card__cta"
+            onClick={handleViewDeal}
+          >
+            <span>View Deal</span>
+            <i className="bi bi-arrow-right" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }
 
 HotelCard.propTypes = {
   hotel: PropTypes.shape({
-    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-    name: PropTypes.string.isRequired,
-    location: PropTypes.string.isRequired,
-    distanceFromCenter: PropTypes.number,
-    image: PropTypes.string.isRequired,
-    photoCount: PropTypes.number,
-    rating: PropTypes.number.isRequired,
-    ratingLabel: PropTypes.string.isRequired,
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    code: PropTypes.string,
+    name: PropTypes.string,
+    hotelImage: PropTypes.string,
+    image: PropTypes.string,
+    imageUrl: PropTypes.string,
+    state: PropTypes.string,
+    location: PropTypes.string,
+    address: PropTypes.string,
+    rating: PropTypes.number,
+    ratingLabel: PropTypes.string,
     reviewCount: PropTypes.number,
     pricePerNight: PropTypes.shape({
-      amount: PropTypes.number.isRequired,
-      currency: PropTypes.string.isRequired,
-    }).isRequired,
-    originalPricePerNight: PropTypes.shape({
-      amount: PropTypes.number.isRequired,
-      currency: PropTypes.string.isRequired,
+      amount: PropTypes.number,
+      currency: PropTypes.string,
     }),
-    amenities: PropTypes.arrayOf(PropTypes.string).isRequired,
-    tags: PropTypes.arrayOf(PropTypes.string),
-    roomsLeft: PropTypes.number,
-    isFeatured: PropTypes.bool,
+    originalPricePerNight: PropTypes.shape({
+      amount: PropTypes.number,
+      currency: PropTypes.string,
+    }),
+    price: PropTypes.number,
+    originalPrice: PropTypes.number,
+    rate: PropTypes.number,
+    amount: PropTypes.number,
+    basePrice: PropTypes.number,
+    priceOff: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    taxes: PropTypes.number,
+    tax: PropTypes.number,
+    taxesAndFees: PropTypes.number,
+    amenities: PropTypes.array,
+    tags: PropTypes.array,
   }).isRequired,
-  onSelect: PropTypes.func,
 };
-
-export default HotelCard;

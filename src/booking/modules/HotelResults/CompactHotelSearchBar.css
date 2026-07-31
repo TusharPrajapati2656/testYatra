@@ -1,14 +1,21 @@
-.compact-hsb-wrapper {
+/* ==========================================================================
+   Section: Compact Hotel SearchBar Wrapper & Container
+   ========================================================================== */
+.sb-search-header-wrap{
+  max-width: 140rem;
+  padding-inline: 2rem;
+}
+
+   .compact-hsb-wrapper {
   width: 100%;
-  max-width: 120rem;
   margin: 0 auto;
   position: relative;
-  z-index: 100;
 }
 
 .compact-hsb-container {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: stretch;
   background: #ffffff;
   border-radius: 1.2rem;
   box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.15);
@@ -35,13 +42,17 @@
   color: #4a5568;
 }
 
-/* Search Button Wrap */
+/* ==========================================================================
+   Section: Search Button Wrap & Button
+   ========================================================================== */
 .compact-hsb-btn-wrap {
   padding: 0.8rem 1.2rem;
+  display: flex;
+  align-items: center;
 }
 
 .compact-hsb-search-btn {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary, #2563eb);
   color: #ffffff;
   border: none;
   padding: 1.2rem 2.8rem;
@@ -60,7 +71,9 @@
   box-shadow: 0 0.4rem 1.2rem rgba(6, 90, 243, 0.35);
 }
 
-/* Dropdown Base */
+/* ==========================================================================
+   Section: Dropdown Base & Custom Options
+   ========================================================================== */
 .compact-hsb-dropdown {
   position: absolute;
   top: calc(100% + 0.8rem);
@@ -75,12 +88,7 @@
   cursor: default;
 }
 
-/* City Dropdown */
-.city-dropdown {
-  width: 32rem;
-}
-
-/* SECTION: Main Dropdown Wrapper */
+/* SECTION: Main City Dropdown Wrapper */
 .compact-hsb-dropdown.city-dropdown {
   position: absolute;
   top: 100%;
@@ -188,7 +196,6 @@
   gap: 0.4rem;
 }
 
-/* Custom Scrollbar */
 .compact-hsb-city-list::-webkit-scrollbar {
   width: 0.5rem;
 }
@@ -221,7 +228,6 @@
   transform: scale(0.99);
 }
 
-/* SECTION: Icon Badge & Typography */
 .icon-badge {
   width: 3.6rem;
   height: 3.6rem;
@@ -256,7 +262,6 @@
   margin-top: 0.2rem;
 }
 
-/* SECTION: Empty State */
 .no-results {
   display: flex;
   flex-direction: column;
@@ -273,11 +278,6 @@
 }
 
 /* Rooms & Guests Dropdown */
-.rooms-dropdown {
-  right: 0;
-  left: auto;
-  width: 28rem;
-}
 
 .compact-hsb-counter-row {
   display: flex;
@@ -331,7 +331,7 @@
 .compact-hsb-apply-btn {
   width: 100%;
   padding: 0.8rem;
-  background: var(--color-primary);
+  background: var(--color-primary, #2563eb);
   color: #ffffff;
   border: none;
   border-radius: 0.6rem;
@@ -339,22 +339,55 @@
   cursor: pointer;
 }
 
+/* ==========================================================================
+   Section: Responsive Breakdown (< 992px)
+   ========================================================================== */
 @media (max-width: 992px) {
   .compact-hsb-container {
-    flex-direction: column;
-    align-items: stretch;
+    box-sizing: border-box;
+    padding: 0.8rem;
   }
 
+  /* Each field spans 50% width by default (2 items per row) */
   .compact-hsb-field {
-    border-right: none;
+    flex: 1 1 calc(50% - 0.1rem);
+    max-width: 50%;
+    box-sizing: border-box;
+    border-right: 0.1rem solid #e2e8f0;
     border-bottom: 0.1rem solid #e2e8f0;
   }
 
+  /* Remove right border on even-numbered fields */
+  .compact-hsb-field:nth-child(2n) {
+    border-right: none;
+  }
+
+  /* If the number of fields is odd, make the last field expand to 100% width */
+  .compact-hsb-field:nth-child(odd):last-of-type {
+    flex: 1 1 100%;
+    max-width: 100%;
+    border-right: none;
+  }
+
+  /* Search button container spans full width on the bottom */
   .compact-hsb-btn-wrap {
+    flex: 1 1 100%;
+    max-width: 100%;
     width: 100%;
+    box-sizing: border-box;
+    padding-top: 1.2rem;
   }
 
   .compact-hsb-search-btn {
     width: 100%;
+    border-radius: 0.8rem;
+  }
+
+  /* Adjust dropdown widths on smaller screens */
+  .compact-hsb-dropdown.city-dropdown {
+    width: 100%;
+    min-width: 100%;
+    right: 0;
+    left: 0;
   }
 }

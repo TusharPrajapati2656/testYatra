@@ -73,7 +73,6 @@ export default function Results({ search, setSearch, chooseFlight }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- URL is only the initial seed, not synced back reactively
   }, []);
 
-  // Keep the address bar reflecting the active search, like MMT/Yatra —
   // `replace` so tweaking a field doesn't spam browser history.
   useEffect(() => {
     if (!search?.from || !search?.to || !search?.departure) return;

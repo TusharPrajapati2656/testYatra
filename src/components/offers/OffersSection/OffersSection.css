@@ -1,26 +1,18 @@
 .offers-section {
   /* System Global Theme variables */
-  --color-primary: #0d3b66;
   --color-primary-dark: #051622;
   --color-accent-gold: #d4af37;
   --color-bg-light: #fdfdfd;
   --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  
-  background-color: var(--color-bg-light);
-  padding: 5rem 0;
-  font-family: var(--font-family-base);
-  overflow: hidden;
-}
-
-.offers-section__container {
-  max-width: 140rem; /* 120rem equivalent */
+  padding: var(--space-10) 2rem;
+  background-color: var(--color-surface-alt);
+  max-width: 144rem;
   margin: 0 auto;
-  padding: 0 2.4rem;
 }
 
 /* Header layout rules */
 .offers-section__header {
-  margin-bottom: 3.6rem;
+  margin-bottom: 1rem;
 }
 
 .offers-section__tagline {
@@ -29,11 +21,10 @@
   color: var(--color-accent-gold);
   letter-spacing: 0.15em;
   display: block;
-  margin-bottom: 0.8rem;
 }
 
 .offers-section__title {
-  font-size: 3.6rem;
+  font-size: 2.4rem;
   font-weight: 800;
   color: var(--color-primary-dark);
   margin: 0 0 1.2rem 0;
@@ -41,7 +32,7 @@
 }
 
 .offers-section__subtitle {
-  font-size: 1.6rem;
+  font-size: var(--fs-small);
   color: #555555;
   margin: 0;
   max-width: 60rem;
@@ -83,7 +74,7 @@
   justify-content: space-between;
   border-bottom: 0.1rem solid #eaeaea;
   padding-bottom: 1rem;
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
 }
 
 /* Category filter navigations bar */
@@ -105,7 +96,7 @@
 .offers-section__tab-btn {
   background: none;
   border: none;
-  font-size: 1.5rem;
+  font-size: var(--fs-button);
   font-weight: 600;
   color: #7a7a7a;
   padding: 1.2rem 0;
@@ -186,6 +177,9 @@
   background-color: #dcd6cd;
   cursor: pointer;
   transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+  appearance: none;
 }
 
 .offers-section__dot.is-active {
@@ -205,10 +199,6 @@
 
 /* Tablet setups */
 @media (max-width: 768px) {
-  .offers-section {
-    padding: 6rem 0;
-  }
-  
   .offers-section__header {
     margin-bottom: 2.8rem;
   }
@@ -231,9 +221,5 @@
   .offers-section__slide {
     flex: 0 0 100%; /* Single col layouts */
     padding: 0;
-  }
-
-  .offers-section__container {
-    padding: 0 1.6rem;
   }
 }

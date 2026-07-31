@@ -2,8 +2,8 @@
   /* ------------------------------------------------------------------ *
    * 1. BRAND / CORE PALETTE
    * ------------------------------------------------------------------ */
-  --color-primary: #3167a0;
-  --color-primary-hover: #00499a;
+  --color-primary: #3a7ca5;
+  --color-primary-hover: #2f6690;
   --color-primary-active: #003b7d;
   --color-primary-light: #e5f0fb;
   --color-primary-soft: #eef5fc;
@@ -140,7 +140,7 @@
   --z-dropdown: 100;
   --z-sticky: 200;
   --z-header: 300;
-  --z-overlay: 400;
+  --z-overlay: 400
   --z-modal: 500;
   --z-toast: 600;
 
@@ -154,55 +154,27 @@
   --container-gap: 2.4rem;
 
   /* ==================================================================
-   * LEGACY GLOBAL THEME
-   * Site-wide palette consumed by shared/common components (Header,
-   * Footer, PopularLinks, PopularRoutes, Stepper, InternalLinks...).
-   * Names preserved exactly as-is: many components depend on them.
-   * ================================================================== */
-  --navy: #0f3f38;
-  --blue: #b5722e;
-  --blue2: #93591f;
-  --sky: #e9efe6;
-  --coral: #b5432a;
-  --ink: #1b2420;
-  --muted: #3d4a43;
-  --line: #dbe2d5;
-  --bg: #eff2ea;
-  --green: #2e6e49;
-  --shadow: 0 0.1rem 0.3rem rgba(15, 40, 30, 0.09);
-
-  /* ==================================================================
    * BOOKING FLOW THEME
-   * Consumed by the booking app shell and its nested modules (booking/,
-   * pages/Cab, pages/Package, pages/InternalLinks).
    * ================================================================== */
-  --booking-navy: #102a43;
-  --booking-blue: #087dd1;
-  --booking-blue2: #055fa5;
-  --booking-sky: #eaf6ff;
-  --booking-coral: #ff5b4d;
-  --booking-ink: #152536;
-  --booking-muted: #21262b;
-  --booking-line: #dfe7ef;
-  --booking-bg: #f4f7fa;
-  --booking-green: #14865c;
-  --booking-green-light: #e7f6ec;
-  --booking-green-border: #b7e4d1;
-  --booking-danger: #dc2626;
-  --booking-shadow: 0 1.2rem 4rem rgba(20, 52, 81, 0.12);
-
-  /* ==================================================================
-   * COMPONENT-SCOPED ACCENT PALETTES
-   * Distinct per-surface brand accents that intentionally differ from
-   * the core palette (kept to avoid any visual regression). Prefixed
-   * uniquely so no component can silently override another's tokens.
-   * ================================================================== */
+  --navy: #102a43;
+  --blue: #087dd1;
+  --blue2: #055fa5;
+  --sky: #eaf6ff;
+  --coral: #ff5b4d;
+  --ink: #152536;
+  --muted: #21262b;
+  --line: #dfe7ef;
+  --bg: #f4f7fa;
+  --green: #14865c;
+  --green-light: #e7f6ec;
+  --green-border: #b7e4d1;
+  --danger: #dc2626;
+  --shadow: 0 1.2rem 4rem rgba(20, 52, 81, 0.12);
 
   /* SearchBar family (Flight/Hotel/Cab/Package search bars) */
-  --sb-color-ink: #1a1a2e;
+
   --sb-color-text: #555555;
   --sb-color-text-strong: #444444;
-  --sb-color-muted: #666666;
   --sb-color-text-light: #888888;
   --sb-color-text-lighter: #999999;
   --sb-color-border: #dddddd;
@@ -219,11 +191,6 @@
   --sb-color-danger-bg: #fdecea;
   --sb-color-danger-text: #b3261e;
   --sb-color-badge-red: #ff4757;
-  --sb-radius-sm: 0.8rem;
-  --sb-radius-md: 1.2rem;
-  --sb-radius-lg: 1.6rem;
-  --sb-radius-xl: 2rem;
-  --sb-radius-pill: 999rem;
   --sb-shadow-card: 0 0.25rem 3rem rgba(0, 0, 0, 0.1);
   --sb-shadow-nav: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.16);
   --sb-shadow-dropdown: 0 0.8rem 3.2rem rgba(0, 0, 0, 0.14);
@@ -242,7 +209,6 @@
   --hotel-canvas-alt: #faf7f2;
   --hotel-border: #ede7dd;
   --hotel-gold: #c9a227;
-  --hotel-gold-deep: #a8841c;
   --hotel-gold-bg: #fbf3dc;
   --hotel-gold-ink: #6b5205;
   --hotel-plaque-bg: #1f2a24;
@@ -257,9 +223,6 @@
   --hotel-danger-ink: #b3261e;
   --hotel-font-display: "Fraunces", "Georgia", serif;
   --hotel-font-body: "Inter", "Segoe UI", sans-serif;
-  --hotel-radius-lg: 1.28rem;
-  --hotel-radius-md: 0.8rem;
-  --hotel-radius-sm: 0.48rem;
   --hotel-shadow: 0 0.32rem 1.28rem rgba(31, 42, 36, 0.08);
   --hotel-shadow-hover: 0 0.64rem 1.92rem rgba(31, 42, 36, 0.14);
 
@@ -334,7 +297,6 @@
   --pb-bg-main: #102a43;
   --pb-bg-surface: #0f1f2e;
   --pb-bg-card-hover: #1a3550;
-  --pb-accent-blue: #087dd1;
   --pb-accent-red: #ff5b4d;
   --pb-text-primary: #ffffff;
   --pb-text-secondary: #e2e8f0;

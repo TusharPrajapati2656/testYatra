@@ -1,19 +1,5 @@
 import PropTypes from 'prop-types';
 
-/**
- * CardFooter.jsx
- * -----------------------------------------------------------------------
- * Footer row, typically pairing CardPrice (left) with CardActions/CtaButton
- * (right). Two layouts, matching the two real shapes found across the
- * original cards — forcing everything into one shape would have changed
- * Cab's flex layout (verified against the original CSS before choosing):
- *
- *   - `stacked=false` (default): the <footer> itself is the flex row.
- *     Matches Cab (3 children: meta/fare/button) and Destination/Package
- *     (2 children: price/button).
- *   - `stacked=true`: an optional `beforeContent` (e.g. an urgency
- *     message) renders above a nested `.card__footer-row`. Matches Hotel.
- */
 export default function CardFooter({ className = '', stacked = false, bare = false, rowClassName = '', beforeContent, children }) {
   if (stacked) {
     return (

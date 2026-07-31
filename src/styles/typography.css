@@ -10,7 +10,6 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-family-base);
   color: var(--color-ink-900);
   font-weight: var(--fw-bold);
   line-height: var(--lh-heading);

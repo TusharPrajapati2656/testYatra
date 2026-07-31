@@ -7,7 +7,7 @@
 
 .guide-page {
   min-height: 60vh;
-  background: var(--booking-bg);
+  background: var(--bg);
 }
 
 .guide-page__main {
@@ -27,20 +27,20 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--booking-blue);
+  color: var(--blue);
   margin: 0 0 1rem;
 }
 
 .guide-page__title {
   font-size: 2.8rem;
-  color: var(--booking-navy);
+  color: var(--navy);
   margin: 0 0 2rem;
 }
 
 .guide-page__paragraph {
   font-size: 1.5rem;
   line-height: 1.7;
-  color: var(--booking-ink);
+  color: var(--ink);
   margin: 0 0 1.6rem;
 }
 

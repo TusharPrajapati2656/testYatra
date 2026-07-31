@@ -3,7 +3,7 @@ import Home from "../modules/Home/Home";
 import HotelHome from "../modules/HotelHome/HotelHome";
 import HotelResults from "../modules/HotelResults/HotelResults";
 import HotelDetail from "../modules/HotelDetail/HotelDetail";
-import HotelGuestDetails from "../modules/HotelGuestDetails/HotelGuestDetails";
+import HotelGuestDetails from "../modules/HotelGuestDetails/HotelGuestDetails.jsx";
 import HotelReview from "../modules/HotelReview/HotelReview";
 import HotelPayment from "../modules/HotelPayment/HotelPayment";
 import HotelTicket from "../modules/HotelTicket/HotelTicket";
@@ -105,21 +105,21 @@ export const getBookingRoutes = ({
       />
     ),
   },
-  {
-    path: "/hotel-guest-details",
-    element: (
-      <HotelGuestDetails
-        search={hotelSearch}
-        booking={hotelBooking}
-        guest={hotelGuest}
-        setGuest={setHotelGuest}
-        contact={hotelContact}
-        setContact={setHotelContact}
-        promo={hotelPromo}
-        setPromo={setHotelPromo}
-      />
-    ),
-  },
+    {
+      path: "/hotel-guest-details",
+      element: (
+        <HotelGuestDetails
+          search={hotelSearch}
+          booking={hotelBooking}
+          guest={hotelGuest}
+          setGuest={setHotelGuest}
+          contact={hotelContact}
+          setContact={setHotelContact}
+          promo={hotelPromo}
+          setPromo={setHotelPromo}
+        />
+      ),
+    },
   {
     path: "/hotel-review",
     element: (

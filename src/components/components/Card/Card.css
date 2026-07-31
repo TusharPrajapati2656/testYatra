@@ -17,13 +17,13 @@
 /* ---- Base shell ------------------------------------------------------ */
 
 .card {
-  --card-radius-lg: var(--radius-lg, 1.6rem);
-  --card-radius-sm: var(--radius-sm, 0.6rem);
+  --radius-lg: var(--radius-lg, 1.6rem);
+  --radius-sm: var(--radius-sm, 0.6rem);
 
   width: 100%;
   max-width: 100%;
   background: var(--card-canvas, var(--color-white));
-  border-radius: var(--card-radius-lg);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   color: var(--card-ink, var(--color-ink-900));
   font-family: var(--card-font-body, var(--font-family-base));
@@ -247,8 +247,6 @@
 .card--hotel {
   --card-canvas: var(--hotel-canvas);
   --card-border: var(--hotel-border);
-  --card-radius-lg: var(--hotel-radius-lg);
-  --card-radius-sm: var(--hotel-radius-sm);
   --card-shadow: var(--hotel-shadow);
   --card-shadow-hover: var(--hotel-shadow-hover);
   --card-ink: var(--hotel-ink);
@@ -256,15 +254,13 @@
   --card-font-body: var(--hotel-font-body);
   --card-font-display: var(--hotel-font-display);
   --card-accent: var(--hotel-plaque-bg);
-  --card-accent-deep: var(--hotel-gold-deep);
+  --card-accent-deep: var(--color-primary);
   --card-wishlist-active: var(--hotel-fair);
 }
 
 .card--cab {
   --card-canvas: var(--cab-canvas);
   --card-border: var(--cab-border);
-  --card-radius-lg: var(--cab-radius-lg);
-  --card-radius-sm: var(--cab-radius-sm);
   --card-shadow: var(--cab-shadow);
   --card-shadow-hover: var(--cab-shadow-hover);
   --card-ink: var(--cab-ink);
@@ -281,8 +277,6 @@
 .card--destination {
   --card-canvas: var(--dest-canvas);
   --card-border: var(--dest-border);
-  --card-radius-lg: var(--dest-radius-lg);
-  --card-radius-sm: var(--dest-radius-sm);
   --card-shadow: var(--dest-shadow);
   --card-shadow-hover: var(--dest-shadow-hover);
   --card-ink: var(--dest-ink);
@@ -297,8 +291,6 @@
 .card--package {
   --card-canvas: var(--color-white);
   --card-border: #e8edf2;
-  --card-radius-lg: var(--radius-lg, 1.6rem);
-  --card-radius-sm: 2.2rem;
   --card-shadow: none;
   --card-shadow-hover: 0 1.6rem 3.2rem rgba(16, 42, 67, 0.12);
   --card-ink: #16324f;

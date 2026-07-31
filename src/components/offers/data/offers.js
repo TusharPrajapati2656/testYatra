@@ -1,13 +1,17 @@
-/**
- * Static offers data for premium flight/travel landing page.
- * Inspired by MakeMyTrip, Goibibo, and EaseMyTrip.
- */
+import aeroWing from "../../../assets/images/aeroWing.webp";
+import car from "../../../assets/images/car.webp";
+import hotel from "../../../assets/images/hotel.webp";
+import smallJet from "../../../assets/images/smallJet.webp";
+import worldMap from "../../../assets/images/worldMap.webp";
+import seaWave from "../../../assets/images/seaWave.webp";
+
+
 export const OFFERS_DATA = [
   {
     id: "off-001",
     category: "flights",
     brandLogo: "✈️",
-    bannerImage: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=400&q=80",
+    bannerImage: aeroWing,
     title: "International Flight Bonanza",
     description: "Get flat 12% off on premium international flight bookings this weekend.",
     couponCode: "INTFLYPREM",
@@ -20,7 +24,7 @@ export const OFFERS_DATA = [
     id: "off-002",
     category: "flights",
     brandLogo: "⚡",
-    bannerImage: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=400&q=80",
+    bannerImage: smallJet,
     title: "Domestic Monsoons Sale",
     description: "Save up to $40 on major domestic airline sectors. No minimum booking.",
     couponCode: "FLYMONSOON",
@@ -33,7 +37,7 @@ export const OFFERS_DATA = [
     id: "off-003",
     category: "hotels",
     brandLogo: "🏨",
-    bannerImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80",
+    bannerImage: hotel,
     title: "Luxury Resorts Getaway",
     description: "Book 2 nights and get the 3rd night absolutely free at partner resorts.",
     couponCode: "STAY3PAY2",
@@ -46,7 +50,7 @@ export const OFFERS_DATA = [
     id: "off-004",
     category: "holidays",
     brandLogo: "🌴",
-    bannerImage: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80",
+    bannerImage: seaWave,
     title: "Maldives Exotic Escape",
     description: "All-inclusive premium packages with free speedboat transfers & meals.",
     couponCode: "MALDIVESVIP",
@@ -59,7 +63,7 @@ export const OFFERS_DATA = [
     id: "off-005",
     category: "cabs",
     brandLogo: "🚕",
-    bannerImage: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=400&q=80",
+    bannerImage: car,
     title: "Intercity Cab Comforts",
     description: "Get flat 15% cashback on your first outstation luxury sedan booking.",
     couponCode: "LUXURYCAB",
@@ -72,7 +76,7 @@ export const OFFERS_DATA = [
     id: "off-006",
     category: "visa",
     brandLogo: "🛂",
-    bannerImage: "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=400&q=80",
+    bannerImage: worldMap,
     title: "Hassle-Free Dubai Visa",
     description: "Get your tourist visa processed in under 24 hours at guaranteed lowest rates.",
     couponCode: "DXBVISA",

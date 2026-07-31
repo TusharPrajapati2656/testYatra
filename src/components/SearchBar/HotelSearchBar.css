@@ -72,7 +72,7 @@
 .hsb-room-label {
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--sb-color-ink);
+  color: var(--ink);
 }
 
 .hsb-drop-row {
@@ -84,7 +84,7 @@
 .hsb-drop-city {
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--sb-color-ink);
+  color: var(--ink);
 }
 
 .hsb-drop-sub {
@@ -92,139 +92,366 @@
   color: var(--sb-color-text-lighter);
   margin-top: 0.2rem;
 }
-
-/* -------------------- ROOMS & GUESTS DROPDOWN -------------------- */
+/* -------------------- MMT STYLE ROOMS & GUESTS DROPDOWN -------------------- */
 .hsb-rooms-dropdown {
+  position: absolute;
+  top: 100%;
   right: 0;
   left: auto;
-  min-width: 29rem;
-  padding: 1.6rem;
+  width: 42rem; /* Wider to accommodate horizontal pills */
+  padding: 2.4rem;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.15);
+  z-index: 50;
 }
 
-.hsb-rooms-section {
-  padding: 1.4rem 1.6rem;
-  border-bottom: 0.15rem solid var(--sb-color-border-lighter);
+.hsb-rooms-scroll-area {
+  max-height: 35rem;
+  overflow-y: auto;
+  padding-right: 0.8rem;
 }
 
-.hsb-counter-row {
+/* Room Section Container */
+.hsb-room-section {
+  margin-bottom: 2.4rem;
+}
+
+.hsb-room-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.9rem 0;
-  border-top: 0.1rem solid var(--sb-color-divider);
-}
-
-.hsb-counter-row:first-child {
-  border-top: none;
-}
-
-.hsb-counter-label {
-  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  color: var(--sb-color-ink);
+  color: var(--ink);
 }
 
-.hsb-counter-sub {
-  font-size: 1.1rem;
-  color: var(--sb-color-text-lighter);
-  margin-top: 0.1rem;
-}
-
-.hsb-counter {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.hsb-counter-btn {
-  width: 2.8rem;
-  height: 2.8rem;
-  border-radius: var(--radius-circle);
-  border: 0.15rem solid var(--color-primary);
-  background: var(--color-white);
-  color: var(--color-primary);
-  font-size: 1.7rem;
+.hsb-room-remove {
+  font-size: 1.3rem;
+  color: var(--color-danger, #d9534f);
+  background: none;
+  border: none;
   cursor: pointer;
+  font-weight: 600;
+}
+
+/* Selection Rows */
+.hsb-selection-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.6rem;
+}
+
+.hsb-selection-label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hsb-selection-sub {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--sb-color-text-lighter);
+  margin-top: 0.2rem;
+  font-weight: 400;
+}
+/* -------------------- PILL SELECTOR (SCROLLABLE) -------------------- */
+.hsb-pill-list {
+  display: flex;
+  list-style: none;
+  gap: 0.8rem;
+  padding: 0 0 0.8rem 0; /* Extra bottom padding for scrollbar */
+  margin: 0;
+  overflow-x: auto; /* Enable horizontal scroll */
+  scroll-behavior: smooth;
+  scrollbar-width: thin; /* Firefox */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom Scrollbar for Webkit */
+.hsb-pill-list::-webkit-scrollbar {
+  height: 0.4rem;
+}
+
+.hsb-pill-list::-webkit-scrollbar-track {
+  background: var(--sb-color-border-lighter, #f1f1f1);
+  border-radius: var(--radius-sm, 0.4rem);
+}
+
+.hsb-pill-list::-webkit-scrollbar-thumb {
+  background: var(--sb-color-border, #ccc);
+  border-radius: var(--radius-sm, 0.4rem);
+}
+
+.hsb-pill-item {
+  flex: 0 0 auto; /* Prevent pills from squeezing together */
+  margin: 0;
+}
+
+.hsb-pill-btn {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: var(--radius-sm, 0.4rem);
+  border: 0.1rem solid var(--sb-color-border);
+  background: var(--color-white);
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: var(--sb-transition-fast);
-}
-
-.hsb-counter-btn:hover {
-  background: var(--color-primary);
-  color: var(--color-white);
-}
-
-.hsb-counter-val {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--sb-color-ink);
-  min-width: 1.8rem;
-  text-align: center;
-}
-
-/* -------------------- PRICE DROPDOWN -------------------- */
-.hsb-price-dropdown {
-  right: 0;
-  left: auto;
-  min-width: 26rem;
-  max-height: auto;
-  padding: 0.8rem;
-}
-
-.hsb-price-options {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.hsb-price-option {
-  padding: 1rem 1.4rem;
-  border-radius: var(--radius-sm);
-  border: 0.15rem solid var(--sb-color-border);
-  background: var(--color-white);
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--sb-color-text);
   cursor: pointer;
   transition: var(--sb-transition-fast);
-  text-align: left;
 }
 
-.hsb-price-option:hover {
+.hsb-pill-btn:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
-.hsb-price-option{
-  width: 100%;
+.hsb-pill-btn[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
 }
 
-.hsb-price-active {
+
+/* ==========================================================================
+   PRICE DROPDOWN PANEL
+   ========================================================================== */
+/* ==========================================================================
+   PRICE RANGE SLIDER PANEL
+   ========================================================================== */
+
+.hsb-price-panel {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  right: 0;
+  left: auto;
+  min-width: 32rem;
+  max-width: 36rem;
+  padding: 2rem;
+  background: var(--color-surface, #ffffff);
+  border: 0.1rem solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-md, 1rem);
+  box-shadow: var(--shadow-md, 0 0.8rem 2.4rem rgba(15, 23, 42, 0.1));
+  z-index: 999;
+}
+
+.hsb-price-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hsb-price-legend {
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold, 700);
+  color: var(--color-ink-900, #0f172a);
+  margin-bottom: 1.6rem;
+  padding: 0;
+}
+
+.hsb-price-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.hsb-price-slider-value {
+  font-size: 1.8rem;
+  font-weight: var(--fw-bold, 700);
+  color: var(--color-ink-900, #0f172a);
+  font-variant-numeric: tabular-nums;
+}
+
+.hsb-price-slider-sep {
+  font-size: 1.4rem;
+  color: var(--color-ink-500, #64748b);
+}
+
+.hsb-price-slider-track-wrap {
+  position: relative;
+  height: 2.8rem;
+  display: flex;
+  align-items: center;
+  margin: 0 0.4rem;
+}
+
+.hsb-price-slider-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.6rem;
+  border-radius: var(--radius-pill, 999rem);
+  background: var(--color-border, #e2e8f0);
+  pointer-events: none;
+}
+
+.hsb-price-slider-range {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: var(--radius-pill, 999rem);
+  background: var(--color-primary, #3167a0);
+}
+
+.hsb-price-slider-input {
+  position: absolute;
+  left: 0;
   width: 100%;
-  background: var(--color-primary) !important;
-  border-color: var(--color-primary) !important;
-  color: var(--color-white) !important;
+  height: 2.8rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.hsb-price-slider-input::-webkit-slider-runnable-track {
+  height: 0.6rem;
+  background: transparent;
+  border: none;
+}
+
+.hsb-price-slider-input::-moz-range-track {
+  height: 0.6rem;
+  background: transparent;
+  border: none;
+}
+
+.hsb-price-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-surface, #ffffff);
+  border: 0.25rem solid var(--color-primary, #3167a0);
+  box-shadow: var(--shadow-xs, 0 0.1rem 0.3rem rgba(16, 24, 40, 0.06));
+  cursor: grab;
+  margin-top: -0.7rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hsb-price-slider-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-surface, #ffffff);
+  border: 0.25rem solid var(--color-primary, #3167a0);
+  box-shadow: var(--shadow-xs);
+  cursor: grab;
+}
+
+.hsb-price-slider-input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.hsb-price-slider-input--max {
+  z-index: 3;
+}
+
+.hsb-price-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: var(--fw-medium, 500);
+  color: var(--color-ink-500, #64748b);
+}
+
+.hsb-price-slider-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 0.1rem solid var(--color-border, #e2e8f0);
+}
+
+.hsb-price-reset-btn {
+  padding: 0.72rem 1.4rem;
+  border: 0.1rem solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-sm, 0.6rem);
+  background: transparent;
+  color: var(--color-ink-700, #334155);
+  font-size: 1.3rem;
+  font-weight: var(--fw-semibold, 600);
+  cursor: pointer;
+}
+
+.hsb-price-reset-btn:hover {
+  border-color: var(--color-ink-500, #64748b);
+  color: var(--color-ink-900, #0f172a);
+}
+
+.hsb-price-apply-btn {
+  padding: 0.72rem 1.6rem;
+  border: none;
+  border-radius: var(--radius-sm, 0.6rem);
+  background: var(--color-primary, #3167a0);
+  color: var(--color-surface, #ffffff);
+  font-size: 1.3rem;
+  font-weight: var(--fw-semibold, 600);
+  cursor: pointer;
+}
+
+.hsb-price-apply-btn:hover {
+  background: var(--color-primary-hover, #00499a);
+}
+
+
+
+/* BEM Modifier for Active State */
+.hsb-price-pill-btn--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Actions */
+.hsb-dropdown-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 0.1rem solid var(--sb-color-border-lighter);
+}
+
+.hsb-add-room-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .hsb-apply-btn {
-  width: 100%;
-  padding: 1.1rem;
+  padding: 1.2rem 2.4rem;
   background: var(--color-primary);
   color: var(--color-white);
   border: none;
-  font-size: 1.3rem;
+  border-radius: var(--radius-sm);
+  font-size: 1.4rem;
   font-weight: 700;
   cursor: pointer;
   transition: var(--sb-transition-base);
-  margin-top: 0.8rem;
 }
 
 .hsb-apply-btn:hover {
   background: var(--color-primary-hover);
 }
-
 /* -------------------- POPULAR DESTINATIONS -------------------- */
 .hsb-popular-btn {
   padding: 0.6rem 1.6rem;
@@ -278,7 +505,7 @@
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
   font-size: 0.85rem;
-  color: var(--sb-color-muted);
+  color: var(--muted);
   margin-bottom: 0.6rem;
 }
 
@@ -328,3 +555,12 @@
    Breakpoints follow the Bootstrap grid scale:
    xs (<57.6rem) / sm (>=57.6rem) / md (>=76.8rem) / lg (>=99.2rem) / xl (>=120rem)
    ========================================================================== */
+
+   @media (max-width: 480px) {
+  .hsb-price-panel {
+    left: 0;
+    right: 0;
+    min-width: 0;
+    width: 100%;
+  }
+}

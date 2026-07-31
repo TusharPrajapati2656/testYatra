@@ -84,7 +84,7 @@ export default function BookingApp() {
   // page mid-scroll instead of at the top.
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
   const updateSearch = (next) => {
     const normalized = {
       ...next,

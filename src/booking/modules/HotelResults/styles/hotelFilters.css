@@ -1,0 +1,360 @@
+/* =========================================================
+   HotelFilters — desktop sidebar + mobile bottom sheet
+   ========================================================= */
+
+/* ---------- Desktop sidebar (default) ---------- */
+.hsb-filters {
+  background: #ffffff;
+  border-radius: 1.6rem;
+  border: 0.1rem solid #e2e8f0;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 1rem 2.5rem -0.5rem rgba(15, 23, 42, 0.08);
+}
+
+.hsb-filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.15rem solid #f1f5f9;
+  padding-bottom: 1.2rem;
+  flex-shrink: 0;
+  gap: 1rem;
+}
+
+.hsb-filter-head h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02rem;
+  margin: 0;
+}
+
+.hsb-filter-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hsb-filter-clear-btn {
+  background: var(--color-primary);
+  color: var(--color-white, #ffffff);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.hsb-filter-clear-btn:hover {
+  background: var(--color-primary-hover);
+}
+
+.hsb-filter-close-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.hsb-filter-close-btn:hover,
+.hsb-filter-close-btn:focus-visible {
+  background: #e2e8f0;
+  outline: none;
+}
+
+.hsb-filters-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hsb-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #f8fafc;
+  border: 0.1rem solid #f1f5f9;
+  border-radius: 1.2rem;
+  padding: 1.4rem;
+}
+
+.hsb-filter-group h4 {
+  font-size: var(--fs-h6);
+  font-weight: 700;
+  color: #1e293b;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  margin: 0;
+}
+
+.hsb-filter-search-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #ffffff;
+  border: 0.15rem solid #cbd5e1;
+  border-radius: 0.8rem;
+  padding: 0.8rem 1.2rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hsb-filter-search-box:focus-within {
+  border-color: #0f172a;
+  box-shadow: 0 0 0 0.3rem rgba(15, 23, 42, 0.08);
+}
+
+.hsb-filter-search-box i {
+  color: #64748b;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.hsb-filter-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.sb-range {
+  accent-color: #0f172a;
+  height: 0.6rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.sb-price-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.sb-checkbox-label,
+.sb-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #334155;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.sb-checkbox-label:hover,
+.sb-radio-label:hover {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.sb-checkbox-label input[type="checkbox"],
+.sb-radio-label input[type="radio"] {
+  accent-color: #0f172a;
+  width: 1.6rem;
+  height: 1.6rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sb-star-badge {
+  margin-left: auto;
+  color: #f59e0b;
+  font-size: 1.2rem;
+  letter-spacing: 0.1rem;
+}
+
+.hsb-filter-back-top-wrap {
+  margin-top: 0.5rem;
+}
+
+.sb-btn-back-to-top {
+  width: 100%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 1rem;
+  padding: 1.2rem;
+  font-size: var(--fs-button);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(15, 23, 42, 0.15);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sb-btn-back-to-top:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 0.6rem 1.8rem rgba(15, 23, 42, 0.25);
+}
+
+.hsb-filters-backdrop {
+  display: none;
+}
+
+.hsb-filters-footer {
+  display: none;
+}
+
+/* =========================================================
+   Mobile / tablet: bottom sheet
+   100% width · 50vh · top border-radius · slide up
+   ========================================================= */
+@media (max-width: 992px) {
+  .hsb-filters-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(15, 23, 42, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.28s ease,
+      visibility 0.28s ease;
+  }
+
+  .hsb-filters-backdrop.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .hsb-filters {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 1100;
+    width: 100%;
+    max-width: 100%;
+    max-height: 60vh;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    border: none;
+    border-radius: 1.6rem 1.6rem 0 0;
+    box-shadow: 0 -0.4rem 2.4rem rgba(15, 23, 42, 0.18);
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: transform;
+  }
+
+  .hsb-filters.hsb-filters-open {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .hsb-filter-head {
+    padding: 1.2rem 1.6rem;
+    border-bottom: 0.15rem solid #f1f5f9;
+    background: #ffffff;
+    border-radius: 1.6rem 1.6rem 0 0;
+    position: relative;
+  }
+
+  /* Drag handle indicator */
+  .hsb-filter-head::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3.6rem;
+    height: 0.4rem;
+    border-radius: 0.2rem;
+    background: #cbd5e1;
+  }
+
+  .hsb-filter-close-btn {
+    display: inline-flex;
+  }
+
+  .hsb-filters-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 1.2rem 1.6rem 1.6rem;
+    gap: 1.2rem;
+  }
+
+  .hsb-filter-back-top-desktop {
+    display: none;
+  }
+
+  .hsb-filters-footer {
+    display: block;
+    flex-shrink: 0;
+    padding: 1rem 1.6rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    border-top: 0.1rem solid #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 -0.4rem 1.2rem rgba(15, 23, 42, 0.06);
+  }
+
+  .hsb-filters-apply-btn {
+    width: 100%;
+    background: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 1rem;
+    padding: 1.2rem;
+    font-size: var(--fs-button, 1.4rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .hsb-filters-apply-btn:hover,
+  .hsb-filters-apply-btn:focus-visible {
+    background: var(--color-primary-hover);
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hsb-filters,
+  .hsb-filters-backdrop {
+    transition: none;
+  }
+}

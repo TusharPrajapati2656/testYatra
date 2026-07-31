@@ -171,7 +171,7 @@ export default function CabSearchBar({
             <div className="common-field-inner">
               <div className="common-field-label">Rental package</div>
               <select
-                className="csb-native-select"
+                className="common-big-city"
                 value={rentalPackage}
                 onChange={(event) => setRentalPackage(event.target.value)}
               >

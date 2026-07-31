@@ -25,14 +25,14 @@
 .sb-filter-clear {
   border: 0;
   background: transparent;
-  color: var(--booking-blue);
+  color: var(--blue);
   font-size: 1.25rem;
   font-weight: 700;
   padding: 0;
 }
 .sb-filter-group {
   padding: 1.6rem 0;
-  border-bottom: 0.1rem solid var(--booking-line);
+  border-bottom: 0.1rem solid var(--line);
 }
 .sb-filter-group:last-child {
   border-bottom: none;
@@ -57,16 +57,16 @@
   text-align: center;
   padding: 0.8rem 0;
   border-radius: 0.3rem;
-  border: 0.1rem solid var(--booking-line);
+  border: 0.1rem solid var(--line);
   font-size: 1.3rem;
   font-weight: 600;
   color: #5a675e;
   cursor: pointer;
 }
 .sb-chip-toggle.sb-active {
-  border-color: var(--booking-blue);
-  background: var(--booking-sky);
-  color: var(--booking-blue);
+  border-color: var(--blue);
+  background: var(--sky);
+  color: var(--blue);
 }
 .sb-radio-list {
   display: flex;
@@ -78,11 +78,11 @@
   align-items: center;
   gap: 0.9rem;
   font-size: 1.35rem;
-  color: var(--booking-ink);
+  color: var(--ink);
   cursor: pointer;
 }
 .sb-radio-row input {
-  accent-color: var(--booking-blue);
+  accent-color: var(--blue);
   width: 1.5rem;
   height: 1.5rem;
 }
@@ -99,10 +99,10 @@
 .sb-hotel-toolbar select {
   width: 100%;
   padding: 1rem 1.2rem;
-  border: 0.1rem solid var(--booking-line);
+  border: 0.1rem solid var(--line);
   border-radius: 0.3rem;
   font-size: 1.35rem;
-  color: var(--booking-ink);
+  color: var(--ink);
   background: var(--color-white);
 }
 
@@ -151,7 +151,7 @@
 .sb-hotel-foot .sb-price {
   font-family: "JetBrains Mono", monospace;
   font-size: 1.9rem;
-  color: var(--booking-navy);
+  color: var(--navy);
   font-weight: 700;
 }
 .sb-hotel-foot .sb-price small {
@@ -168,7 +168,7 @@
 }
 .sb-hotel-empty i {
   font-size: 2.8rem;
-  color: var(--booking-blue);
+  color: var(--blue);
   margin-bottom: 1rem;
   display: inline-block;
 }

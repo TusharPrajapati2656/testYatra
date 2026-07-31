@@ -52,6 +52,7 @@
 
 .common-filter-box {
   flex: 1;
+  padding: 1rem;
 }
 
 /* ===============================
@@ -110,7 +111,7 @@
 }
 
 .fsb-person-label {
-  color: var(--sb-color-ink);
+  color: var(--ink);
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -148,7 +149,7 @@
 }
 
 .fsb-tr-label {
-  color: var(--sb-color-ink);
+  color: var(--ink);
   font-size: 1.3rem;
   font-weight: 700;
 }
@@ -192,7 +193,7 @@
 .fsb-counter-val {
   min-width: 2rem;
   text-align: center;
-  color: var(--sb-color-ink);
+  color: var(--ink);
   font-size: 1.6rem;
   font-weight: 700;
 }
@@ -203,7 +204,7 @@
 
 .fsb-class-title {
   margin-bottom: 1rem;
-  color: var(--sb-color-ink);
+  color: var(--ink);
   font-size: 1.3rem;
   font-weight: 700;
 }
@@ -311,7 +312,7 @@
 .fsb-drop-city {
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--sb-color-ink);
+  color: var(--ink);
 }
 
 .fsb-drop-airport {
@@ -405,7 +406,7 @@
   border: 0.1rem solid var(--fsb-input-border);
   border-radius: 0.8rem;
   background: var(--color-white);
-  color: var(--sb-color-ink);
+  color: var(--ink);
   font-size: 1.2rem;
   font-weight: 600;
   outline: none;
@@ -469,9 +470,7 @@
     width: 100%;
     max-width: 32rem;
   }
-  .fsb-calendar-months {
-    grid-template-columns: 1fr;
-  }
+  
 
   .fsb-calendar-month:nth-child(2) {
     display: none;
@@ -490,13 +489,6 @@
 
 /* Below sm (was max-width: 48rem) */
 @media (max-width: 575.98px) {
-
-  .fsb-dropdown {
-    left: 1rem;
-    right: 1rem;
-    min-width: auto;
-    max-height: 28rem;
-  }
 
   .fbs-searching-btn {
     margin-top: 1.6rem;

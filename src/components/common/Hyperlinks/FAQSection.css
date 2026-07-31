@@ -1,0 +1,108 @@
+/* ==========================================================================
+   FAQ Section Styling
+   Built with 1fr 1fr CSS Grid layout and design variables from variables.css.
+   ========================================================================== */
+
+/* Main Container Section */
+.faq-section {
+  padding: var(--space-10) 0;
+  border-top: var(--border-default);
+}
+
+.faq-section__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* Header Section */
+.faq-section__header {
+  margin-bottom: 2rem;
+}
+
+.faq-section__badge {
+  display: inline-block;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-hover);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  margin-bottom: var(--space-2);
+}
+
+.faq-section__title {
+  color: var(--color-ink-900);
+  font-size: 2.4rem;
+  font-weight: var(--fw-bold);
+  margin: 0 0 var(--space-2) 0;
+  line-height: var(--lh-heading);
+}
+
+.faq-section__subtitle {
+  color: var(--color-ink-500);
+  font-size: var(--fs-body);
+  margin: 0;
+  line-height: var(--lh-body);
+}
+
+/* Grid Layout (2 Equal Columns: 1fr 1fr) */
+.faq-section__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+/* Question Card Styling */
+.faq-card {
+  background-color: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium), border-color var(--transition-medium);
+}
+
+.faq-card:hover {
+  transform: translateY(-0.3rem);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.faq-card__icon-wrap {
+  flex-shrink: 0;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.faq-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.faq-card__question {
+  color: var(--color-ink-900);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  margin: 0;
+  line-height: var(--lh-tight);
+}
+
+.faq-card__answer {
+  color: var(--color-ink-600);
+  font-size: var(--fs-caption);
+  margin: 0;
+  line-height: var(--lh-body);
+}

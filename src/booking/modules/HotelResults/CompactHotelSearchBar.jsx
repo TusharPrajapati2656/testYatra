@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import useClickOutside from "../../../components/SearchBar/hooks/useClickOutside";
 import Calendar from "../../../components/SearchBar/common/SearchFields/Calendar";
 import { formatDisplayDate } from "../../../components/SearchBar/data/dateHelpers";
+import RoomsGuestsDropdown from "../../../components/SearchBar/common/SearchFields/TravellerField/RoomsGuestsDropdown";
 import "./CompactHotelSearchBar.css";
 
 // Mock city options matching landing page searchbar setup
@@ -18,6 +19,10 @@ const CITY_OPTIONS = [
   { id: 5, city: "Hyderabad", area: "Telangana, India", code: "HYD" },
 ];
 
+const PRICE_SLIDER_MIN = 0;
+const PRICE_SLIDER_MAX = 50000;
+const PRICE_SLIDER_STEP = 500;
+
 export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
   // Field States
   const [destination, setDestination] = useState(
@@ -33,6 +38,34 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
   const [guests, setGuests] = useState(
     Number(initialSearch?.guests || initialSearch?.adults) || 2,
   );
+  const [childrenCount, setChildrenCount] = useState(
+    Number(initialSearch?.children) || 0,
+  );
+  const [roomConfigs, setRoomConfigs] = useState(() => {
+    const r = initialSearch?.rooms || 1;
+    const a = initialSearch?.adults || initialSearch?.guests || 2;
+    const c = initialSearch?.children || 0;
+    const count = Math.max(1, Number(r) || 1);
+    const totalAdults = Math.max(1, Number(a) || 1);
+    const totalChildren = Math.max(0, Number(c) || 0);
+    const baseAdults = Math.floor(totalAdults / count);
+    const extraAdults = totalAdults % count;
+    const baseChildren = Math.floor(totalChildren / count);
+    const extraChildren = totalChildren % count;
+    return Array.from({ length: count }, (_, i) => ({
+      adults: Math.max(1, baseAdults + (i < extraAdults ? 1 : 0)),
+      children: baseChildren + (i < extraChildren ? 1 : 0),
+    }));
+  });
+  const [priceRange, setPriceRange] = useState(
+    initialSearch?.priceRange || null,
+  );
+  const [priceMin, setPriceMin] = useState(
+    initialSearch?.priceRange?.min ?? PRICE_SLIDER_MIN,
+  );
+  const [priceMax, setPriceMax] = useState(
+    initialSearch?.priceRange?.max ?? PRICE_SLIDER_MAX,
+  );
 
   // Sync state if initialSearch props update externally
   useEffect(() => {
@@ -47,12 +80,36 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
         initialSearch.checkOutDate || initialSearch.checkOut || "2026-06-03",
       );
       setRooms(Number(initialSearch.rooms) || 1);
-      setGuests(Number(initialSearch.guests || initialSearch.adults) || 2);
+      const initialAdults = Number(initialSearch.adults || initialSearch.guests) || 2;
+      const initialChildren = Number(initialSearch.children) || 0;
+      setGuests(initialAdults);
+      setChildrenCount(initialChildren);
+
+      const count = Math.max(1, Number(initialSearch.rooms) || 1);
+      const totalAdults = Math.max(1, Number(initialAdults) || 1);
+      const totalChildren = Math.max(0, Number(initialChildren) || 0);
+      const baseAdults = Math.floor(totalAdults / count);
+      const extraAdults = totalAdults % count;
+      const baseChildren = Math.floor(totalChildren / count);
+      const extraChildren = totalChildren % count;
+      setRoomConfigs(Array.from({ length: count }, (_, i) => ({
+        adults: Math.max(1, baseAdults + (i < extraAdults ? 1 : 0)),
+        children: baseChildren + (i < extraChildren ? 1 : 0),
+      })));
+
+      setPriceRange(initialSearch.priceRange || null);
+      setPriceMin(initialSearch.priceRange?.min ?? PRICE_SLIDER_MIN);
+      setPriceMax(
+        initialSearch.priceRange?.max === Infinity ||
+          initialSearch.priceRange?.max == null
+          ? PRICE_SLIDER_MAX
+          : initialSearch.priceRange.max,
+      );
     }
   }, [initialSearch]);
 
   // Dropdown Open States
-  const [activeDropdown, setActiveDropdown] = useState(null); // 'city' | 'checkIn' | 'checkOut' | 'rooms' | null
+  const [activeDropdown, setActiveDropdown] = useState(null); // 'city' | 'checkIn' | 'checkOut' | 'rooms' | 'price' | null
   const searchBarRef = useRef(null);
 
   useClickOutside(searchBarRef, () => setActiveDropdown(null));
@@ -78,6 +135,14 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
     setActiveDropdown(null);
   };
 
+  const handleRoomsGuestsApply = (payload) => {
+    setRooms(payload.rooms);
+    setGuests(payload.adults);
+    setChildrenCount(payload.children);
+    setRoomConfigs(payload.roomConfigs);
+    setActiveDropdown(null);
+  };
+
   const handleSearchClick = (e) => {
     e.preventDefault();
     setActiveDropdown(null);
@@ -90,8 +155,10 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
         checkOutDate,
         checkOut: checkOutDate,
         rooms,
-        guests,
+        guests: guests + childrenCount,
         adults: guests,
+        children: childrenCount,
+        priceRange,
       });
     }
   };
@@ -246,72 +313,17 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
         >
           <span className="common-field-label">Rooms & Guests</span>
           <div className="common-big-city">
-            {rooms} <span className="compact-hsb-unit">Room</span>, {guests}{" "}
-            <span className="compact-hsb-unit">Guests</span>
+            {rooms} <span className="compact-hsb-unit">Room{rooms > 1 ? "s" : ""}</span>, {guests + childrenCount}{" "}
+            <span className="compact-hsb-unit">Guest{guests + childrenCount > 1 ? "s" : ""}</span>
           </div>
           <span className="common-sub-city">Per Room / Night</span>
 
           {activeDropdown === "rooms" && (
-            <div
-              className="compact-hsb-dropdown rooms-dropdown"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="compact-hsb-counter-row">
-                <div>
-                  <strong>Rooms</strong>
-                  <p>Max 8 rooms</p>
-                </div>
-                <div className="compact-hsb-counter-ctrl">
-                  <button
-                    type="button"
-                    disabled={rooms <= 1}
-                    onClick={() => setRooms((r) => Math.max(1, r - 1))}
-                  >
-                    -
-                  </button>
-                  <span>{rooms}</span>
-                  <button
-                    type="button"
-                    disabled={rooms >= 8}
-                    onClick={() => setRooms((r) => Math.min(8, r + 1))}
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-
-              <div className="compact-hsb-counter-row">
-                <div>
-                  <strong>Guests</strong>
-                  <p>Adults & Children</p>
-                </div>
-                <div className="compact-hsb-counter-ctrl">
-                  <button
-                    type="button"
-                    disabled={guests <= 1}
-                    onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                  >
-                    -
-                  </button>
-                  <span>{guests}</span>
-                  <button
-                    type="button"
-                    disabled={guests >= 16}
-                    onClick={() => setGuests((g) => Math.min(16, g + 1))}
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className="compact-hsb-apply-btn"
-                onClick={() => setActiveDropdown(null)}
-              >
-                APPLY
-              </button>
-            </div>
+            <RoomsGuestsDropdown
+              initialRooms={roomConfigs}
+              onApply={handleRoomsGuestsApply}
+              onCancel={() => setActiveDropdown(null)}
+            />
           )}
         </div>
 

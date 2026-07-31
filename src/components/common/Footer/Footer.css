@@ -4,9 +4,8 @@
 
 /* Master wrapper */
 .premium-footer {
-  background-color: var(--pb-bg-main);
+  background-color: #003049;
   color: var(--pb-text-secondary);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   padding-top: 3rem;
   overflow: hidden;
   border-top: 0.1rem solid var(--pb-border-subtle);
@@ -41,7 +40,7 @@
 }
 
 .footer-logo {
-  height: 4.8rem;
+  height: 5rem;
   width: auto;
   object-fit: contain;
 }
@@ -69,7 +68,7 @@
 }
 
 .meta-icon {
-  color: var(--pb-accent-blue);
+  color: var(--color-primary);
   font-size: 1.65rem; /* Original 1.1rem * 10 * 1.5x */
   flex-shrink: 0;
 }
@@ -81,7 +80,7 @@
 }
 
 .interactive-link:hover {
-  color: var(--pb-accent-blue);
+  color: var(--color-primary-hover);
 }
 
 /* Circular Social Buttons */
@@ -105,8 +104,7 @@
 }
 
 .social-circular-btn:hover {
-  background-color: var(--pb-accent-blue);
-  color: var(--pb-text-primary);
+  background-color: var(--color-primary-hover);
   transform: translateY(-0.4rem);
   box-shadow: 0 0.6rem 1.5rem rgba(8, 125, 209, 0.25);
 }
@@ -119,7 +117,7 @@
 }
 
 .section-heading {
-  color: var(--pb-text-primary);
+  color: var(--color-white);
   margin: 0 0 2.7rem 0; /* Original 1.8rem * 10 * 1.5x */
   position: relative;
   text-transform: uppercase;
@@ -144,7 +142,7 @@
 }
 
 .footer-nav-anchor:hover {
-  color: var(--pb-text-primary);
+  color: var(--color-primary-hover);
   transform: translateX(0.4rem);
 }
 
@@ -169,7 +167,7 @@
   font-size: 1.2rem; /* Original 0.8rem * 10 * 1.5x */
   font-weight: 500;
   border-radius: var(--pb-radius-sm);
-  color: var(--pb-text-primary);
+  color: var(--color-white);
   letter-spacing: 0.05rem;
 }
 
@@ -182,7 +180,7 @@
 }
 
 .app-download-card h4 {
-  color: var(--pb-text-primary);
+  color: var(--color-primary);
   font-size: 1.5rem; /* Original 1rem * 10 * 1.5x */
   margin: 0 0 0.75rem 0; /* Original 0.5rem * 10 * 1.5x */
 }
@@ -206,8 +204,8 @@
   gap: 0.5rem;
   align-items: center;
   justify-content: center;
-  background-color: var(--pb-accent-blue);
-  color: var(--pb-text-primary);
+  background-color: var(--color-primary);
+  color: var(--color-white);
   text-decoration: none;
   padding: 0.9rem 1.8rem; /* Original 0.6rem 1.2rem * 10 * 1.5x */
   border-radius: var(--pb-radius-sm);
@@ -244,7 +242,7 @@
 }
 
 .hub-heading {
-  color: var(--pb-text-primary);
+  color: var(--color-primary);
   font-size: 1.65rem; /* Original 1.1rem * 10 * 1.5x */
   font-weight: 600;
   margin: 0 0 2.25rem 0; /* Original 1.5rem * 10 * 1.5x */
@@ -268,9 +266,9 @@
 }
 
 .pill-tag-anchor:hover {
-  background-color: var(--pb-accent-blue);
-  color: var(--pb-text-primary);
-  border-color: var(--pb-accent-blue);
+  background-color: var(--color-primary-hover);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 /* ==========================================================================
@@ -291,14 +289,13 @@
 .footer-popular-links .popular-links__pill {
   background-color: var(--pb-bg-surface);
   border-color: var(--pb-border-subtle);
-  color: var(--pb-text-secondary);
+  color: var(--color-white);
 }
 
 .footer-popular-links .popular-links__pill:hover,
 .footer-popular-links .popular-links__pill:focus-visible {
-  background-color: var(--pb-accent-blue);
-  border-color: var(--pb-accent-blue);
-  color: var(--pb-text-primary);
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary);
 }
 
 /* ==========================================================================
@@ -338,7 +335,7 @@
 }
 
 .legal-nav-links a:hover {
-  color: var(--pb-text-primary);
+  color: var(--color-primary-hover);
 }
 
 .divider-dot {

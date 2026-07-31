@@ -18,7 +18,7 @@
   max-width: min(144rem, 90%);
   background: var(--color-white);
   margin: 0 auto;
-  border-radius: var(--sb-radius-xl);
+  border-radius: var(--radius-xl);
   box-shadow: var(--sb-shadow-card);
   overflow: visible;
 }
@@ -39,7 +39,7 @@
   padding: 1.2rem 2rem;
   font-size: 1.6rem;
   font-weight: 800;
-  border-radius: var(--sb-radius-pill);
+  border-radius: var(--radius-pill);
   transition: var(--sb-transition-base);
   letter-spacing: 0.03rem;
   display: inline-flex;
@@ -85,7 +85,7 @@
   color: var(--sb-color-text-strong);
   cursor: pointer;
   padding: 0.6rem 1.8rem;
-  border-radius: var(--sb-radius-pill);
+  border-radius: var(--radius-pill);
   border: 0.1rem solid var(--sb-color-border);
   transition: var(--sb-transition-base);
   user-select: none;
@@ -176,7 +176,7 @@
   position: relative;
   margin: 0 2rem;
   border: 0.1rem solid var(--sb-color-border);
-  border-radius: var(--sb-radius-sm);
+  border-radius: var(--radius-sm);
   overflow: visible;
   gap: 0;
 }
@@ -194,7 +194,7 @@
   outline: none;
   background-color: transparent;
   overflow: hidden;
-  color: var(--sb-color-ink);
+  color: var(--ink);
   font-size: var(--fs-h5);
   font-weight: 800;
   line-height: 1.2;
@@ -244,7 +244,7 @@
 .common-popular-btn {
   padding: 0.3rem 1.8rem;
   border: none;
-  border-radius: var(--sb-radius-pill);
+  border-radius: var(--radius-pill);
   background: #eef6ff;
   color: var(--color-primary);
   font-size: 1.2rem;
@@ -269,7 +269,6 @@
   top: calc(100% + 0.4rem);
   z-index: 200;
   min-width: 32rem;
-  max-height: 32rem;
   overflow-y: auto;
   background: var(--color-white);
   border: 0.1rem solid var(--sb-color-border-lighter);
@@ -324,7 +323,7 @@
 
   .landing-card {
     max-width: 95%;
-    border-radius: var(--sb-radius-lg);
+    border-radius: var(--radius-lg);
   }
 
   .hsb-hotel-options,
@@ -338,7 +337,6 @@
 
   .common-fields-outer {
     border: none;
-    margin: 0 1.6rem;
   }
 
   .common-field-cell {
@@ -353,7 +351,36 @@
 
   .common-field-inner {
     border: 0.1rem solid var(--sb-color-border);
-    border-radius: var(--sb-radius-sm);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Keep popovers inside the viewport once the search form becomes a
+     two-column layout. Right-column fields open their popovers to the left. */
+  .common-field-cell > .fsb-dropdown,
+  .common-field-cell > .psb-dropdown,
+  .common-field-cell > .csb-dropdown {
+    min-width: min(32rem, calc(100vw - 3.2rem));
+    max-width: calc(100vw - 3.2rem);
+    max-height: min(32rem, calc(100vh - 2rem));
+  }
+
+  .common-field-cell:nth-child(even) > .fsb-dropdown,
+  .common-field-cell:nth-child(even) > .psb-dropdown,
+  .common-field-cell:nth-child(even) > .csb-dropdown {
+    right: 0;
+    left: auto;
+  }
+
+  .common-field-cell > .fsb-calendar-dropdown {
+    width: min(62rem, calc(100vw - 3.2rem));
+    left: 0;
+    right: auto;
+    transform: none;
+  }
+
+  .common-field-cell:nth-child(even) > .fsb-calendar-dropdown {
+    right: 0;
+    left: auto;
   }
 }
 
@@ -364,6 +391,10 @@
     padding: 1rem 1.8rem;
   }
 
+  .common-popular-row{
+    margin: 1rem;
+  }
+  
   .csb-search-btn,
   .psb-search-btn,
   .hsb-search-btn,

@@ -1,111 +1,201 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 
 /**
- * Advanced Custom Hook handling infinite looping via cloned boundary elements.
+ * Production-grade infinite carousel hook.
+ *
+ * Architecture:
+ *  - Track = [tail clones] + [real items] + [head clones]
+ *  - Index starts at cloneOffset (first real item)
+ *  - Navigation is gated by isAnimatingRef → rapid clicks cannot race
+ *  - On transitionend we silently snap from clone → equivalent real index
+ *  - Cards never disappear; the track always has content under the viewport
  */
 export function useOffersSlider(originalOffers, autoScrollInterval = 4500) {
   const [activeTab, setActiveTab] = useState("all");
-  
-  // Filter core offers based on selected category
+
   const filteredOffers = useMemo(() => {
     if (activeTab === "all") return originalOffers;
     return originalOffers.filter((offer) => offer.category === activeTab);
   }, [activeTab, originalOffers]);
 
-  // We determine how many cards are visible simultaneously to know how many to clone.
-  // Defaulting to 3 clones covering the maximum desktop layout requirement.
-  const clonesCount = 3;
+  const realCount = filteredOffers.length;
 
-  // Build the extended list: Original Array + Cloned copies of the first few items
+  // Enough clones to cover max visible cards (3 on desktop)
+  const CLONE_COUNT = Math.min(3, Math.max(1, realCount));
+
+  // [tail clones] + [real] + [head clones]
   const extendedOffers = useMemo(() => {
-    if (filteredOffers.length === 0) return [];
-    const clones = filteredOffers.slice(0, clonesCount);
-    return [...filteredOffers, ...clones];
-  }, [filteredOffers]);
+    if (realCount === 0) return [];
+    if (realCount === 1) return filteredOffers;
 
-  // Start index at 0 (the real first card)
-  const [currentIndex, setCurrentIndex] = useState(0);
+    const headClones = filteredOffers.slice(0, CLONE_COUNT);
+    const tailClones = filteredOffers.slice(-CLONE_COUNT);
+    return [...tailClones, ...filteredOffers, ...headClones];
+  }, [filteredOffers, realCount, CLONE_COUNT]);
+
+  const [currentIndex, setCurrentIndex] = useState(CLONE_COUNT);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
-  const timeoutRef = useRef(null);
 
-  // Safely reset positions if the filtering categories update
+  const isAnimatingRef = useRef(false);
+  const snapTimeoutRef = useRef(null);
+  // Keep latest index accessible inside stable callbacks
+  const indexRef = useRef(currentIndex);
+  indexRef.current = currentIndex;
+
+  // Reset cleanly on category change
   useEffect(() => {
-    setCurrentIndex(0);
-    setIsTransitioning(true);
-  }, [activeTab]);
+    isAnimatingRef.current = false;
+    if (snapTimeoutRef.current) {
+      clearTimeout(snapTimeoutRef.current);
+      snapTimeoutRef.current = null;
+    }
+    setIsTransitioning(false);
+    const start = realCount > 1 ? CLONE_COUNT : 0;
+    setCurrentIndex(start);
+    indexRef.current = start;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setIsTransitioning(true);
+      });
+    });
+  }, [activeTab, realCount, CLONE_COUNT]);
+
+  const goTo = useCallback(
+    (nextIndex) => {
+      if (realCount <= 1) return;
+      // Reject while a transition is in progress – prevents race / empty track
+      if (isAnimatingRef.current) return;
+
+      isAnimatingRef.current = true;
+      setIsTransitioning(true);
+      setCurrentIndex(nextIndex);
+      indexRef.current = nextIndex;
+    },
+    [realCount]
+  );
 
   const handleNext = useCallback(() => {
-    if (filteredOffers.length <= 1) return;
-    
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => prev + 1);
-  }, [filteredOffers.length]);
+    goTo(indexRef.current + 1);
+  }, [goTo]);
 
   const handlePrev = useCallback(() => {
-    if (filteredOffers.length <= 1) return;
+    goTo(indexRef.current - 1);
+  }, [goTo]);
 
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => {
-      // If at the start, instantly jump out to the virtual end clone position
-      if (prev === 0) {
-        setIsTransitioning(false);
-        return filteredOffers.length;
-      }
-      return prev - 1;
-    });
-  }, [filteredOffers.length]);
-
-  // Watch index adjustments to silently snap back when hitting clone limits
-  useEffect(() => {
-    if (filteredOffers.length === 0) return;
-
-    // When sliding past the last real card onto the cloned cards group:
-    if (currentIndex >= filteredOffers.length) {
-      timeoutRef.current = setTimeout(() => {
-        setIsTransitioning(false); // Turn off CSS transitions smoothly
-        setCurrentIndex(0);        // Instantly jump position back to index 0
-      }, 600); // Matches the 0.6s CSS transition speed
+  /**
+   * Called from onTransitionEnd (and a safety timeout).
+   * If we landed on a clone region, disable transition, jump to the
+   * equivalent real index, then re-enable transition on the next frame.
+   */
+  const onTransitionEnd = useCallback(() => {
+    if (realCount <= 1) {
+      isAnimatingRef.current = false;
+      return;
     }
 
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, [currentIndex, filteredOffers.length]);
+    const idx = indexRef.current;
 
-  // Standard Autoplay loop hooks
+    // Past the real items → into head clones
+    if (idx >= realCount + CLONE_COUNT) {
+      setIsTransitioning(false);
+      const target = CLONE_COUNT + (idx - realCount - CLONE_COUNT);
+      setCurrentIndex(target);
+      indexRef.current = target;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsTransitioning(true);
+          isAnimatingRef.current = false;
+        });
+      });
+      return;
+    }
+
+    // Before the real items → into tail clones
+    if (idx < CLONE_COUNT) {
+      setIsTransitioning(false);
+      const target = realCount + idx;
+      setCurrentIndex(target);
+      indexRef.current = target;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsTransitioning(true);
+          isAnimatingRef.current = false;
+        });
+      });
+      return;
+    }
+
+    // Landed on a real item
+    isAnimatingRef.current = false;
+  }, [realCount, CLONE_COUNT]);
+
+  // Safety net if transitionend is missed
   useEffect(() => {
-    if (isPaused || filteredOffers.length <= 1) return;
+    if (!isAnimatingRef.current) return;
 
-    const timer = setInterval(() => {
-      handleNext();
-    }, autoScrollInterval);
+    if (snapTimeoutRef.current) clearTimeout(snapTimeoutRef.current);
+    snapTimeoutRef.current = setTimeout(() => {
+      onTransitionEnd();
+    }, 700);
 
+    return () => {
+      if (snapTimeoutRef.current) clearTimeout(snapTimeoutRef.current);
+    };
+  }, [currentIndex, onTransitionEnd]);
+
+  // Autoplay
+  useEffect(() => {
+    if (isPaused || realCount <= 1) return;
+
+    const timer = setInterval(handleNext, autoScrollInterval);
     return () => clearInterval(timer);
-  }, [isPaused, filteredOffers.length, handleNext, autoScrollInterval]);
+  }, [isPaused, realCount, handleNext, autoScrollInterval]);
 
-  // Swipe Gestures
+  // Swipe
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
-  const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
-  const handleTouchMove = (e) => { touchEndX.current = e.touches[0].clientX; };
-  const handleTouchEnd = () => {
-    if (touchStartX.current - touchEndX.current > 50) handleNext();
-    if (touchStartX.current - touchEndX.current < -50) handlePrev();
-  };
+  const handleTouchStart = useCallback((e) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchEndX.current = e.touches[0].clientX;
+  }, []);
+
+  const handleTouchMove = useCallback((e) => {
+    touchEndX.current = e.touches[0].clientX;
+  }, []);
+
+  const handleTouchEnd = useCallback(() => {
+    const delta = touchStartX.current - touchEndX.current;
+    if (delta > 50) handleNext();
+    else if (delta < -50) handlePrev();
+  }, [handleNext, handlePrev]);
+
+  // Dot indicator index (always 0 … realCount-1)
+  const normalizedIndex =
+    realCount > 0
+      ? ((currentIndex - CLONE_COUNT) % realCount + realCount) % realCount
+      : 0;
 
   return {
     activeTab,
     setActiveTab,
     currentIndex,
-    setCurrentIndex,
+    setCurrentIndex: (dotIdx) => {
+      if (realCount <= 1) return;
+      goTo(CLONE_COUNT + dotIdx);
+    },
     isTransitioning,
     extendedOffers,
-    realOffersCount: filteredOffers.length,
+    realOffersCount: realCount,
     handleNext,
     handlePrev,
     setIsPaused,
+    onTransitionEnd,
+    normalizedIndex,
     touchHandlers: {
       onTouchStart: handleTouchStart,
       onTouchMove: handleTouchMove,

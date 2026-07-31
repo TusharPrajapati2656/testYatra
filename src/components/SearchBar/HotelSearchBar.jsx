@@ -1,27 +1,26 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { defaultHotelSearch } from "../../booking/shared/bookingData";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import "./common.css";
 import "./HotelSearchBar.css";
 
 import { CityField, DateField, RoomsGuestsField } from "./common/SearchFields";
-import OptionPillGroup from "./common//OptionPillGroup/OptionPillGroup";
+import OptionPillGroup from "./common/OptionPillGroup/OptionPillGroup";
 import PopularSuggestions from "./common/PopularSuggestions/PopularSuggestions";
 import SearchButton from "./common/SearchButton";
 import Calendar from "./common/SearchFields/Calendar";
 
 import useHotelSearch from "./hooks/useHotelSearch";
 import { HOTEL_CITIES, HOTEL_POPULAR_DESTINATIONS } from "./data/hotelCities";
-import { HOTEL_PRICE_RANGES } from "./data/hotelPriceRanges";
 import { formatDateDDMMYYYY, getDayName } from "./utils/dateHelpers";
 
+const PRICE_SLIDER_MIN = 0;
+const PRICE_SLIDER_MAX = 50000;
+const PRICE_SLIDER_STEP = 500;
+
 /**
- * HotelSearchBar Component
- * Renders the hotel search bar with customizable city, date ranges, room/guest configuration, and price filters.
- *
- * @param {Object} props
- * @param {Object} [props.initialSearch=defaultHotelSearch] - Initial search state defaults.
- * @param {Function} [props.onSearch] - Callback triggered upon executing search.
+ * HotelSearchBar
+ * City · dates · rooms/guests · price range slider · search.
  */
 export default function HotelSearchBar({
   initialSearch = defaultHotelSearch,
@@ -70,7 +69,23 @@ export default function HotelSearchBar({
     handleSearch,
   } = search;
 
-  // Options for room types / deal modes
+  const [priceMin, setPriceMin] = useState(priceRange?.min ?? PRICE_SLIDER_MIN);
+  const [priceMax, setPriceMax] = useState(priceRange?.max ?? PRICE_SLIDER_MAX);
+
+  // Sync slider thumbs when panel opens
+  useEffect(() => {
+    if (!showPriceDropdown) return;
+    if (priceRange?.min != null && priceRange?.max != null) {
+      setPriceMin(priceRange.min);
+      setPriceMax(
+        priceRange.max === Infinity ? PRICE_SLIDER_MAX : priceRange.max,
+      );
+    } else {
+      setPriceMin(PRICE_SLIDER_MIN);
+      setPriceMax(PRICE_SLIDER_MAX);
+    }
+  }, [showPriceDropdown, priceRange]);
+
   const roomTypeOptions = [
     {
       key: "standard",
@@ -88,13 +103,6 @@ export default function HotelSearchBar({
     },
   ];
 
-  // Options list for the Price Dropdown including the default 'Any Price'
-  const priceOptions = [
-    { label: "Any Price", min: 0, max: Infinity, isAny: true },
-    ...HOTEL_PRICE_RANGES,
-  ];
-
-  // Quick selection handler for popular destinations
   const handlePopularDestination = (dest) => {
     const found = HOTEL_CITIES.find((c) => c.city === dest.city);
     if (found) {
@@ -104,12 +112,62 @@ export default function HotelSearchBar({
     }
   };
 
+  const applyPriceRange = () => {
+    const isDefault =
+      priceMin === PRICE_SLIDER_MIN && priceMax === PRICE_SLIDER_MAX;
+
+    if (isDefault) {
+      setPriceRange(null);
+    } else {
+      setPriceRange({
+        min: priceMin,
+        max: priceMax,
+        label: `₹${priceMin.toLocaleString("en-IN")} – ₹${priceMax.toLocaleString("en-IN")}${
+          priceMax >= PRICE_SLIDER_MAX ? "+" : ""
+        }`,
+      });
+    }
+    setShowPriceDropdown(false);
+  };
+
+  const resetPriceRange = () => {
+    setPriceMin(PRICE_SLIDER_MIN);
+    setPriceMax(PRICE_SLIDER_MAX);
+    setPriceRange(null);
+  };
+
+  const onSearchClick = () => {
+    // Ensure latest slider values are committed before search
+    const isDefault =
+      priceMin === PRICE_SLIDER_MIN && priceMax === PRICE_SLIDER_MAX;
+    const nextRange = isDefault
+      ? null
+      : {
+          min: priceMin,
+          max: priceMax,
+          label: `₹${priceMin.toLocaleString("en-IN")} – ₹${priceMax.toLocaleString("en-IN")}${
+            priceMax >= PRICE_SLIDER_MAX ? "+" : ""
+          }`,
+        };
+
+    if (
+      nextRange?.min !== priceRange?.min ||
+      nextRange?.max !== priceRange?.max
+    ) {
+      setPriceRange(nextRange);
+    }
+
+    handleSearch(onSearch, {
+      priceRange: nextRange,
+      minPrice: nextRange?.min ?? PRICE_SLIDER_MIN,
+      maxPrice: nextRange?.max ?? PRICE_SLIDER_MAX,
+    });
+  };
+
   return (
     <div className="landing-card">
-      {/* TOP NAVIGATION */}
       <ServiceNavbar activeTab="hotels" />
 
-      {/* HOTEL OPTIONS (Standard / Group Deals) */}
       <OptionPillGroup
         options={roomTypeOptions}
         value={groupDeals}
@@ -120,9 +178,7 @@ export default function HotelSearchBar({
         classNames={{ row: "hsb-hotel-options" }}
       />
 
-      {/* MAIN SEARCH FIELDS CONTAINER */}
       <div className="common-fields-outer">
-        {/* CITY SELECTION FIELD */}
         <CityField
           label="City, Property Name Or Location"
           value={city}
@@ -168,7 +224,6 @@ export default function HotelSearchBar({
           }}
         />
 
-        {/* CHECK-IN DATE FIELD WITH CALENDAR COMPONENT */}
         <DateField
           label="Check-In"
           value={checkIn}
@@ -181,8 +236,8 @@ export default function HotelSearchBar({
           fieldRef={startDateRef}
           CalendarComponent={Calendar}
           classNames={{
-            cell: "common-field-cell hsb-date-cell",
-            inner: "common-field-inner hsb-date-label",
+            cell: "common-field-cell",
+            inner: "common-field-inner",
             label: "common-field-label",
             value: "common-big-city",
             subtitle: "common-sub-city",
@@ -191,7 +246,6 @@ export default function HotelSearchBar({
           }}
         />
 
-        {/* CHECK-OUT DATE FIELD WITH CALENDAR COMPONENT */}
         <DateField
           label="Check-Out"
           value={checkOut}
@@ -204,8 +258,8 @@ export default function HotelSearchBar({
           fieldRef={endDateRef}
           CalendarComponent={Calendar}
           classNames={{
-            cell: "common-field-cell hsb-date-cell",
-            inner: "common-field-inner hsb-date-label",
+            cell: "common-field-cell",
+            inner: "common-field-inner",
             label: "common-field-label",
             value: "common-big-city",
             subtitle: "common-sub-city",
@@ -214,7 +268,6 @@ export default function HotelSearchBar({
           }}
         />
 
-        {/* ROOMS & GUESTS FIELD */}
         <RoomsGuestsField
           fieldRef={roomsGuestsRef}
           rooms={rooms}
@@ -229,11 +282,19 @@ export default function HotelSearchBar({
           setShowDropdown={setShowRoomsGuestsDropdown}
         />
 
-        {/* PRICE RANGE DROPDOWN */}
+        {/* PRICE RANGE — dual slider */}
         <div ref={priceRef} className="common-field-cell">
           <div
             className="common-field-inner"
-            onClick={() => setShowPriceDropdown((isOpen) => !isOpen)}
+            onClick={() => setShowPriceDropdown((open) => !open)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setShowPriceDropdown((open) => !open);
+              }
+            }}
           >
             <div className="common-field-label">Price Per Night</div>
             <div className="common-big-city">
@@ -243,48 +304,116 @@ export default function HotelSearchBar({
           </div>
 
           {showPriceDropdown && (
-            <div className="fsb-dropdown hsb-price-dropdown">
-              <div className="hsb-price-options">
-                {priceOptions.map((range) => {
-                  const isActive = range.isAny
-                    ? !priceRange
-                    : priceRange?.label === range.label;
+            <div
+              className="hsb-price-panel"
+              role="dialog"
+              aria-label="Select price range"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <fieldset className="hsb-price-fieldset">
+                <legend className="hsb-price-legend">Price per night</legend>
 
-                  return (
-                  <button
-                    key={range.label}
-                    type="button"
-                    className={`hsb-price-option ${
-                      isActive ? "hsb-price-active" : ""
-                    }`}
-                    onClick={() => {
-                      setPriceRange(range.isAny ? null : range);
-                      setShowPriceDropdown(false);
+                <div className="hsb-price-slider-head">
+                  <span className="hsb-price-slider-value">
+                    ₹{priceMin.toLocaleString("en-IN")}
+                  </span>
+                  <span className="hsb-price-slider-sep">–</span>
+                  <span className="hsb-price-slider-value">
+                    ₹{priceMax.toLocaleString("en-IN")}
+                    {priceMax >= PRICE_SLIDER_MAX ? "+" : ""}
+                  </span>
+                </div>
+
+                <div className="hsb-price-slider-track-wrap">
+                  <div className="hsb-price-slider-track" aria-hidden="true">
+                    <div
+                      className="hsb-price-slider-range"
+                      style={{
+                        left: `${
+                          ((priceMin - PRICE_SLIDER_MIN) /
+                            (PRICE_SLIDER_MAX - PRICE_SLIDER_MIN)) *
+                          100
+                        }%`,
+                        width: `${
+                          ((priceMax - priceMin) /
+                            (PRICE_SLIDER_MAX - PRICE_SLIDER_MIN)) *
+                          100
+                        }%`,
+                      }}
+                    />
+                  </div>
+
+                  <input
+                    type="range"
+                    className="hsb-price-slider-input hsb-price-slider-input--min"
+                    min={PRICE_SLIDER_MIN}
+                    max={PRICE_SLIDER_MAX}
+                    step={PRICE_SLIDER_STEP}
+                    value={priceMin}
+                    aria-label="Minimum price"
+                    onChange={(e) => {
+                      const next = Number(e.target.value);
+                      setPriceMin(Math.min(next, priceMax - PRICE_SLIDER_STEP));
                     }}
+                  />
+
+                  <input
+                    type="range"
+                    className="hsb-price-slider-input hsb-price-slider-input--max"
+                    min={PRICE_SLIDER_MIN}
+                    max={PRICE_SLIDER_MAX}
+                    step={PRICE_SLIDER_STEP}
+                    value={priceMax}
+                    aria-label="Maximum price"
+                    onChange={(e) => {
+                      const next = Number(e.target.value);
+                      setPriceMax(Math.max(next, priceMin + PRICE_SLIDER_STEP));
+                    }}
+                  />
+                </div>
+
+                <div className="hsb-price-slider-labels">
+                  <span>₹{PRICE_SLIDER_MIN.toLocaleString("en-IN")}</span>
+                  <span>₹{PRICE_SLIDER_MAX.toLocaleString("en-IN")}+</span>
+                </div>
+
+                <div className="hsb-price-slider-actions">
+                  <button
+                    type="button"
+                    className="hsb-price-reset-btn"
+                    onClick={resetPriceRange}
                   >
-                    {range.label}
+                    Reset
                   </button>
-                  );
-                })}
-              </div>
+                  <button
+                    type="button"
+                    className="hsb-price-apply-btn"
+                    onClick={applyPriceRange}
+                  >
+                    Apply
+                  </button>
+                </div>
+              </fieldset>
             </div>
           )}
         </div>
       </div>
 
-      {/* POPULAR DESTINATIONS & SEARCH ACTION */}
       <div className="common-bottom-section">
-        <PopularSuggestions
-          items={HOTEL_POPULAR_DESTINATIONS}
-          getLabel={(dest) => dest.city}
-          getKey={(dest, i) => i}
-          onSelect={handlePopularDestination}
-          rowClassName="common-popular-row"
-          itemClassName="common-popular-btn"
-        />
+        <div className="common-filter-box">
+          <div className="common-fare-row" />
+          <PopularSuggestions
+            items={HOTEL_POPULAR_DESTINATIONS}
+            getLabel={(dest) => dest.city}
+            getKey={(dest, i) => i}
+            onSelect={handlePopularDestination}
+            rowClassName="common-popular-row"
+            itemClassName="common-popular-btn"
+          />
+        </div>
 
         <SearchButton
-          onSearch={() => handleSearch(onSearch)}
+          onSearch={onSearchClick}
           label="Search Hotels"
           classNames={{
             wrapper: "common-searching-btn",

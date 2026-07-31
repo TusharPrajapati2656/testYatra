@@ -31,9 +31,8 @@ export default function WhyChooseUs({ pageType = "visa" }) {
 
   return (
     <section className="why-choose-us">
-      <div className="why-choose-us__container">
         <header className="why-choose-us__header">
-          <span className="why-choose-us__badge">{currentPageData.badge}</span>
+          <h1 className="why-choose-us__badge">{currentPageData.badge}</h1>
         </header>
 
         <div className="why-choose-us__grid">
@@ -41,7 +40,6 @@ export default function WhyChooseUs({ pageType = "visa" }) {
             <FeatureCard key={feature.id} feature={feature} />
           ))}
         </div>
-      </div>
     </section>
   );
 }

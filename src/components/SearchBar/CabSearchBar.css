@@ -89,7 +89,7 @@
   transition: var(--sb-transition-fast);
   border-bottom: 0.2rem solid var(--sb-color-divider);
   text-align: left;
-  color: var(--sb-color-ink);
+  color: var(--ink);
 }
 
 .csb-dropdown-item i {
@@ -109,7 +109,7 @@
 .csb-dropdown-empty {
   padding: 3.2rem;
   font-size: 2.6rem;
-  color: var(--sb-color-muted);
+  color: var(--muted);
   text-align: center;
 }
 
