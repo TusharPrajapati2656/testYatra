@@ -96,14 +96,6 @@
 /* =======================
    RESULTS
 ======================= */
-
-.sb-result-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:2rem;
-}
-
 .sb-sort{
   display:flex;
   align-items:center;
@@ -640,13 +632,6 @@
     flex-direction:column;
     gap:1.2rem;
   }
-
-  .sb-result-head{
-    flex-direction:column;
-    gap:1.6rem;
-    align-items:flex-start;
-  }
-
   .sb-flight-badges{
     flex-wrap:wrap;
     padding:1.2rem 1.6rem 0;

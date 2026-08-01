@@ -49,9 +49,31 @@
 }
 
 .sb-hd-header-meta h1 {
+  text-transform: capitalize;
   font-size: 2.4rem;
+  font-weight: var(--fw-bold);
   margin: 0;
   color: #1a2b3c;
+}
+
+.sb-hd-property-title {
+  min-width: 0;
+}
+
+.sb-hd-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0;
+  color: #64748b;
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+.sb-hd-address i {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  color: var(--color-primary);
 }
 
 .sb-hd-rating-header {
@@ -64,8 +86,8 @@
 }
 
 .sb-hd-rating-badge {
-  font-size: var(--fs-small, 1.3rem);
-  color: var(--blue, var(--color-primary));
+  font-size: var(--fs-small);
+  color: var(--color-primary);
 }
 
 .sb-hd-rating-header b {
@@ -511,7 +533,6 @@
   transform: rotate(180deg);
 }
 
-/* Dropdown Menu */
 .sb-dropdown-menu {
   position: absolute;
   top: calc(100% + 0.6rem);
@@ -528,6 +549,26 @@
   overflow-y: auto;
   margin: 0;
   animation: sbFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.sb-dropdown-menu::-webkit-scrollbar {
+  width: 0.6rem;
+}
+
+.sb-dropdown-menu::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 1.2rem;
+}
+
+.sb-dropdown-menu::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 1.2rem;
+}
+
+.sb-dropdown-menu::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 .sb-dropdown-item {
@@ -609,25 +650,14 @@
 }
 
 .sb-hd-calendar-popover {
-  min-width: 40rem;
+  width: min(34rem, calc(100vw - 2rem));
   position: absolute;
   top: calc(100% + 0.8rem);
   right: -2.5rem;
   z-index: 60;
   border-radius: 1.6rem;
   box-shadow: 0 1.2rem 3.6rem rgba(15, 23, 42, 0.2);
-  animation: sbFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes sbFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-0.6rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  /* animation: sbFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); */
 }
 
 /* ==========================================
@@ -1378,7 +1408,9 @@
   border-radius: 1.2rem;
   border: 0.1rem solid #e2e8f0;
   box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
   flex-shrink: 0;
 }
 
@@ -1415,7 +1447,7 @@
   color: var(--color-primary);
 }
 
-.sb-hd-reviews-container{
+.sb-hd-reviews-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
   gap: 3rem;
@@ -1646,6 +1678,16 @@
   }
 }
 
+@media (max-width: 992px) {
+  .sb-hd-calendar-popover {
+    width: 100%;
+    max-width: 50rem;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%);
+  }
+}
+
 @media (max-width: 900px) {
   .sb-hd-room-card {
     grid-template-columns: 1fr;
@@ -1670,6 +1712,10 @@
     align-items: flex-start;
     margin-bottom: 1.2rem;
   }
+  .sb-hd-calendar-popover {
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 @media (max-width: 768px) {
@@ -1686,7 +1732,7 @@
   .sb-hd-dates-row {
     grid-template-columns: 1fr;
   }
-  .sb-hd-gallery-thumbs{
+  .sb-hd-gallery-thumbs {
     grid-template-columns: 1fr 1fr 1fr;
     max-height: 15rem;
   }
@@ -1703,7 +1749,7 @@
   }
 }
 @media (max-width: 576px) {
-    .sb-hd-header-meta {
+  .sb-hd-header-meta {
     flex-direction: column;
     align-items: flex-start;
   }

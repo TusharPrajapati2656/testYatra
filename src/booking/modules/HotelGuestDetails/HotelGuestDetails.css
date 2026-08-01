@@ -192,10 +192,6 @@
   width: 11rem;
   flex-shrink: 0;
   height: 4.2rem;
-  padding: 0 var(--space-2, 0.8rem);
-  border: var(--border-default);
-  border-radius: var(--radius-sm, 0.6rem);
-  background: var(--color-surface-alt, #f5f7fa);
   font-family: inherit;
   font-size: var(--fs-small, 1.3rem);
   font-weight: var(--fw-semibold, 600);
@@ -279,17 +275,34 @@
 /* Responsive — shared breakpoints only */
 @media (max-width: 900px) {
   .hgd-layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4, 1.6rem);
+  }
+
+  .hgd-main {
+    display: contents;
+  }
+  .hgd-card {
+    width: 100%;
   }
 
   .hgd-sidebar {
+    width: 100%;
     position: static;
+    order: 10;
+  }
+
+  .hgd-cta-row {
+    order: 20;
+    width: 100%;
   }
 }
 
 @media (max-width: 768px) {
   .hgd-layout {
-    padding: var(--space-4, 1.6rem) var(--space-3, 1.2rem) var(--space-8, 3.2rem);
+    padding: var(--space-4, 1.6rem) var(--space-3, 1.2rem)
+      var(--space-8, 3.2rem);
     gap: var(--space-4, 1.6rem);
   }
 
@@ -297,16 +310,35 @@
     padding: var(--space-4, 1.6rem);
   }
 
+  .hgd-contact-grid,
+  .hgd-gst-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hgd-guest-grid {
+    grid-template-columns: 10rem 1fr;
+  }
+
+  .hgd-guest-grid > div:nth-child(3) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
   .hgd-guest-grid,
   .hgd-contact-grid,
   .hgd-gst-grid {
     grid-template-columns: 1fr;
   }
+
+  .hgd-guest-grid > div:nth-child(3) {
+    grid-column: span 1;
+  }
 }
 
 @media (max-width: 480px) {
   .hgd-phone-row {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   .hgd-country-code {
@@ -322,4 +354,112 @@
     height: 3.4rem;
     font-size: var(--fs-small, 1.3rem);
   }
+}
+
+/* CustomSelect Styling */
+.hgd-custom-select-container {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: visible; /* allow the dropdown list to render outside the container */
+  z-index: 1;
+}
+
+.hgd-custom-select-container.is-open {
+  z-index: 100; /* elevate above sibling grid items and form fields when open */
+}
+
+.hgd-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.4rem;
+  padding: 0 1.2rem;
+  background: #ffffff;
+  border: 0.1rem solid var(--sb-color-border, #cbd5e1);
+  border-radius: 0.8rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.4rem;
+  color: #0f172a;
+  transition: all 0.2s ease;
+}
+
+.hgd-select-trigger:hover,
+.hgd-custom-select-container.is-open .hgd-select-trigger {
+  border-color: #3a7ca5;
+}
+
+.hgd-select-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hgd-select-arrow {
+  font-size: 1.2rem;
+  color: #64748b;
+  transition: transform 0.2s ease;
+}
+
+.hgd-custom-select-container.is-open .hgd-select-arrow {
+  transform: rotate(180deg);
+}
+
+.hgd-select-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 0.1rem solid #cbd5e1;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.12);
+  max-height: 20rem;
+  overflow-y: auto; /* list itself scrolls */
+  z-index: 9999; /* above modal overlay + all other stacking layers */
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0;
+}
+
+.hgd-country-code .hgd-select-menu {
+  min-width: 13rem;
+  width: max-content;
+  max-width: 20rem;
+  left: 0;
+  right: auto;
+}
+
+.hgd-select-menu::-webkit-scrollbar {
+  width: 0.5rem;
+}
+
+.hgd-select-menu::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 0.4rem;
+}
+
+.hgd-select-menu::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 0.4rem;
+}
+
+.hgd-select-menu::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.hgd-select-option {
+  padding: 0.8rem 1.2rem;
+  font-size: 1.3rem;
+  color: #1e293b;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.hgd-select-option:hover,
+.hgd-select-option.is-selected {
+  background: #f0f7ff;
+  color: #3a7ca5;
+  font-weight: 600;
 }

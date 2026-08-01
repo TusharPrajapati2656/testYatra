@@ -1,5 +1,13 @@
 import { COUNTRY_CODES } from "../HotelGuestDetails";
+import CustomSelect from "./CustomSelect";
 import "../styles/guest-form.css";
+
+const TITLE_OPTIONS = [
+  { value: "Mr", label: "Mr" },
+  { value: "Ms", label: "Ms" },
+  { value: "Mrs", label: "Mrs" },
+  { value: "Dr", label: "Dr" },
+];
 
 export default function AddGuestModal({
   open,
@@ -43,19 +51,13 @@ export default function AddGuestModal({
                 Title <span className="hgd-req-star">*</span>
               </label>
               <div className="hgd-input-wrap">
-                <select
+                <CustomSelect
                   id="modal-title"
                   value={modalGuest.title}
-                  onChange={(e) => onChange("title", e.target.value)}
+                  options={TITLE_OPTIONS}
+                  onChange={(val) => onChange("title", val)}
                   onBlur={() => onBlur("title")}
-                  aria-invalid={Boolean(fieldError("title"))}
-                >
-                  <option value="">Select</option>
-                  <option value="Mr">Mr</option>
-                  <option value="Ms">Ms</option>
-                  <option value="Mrs">Mrs</option>
-                  <option value="Dr">Dr</option>
-                </select>
+                />
                 {isFieldValid("title") && (
                   <i className="bi bi-check-circle-fill hgd-valid-icon" />
                 )}
@@ -124,18 +126,12 @@ export default function AddGuestModal({
             >
               <label htmlFor="modal-phone">Mobile (optional)</label>
               <div className="hgd-phone-row">
-                <select
+                <CustomSelect
                   value={modalGuest.countryCode}
-                  onChange={(e) => onChange("countryCode", e.target.value)}
+                  options={COUNTRY_CODES}
+                  onChange={(val) => onChange("countryCode", val)}
                   className="hgd-country-code"
-                  aria-label="Country code"
-                >
-                  {COUNTRY_CODES.map((c) => (
-                    <option key={c.value} value={c.value}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
+                />
                 <div className="hgd-input-wrap hgd-input-grow">
                   <input
                     id="modal-phone"

@@ -129,15 +129,21 @@ export default function useHotelSearch({ initialSearch, cities }) {
   const handleCheckInSelect = (newDate) => {
     setCheckIn(newDate);
     setShowCheckInCalendar(false);
-    if (new Date(newDate) >= new Date(checkOut)) {
-      const nextDay = new Date(newDate);
+    if (!checkOut || newDate >= checkOut) {
+      const nextDay = new Date(`${newDate}T00:00:00`);
       nextDay.setDate(nextDay.getDate() + 1);
       setCheckOut(toISODateString(nextDay));
     }
   };
 
   const handleCheckOutSelect = (newDate) => {
-    setCheckOut(newDate);
+    if (!newDate || newDate <= checkIn) {
+      const nextDay = new Date(`${checkIn}T00:00:00`);
+      nextDay.setDate(nextDay.getDate() + 1);
+      setCheckOut(toISODateString(nextDay));
+    } else {
+      setCheckOut(newDate);
+    }
     setShowCheckOutCalendar(false);
   };
 

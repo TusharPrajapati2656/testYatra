@@ -1,8 +1,8 @@
 import { useState, useCallback, useMemo } from "react";
-import { EMAIL_REGEX } from "../constants";
 import {
   sanitizeName,
   sanitizePhone,
+  sanitizeEmail,
   validateGuestField,
   validateContactField,
 } from "../helpers";
@@ -47,7 +47,10 @@ export function useGuestForm({ guest, setGuest, contact, setContact }) {
 
   const onContactChange = useCallback(
     (key, raw) => {
-      const value = key === "phone" ? sanitizePhone(raw) : raw;
+      const value =
+        key === "phone" ? sanitizePhone(raw)
+        : key === "email" ? sanitizeEmail(raw)
+        : raw;
       updateContact({ [key]: value });
     },
     [updateContact],
@@ -70,17 +73,13 @@ export function useGuestForm({ guest, setGuest, contact, setContact }) {
   );
 
   const isGuestOk = useCallback(
-    (key) => Boolean(guest?.[key] && String(guest[key]).trim()),
-    [guest],
+    (key) => !validateGuestField(key, guest?.[key]),
+    [guest]
   );
 
   const isContactOk = useCallback(
-    (key) => {
-      if (key === "email") return EMAIL_REGEX.test(contact?.email || "");
-      if (key === "phone") return (contact?.phone || "").length >= 10;
-      return false;
-    },
-    [contact],
+    (key) => !validateContactField(key, contact?.[key]),
+    [contact]
   );
 
   const firstInvalidField = useMemo(() => {

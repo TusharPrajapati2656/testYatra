@@ -1,7 +1,7 @@
 .hyperlink {
     max-width: 144rem;
   margin: 0 auto;
-  padding: var(--space-12) 2rem;
+  padding: var(--space-10) 2rem;
   background-color: var(--color-surface-alt);
 }
 

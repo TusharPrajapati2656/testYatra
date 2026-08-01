@@ -910,6 +910,10 @@
     grid-template-columns: 1fr;
   }
 
+  .hp-hotel-img{
+    height: 18rem;
+  }
+
   .hp-payment-tabs {
     flex-direction: row;
     overflow-x: auto;

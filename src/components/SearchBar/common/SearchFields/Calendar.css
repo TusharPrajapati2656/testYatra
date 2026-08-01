@@ -19,7 +19,6 @@
   flex-direction: column;
 }
 
-
 .fsb-calendar-header {
   display: flex;
   align-items: center;
@@ -29,33 +28,32 @@
   font-weight: 800;
 }
 
-.fsb-calendar-header span{
-    font-size:1.6rem;
-    text-transform: capitalize;
-    font-weight:700;
-    color:#222;
+.fsb-calendar-header span {
+  font-size: 1.6rem;
+  text-transform: capitalize;
+  font-weight: 700;
+  color: #222;
 }
 
-.fsb-calendar-header button{
+.fsb-calendar-header button {
+  width: 4rem;
+  height: 4rem;
 
-    width:4rem;
-    height:4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+  border: none;
 
-    border:none;
+  border-radius: 50%;
 
-    border-radius:50%;
+  background: #f6f7fb;
 
-    background:#f6f7fb;
+  color: var(--color-primary);
 
-    color:var(--color-primary);
+  transition: 0.25s;
 
-    transition:.25s;
-
-    cursor:pointer;
+  cursor: pointer;
 }
 
 .fsb-calendar-header button:hover {
@@ -195,7 +193,7 @@
   .fsb-calendar-month:nth-child(2) {
     display: none;
   }
-  
+
   .fsb-calendar-header {
     margin-bottom: 1.2rem;
   }
@@ -217,6 +215,7 @@
 ========================================== */
 @media (max-width: 768px) {
   .fsb-calendar-dropdown {
+    width: 100%;
     max-width: 40rem;
     border-radius: 1.4rem;
   }
@@ -311,7 +310,6 @@
    Small Mobile
 ========================================== */
 @media (max-width: 420px) {
-
   .fsb-calendar {
     padding: 1rem;
     gap: 1rem;
@@ -384,4 +382,8 @@
   .fsb-calendar-footer button {
     font-size: 1rem;
   }
+}
+
+.fsb-single-month .fsb-calendar-months {
+  grid-template-columns: 1fr;
 }

@@ -22,7 +22,9 @@ export default function Home({ search, setSearch }) {
   return (
     <>
       <main className="pb-page">
-        <Header />
+        <div className="sb-header-wrapper">
+          <Header />
+        </div>
         <section className="home-search-section">
           <PackageSearchBar initialSearch={search} onSearch={setSearch} />
         </section>
@@ -35,9 +37,7 @@ export default function Home({ search, setSearch }) {
       <FeaturedPackages />
      
 
-      <section className="why-choose--us">
         <WhyChooseUs pageType="packages"/>
-      </section>
 
 
       <InternalLinkSection

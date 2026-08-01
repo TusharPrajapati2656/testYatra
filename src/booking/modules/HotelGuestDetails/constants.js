@@ -7,9 +7,6 @@ export const EMPTY_GUEST = {
   countryCode: "+91",
 };
 
-export const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-export const NAME_REGEX = /^[a-zA-Z\s'-]{2,}$/;
-
 export const TAX_RATE = 0.12;
 export const INSURANCE_PER_NIGHT = 199;
 export const SPECIAL_REQUEST_MAX = 500;

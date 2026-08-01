@@ -3,13 +3,12 @@
    PAGE / CARD WRAPPERS
    ========================================================================== */
 
-
 .home-search-section,
 .sb-cab-search-page,
 .sb-hotel-search-page,
 .sb-home-search {
   max-width: 144rem;
-  margin: 8rem auto;
+  margin: rem auto;
   margin-bottom: 0;
   padding-top: 2.75rem;
 }
@@ -22,7 +21,6 @@
   box-shadow: var(--sb-shadow-card);
   overflow: visible;
 }
-
 
 /* ==========================================================================
    BOTTOM SECTION LAYOUT
@@ -159,7 +157,7 @@
 .common-field-inner {
   text-align: center;
   min-height: 8rem;
-  padding: 0.8rem   1rem;
+  padding: 0.8rem 1rem;
   cursor: pointer;
   transition: var(--sb-transition-base);
   width: 100%;
@@ -224,7 +222,7 @@
   margin-bottom: 1rem;
 }
 
-.common-popular-row{
+.common-popular-row {
   height: min-content;
   display: flex;
   justify-content: start;
@@ -258,7 +256,6 @@
   color: var(--color-white);
 }
 
-
 /* Base dropdown box, shared by the Dropdown component (via CityField) and
    by Hotel/Cab/Package's calendar popups, which reuse this exact class on
    a plain wrapper div. Previously lived only in FlightSearchBar.css, so
@@ -267,7 +264,6 @@
 .fsb-dropdown {
   position: absolute;
   top: calc(100% + 0.4rem);
-  z-index: 200;
   min-width: 32rem;
   overflow-y: auto;
   background: var(--color-white);
@@ -276,6 +272,7 @@
   box-shadow: var(--sb-shadow-dropdown);
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary) var(--sb-color-scrollbar-track);
+  z-index: 200;
 }
 
 .fsb-dropdown::-webkit-scrollbar {
@@ -350,6 +347,8 @@
   }
 
   .common-field-inner {
+    padding: 0;
+    margin: 0.2rem;
     border: 0.1rem solid var(--sb-color-border);
     border-radius: var(--radius-sm);
   }
@@ -359,8 +358,10 @@
   .common-field-cell > .fsb-dropdown,
   .common-field-cell > .psb-dropdown,
   .common-field-cell > .csb-dropdown {
-    min-width: min(32rem, calc(100vw - 3.2rem));
-    max-width: calc(100vw - 3.2rem);
+    width: 100%;
+    max-width: 50rem;
+    left: 50%;
+    transform: translate(-50%);
     max-height: min(32rem, calc(100vh - 2rem));
   }
 
@@ -376,6 +377,7 @@
     left: 0;
     right: auto;
     transform: none;
+    max-height: none;
   }
 
   .common-field-cell:nth-child(even) > .fsb-calendar-dropdown {
@@ -391,10 +393,10 @@
     padding: 1rem 1.8rem;
   }
 
-  .common-popular-row{
+  .common-popular-row {
     margin: 1rem;
   }
-  
+
   .csb-search-btn,
   .psb-search-btn,
   .hsb-search-btn,
@@ -406,7 +408,7 @@
     border: none;
     margin: 0 1.5rem;
   }
-  .common-bottom-section{
+  .common-bottom-section {
     grid-template-columns: 1fr;
   }
 

@@ -1,5 +1,13 @@
 import { COUNTRY_CODES } from "../hotelGuestDetails";
+import CustomSelect from "./CustomSelect";
 import "../styles/guest-form.css";
+
+const TITLE_OPTIONS = [
+  { value: "Mr", label: "Mr" },
+  { value: "Ms", label: "Ms" },
+  { value: "Mrs", label: "Mrs" },
+  { value: "Dr", label: "Dr" },
+];
 
 export default function GuestDetailsForm({
   guest,
@@ -60,18 +68,13 @@ export default function GuestDetailsForm({
         <div className={`hgd-field ${guestError("title") ? "is-error" : ""}`}>
           <label>Title</label>
           <div className="hgd-input-wrap">
-            <select
+            <CustomSelect
               id="guest-title"
               value={guest?.title || ""}
-              onChange={(e) => onGuestChange("title", e.target.value)}
+              options={TITLE_OPTIONS}
+              onChange={(val) => onGuestChange("title", val)}
               onBlur={() => handleBlur("guest-title")}
-            >
-              <option value="">Select</option>
-              <option value="Mr">Mr</option>
-              <option value="Ms">Ms</option>
-              <option value="Mrs">Mrs</option>
-              <option value="Dr">Dr</option>
-            </select>
+            />
             {isGuestOk("title") && (
               <i className="bi bi-check-circle-fill hgd-valid-icon" />
             )}
@@ -127,21 +130,17 @@ export default function GuestDetailsForm({
       <div className="hgd-contact-section">
         <h4>Contact for booking updates</h4>
         <div className="hgd-form-grid hgd-contact-grid">
-          <div className={`hgd-field ${contactError("phone") ? "is-error" : ""}`}>
+          <div
+            className={`hgd-field ${contactError("phone") ? "is-error" : ""}`}
+          >
             <label>Mobile Number</label>
             <div className="hgd-phone-row">
-              <select
+              <CustomSelect
                 value={contact?.countryCode || "+91"}
-                onChange={(e) => onContactChange("countryCode", e.target.value)}
+                options={COUNTRY_CODES}
+                onChange={(val) => onContactChange("countryCode", val)}
                 className="hgd-country-code"
-                aria-label="Country code"
-              >
-                {COUNTRY_CODES.map((c) => (
-                  <option key={c.value} value={c.value}>
-                    {c.label}
-                  </option>
-                ))}
-              </select>
+              />
               <div className="hgd-input-wrap hgd-input-grow">
                 <input
                   id="contact-phone"
@@ -149,6 +148,20 @@ export default function GuestDetailsForm({
                   maxLength={10}
                   value={contact?.phone || ""}
                   onChange={(e) => onContactChange("phone", e.target.value)}
+                  onKeyDown={(e) => {
+                    // Block non-digits entirely
+                    if (
+                      !/^\d$/.test(e.key) &&
+                      !["Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab"].includes(e.key)
+                    ) {
+                      e.preventDefault();
+                      return;
+                    }
+                    // Block 0-5 as the very first digit
+                    if (!contact?.phone && /^[0-5]$/.test(e.key)) {
+                      e.preventDefault();
+                    }
+                  }}
                   onBlur={() => handleBlur("contact-phone")}
                   placeholder="10-digit number"
                   inputMode="numeric"
@@ -164,7 +177,9 @@ export default function GuestDetailsForm({
             )}
           </div>
 
-          <div className={`hgd-field ${contactError("email") ? "is-error" : ""}`}>
+          <div
+            className={`hgd-field ${contactError("email") ? "is-error" : ""}`}
+          >
             <label>Email</label>
             <div className="hgd-input-wrap">
               <input
@@ -172,6 +187,12 @@ export default function GuestDetailsForm({
                 type="email"
                 value={contact?.email || ""}
                 onChange={(e) => onContactChange("email", e.target.value)}
+                onKeyDown={(e) => { if (e.key === " ") e.preventDefault(); }}
+                onPaste={(e) => {
+                  e.preventDefault();
+                  const pasted = e.clipboardData.getData("text").replace(/\s/g, "");
+                  onContactChange("email", (contact?.email || "") + pasted);
+                }}
                 onBlur={() => handleBlur("contact-email")}
                 placeholder="email@example.com"
                 autoComplete="email"
@@ -279,7 +300,11 @@ export default function GuestDetailsForm({
         </div>
       )}
 
-      <button type="button" className="hgd-add-guest-btn" onClick={openGuestModal}>
+      <button
+        type="button"
+        className="hgd-add-guest-btn"
+        onClick={openGuestModal}
+      >
         <i className="bi bi-person-plus-fill" />
         Add another guest
       </button>

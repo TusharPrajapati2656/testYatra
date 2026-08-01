@@ -555,6 +555,14 @@
    Breakpoints follow the Bootstrap grid scale:
    xs (<57.6rem) / sm (>=57.6rem) / md (>=76.8rem) / lg (>=99.2rem) / xl (>=120rem)
    ========================================================================== */
+@media (max-width: 992px){
+  .hsb-price-panel{
+    width: 100%;
+    max-width: 50rem;
+    left: 50%;
+    transform: translate(-50%);
+  }
+}
 
    @media (max-width: 480px) {
   .hsb-price-panel {

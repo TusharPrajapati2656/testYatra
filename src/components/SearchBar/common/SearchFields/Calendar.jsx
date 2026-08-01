@@ -22,7 +22,7 @@ const getMonthDays = (date) => {
   return dates;
 };
 
-export default function Calendar({ selectedDate, onDateSelect, minDate }) {
+export default function Calendar({ selectedDate, onDateSelect, minDate, singleMonth = false }) {
   const [currentMonth, setCurrentMonth] = useState(
     new Date(selectedDate || Date.now()),
   );
@@ -113,7 +113,7 @@ export default function Calendar({ selectedDate, onDateSelect, minDate }) {
   };
 
   return (
-    <div className="fsb-calendar">
+    <div className={`fsb-calendar ${singleMonth ? "fsb-single-month" : ""}`}>
       <div className="fsb-calendar-header">
         <button onClick={previousMonth}>
           <i className="bi bi-chevron-left" />
@@ -129,7 +129,7 @@ export default function Calendar({ selectedDate, onDateSelect, minDate }) {
       <div className="fsb-calendar-months">
         {renderMonth(currentMonth)}
 
-        {renderMonth(
+        {!singleMonth && renderMonth(
           new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1),
         )}
       </div>

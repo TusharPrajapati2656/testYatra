@@ -14,7 +14,9 @@ export default function HotelHome({ hotelSearch, setHotelSearch }) {
   return (
     <>
       <div className="sb-app-bg sb-hotel-home-bg">
-        <Header />
+        <div className="sb-header-wrapper">
+          <Header />
+        </div>
         <main className="sb-hotel-search-page">
           <HotelSearchBar
             initialSearch={hotelSearch}
@@ -23,21 +25,23 @@ export default function HotelHome({ hotelSearch, setHotelSearch }) {
         </main>
       </div>
 
-        <HotelResultsSection />
+      <HotelResultsSection />
 
       <OffersSection />
 
       {/* <WhyChooseUs pageType="hotels" /> */}
 
-        <DestinationCards
-          title="Featured stays"
-          subtitle="Popular hotels in top cities"
-          limit={8}
-        />
+      <DestinationCards
+        title="Featured stays"
+        subtitle="Popular hotels in top cities"
+        limit={8}
+      />
 
-        <FooterLinks />
+      <FooterLinks />
 
-        <FAQSection />
+        <WhyChooseUs pageType="hotels" />
+
+      <FAQSection />
     </>
   );
 }

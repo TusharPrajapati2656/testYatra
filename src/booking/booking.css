@@ -15,14 +15,29 @@ body {
   position: relative;
   z-index: 20;
   border-radius: 0 0 1.2rem 1.2rem;
-  transition: padding 240ms ease, background-color 240ms ease,
-    box-shadow 240ms ease, color 180ms ease, border-radius 240ms ease;
+  transition:
+    padding 240ms ease,
+    background-color 240ms ease,
+    box-shadow 240ms ease,
+    color 180ms ease,
+    border-radius 240ms ease;
   will-change: padding, background-color, box-shadow;
 }
 .sb-header-hero {
   background: transparent;
   border: 0;
   color: var(--color-white);
+}
+.sb-header-wrapper {
+  height: 7.6rem;
+}
+.sb-header-wrapper .sb-header {
+  margin-bottom: 0;
+}
+@media (max-width: 768px) {
+  .sb-header-wrapper {
+    height: 10.6rem;
+  }
 }
 .sb-header.is-sticky {
   position: fixed;
@@ -90,8 +105,14 @@ body {
   animation: sb-service-links-enter 240ms ease-out both;
 }
 @keyframes sb-service-links-enter {
-  from { opacity: 0; transform: translate(-50%, -0.5rem); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+  from {
+    opacity: 0;
+    transform: translate(-50%, -0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .sb-header,
@@ -490,9 +511,7 @@ body {
   box-shadow: none;
 }
 
-
-
-.result-search-btn{
+.result-search-btn {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -633,23 +652,6 @@ body {
   font-size: 1.7rem;
   margin-bottom: 0.4rem;
   color: #758b9d;
-}
-.sb-result-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 1.6rem;
-  text-transform: capitalize;
-}
-
-.sb-result-head h2{
-  font-size: var(--fs-h1);
-}
-
-.sb-result-head p {
-  margin: 0.4rem 0 0;
-  color: var(--muted);
-  font-size: var(--fs-small);
 }
 .sb-leg-tabs button {
   background-color: var(--blue);
@@ -1287,10 +1289,10 @@ body {
   top: 1.8rem;
   height: max-content;
 }
-@media screen and (min-width:902px) {
+@media screen and (min-width: 902px) {
   .sb-checkout-side {
     margin-top: 70px;
-}
+  }
 }
 .sb-price-card,
 .sb-promo {
@@ -1990,11 +1992,6 @@ body {
   .sb-results-layout {
     width: 94%;
     margin-top: 1.8rem;
-  }
-  .sb-result-head {
-    align-items: center;
-    flex-direction: column;
-    gap: 1rem;
   }
   .sb-sort {
     width: 100%;

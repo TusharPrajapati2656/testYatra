@@ -174,7 +174,7 @@ export default function SearchForm({
                     existing[i] || {
                       from: fallbackFrom,
                       to: fallbackTo,
-                      date: offsetDate(14 + i * 2),
+                      date: offsetDate(i * 2),
                     }
                   );
                 });

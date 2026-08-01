@@ -14,10 +14,7 @@ import {
   defaultGst,
   defaultEmergencyContact,
 } from "../pages/Package/shared/packageData";
-import {
-  defaultCabSearch,
-  defaultRider,
-} from "../pages/Cab/shared/cabData";
+import { defaultCabSearch, defaultRider } from "../pages/Cab/shared/cabData";
 import { defaultVisaApplicant } from "../pages/Visa/shared/visaData";
 import Footer from "../components/common/Footer/Footer";
 import "../pages/Package/shared/flow.css";
@@ -51,7 +48,10 @@ export default function BookingApp() {
   const [selectedSeats, setSelectedSeats] = useState([]);
   // { meals: MealSelection[], baggage: BaggageOption|null } — set when
   // leaving /seats, read on /payment to build the real booking payload.
-  const [bookingAddons, setBookingAddons] = useState({ meals: [], baggage: null });
+  const [bookingAddons, setBookingAddons] = useState({
+    meals: [],
+    baggage: null,
+  });
   const [hotelSearch, setHotelSearch] = useState(defaultHotelSearch);
   const [hotelBooking, setHotelBooking] = useState({ hotel: null, nights: 1 });
   const [hotelGuest, setHotelGuest] = useState({
@@ -63,12 +63,17 @@ export default function BookingApp() {
   const [hotelPromo, setHotelPromo] = useState(false);
   const [hotelConfirmation, setHotelConfirmation] = useState(null);
   const [packageSearch, setPackageSearch] = useState(defaultPackageSearch);
-  const [packageBooking, setPackageBooking] = useState({ packageId: null, title: null });
+  const [packageBooking, setPackageBooking] = useState({
+    packageId: null,
+    title: null,
+  });
   const [packageCustomize, setPackageCustomize] = useState(defaultCustomize);
   const [packageTraveller, setPackageTraveller] = useState(defaultTraveller);
   const [packageContact, setPackageContact] = useState(defaultContact);
   const [packageGst, setPackageGst] = useState(defaultGst);
-  const [packageEmergencyContact, setPackageEmergencyContact] = useState(defaultEmergencyContact);
+  const [packageEmergencyContact, setPackageEmergencyContact] = useState(
+    defaultEmergencyContact,
+  );
   const [packageSelectedAddons, setPackageSelectedAddons] = useState([]);
   const [packageConfirmation, setPackageConfirmation] = useState(null);
   const [cabSearch, setCabSearch] = useState(defaultCabSearch);
@@ -229,19 +234,39 @@ export default function BookingApp() {
   return (
     <Routes location={location}>
       {routes.map((route) => (
-        <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
+        <Route
+          key={route.path}
+          path={route.path}
+          element={renderWithFooter(route.element)}
+        />
       ))}
       {packageRoutes.map((route) => (
-        <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
+        <Route
+          key={route.path}
+          path={route.path}
+          element={renderWithFooter(route.element)}
+        />
       ))}
       {cabRoutes.map((route) => (
-        <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
+        <Route
+          key={route.path}
+          path={route.path}
+          element={renderWithFooter(route.element)}
+        />
       ))}
       {visaRoutes.map((route) => (
-        <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
+        <Route
+          key={route.path}
+          path={route.path}
+          element={renderWithFooter(route.element)}
+        />
       ))}
       {internalLinksRoutes.map((route) => (
-        <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
+        <Route
+          key={route.path}
+          path={route.path}
+          element={renderWithFooter(route.element)}
+        />
       ))}
     </Routes>
   );

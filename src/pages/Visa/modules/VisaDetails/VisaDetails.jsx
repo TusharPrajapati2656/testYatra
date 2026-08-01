@@ -124,9 +124,7 @@ export default function VisaDetails() {
                 ))}
               </div>
             </section>
-            <section className="why-choose--us">
               <WhyChooseUs />
-            </section>
           </div>
 
           {/* Sticky Side Payment Action Widget Sidebar */}

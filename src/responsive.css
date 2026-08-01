@@ -158,14 +158,10 @@ button {
   .sb-search-field:last-child {
     border-top: 0.1rem solid var(--line);
   }
-  .sb-results-top,
-  .sb-result-head {
+  .sb-results-top{
     align-items: flex-start;
     flex-direction: column;
     gap: 1.2rem;
-  }
-  .sb-result-head {
-    margin-bottom: 1.4rem;
   }
   .sb-sort {
     width: 100%;

@@ -8,6 +8,7 @@ import {
   FaLock,
 } from "react-icons/fa";
 
+import { isValidEmail, isValidPhone } from "../../../utils/validation/validation";
 import {
   MdLocationOn,
   MdOutlineCalendarMonth,
@@ -107,8 +108,8 @@ export default function HotelReview({
     guest.title &&
     guest.first?.trim() &&
     guest.last?.trim() &&
-    /\S+@\S+\.\S+/.test(contact.email) &&
-    contact.phone?.length >= 10;
+    isValidEmail(contact.email) &&
+    isValidPhone(contact.phone);
 
   if (!guestReady)
     return <Navigate replace to="/hotel-guest-details" />;

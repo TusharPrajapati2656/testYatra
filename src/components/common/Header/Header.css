@@ -47,3 +47,10 @@
   background: #f2f5f7;
   border-radius: 6px;
 }
+
+
+@media (max-width: 640px){
+  .sb-service-links{
+    display: none !important;
+  }
+}

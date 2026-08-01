@@ -12,18 +12,24 @@ export function useSearchState(hotelSearch) {
     () => location.state || hotelSearch || defaultHotelSearch || {},
   );
 
+  const getNextDay = useCallback((dateStr) => {
+    if (!dateStr) return "";
+    const d = new Date(`${dateStr}T00:00:00`);
+    d.setDate(d.getDate() + 1);
+    return d.toISOString().split("T")[0];
+  }, []);
+
   const currentSearch = useMemo(() => {
     const checkIn = searchState.checkIn || searchState.checkInDate || null;
     const checkOut = searchState.checkOut || searchState.checkOutDate || null;
     const defaultIn = new Date().toISOString().split("T")[0];
     const resolvedIn = checkIn || defaultIn;
-    const resolvedOut =
-      checkOut ||
-      (() => {
-        const d = new Date(`${resolvedIn}T00:00:00`);
-        d.setDate(d.getDate() + 1);
-        return d.toISOString().split("T")[0];
-      })();
+
+    let resolvedOut = checkOut;
+    // CheckOut field cannot be less than or equal to checkIn field
+    if (!resolvedOut || resolvedOut <= resolvedIn) {
+      resolvedOut = getNextDay(resolvedIn);
+    }
 
     return {
       city: searchState.city || searchState.destination || "Mumbai",
@@ -34,7 +40,7 @@ export function useSearchState(hotelSearch) {
       nightsFromState:
         searchState.nights != null ? Number(searchState.nights) : null,
     };
-  }, [searchState]);
+  }, [searchState, getNextDay]);
 
   const [nights, setNights] = useState(() => {
     if (
@@ -70,17 +76,37 @@ export function useSearchState(hotelSearch) {
 
   const handleDateSelect = useCallback(
     (field, dateStr) => {
+      let finalIn = currentSearch.checkIn;
+      let finalOut = currentSearch.checkOut;
+
+      if (field === "checkIn") {
+        finalIn = dateStr;
+        if (!finalOut || finalOut <= finalIn) {
+          finalOut = getNextDay(finalIn);
+        }
+      } else if (field === "checkOut") {
+        finalOut = dateStr;
+        if (!finalOut || finalOut <= finalIn) {
+          finalOut = getNextDay(finalIn);
+        }
+      }
+
       setSearchState((prev) => {
-        const next = { ...prev, [field]: dateStr };
+        const next = {
+          ...prev,
+          checkIn: finalIn,
+          checkOut: finalOut,
+        };
+        delete next.checkInDate;
+        delete next.checkOutDate;
         delete next.nights;
         return next;
       });
+
       setActiveCalendar(null);
-      const checkIn = field === "checkIn" ? dateStr : currentSearch.checkIn;
-      const checkOut = field === "checkOut" ? dateStr : currentSearch.checkOut;
-      setNights(calculateNights(checkIn, checkOut));
+      setNights(calculateNights(finalIn, finalOut));
     },
-    [currentSearch.checkIn, currentSearch.checkOut],
+    [currentSearch.checkIn, currentSearch.checkOut, getNextDay],
   );
 
   const handleGuestChange = useCallback((val) => {

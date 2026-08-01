@@ -1,80 +1,90 @@
 /* ==========================================================
-   WHY CHOOSE US
-   ========================================================== */
-
-/* ==========================================================
-   SECTION
+   WHY CHOOSE US — compact premium
    ========================================================== */
 
 .why-choose-us {
-  background: var(--color-surface-alt);
   padding: var(--space-10) 2rem;
-  max-width: 144rem;
+  max-width: var(--container-max);
   margin: 0 auto;
 }
-/* ==========================================================
-   HEADER
-   ========================================================== */
-.why-choose-us__header{
-  margin-bottom: 2rem;
+
+/* ---- Header ---- */
+
+.why-choose-us__header {
+  margin: 0 auto var(--space-6);
 }
 
-  .why-choose-us__badge {
-    display: inline-flex;
-    align-items: center;
-    font-size: 2.4rem;
-    font-weight: 700;
-    letter-spacing: 0.05rem;
-  }
+.why-choose-us__badge {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-active);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
 
-/* ==========================================================
-   GRID
-   ========================================================== */
+.why-choose-us__heading {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-tight);
+  color: var(--color-ink-900);
+}
+
+.why-choose-us__subtitle {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  color: var(--color-ink-500);
+}
+
+/* ---- Grid ---- */
 
 .why-choose-us__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-3);
 }
 
-/* ==========================================================
-   CARD
-   ========================================================== */
+/* ---- Card ---- */
 
 .why-card {
-  overflow: hidden;
   position: relative;
-  padding: 2rem 0.5rem;
-  border: 0.1rem solid var(--visa-why-border);
-  border-radius: var(--visa-why-radius-lg);
-  transition: all var(--visa-why-transition);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width-sm) solid var(--visa-why-border);
+  border-radius: var(--radius-md);
   box-shadow: var(--visa-why-shadow-sm);
+  text-align: center;
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
 }
 
 .why-card::before {
   content: "";
-
   position: absolute;
-
-  left: 0;
-  top: 0;
-
-  width: 100%;
-
-  height: 0.4rem;
-
-  background: var(--color-primary-hover);
-
+  inset: 0 0 auto;
+  height: 0.2rem;
+  background: var(--color-primary);
   transform: scaleX(0);
-
-  transform-origin: left;
-
-  transition: transform 0.4s ease;
+  transform-origin: center;
+  transition: transform var(--transition-medium);
 }
 
 .why-card:hover {
-  transform: translateY(-0.8rem);
-
+  transform: translateY(-0.4rem);
+  border-color: var(--color-primary-light);
   box-shadow: var(--visa-why-shadow-md);
 }
 
@@ -82,87 +92,91 @@
   transform: scaleX(1);
 }
 
-.why-card__icon-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
+/* ---- Icon ---- */
 
-
-
-/* ==========================================================
-   ICON
-   ========================================================== */
 .why-card__icon {
-  padding: 1rem;
-
-  border-radius: var(--radius-xl);
-
-  background: var(--color-primary);
-
-  color: var(--color-white);
-
-  font-size: 1.7rem;
-
-  transition: all var(--visa-why-transition);
-
-  box-shadow: 0 1.2rem 3rem rgba(37, 99, 235, 0.18);
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base);
 }
 
 .why-card:hover .why-card__icon {
-  transform: rotate(-8deg) scale(1.08);
+  background: var(--color-primary);
+  color: var(--color-white);
+  transform: scale(1.06);
 }
+
+/* ---- Title ---- */
 
 .why-card__title {
-  text-align: center;
-  font-size: var(--fs-h5);
-  color: var(--visa-why-text-primary);
-  line-height: 1.4;
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  color: var(--color-ink-800);
 }
 
-/* ==========================================================
-   TABLET
-   ========================================================== */
+/* ---- Tablet ---- */
 
 @media (max-width: 992px) {
-  .why-choose-us {
-    padding: 6rem 2rem;
-  }
-
   .why-choose-us__grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* ==========================================================
-   MOBILE
-   ========================================================== */
+/* ---- Mobile ---- */
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
+  .why-choose-us {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .why-choose-us__header {
+    margin-bottom: var(--space-4);
+  }
+
+  .why-choose-us__heading {
+    font-size: var(--fs-h4);
+  }
+
   .why-choose-us__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
   }
 
   .why-card {
-    padding: 2.4rem;
+    padding: var(--space-3) var(--space-2);
   }
-  .why-card__title {
-    font-size: 1.8rem;
+
+  .why-card__icon {
+    width: 3.6rem;
+    height: 3.6rem;
+    font-size: 1.4rem;
   }
 }
 
-/* ==========================================================
-   SMALL MOBILE
-   ========================================================== */
+/* ---- Small mobile ---- */
 
-@media (max-width: 480px) {
-  .why-choose-us {
-    padding: 5rem 1.6rem;
+@media (max-width: 380px) {
+  .why-choose-us__grid {
+    grid-template-columns: 1fr;
   }
 
   .why-card {
-    padding: 2rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
   }
 }

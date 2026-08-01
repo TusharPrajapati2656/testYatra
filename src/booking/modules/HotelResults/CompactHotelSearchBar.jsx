@@ -122,8 +122,8 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
 
   const handleSelectCheckIn = (dateStr) => {
     setCheckInDate(dateStr);
-    if (new Date(dateStr) >= new Date(checkOutDate)) {
-      const nextDay = new Date(dateStr);
+    if (!checkOutDate || dateStr >= checkOutDate) {
+      const nextDay = new Date(`${dateStr}T00:00:00`);
       nextDay.setDate(nextDay.getDate() + 1);
       setCheckOutDate(nextDay.toISOString().split("T")[0]);
     }
@@ -131,7 +131,13 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
   };
 
   const handleSelectCheckOut = (dateStr) => {
-    setCheckOutDate(dateStr);
+    if (!dateStr || dateStr <= checkInDate) {
+      const nextDay = new Date(`${checkInDate}T00:00:00`);
+      nextDay.setDate(nextDay.getDate() + 1);
+      setCheckOutDate(nextDay.toISOString().split("T")[0]);
+    } else {
+      setCheckOutDate(dateStr);
+    }
     setActiveDropdown(null);
   };
 
@@ -173,7 +179,7 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
         >
           <span className="common-field-label">City, Area or Property</span>
           <div className="common-big-city">{destination}</div>
-          <span className="common-sub-city">India</span>
+          {/* <span className="common-sub-city">India</span> */}
 
           {activeDropdown === "city" && (
             <div
@@ -257,11 +263,11 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           <div className="common-big-city">
             {formatDisplayDate(checkInDate)}
           </div>
-          <span className="common-sub-city">
+          {/* <span className="common-sub-city">
             {new Date(checkInDate).toLocaleDateString("en-US", {
               weekday: "long",
             })}
-          </span>
+          </span> */}
 
           {activeDropdown === "checkIn" && (
             <div
@@ -286,11 +292,11 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           <div className="common-big-city">
             {formatDisplayDate(checkOutDate)}
           </div>
-          <span className="common-sub-city">
+          {/* <span className="common-sub-city">
             {new Date(checkOutDate).toLocaleDateString("en-US", {
               weekday: "long",
             })}
-          </span>
+          </span> */}
 
           {activeDropdown === "checkOut" && (
             <div
@@ -316,7 +322,7 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
             {rooms} <span className="compact-hsb-unit">Room{rooms > 1 ? "s" : ""}</span>, {guests + childrenCount}{" "}
             <span className="compact-hsb-unit">Guest{guests + childrenCount > 1 ? "s" : ""}</span>
           </div>
-          <span className="common-sub-city">Per Room / Night</span>
+          {/* <span className="common-sub-city">Per Room / Night</span> */}
 
           {activeDropdown === "rooms" && (
             <RoomsGuestsDropdown

@@ -18,11 +18,33 @@ export default function Header({ transparent = false }) {
   const showServiceLinks = !isHomePage || hasScrolled;
 
   const serviceLinks = [
-    { label: "Flights", to: "/", active: location.pathname === "/" || location.pathname === "/flights" },
-    { label: "Hotels", to: "/hotels", active: location.pathname.startsWith("/hotel") },
-    { label: "Packages", to: "/package", active: location.pathname.startsWith("/package") || location.pathname === "/packages" },
-    { label: "Visa", to: "/visa", active: location.pathname.startsWith("/visa") },
-    { label: "Cabs", to: "/cabs", active: location.pathname.startsWith("/cab") },
+    {
+      label: "Flights",
+      to: "/",
+      active: location.pathname === "/" || location.pathname === "/flights",
+    },
+    {
+      label: "Hotels",
+      to: "/hotels",
+      active: location.pathname.startsWith("/hotel"),
+    },
+    {
+      label: "Packages",
+      to: "/package",
+      active:
+        location.pathname.startsWith("/package") ||
+        location.pathname === "/packages",
+    },
+    {
+      label: "Visa",
+      to: "/visa",
+      active: location.pathname.startsWith("/visa"),
+    },
+    {
+      label: "Cabs",
+      to: "/cabs",
+      active: location.pathname.startsWith("/cab"),
+    },
   ];
 
   useEffect(() => {
@@ -49,7 +71,9 @@ export default function Header({ transparent = false }) {
     user?.email ||
     user?.phone ||
     "";
-  const initial = displayName ? displayName.trim().charAt(0).toUpperCase() : "?";
+  const initial = displayName
+    ? displayName.trim().charAt(0).toUpperCase()
+    : "?";
 
   const handleLogout = async () => {
     setMenuOpen(false);

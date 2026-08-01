@@ -94,11 +94,16 @@ export default function BookingSidebar({
                   <div className="sb-hd-calendar-popover">
                     <Calendar
                       selectedDate={currentSearch[activeCalendar]}
+                      singleMonth={true}
                       minDate={
                         activeCalendar === "checkOut"
-                          ? (currentSearch.checkIn >= new Date().toISOString().split("T")[0]
-                              ? currentSearch.checkIn
-                              : new Date().toISOString().split("T")[0])
+                          ? (() => {
+                              const today = new Date().toISOString().split("T")[0];
+                              const baseIn = currentSearch.checkIn >= today ? currentSearch.checkIn : today;
+                              const d = new Date(`${baseIn}T00:00:00`);
+                              d.setDate(d.getDate() + 1);
+                              return d.toISOString().split("T")[0];
+                            })()
                           : new Date().toISOString().split("T")[0]
                       }
                       onDateSelect={(d) => handleDateSelect(activeCalendar, d)}

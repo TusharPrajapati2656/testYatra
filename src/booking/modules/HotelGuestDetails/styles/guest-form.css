@@ -87,6 +87,7 @@
 }
 
 .hgd-checkbox-row em {
+  text-transform: capitalize;
   font-style: normal;
   color: var(--color-ink-400, #94a3b8);
   font-size: var(--fs-caption, 1.2rem);
@@ -295,7 +296,7 @@
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
   background: var(--color-surface, #fff);
   border-radius: var(--radius-lg, 1.6rem);
   box-shadow: var(--shadow-xl);
@@ -319,6 +320,8 @@
   justify-content: space-between;
   padding: var(--space-4, 1.6rem) var(--space-5, 2rem);
   border-bottom: var(--border-default);
+  border-top-left-radius: var(--radius-lg, 1.6rem);
+  border-top-right-radius: var(--radius-lg, 1.6rem);
 }
 
 .hgd-modal-header h3 {
@@ -344,7 +347,10 @@
 
 .hgd-modal-body {
   padding: var(--space-5, 2rem);
-  overflow-y: auto;
+  /* No overflow here — the modal container handles height.
+     overflow-y is intentionally removed so the container itself
+     does not show a scrollbar. The title dropdown list scrolls
+     independently via .hgd-select-menu. */
   display: flex;
   flex-direction: column;
   gap: var(--space-4, 1.6rem);
@@ -356,6 +362,8 @@
   gap: var(--space-2, 0.8rem);
   padding: var(--space-3, 1.2rem) var(--space-5, 2rem);
   border-top: var(--border-default);
+  border-bottom-left-radius: var(--radius-lg, 1.6rem);
+  border-bottom-right-radius: var(--radius-lg, 1.6rem);
 }
 
 .hgd-btn-secondary,

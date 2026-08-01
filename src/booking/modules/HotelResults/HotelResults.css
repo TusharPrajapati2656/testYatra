@@ -6,8 +6,8 @@
    ========================================================= */
 
 .sb-result-head {
-  display: flex;
-  align-items: flex-start;
+  display: grid ;
+  grid-template-columns: 1fr 1fr;
   justify-content: space-between;
   gap: 1.6rem;
   margin-bottom: 1.6rem;
@@ -29,10 +29,7 @@
 }
 
 .sb-result-head-actions {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  flex-shrink: 0;
+  margin-left: auto;
 }
 
 /* Filter trigger — visible only below 992px */
@@ -71,13 +68,14 @@
   }
 
   .sb-result-head {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     align-items: stretch;
   }
 
   .sb-result-head-actions {
-    width: 100%;
+    display: flex;
     justify-content: space-between;
+    margin-left: 0;
   }
 }
 

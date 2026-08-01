@@ -27,7 +27,9 @@ export default function Home({ search, setSearch }) {
           backgroundImage: `linear-gradient(105deg, rgba(7, 25, 55, .92), rgba(13, 72, 111, .56)), url(${heroImage})`,
         }}
       >
-        <Header transparent />
+        <div className="sb-header-wrapper">
+          <Header transparent />
+        </div>
         <div className="sb-home-search">
           <FlightSearchBar initialSearch={search} onSearch={setSearch} />
         </div>
@@ -40,9 +42,7 @@ export default function Home({ search, setSearch }) {
         <DestinationsSection />
       </section>
 
-      <section className="why-choose--us">
         <WhyChooseUs pageType="flights" />
-      </section>
 
       <InternalLinkSection
         title={popularRoutes.title}

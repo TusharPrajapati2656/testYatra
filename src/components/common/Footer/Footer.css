@@ -3,9 +3,11 @@
    ========================================================================== */
 
 .premium-footer {
+  max-width: 144rem;
+  margin: 0 auto;
   background-color: #003049;
   color: var(--pb-text-secondary);
-  padding-top: 3rem;
+  padding: var(--space-10) 2rem;
   overflow: hidden;
   border-top: 0.1rem solid var(--pb-border-subtle);
 }
@@ -13,7 +15,6 @@
 .footer-container {
   max-width: 132rem;
   margin: 0 auto;
-  padding: 0 3rem;
 }
 
 /* ==========================================================================
@@ -453,14 +454,6 @@
 
   .payment-badge__icon {
     font-size: 2.8rem;
-  }
-
-  .store-buttons-container {
-    flex-direction: column;
-  }
-
-  .market-btn {
-    max-width: none;
   }
 
   .footnote-flex-container {

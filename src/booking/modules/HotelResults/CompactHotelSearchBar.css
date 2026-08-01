@@ -1,12 +1,13 @@
 /* ==========================================================================
    Section: Compact Hotel SearchBar Wrapper & Container
    ========================================================================== */
-.sb-search-header-wrap{
+.sb-search-header-wrap {
   max-width: 140rem;
-  padding-inline: 2rem;
+  padding: 2rem;
+  background-color: var(--color-surface-alt);
 }
 
-   .compact-hsb-wrapper {
+.compact-hsb-wrapper {
   width: 100%;
   margin: 0 auto;
   position: relative;
@@ -17,6 +18,7 @@
   flex-wrap: wrap;
   align-items: stretch;
   background: #ffffff;
+  padding-bottom: 1rem;
   border-radius: 1.2rem;
   box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.15);
   border: 0.1rem solid var(--sb-color-border, #e2e8f0);
@@ -389,5 +391,34 @@
     min-width: 100%;
     right: 0;
     left: 0;
+  }
+}
+@media (max-width: 576px) {
+  .compact-hsb-container {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .compact-hsb-field {
+    padding-block: 0.5rem;
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 100%;
+    box-sizing: border-box;
+    border-right: none;
+    border-bottom: 0.1rem solid #e2e8f0;
+  }
+
+  .compact-hsb-field:last-of-type {
+    border-bottom: none;
+  }
+
+  .compact-hsb-field > .fsb-calendar-dropdown {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: 100%;
+    max-width: calc(100vw - 2rem);
   }
 }

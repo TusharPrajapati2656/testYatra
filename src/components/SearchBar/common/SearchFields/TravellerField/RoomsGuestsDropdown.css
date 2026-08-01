@@ -177,14 +177,8 @@
   background: var(--color-primary-hover, #00499a);
 }
 
-@media (max-width: 480px) {
-  .rg-dropdown {
-    left: 0;
-    right: 0;
+@media (max-width: 992px){
+  .rg-dropdown{
     width: 100%;
-  }
-
-  .rg-actions {
-    flex-wrap: wrap;
   }
 }

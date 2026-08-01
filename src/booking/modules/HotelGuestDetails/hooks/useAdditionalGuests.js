@@ -47,8 +47,13 @@ export function useAdditionalGuests() {
   );
 
   const isModalFieldValid = useCallback(
-    (key) => modalTouched[key] && !modalFieldError(key),
-    [modalTouched, modalFieldError],
+    (key) => {
+      if (key === "email" || key === "phone") {
+        return Boolean(modalGuest[key]) && !validateOptionalContact(key, modalGuest[key]);
+      }
+      return !validateGuestField(key, modalGuest[key]);
+    },
+    [modalGuest],
   );
 
   const saveAdditionalGuest = useCallback(() => {
