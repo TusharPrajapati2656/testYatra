@@ -27,9 +27,7 @@ export default function HotelHome({ hotelSearch, setHotelSearch }) {
 
       <HotelResultsSection />
 
-      <OffersSection />
-
-      {/* <WhyChooseUs pageType="hotels" /> */}
+        <OffersSection />
 
       <DestinationCards
         title="Featured stays"

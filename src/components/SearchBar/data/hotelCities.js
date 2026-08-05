@@ -1,6 +1,15 @@
-/**
- * Hotel destination data, extracted verbatim from HotelSearchBar.jsx.
- */
+import goaIcon from "../../../assets/icons/goa.png";
+import manaliIcon from "../../../assets/icons/manali.png";
+import jaipurIcon from "../../../assets/icons/jaipur.png";
+import udaipurIcon from "../../../assets/icons/udaipur.png";
+
+
+export const HOTEL_POPULAR_DESTINATIONS = [
+  { city: "Goa", country: "India", tagline: "Beach Stays", icon: goaIcon },
+  { city: "Manali", country: "India", tagline: "Mountain Stays", icon: manaliIcon },
+  { city: "Jaipur", country: "India", tagline: "Heritage Stays", icon: jaipurIcon },
+  { city: "Udaipur", country: "India", tagline: "Lake Stays", icon: udaipurIcon },
+];
 
 export const HOTEL_CITIES = [
   { city: "New Delhi", country: "India", state: "Delhi", properties: 2341 },
@@ -18,11 +27,4 @@ export const HOTEL_CITIES = [
   { city: "Udaipur", country: "India", state: "Rajasthan", properties: 521 },
   { city: "Kochi", country: "India", state: "Kerala", properties: 678 },
   { city: "Darjeeling", country: "India", state: "West Bengal", properties: 356 },
-];
-
-export const HOTEL_POPULAR_DESTINATIONS = [
-  { city: "Goa", country: "India" },
-  { city: "Manali", country: "India" },
-  { city: "Jaipur", country: "India" },
-  { city: "Udaipur", country: "India" },
 ];

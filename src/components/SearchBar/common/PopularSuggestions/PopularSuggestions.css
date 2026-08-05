@@ -1,0 +1,209 @@
+.ps-popular--card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.ps-popular__inline-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ps-popular--card > .common-section-label,
+.ps-popular--card > span.common-section-label,
+.ps-popular__header > .common-section-label {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Header Row with Label & Chevron Toggle Button */
+.ps-popular__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.ps-popular__toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.2rem;
+  border: 0.1rem solid #cbd5e1;
+  border-radius: 2rem;
+  background: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.ps-popular__toggle-btn:hover {
+  background: #f8fafc;
+  color: var(--color-primary, #2563eb);
+  border-color: var(--color-primary, #2563eb);
+}
+
+.ps-popular__toggle-btn i {
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+
+
+.ps-popular__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 120rem;
+  opacity: 1;
+  transform: translateX(0) scaleX(1);
+  transform-origin: left center;
+  visibility: visible;
+  transition:
+    max-width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.38s ease;
+}
+
+.ps-popular__track--collapsed {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-2.5rem) scaleX(0.9);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ps-popular__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.4rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* hide native bar — use chevrons */
+  -webkit-overflow-scrolling: touch;
+  transition:
+    max-width 0.35s ease,
+    opacity 0.3s ease,
+    visibility 0.35s ease;
+}
+
+.ps-popular__list--collapsed {
+  max-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ps-popular__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ps-popular__card {
+  direction: ltr;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.3rem 0.5rem 0.3rem 0.1rem;
+  min-width: 14.5rem;
+  border: 0.1rem solid #e6edf5;
+  border-radius: 1.4rem;
+  background: #ffffff;
+  box-shadow: 0 0.2rem 0.8rem rgba(15, 23, 42, 0.04);
+  color: #0f172a;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+  text-align: left;
+}
+
+.ps-popular__card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 0.6rem 1.6rem rgba(37, 99, 235, 0.12);
+  transform: translateY(-0.1rem);
+}
+
+.ps-popular__card:focus-visible {
+  outline: 0.2rem solid #2563eb;
+  outline-offset: 0.2rem;
+}
+
+.ps-popular__icon {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+}
+
+.ps-popular__icon img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+}
+
+.ps-popular__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ps-popular__title {
+  font-size: var(--fs-button);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.ps-popular__subtitle {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #64748b;
+}
+
+@media (max-width: 767.98px) {
+  .ps-popular__inline-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .ps-popular__track {
+    width: 100%;
+  }
+
+  .ps-popular__list {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ps-popular__card {
+    flex-shrink: 0;
+  }
+
+}

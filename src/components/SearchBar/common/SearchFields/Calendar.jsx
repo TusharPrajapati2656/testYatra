@@ -22,16 +22,24 @@ const getMonthDays = (date) => {
   return dates;
 };
 
-export default function Calendar({ selectedDate, onDateSelect, minDate, singleMonth = false }) {
+export default function Calendar({
+  selectedDate,
+  onDateSelect,
+  minDate,
+  singleMonth = false,
+  startDate,
+  endDate,
+}) {
   const [currentMonth, setCurrentMonth] = useState(
-    new Date(selectedDate || Date.now()),
+    new Date(selectedDate || startDate || Date.now()),
   );
+  const [hoverDate, setHoverDate] = useState(null);
 
   useEffect(() => {
-    if (selectedDate) {
-      setCurrentMonth(new Date(selectedDate));
+    if (selectedDate || startDate) {
+      setCurrentMonth(new Date(selectedDate || startDate));
     }
-  }, [selectedDate]);
+  }, [selectedDate, startDate]);
 
   const previousMonth = (e) => {
     e.stopPropagation();
@@ -61,6 +69,10 @@ export default function Calendar({ selectedDate, onDateSelect, minDate, singleMo
     onDateSelect(date);
   };
 
+  const effStart = startDate || (endDate ? selectedDate : null);
+  const effEnd =
+    endDate || (startDate && selectedDate !== startDate ? selectedDate : null);
+
   const renderMonth = (monthDate) => {
     const year = monthDate.getFullYear();
 
@@ -80,7 +92,10 @@ export default function Calendar({ selectedDate, onDateSelect, minDate, singleMo
           ))}
         </div>
 
-        <div className="fsb-calendar-grid">
+        <div
+          className="fsb-calendar-grid"
+          onMouseLeave={() => setHoverDate(null)}
+        >
           {getMonthDays(monthDate).map((day, index) => {
             if (!day) return <div key={index} className="fsb-calendar-empty" />;
 
@@ -89,18 +104,52 @@ export default function Calendar({ selectedDate, onDateSelect, minDate, singleMo
               "0",
             )}-${String(day).padStart(2, "0")}`;
 
+            const isStart = effStart && date === effStart;
+            const isEnd = effEnd && date === effEnd;
+            const isSelected = selectedDate === date || isStart || isEnd;
+            const isInRange =
+              effStart &&
+              effEnd &&
+              effStart < effEnd &&
+              date > effStart &&
+              date < effEnd;
+
+            let isHoverInRange = false;
+            if (hoverDate && effStart && hoverDate > effStart) {
+              if (effEnd && effStart < effEnd) {
+                if (hoverDate !== effEnd) {
+                  isHoverInRange = date > effStart && date < hoverDate;
+                }
+              } else {
+                isHoverInRange = date > effStart && date <= hoverDate;
+              }
+            }
+
             return (
               <button
                 key={date}
                 className={`fsb-calendar-day
-                    ${selectedDate === date ? "fsb-selected" : ""}
+                    ${isSelected ? "fsb-selected" : ""}
+                    ${isStart ? "fsb-range-start" : ""}
+                    ${isEnd ? "fsb-range-end" : ""}
+                    ${isInRange ? "fsb-in-range" : ""}
+                    ${
+                      isHoverInRange && !isInRange && !isSelected
+                        ? "fsb-in-range-hover"
+                        : ""
+                    }
                     ${today === date ? "fsb-today" : ""}
                     ${isDisabled(date) ? "fsb-disabled" : ""}
-                `}
+                `.trim()}
                 onClick={(e) => {
                   e.stopPropagation();
 
                   handleClick(date);
+                }}
+                onMouseEnter={() => {
+                  if (!isDisabled(date)) {
+                    setHoverDate(date);
+                  }
                 }}
               >
                 {day}
@@ -129,16 +178,30 @@ export default function Calendar({ selectedDate, onDateSelect, minDate, singleMo
       <div className="fsb-calendar-months">
         {renderMonth(currentMonth)}
 
-        {!singleMonth && renderMonth(
-          new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1),
-        )}
+        {!singleMonth &&
+          renderMonth(
+            new Date(
+              currentMonth.getFullYear(),
+              currentMonth.getMonth() + 1,
+              1,
+            ),
+          )}
       </div>
 
       <div className="fsb-calendar-footer">
         <button onClick={() => handleClick(getToday())}>Today</button>
 
         <span>
-          {selectedDate
+          {effStart && effEnd && effStart < effEnd
+            ? `${new Date(`${effStart}T00:00:00`).toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+              })} - ${new Date(`${effEnd}T00:00:00`).toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}`
+            : selectedDate
             ? new Date(`${selectedDate}T00:00:00`).toLocaleDateString("en-IN", {
                 weekday: "short",
                 day: "2-digit",

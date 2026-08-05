@@ -6,7 +6,6 @@ const TITLE_OPTIONS = [
   { value: "Mr", label: "Mr" },
   { value: "Ms", label: "Ms" },
   { value: "Mrs", label: "Mrs" },
-  { value: "Dr", label: "Dr" },
 ];
 
 export default function GuestDetailsForm({

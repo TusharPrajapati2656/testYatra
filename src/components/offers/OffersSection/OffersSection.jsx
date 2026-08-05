@@ -28,13 +28,14 @@ export default function OffersSection() {
   } = useOffersSlider(offersData, 4500);
 
   // Responsive step size – recalculate on resize
-  const [stepPercent, setStepPercent] = useState(100 / 3);
+  const [stepPercent, setStepPercent] = useState(25);
 
   const updateStep = useCallback(() => {
     const width = window.innerWidth;
     if (width <= 580) setStepPercent(100);
-    else if (width <= 1100) setStepPercent(50);
-    else setStepPercent(100 / 3);
+    else if (width <= 850) setStepPercent(50);
+    else if (width <= 1200) setStepPercent(100 / 3);
+    else setStepPercent(25);
   }, []);
 
   useEffect(() => {

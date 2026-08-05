@@ -82,13 +82,14 @@ export default function Header({ transparent = false }) {
   };
 
   return (
-    <header
-      className={`sb-header ${useLightTheme ? "sb-header-hero" : ""} ${hasScrolled ? "is-sticky" : ""}`}
-    >
-      <button className="sb-logo-button" onClick={() => navigate("/")}>
-        <Brand light={useLightTheme} />
-      </button>
-      <nav>
+    <div className={`sb-header-container ${hasScrolled ? "is-sticky-wrapper" : ""}`}>
+      <header
+        className={`sb-header ${useLightTheme ? "sb-header-hero" : ""} ${hasScrolled ? "is-sticky" : ""}`}
+      >
+        <button className="sb-logo-button" onClick={() => navigate("/")}>
+          <Brand light={useLightTheme} />
+        </button>
+
         {showServiceLinks && (
           <div className="sb-service-links" aria-label="Travel services">
             {serviceLinks.map(({ label, to, active }) => (
@@ -104,52 +105,55 @@ export default function Header({ transparent = false }) {
             ))}
           </div>
         )}
-        <a href="#offers">Offers</a>
-        <a href="#support">Support</a>
-        <button className="sb-mytrips">
-          <i className="bi bi-suitcase2" /> My Trips
-        </button>
-        {user ? (
-          <div className="sb-account" ref={menuRef}>
-            <button
-              type="button"
-              className="sb-account-avatar"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-haspopup="true"
-              aria-expanded={menuOpen}
-              aria-label="Account menu"
-            >
-              {initial}
-            </button>
-            {menuOpen && (
-              <div className="sb-account-menu">
-                <div className="sb-account-menu__identity">{displayName}</div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    alert("Profile page is not implemented yet.");
-                  }}
-                >
-                  <i className="bi bi-person" /> Profile
-                </button>
-                <button type="button" onClick={handleLogout}>
-                  <i className="bi bi-box-arrow-right" /> Logout
-                </button>
-              </div>
-            )}
-          </div>
-        ) : (
-          <>
-            <button className="sb-signup" onClick={() => openAuth("signup")}>
-              Sign up
-            </button>
-            <button className="sb-login" onClick={() => openAuth("login")}>
-              <i className="bi bi-person-circle" /> Login
-            </button>
-          </>
-        )}
-      </nav>
-    </header>
+
+        <nav>
+          <a href="#offers">Offers</a>
+          <a href="#support">Support</a>
+          <button className="sb-mytrips">
+            <i className="bi bi-suitcase2" /> My Trips
+          </button>
+          {user ? (
+            <div className="sb-account" ref={menuRef}>
+              <button
+                type="button"
+                className="sb-account-avatar"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-haspopup="true"
+                aria-expanded={menuOpen}
+                aria-label="Account menu"
+              >
+                {initial}
+              </button>
+              {menuOpen && (
+                <div className="sb-account-menu">
+                  <div className="sb-account-menu__identity">{displayName}</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      alert("Profile page is not implemented yet.");
+                    }}
+                  >
+                    <i className="bi bi-person" /> Profile
+                  </button>
+                  <button type="button" onClick={handleLogout}>
+                    <i className="bi bi-box-arrow-right" /> Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              <button className="sb-signup" onClick={() => openAuth("signup")}>
+                Sign up
+              </button>
+              <button className="sb-login" onClick={() => openAuth("login")}>
+                <i className="bi bi-person-circle" /> Login
+              </button>
+            </>
+          )}
+        </nav>
+      </header>
+    </div>
   );
 }

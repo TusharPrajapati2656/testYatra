@@ -49,7 +49,7 @@
 }
 
 
-@media (max-width: 640px){
+@media (max-width: 900px){
   .sb-service-links{
     display: none !important;
   }

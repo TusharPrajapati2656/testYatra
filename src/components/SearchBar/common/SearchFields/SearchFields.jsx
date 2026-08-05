@@ -3,6 +3,9 @@ import SwapButton from "./SwapButton";
 import DateField from "./DateField";
 import TravellerField from "./TravellerField";
 import { getDayName } from "../../utils/dateHelpers";
+import cityIcon from "../../../../assets/icons/city.png";
+import calendarIcon from "../../../../assets/icons/calendar.png";
+import guestIcon from "../../../../assets/icons/guest.png";
 
 import "./SearchFields.css";
 
@@ -64,6 +67,7 @@ export default function SearchFields({
 
       <CityField
         label="From"
+        icon={cityIcon}
         value={from}
         query={fromQuery}
         setQuery={setFromQuery}
@@ -80,12 +84,12 @@ export default function SearchFields({
           setShowFromDropdown(false);
         }}
         getItemKey={(city) => city.code}
+        action={<SwapButton onClick={swapCities} />}
       />
-
-      <SwapButton onClick={swapCities} />
 
       <CityField
         label="To"
+        icon={cityIcon}
         value={to}
         query={toQuery}
         setQuery={setToQuery}
@@ -106,6 +110,7 @@ export default function SearchFields({
 
       <DateField
         label="Departure"
+        icon={calendarIcon}
         value={departure}
         subtitle={departure ? getDayName(departure) : "Flexible fares enabled"}
         placeholder="Select Date"
@@ -113,11 +118,14 @@ export default function SearchFields({
         setShowCalendar={setShowDepartureCalendar}
         onDateSelect={handleDepartureSelect}
         minDate={new Date().toISOString().split("T")[0]}
+        startDate={departure}
+        endDate={tripType === "round-trip" ? returnDate : null}
         fieldRef={startDateRef}
       />
 
       <DateField
         label="Return"
+        icon={calendarIcon}
         value={tripType === "round-trip" ? returnDate : null}
         subtitle={
           tripType === "round-trip" && returnDate
@@ -131,6 +139,8 @@ export default function SearchFields({
         setShowCalendar={setShowReturnCalendar}
         onDateSelect={handleReturnSelect}
         minDate={departure}
+        startDate={departure}
+        endDate={tripType === "round-trip" ? returnDate : null}
         fieldRef={endDateRef}
         disabled={tripType === "one-way"}
         onDisabledClick={() => handleTripType("round-trip")}
@@ -143,6 +153,7 @@ export default function SearchFields({
 
       <TravellerField
         travellerRef={travellerRef}
+        icon={guestIcon}
         showDropdown={showTravellerDropdown}
         setShowDropdown={setShowTravellerDropdown}
         travellers={travellers}

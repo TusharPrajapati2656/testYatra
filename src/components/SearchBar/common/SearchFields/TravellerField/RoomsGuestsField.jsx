@@ -1,11 +1,8 @@
 import { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import RoomsGuestsDropdown from './RoomsGuestsDropdown';
+import guestIcon from '../../../../../assets/icons/guest.png';
 
-/**
- * Field trigger + reusable RoomsGuestsDropdown.
- * Parent owns rooms / adults / children state via on*Change callbacks.
- */
 export default function RoomsGuestsField({
   fieldRef,
   label = 'Rooms & Guests',
@@ -19,10 +16,11 @@ export default function RoomsGuestsField({
   showDropdown,
   setShowDropdown,
   classNames = {},
-  maxRooms = 4,
-  maxAdultsPerRoom = 12,
-  maxChildrenPerRoom = 10,
+  maxRooms = 20,
+  maxAdultsPerRoom = 40,
+  maxChildrenPerRoom = 40,
   initialRoomConfigs,
+  icon = guestIcon,
 }) {
   const cx = {
     cell: 'common-field-cell',
@@ -56,12 +54,20 @@ export default function RoomsGuestsField({
 
   const totalGuests = (Number(adults) || 0) + (Number(childrenCount) || 0);
 
-  const handleApply = ({ rooms: r, adults: a, children: c, roomConfigs }) => {
-    onRoomsChange?.(r - rooms);
-    onAdultsChange?.(a - adults);
-    onChildrenChange?.(c - childrenCount);
+  const handleApply = ({
+    rooms: r,
+    adults: a,
+    children: c,
+    roomConfigs,
+    isExplicitApply,
+  }) => {
+    onRoomsChange?.(r - rooms, r);
+    onAdultsChange?.(a - adults, a);
+    onChildrenChange?.(c - childrenCount, c);
     onRoomConfigsChange?.(roomConfigs);
-    setShowDropdown?.(false);
+    if (isExplicitApply) {
+      setShowDropdown?.(false);
+    }
   };
 
   return (
@@ -78,7 +84,18 @@ export default function RoomsGuestsField({
           }
         }}
       >
-        <div className={cx.label}>{label}</div>
+        <div className={cx.label}>
+          {icon && (
+            <span className="common-field-icon">
+              {typeof icon === "string" ? (
+                <img src={icon} alt="" className="common-field-icon-img" />
+              ) : (
+                icon
+              )}
+            </span>
+          )}
+          <span>{label}</span>
+        </div>
         <div className={cx.display}>
           <span className={cx.bigValue}>{rooms}</span>
           <span className={cx.unitLabel}>

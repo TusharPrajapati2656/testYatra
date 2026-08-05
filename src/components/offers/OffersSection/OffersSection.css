@@ -145,8 +145,8 @@
 
 /* Responsive slides configurations mapping constraints */
 .offers-section__slide {
-  flex: 0 0 calc(100% / 3); /* 3 column baseline layout */
-  padding: 0 1.2rem;
+  flex: 0 0 25%; /* 4 column baseline layout on large desktop */
+  padding: 0 1rem;
   box-sizing: border-box;
 }
 
@@ -190,10 +190,17 @@
 
 /* Breakpoint rules based on requested scope constraints */
 
-/* Small desktop systems viewport */
-@media (max-width: 1100px) {
+/* Medium desktop systems viewport */
+@media (max-width: 1200px) {
   .offers-section__slide {
-    flex: 0 0 50%; /* Double col layouts */
+    flex: 0 0 calc(100% / 3); /* 3 column layout */
+  }
+}
+
+/* Small desktop / tablet setups */
+@media (max-width: 850px) {
+  .offers-section__slide {
+    flex: 0 0 50%; /* 2 column layout */
   }
 }
 
@@ -216,10 +223,10 @@
   }
 }
 
-/* Mobile setups mapping (Down to 47.8rem) */
+/* Mobile setups mapping */
 @media (max-width: 580px) {
   .offers-section__slide {
-    flex: 0 0 100%; /* Single col layouts */
+    flex: 0 0 100%; /* Single col layout */
     padding: 0;
   }
 }

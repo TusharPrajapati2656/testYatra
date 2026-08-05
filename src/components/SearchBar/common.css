@@ -31,12 +31,12 @@
 .hsb-search-btn,
 .fsb-search-btn {
   background: var(--color-primary);
-  width: 100%;
+  width: 80%;
   color: var(--color-white);
   border: none;
-  padding: 1.2rem 2rem;
-  font-size: 1.6rem;
-  font-weight: 800;
+  padding: 0.8rem 1.6rem;
+  font-size: var(--fs-button);
+  font-weight: var(--fw-bold);
   border-radius: var(--radius-pill);
   transition: var(--sb-transition-base);
   letter-spacing: 0.03rem;
@@ -132,14 +132,6 @@
   align-items: center;
   margin-left: auto;
 }
-
-.psb-search-icon,
-.fsb-search-icon,
-.hsb-search-icon,
-.csb-search-icon {
-  font-size: 1.8rem;
-}
-
 .common-field-cell {
   position: relative;
   display: flex;
@@ -180,21 +172,44 @@
 }
 
 .common-field-label {
-  font-size: var(--fs-caption);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.04rem;
   text-transform: capitalize;
   color: var(--sb-color-text-light);
 }
 
+.common-field-label i,
+.common-field-icon {
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.common-field-label img,
+.common-field-icon-img {
+  width: 1.6rem;
+  height: 1.6rem; 
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
 .common-big-city {
+  text-align: center;
   border: none;
   outline: none;
   background-color: transparent;
   overflow: hidden;
   color: var(--ink);
-  font-size: var(--fs-h5);
-  font-weight: 800;
+  font-size: 1.8rem;
+  font-weight: 700;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -203,7 +218,7 @@
 .common-sub-city {
   overflow: hidden;
   color: var(--sb-color-text-light);
-  font-size: var(--fs-caption);
+  font-size: 1.1rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -211,7 +226,11 @@
 .common-bottom-section {
   display: grid;
   grid-template-columns: 1fr 22rem;
+  gap: 2rem;
   padding: 1rem 2rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .common-fare-row {
@@ -227,12 +246,14 @@
   display: flex;
   justify-content: start;
   gap: 1rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .common-section-label {
   display: flex;
   align-items: center;
-  width: 9rem;
   color: var(--sb-fare-label);
   font-size: 1.3rem;
   font-weight: 700;
@@ -240,11 +261,11 @@
 }
 
 .common-popular-btn {
-  padding: 0.3rem 1.8rem;
-  border: none;
+  padding: 0.4rem 1.8rem;
+  border: 0.1rem solid var(--sb-color-border, #e2e8f0);
   border-radius: var(--radius-pill);
-  background: #eef6ff;
-  color: var(--color-primary);
+  background: #ffffff;
+  color: #000000;
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
@@ -252,8 +273,17 @@
 }
 
 .common-popular-btn:hover {
-  background: var(--color-primary);
-  color: var(--color-white);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.common-popular-btn.fsb-fare-active,
+.common-popular-btn.active,
+.common-popular-btn.common-fare-active {
+  background: var(--color-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0.2rem 0.6rem rgba(37, 99, 235, 0.2);
 }
 
 /* Base dropdown box, shared by the Dropdown component (via CityField) and
@@ -264,15 +294,17 @@
 .fsb-dropdown {
   position: absolute;
   top: calc(100% + 0.4rem);
+  left: 0;
   min-width: 32rem;
+  max-height: 32rem;
   overflow-y: auto;
-  background: var(--color-white);
-  border: 0.1rem solid var(--sb-color-border-lighter);
-  border-radius: var(--radius-md);
-  box-shadow: var(--sb-shadow-dropdown);
+  background: var(--color-white, #ffffff);
+  border: 0.1rem solid var(--sb-color-border-lighter, #e2e8f0);
+  border-radius: var(--radius-md, 1.2rem);
+  box-shadow: var(--sb-shadow-dropdown, 0 0.8rem 2.4rem rgba(15, 23, 42, 0.15));
   scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) var(--sb-color-scrollbar-track);
-  z-index: 200;
+  scrollbar-color: var(--color-primary, #2563eb) #f1f5f9;
+  z-index: 99999;
 }
 
 .fsb-dropdown::-webkit-scrollbar {
@@ -280,12 +312,17 @@
 }
 
 .fsb-dropdown::-webkit-scrollbar-track {
-  background: var(--sb-color-scrollbar-track);
+  background: #f1f5f9;
+  border-radius: 0.8rem;
 }
 
 .fsb-dropdown::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
+  background: var(--color-primary, #2563eb);
   border-radius: 0.8rem;
+}
+
+.fsb-dropdown::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-hover, #1d4ed8);
 }
 
 /* ==========================================================================
@@ -302,8 +339,7 @@
   .psb-search-btn,
   .hsb-search-btn,
   .fsb-search-btn {
-    padding: 1.4rem 2rem;
-    font-size: 1.65rem;
+    font-size: var(--fs-button);
   }
 }
 
@@ -384,6 +420,11 @@
     right: 0;
     left: auto;
   }
+
+  .common-bottom-section{
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
 
 /* Tablet / Small Desktop - 76.8rem and below */
@@ -401,17 +442,13 @@
   .psb-search-btn,
   .hsb-search-btn,
   .fsb-search-btn {
-    font-size: 1.7rem;
+    font-size: var(--fs-button);
   }
 
   .common-fields-outer {
     border: none;
     margin: 0 1.5rem;
   }
-  .common-bottom-section {
-    grid-template-columns: 1fr;
-  }
-
   .common-popular-btn {
     padding: 0.5rem 1.2rem;
     font-size: 1.2rem;
@@ -435,8 +472,7 @@
   .psb-search-btn,
   .hsb-search-btn,
   .fsb-search-btn {
-    padding: 1.5rem 2rem;
-    font-size: 1.75rem;
+    font-size: var(--fs-button);
   }
 
   .home-search-section,

@@ -1,5 +1,6 @@
 import Calendar from "./Calendar";
 import { formatDateDDMMYYYY } from "../../utils/dateHelpers";
+import calendarIcon from "../../../../assets/icons/calendar.png";
 
 const DEFAULT_CLASS_NAMES = {
   cell: "common-field-cell fsb-date-cell",
@@ -11,13 +12,6 @@ const DEFAULT_CLASS_NAMES = {
   dropdown: "fsb-dropdown fsb-calendar-dropdown",
 };
 
-/**
- * Date-trigger cell + Calendar popup. classNames default to Flight's
- * existing markup; `className` keeps working exactly as before as an extra
- * modifier appended to the cell (Flight uses it for the disabled
- * return-date state). Hotel/Cab/Package pass `classNames` to fully swap in
- * their own look.
- */
 export default function DateField({
   label,
   value,
@@ -27,12 +21,16 @@ export default function DateField({
   setShowCalendar,
   onDateSelect,
   minDate,
+  startDate,
+  endDate,
   fieldRef,
   disabled = false,
   onDisabledClick,
   formatter = formatDateDDMMYYYY,
   className = "",
   classNames,
+  icon = calendarIcon,
+  CalendarComponent = Calendar,
 }) {
   const cx = { ...DEFAULT_CLASS_NAMES, ...classNames };
 
@@ -49,7 +47,18 @@ export default function DateField({
       }}
     >
       <div className={cx.inner}>
-        <div className={cx.label}>{label}</div>
+        <div className={cx.label}>
+          {icon && (
+            <span className="common-field-icon">
+              {typeof icon === "string" ? (
+                <img src={icon} alt="" className="common-field-icon-img" />
+              ) : (
+                icon
+              )}
+            </span>
+          )}
+          <span>{label}</span>
+        </div>
 
         {value ? (
           <>
@@ -68,10 +77,12 @@ export default function DateField({
 
       {showCalendar && !disabled && (
         <div className={cx.dropdown}>
-          <Calendar
+          <CalendarComponent
             selectedDate={value}
             onDateSelect={onDateSelect}
             minDate={minDate}
+            startDate={startDate}
+            endDate={endDate}
           />
         </div>
       )}

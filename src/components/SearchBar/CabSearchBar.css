@@ -13,7 +13,7 @@
 .csb-swap {
   position: absolute;
   top: 50%;
-  left: calc(2 * 100% / 6.61);
+  right: 0;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -26,14 +26,14 @@
   border-radius: var(--radius-circle);
   cursor: pointer;
   box-shadow: var(--sb-shadow-swap) ;
-  transform: translate(-50%, -50%);
+  transform: translate(50%, -50%);
   transition: var(--sb-transition-slow);
 }
 
 .csb-swap:hover:not(:disabled) {
   background: var(--color-primary);
   color: var(--color-white);
-  transform: rotate(180deg);
+  transform: translate(50%, -50%) rotate(180deg);
 }
 
 .csb-swap:disabled {

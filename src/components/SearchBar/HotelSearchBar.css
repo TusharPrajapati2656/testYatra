@@ -33,6 +33,67 @@
   text-transform: uppercase;
 }
 
+.hsb-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-inline: 1rem;
+}
+
+.hsb-group-code-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #f8fafc;
+  border: 0.15rem solid var(--color-primary);
+  border-radius: 2rem;
+  padding: 0.4rem 1.4rem;
+  animation: sbFadeIn 0.2s ease;
+}
+
+.hsb-group-code-wrap i {
+  color: var(--color-primary-hover);
+  font-size: 1.4rem;
+}
+
+.hsb-group-code-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #0f172a;
+  min-width: 22rem;
+}
+
+.hsb-group-code-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #16a34a;
+  background: #e8f8ef;
+  padding: 0.2rem 0.8rem;
+  border-radius: 1rem;
+}
+
+.hsb-hourly-info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #eef6ff;
+  border: 0.1rem solid #bfdbfe;
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0.5rem 1.4rem;
+  border-radius: 2rem;
+  animation: sbFadeIn 0.2s ease;
+}
+
 .hsb-radio-hidden {
   display: none;
 }
@@ -181,7 +242,7 @@
 }
 
 .hsb-pill-list::-webkit-scrollbar-thumb {
-  background: var(--sb-color-border, #ccc);
+  background: var(--color-primary);
   border-radius: var(--radius-sm, 0.4rem);
 }
 

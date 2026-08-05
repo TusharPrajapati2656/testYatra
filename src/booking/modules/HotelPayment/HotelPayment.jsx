@@ -66,7 +66,7 @@ export default function HotelPayment({
 
   const [checkoutData, setCheckoutData] = useState(null);
   const [method, setMethod] = useState("upi");
-  const [showHotelDetails, setShowHotelDetails] = useState(false);
+  const [showHotelDetails, setShowHotelDetails] = useState(true);
   const [insuranceSelected, setInsuranceSelected] = useState(false);
   const [busy, setBusy] = useState(false);
   const [timeLeft, setTimeLeft] = useState(TIMER_INITIAL_SECONDS);

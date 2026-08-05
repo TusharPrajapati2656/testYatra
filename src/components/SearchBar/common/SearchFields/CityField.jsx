@@ -1,4 +1,5 @@
 import Dropdown from "./Dropdown";
+import cityIcon from "../../../../assets/icons/city.png";
 
 const DEFAULT_CLASS_NAMES = {
   cell: "common-field-cell",
@@ -22,15 +23,6 @@ const defaultRenderItem = (item) => (
   </div>
 );
 
-/**
- * Generic location-picker field: a trigger cell (label/value/subtitle) plus
- * a search dropdown. Originally hardcoded to Flight's airport-shaped data
- * (`city.city` / `city.code` / `item.airport`) — generalized via accessor
- * props so Hotel (city/state/properties), Package (city/code/highlight) and
- * Cab (plain location strings) can all use it. Every prop defaults to
- * Flight's exact previous behavior, so FlightSearchBar's own usage renders
- * byte-identical output without passing any of the new props.
- */
 export default function CityField({
   label,
   value,
@@ -48,16 +40,31 @@ export default function CityField({
   onClick,
   classNames,
   emptyMessage,
+  action,
+  icon = cityIcon,
 }) {
   const cx = { ...DEFAULT_CLASS_NAMES, ...classNames };
 
   return (
     <div ref={fieldRef} className={cx.cell}>
       <div className={cx.inner} onClick={onClick}>
-        <div className={cx.label}>{label}</div>
+        <div className={cx.label}>
+          {icon && (
+            <span className="common-field-icon">
+              {typeof icon === "string" ? (
+                <img src={icon} alt="" className="common-field-icon-img" />
+              ) : (
+                icon
+              )}
+            </span>
+          )}
+          <span>{label}</span>
+        </div>
         <div className={cx.value}>{getTitle(value)}</div>
         <div className={cx.subtitle}>{getSubtitle(value)}</div>
       </div>
+
+      {action}
 
       {showDropdown && (
         <Dropdown

@@ -198,29 +198,18 @@ export default function HotelGuestDetails({
             onToggle={setInsuranceSelected}
             nights={nights}
           />
-
-          <div className="hgd-cta-row">
-            <button
-              type="button"
-              className="hgd-pay-btn"
-              onClick={continueToPayment}
-            >
-              <span>Proceed to Pay {money(pricing.grandTotal)}</span>
-              <i className="bi bi-arrow-right-short" />
-            </button>
-            {!guestForm.formValid && (
-              <p className="hgd-form-hint">
-                Complete guest &amp; contact details to continue
-              </p>
-            )}
-            <p className="hgd-secure-hint">
-              <i className="bi bi-lock-fill" /> You won&apos;t be charged until
-              you confirm on the next step
-            </p>
-          </div>
         </div>
 
         <aside className="hgd-sidebar">
+          <CouponPanel
+            couponInput={coupon.couponInput}
+            couponError={coupon.couponError}
+            appliedCoupon={coupon.appliedCoupon}
+            onInputChange={coupon.onInputChange}
+            onApplyManual={coupon.applyManual}
+            onApplyCoupon={coupon.applyCouponObj}
+            onRemove={coupon.removeCoupon}
+          />
           <PriceSummary
             expanded={priceExpanded}
             onToggle={() => setPriceExpanded((v) => !v)}
@@ -232,15 +221,8 @@ export default function HotelGuestDetails({
             insuranceFee={pricing.insuranceFee}
             appliedCoupon={coupon.appliedCoupon}
             grandTotal={pricing.grandTotal}
-          />
-          <CouponPanel
-            couponInput={coupon.couponInput}
-            couponError={coupon.couponError}
-            appliedCoupon={coupon.appliedCoupon}
-            onInputChange={coupon.onInputChange}
-            onApplyManual={coupon.applyManual}
-            onApplyCoupon={coupon.applyCouponObj}
-            onRemove={coupon.removeCoupon}
+            continueToPayment={continueToPayment}
+            formValid={guestForm.formValid}
           />
           <TrustBadges />
         </aside>

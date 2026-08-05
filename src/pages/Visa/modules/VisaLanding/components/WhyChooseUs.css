@@ -14,18 +14,6 @@
   margin: 0 auto var(--space-6);
 }
 
-.why-choose-us__badge {
-  display: inline-block;
-  margin-bottom: var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-active);
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-
 .why-choose-us__heading {
   margin: 0;
   font-size: 2.4rem;

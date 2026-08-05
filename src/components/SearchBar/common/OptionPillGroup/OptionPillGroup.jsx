@@ -6,18 +6,6 @@ const DEFAULT_CLASS_NAMES = {
   hiddenInput: "common-radio-hidden",
 };
 
-/**
- * Generic "row of radio pills with a dot indicator" control — replaces four
- * separate implementations (Flight's TripTypeSelector, Hotel's room-type
- * toggle, Cab's trip-type row, Package's package-type row).
- *
- * All four originals turned out to have a broken or entirely missing dot
- * indicator (wrong class names, or no matching CSS at all — see
- * ANALYSIS.md §4 / the follow-up audit). Rather than reproduce four
- * variants of the same bug, this renders one corrected version, styled
- * once in common.css (`.common-option-dot`, `.common-radio-hidden`), based
- * on what Hotel's CSS was clearly already trying to do.
- */
 export default function OptionPillGroup({
   options,
   value,

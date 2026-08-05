@@ -17,6 +17,21 @@ export const getDayName = (value) => {
   return date.toLocaleDateString("en-US", { weekday: "long" });
 };
 
+const MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
 export const formatDateDDMMYYYY = (value) => {
   if (!value) return "";
 
@@ -27,7 +42,8 @@ export const formatDateDDMMYYYY = (value) => {
   );
   if (Number.isNaN(date.getTime())) return "";
 
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  return `${day}-${month}-${date.getFullYear()}`;
+  const day = date.getDate();
+  const month = MONTH_NAMES[date.getMonth()];
+  const year = String(date.getFullYear()).slice(-2);
+  return `${day}-${month}-${year}`;
 };

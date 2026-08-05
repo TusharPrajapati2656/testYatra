@@ -157,18 +157,20 @@ export default function HotelCard({ hotel }) {
             {discountPercent}% OFF
           </span>
         )}
-
-        <div className="premium-hotel-card__rating">
-          <i className="bi bi-star-fill" aria-hidden="true" />
-          <span>{rating.toFixed(1)}</span>
-        </div>
       </div>
 
       <div className="premium-hotel-card__body">
         <div className="premium-hotel-card__info">
-          <h3 className="premium-hotel-card__title" title={name}>
-            {name}
-          </h3>
+          <div className="premium-hotel-card__header-row">
+            <h3 className="premium-hotel-card__title" title={name}>
+              {name}
+            </h3>
+
+            <div className="premium-hotel-card__rating">
+              <i className="bi bi-star-fill" aria-hidden="true" />
+              <span>{rating.toFixed(1)}</span>
+            </div>
+          </div>
 
           <p className="premium-hotel-card__state">
             <i className="bi bi-geo-alt-fill" aria-hidden="true" />

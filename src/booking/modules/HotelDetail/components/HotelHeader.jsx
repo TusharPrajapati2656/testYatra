@@ -17,7 +17,6 @@ export default function HotelHeader({ hotel, onBack }) {
             <i className="bi bi-star-fill" /> {hotel.rating || 4.5}
           </span>
           <b>Excellent</b>
-          <small>{hotel.reviewCount || 0} Verified Ratings</small>
         </div>
       </header>
     </>

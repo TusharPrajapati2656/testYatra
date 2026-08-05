@@ -175,6 +175,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 24rem;
+  text-transform: capitalize;
 }
 
 .sb-hotel-stars {

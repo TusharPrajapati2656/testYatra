@@ -12,6 +12,8 @@ export default function PriceSummary({
   insuranceFee,
   appliedCoupon,
   grandTotal,
+  continueToPayment,
+  formValid,
 }) {
   return (
     <div className="hgd-price-card">
@@ -57,6 +59,23 @@ export default function PriceSummary({
             <strong>{money(grandTotal)}</strong>
           </div>
           <p className="hgd-price-note">Inclusive of all taxes</p>
+
+          {continueToPayment && (
+            <div className="hgd-cta-row">
+              <button
+                type="button"
+                className="hgd-pay-btn"
+                onClick={continueToPayment}
+              >
+                <span>Proceed to Pay {money(grandTotal)}</span>
+                <i className="bi bi-arrow-right-short" />
+              </button>
+              <p className="hgd-secure-hint">
+                <i className="bi bi-lock-fill" /> You won&apos;t be charged until
+                you confirm on the next step
+              </p>
+            </div>
+          )}
         </div>
       ) : (
         <div className="hgd-price-collapsed">

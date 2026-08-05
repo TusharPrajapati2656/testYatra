@@ -62,6 +62,11 @@
   gap: 0.8rem;
 }
 
+.rg-rooms-row {
+  padding-bottom: 1.2rem;
+  border-bottom: 0.1rem solid var(--color-border, #e2e8f0);
+}
+
 .rg-selection-label {
   display: flex;
   align-items: baseline;

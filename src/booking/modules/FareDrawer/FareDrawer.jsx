@@ -3,19 +3,14 @@ import { airlines, fareOptions, fareServiceRows, money } from "../../shared/book
 import api from "../../../services/api";
 import "./FareDrawer.css";
 
-// Only carousel-scroll once there's more than this many fares to compare —
-// matches the modal's default 3-column comparison layout.
+
 const CAROUSEL_THRESHOLD = 3;
 
 function matchFeature(features, regex) {
   return (features || []).find((f) => regex.test(f)) || null;
 }
 
-// Builds the same { icon, label, values[] } row shape as the mock
-// fareServiceRows, but populated only from fields the live FareOption
-// response actually provides (see backend types/flight.ts) — a row is
-// dropped entirely if none of the fares have data for it, rather than
-// inventing a value.
+
 function buildLiveServiceRows(options) {
   const candidates = [
     {
@@ -57,11 +52,7 @@ function buildLiveServiceRows(options) {
     .filter((row) => row.values.some((v) => v !== "Not specified"));
 }
 
-// Render this with `key={flight.id}` from the parent — that forces a clean
-// remount (fresh liveFares/fareStatus) on every flight switch instead of
-// relying on an effect to reset state after the fact, which is what let the
-// previous flight's fares flash on screen for a tick before the new fetch
-// resolved.
+
 export default function FareDrawer({
   flight,
   selectedFare,
@@ -76,23 +67,19 @@ export default function FareDrawer({
   onFaresLoaded,
 }) {
   const [liveFares, setLiveFares] = useState(null);
-  const [fareStatus, setFareStatus] = useState("idle"); // idle | loading | ready | unavailable
+  const [fareStatus, setFareStatus] = useState("idle"); 
   const [retryToken, setRetryToken] = useState(0);
   const scrollRef = useRef(null);
   const columnRefs = useRef({});
 
-  // Real fare-family bundles (GET /flights/fares) — the only source of
-  // truth now that the results list is live-only (no bundled demo flights).
-  // Skips the network call entirely when Results.jsx's auto-prefetch (or an
-  // earlier open) already cached this flight's fares.
+
   useEffect(() => {
     if (!flight || !traceId) {
       setFareStatus("idle");
       return;
     }
 
-    // A cache hit of `[]` means "confirmed unavailable" — bypass it on an
-    // explicit retry so "Try again" can actually re-hit the network.
+
     if (cachedFares !== undefined && retryToken === 0) {
       if (cachedFares.length) {
         setLiveFares(cachedFares);
@@ -138,9 +125,7 @@ export default function FareDrawer({
   const isLoadingFares = hasLiveContext && (fareStatus === "idle" || fareStatus === "loading");
   const fareLoadFailed = hasLiveContext && fareStatus === "unavailable";
 
-  // The bundled 3-tier fareOptions only stand in when there's genuinely no
-  // live search context (traceId missing) — never as a stand-in for a real
-  // flight's fares while they load or if the fetch fails.
+
   const options = usingLiveFares
     ? liveFares.map((f) => ({
         id: f.id,
@@ -180,7 +165,6 @@ export default function FareDrawer({
     scrollRef.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
   };
 
-  // Mock flights don't carry an airline/flight-number code; live ones do.
   const airlineCode =
     flight.code || airlines[flight.airline]?.code || flight.airline?.slice(0, 2).toUpperCase();
   const flightNo = flight.no || flight.flightNumber || "";

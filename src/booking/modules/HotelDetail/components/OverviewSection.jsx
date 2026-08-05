@@ -8,7 +8,6 @@ export default function OverviewSection({
     <div className="sb-hd-overview-main">
       <article className="sb-hd-block">
         <div className="sb-hd-section-header">
-          <span className="sb-hd-section-badge">About</span>
           <h3 className="sb-hd-title">Property Overview</h3>
         </div>
         <p className={`sb-hd-desc ${isDescExpanded ? "sb-hd-desc-expanded" : ""}`}>
@@ -92,7 +91,6 @@ export default function OverviewSection({
 
       <article className="sb-hd-block">
         <div className="sb-hd-block-header">
-          <span className="sb-hd-section-badge">Comforts</span>
           <h3>Key Amenities</h3>
         </div>
         <div className="sb-hotel-amenities">
@@ -106,7 +104,6 @@ export default function OverviewSection({
 
       <article className="sb-hd-block">
         <div className="sb-hd-block-header">
-          <span className="sb-hd-section-badge">Gastronomy</span>
           <h3>In-House Dining & Cafes</h3>
         </div>
         <div className="sb-hd-dining-grid">

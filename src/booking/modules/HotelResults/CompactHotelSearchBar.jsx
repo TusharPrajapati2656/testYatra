@@ -80,7 +80,8 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
         initialSearch.checkOutDate || initialSearch.checkOut || "2026-06-03",
       );
       setRooms(Number(initialSearch.rooms) || 1);
-      const initialAdults = Number(initialSearch.adults || initialSearch.guests) || 2;
+      const initialAdults =
+        Number(initialSearch.adults || initialSearch.guests) || 2;
       const initialChildren = Number(initialSearch.children) || 0;
       setGuests(initialAdults);
       setChildrenCount(initialChildren);
@@ -92,10 +93,12 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
       const extraAdults = totalAdults % count;
       const baseChildren = Math.floor(totalChildren / count);
       const extraChildren = totalChildren % count;
-      setRoomConfigs(Array.from({ length: count }, (_, i) => ({
-        adults: Math.max(1, baseAdults + (i < extraAdults ? 1 : 0)),
-        children: baseChildren + (i < extraChildren ? 1 : 0),
-      })));
+      setRoomConfigs(
+        Array.from({ length: count }, (_, i) => ({
+          adults: Math.max(1, baseAdults + (i < extraAdults ? 1 : 0)),
+          children: baseChildren + (i < extraChildren ? 1 : 0),
+        })),
+      );
 
       setPriceRange(initialSearch.priceRange || null);
       setPriceMin(initialSearch.priceRange?.min ?? PRICE_SLIDER_MIN);
@@ -146,7 +149,9 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
     setGuests(payload.adults);
     setChildrenCount(payload.children);
     setRoomConfigs(payload.roomConfigs);
-    setActiveDropdown(null);
+    if (payload.isExplicitApply) {
+      setActiveDropdown(null);
+    }
   };
 
   const handleSearchClick = (e) => {
@@ -177,8 +182,13 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           className={`compact-hsb-field ${activeDropdown === "city" ? "active" : ""}`}
           onClick={() => setActiveDropdown("city")}
         >
-          <span className="common-field-label">City, Area or Property</span>
-          <div className="common-big-city">{destination}</div>
+          <span className="common-field-label" style={{ color: "white" }}>
+            <i className="bi bi-buildings-fill" aria-hidden="true" style={{ color: "white" }} />
+            <span>City, Area or Property</span>
+          </span>
+          <div className="common-big-city" style={{ color: "white" }}>
+            {destination}
+          </div>
           {/* <span className="common-sub-city">India</span> */}
 
           {activeDropdown === "city" && (
@@ -259,15 +269,13 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           className={`compact-hsb-field ${activeDropdown === "checkIn" ? "active" : ""}`}
           onClick={() => setActiveDropdown("checkIn")}
         >
-          <span className="common-field-label">Check-In</span>
-          <div className="common-big-city">
+          <span className="common-field-label" style={{ color: "white" }}>
+            <i className="bi bi-calendar-check-fill" aria-hidden="true" style={{ color: "white" }} />
+            <span>Check-In</span>
+          </span>
+          <div className="common-big-city" style={{ color: "white" }}>
             {formatDisplayDate(checkInDate)}
           </div>
-          {/* <span className="common-sub-city">
-            {new Date(checkInDate).toLocaleDateString("en-US", {
-              weekday: "long",
-            })}
-          </span> */}
 
           {activeDropdown === "checkIn" && (
             <div
@@ -276,6 +284,8 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
             >
               <Calendar
                 selectedDate={checkInDate}
+                startDate={checkInDate}
+                endDate={checkOutDate}
                 onDateSelect={handleSelectCheckIn}
                 minDate={new Date().toISOString().split("T")[0]}
               />
@@ -288,16 +298,13 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           className={`compact-hsb-field ${activeDropdown === "checkOut" ? "active" : ""}`}
           onClick={() => setActiveDropdown("checkOut")}
         >
-          <span className="common-field-label">Check-out</span>
-          <div className="common-big-city">
+          <span className="common-field-label" style={{ color: "white" }}>
+            <i className="bi bi-calendar-x-fill" aria-hidden="true" style={{ color: "white" }} />
+            <span>Check-out</span>
+          </span>
+          <div className="common-big-city" style={{ color: "white" }}>
             {formatDisplayDate(checkOutDate)}
           </div>
-          {/* <span className="common-sub-city">
-            {new Date(checkOutDate).toLocaleDateString("en-US", {
-              weekday: "long",
-            })}
-          </span> */}
-
           {activeDropdown === "checkOut" && (
             <div
               className="fsb-dropdown fsb-calendar-dropdown"
@@ -305,6 +312,8 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
             >
               <Calendar
                 selectedDate={checkOutDate}
+                startDate={checkInDate}
+                endDate={checkOutDate}
                 onDateSelect={handleSelectCheckOut}
                 minDate={checkInDate}
               />
@@ -317,12 +326,20 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           className={`compact-hsb-field ${activeDropdown === "rooms" ? "active" : ""}`}
           onClick={() => setActiveDropdown("rooms")}
         >
-          <span className="common-field-label">Rooms & Guests</span>
-          <div className="common-big-city">
-            {rooms} <span className="compact-hsb-unit">Room{rooms > 1 ? "s" : ""}</span>, {guests + childrenCount}{" "}
-            <span className="compact-hsb-unit">Guest{guests + childrenCount > 1 ? "s" : ""}</span>
+          <span className="common-field-label" style={{ color: "white" }}>
+            <i className="bi bi-people-fill" aria-hidden="true" style={{ color: "white" }} />
+            <span>Rooms & Guests</span>
+          </span>
+          <div className="common-big-city" style={{ color: "white" }}>
+            {rooms}{" "}
+            <span className="compact-hsb-unit" style={{ color: "white" }}>
+              Room{rooms > 1 ? "s" : ""}
+            </span>
+            , {guests + childrenCount}{" "}
+            <span className="compact-hsb-unit" style={{ color: "white" }}>
+              Guest{guests + childrenCount > 1 ? "s" : ""}
+            </span>
           </div>
-          {/* <span className="common-sub-city">Per Room / Night</span> */}
 
           {activeDropdown === "rooms" && (
             <RoomsGuestsDropdown

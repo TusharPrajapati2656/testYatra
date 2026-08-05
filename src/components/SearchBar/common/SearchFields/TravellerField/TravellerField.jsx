@@ -1,13 +1,8 @@
 import CounterRow from "./CounterRow";
 import CounterPanel from "./CounterPanel";
 import CabinClass from "./CabinClass";
+import guestIcon from "../../../../../assets/icons/guest.png";
 
-/**
- * Flight's traveller field: Adults / Children / Infants + Cabin Class.
- * External prop contract is unchanged from before this refactor — only the
- * dropdown internals now delegate to the shared CounterRow/CounterPanel
- * primitives instead of duplicating that markup locally.
- */
 export default function TravellerField({
   travellerRef,
   showDropdown,
@@ -17,6 +12,7 @@ export default function TravellerField({
   cabinClass,
   setCabinClass,
   updateTraveller,
+  icon = guestIcon,
 }) {
   return (
     <div ref={travellerRef} className="common-field-cell">
@@ -24,7 +20,18 @@ export default function TravellerField({
         className="common-field-inner"
         onClick={() => setShowDropdown((prev) => !prev)}
       >
-        <div className="common-field-label">Travellers</div>
+        <div className="common-field-label">
+          {icon && (
+            <span className="common-field-icon">
+              {typeof icon === "string" ? (
+                <img src={icon} alt="" className="common-field-icon-img" />
+              ) : (
+                icon
+              )}
+            </span>
+          )}
+          <span>Travellers</span>
+        </div>
 
         <div className="fsb-traveller-count">
           <span className="common-big-city">{totalTravellers}</span>

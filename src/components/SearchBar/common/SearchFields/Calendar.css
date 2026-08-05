@@ -113,11 +113,47 @@
 }
 
 .fsb-calendar-day.fsb-selected {
-  background: var(--color-primary);
-  color: var(--color-white);
+  background: var(--color-primary, #eb2438);
+  color: var(--color-white, #ffffff);
 }
 
-.fsb-calendar-day.fsb-today:not(.fsb-selected) {
+.fsb-calendar-day.fsb-range-start {
+  border-top-left-radius: 0.8rem;
+  border-bottom-left-radius: 0.8rem;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.fsb-calendar-day.fsb-range-end {
+  border-top-right-radius: 0.8rem;
+  border-bottom-right-radius: 0.8rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.fsb-calendar-day.fsb-range-start.fsb-range-end {
+  border-radius: 0.8rem;
+}
+
+.fsb-calendar-day.fsb-in-range {
+  background: rgba(235, 36, 56, 0.14);
+  color: var(--color-primary, #eb2438);
+  border-radius: 0;
+  font-weight: 800;
+}
+
+.fsb-calendar-day.fsb-in-range-hover {
+  background: rgba(235, 36, 56, 0.08);
+  color: var(--color-primary, #eb2438);
+  border-radius: 0;
+  font-weight: 700;
+}
+
+.fsb-calendar-day.fsb-today:not(.fsb-selected):not(.fsb-in-range) {
   color: var(--color-primary);
   box-shadow: inset 0 0 0 0.1rem var(--fsb-cal-today-ring);
 }

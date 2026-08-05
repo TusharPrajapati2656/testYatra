@@ -10,7 +10,7 @@
 .psb-swap-btn {
   position: absolute;
   top: 50%;
-  left: 24.9%;
+  right: 0;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -23,14 +23,14 @@
   border-radius: var(--radius-circle);
   cursor: pointer;
   box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.12);
-  transform: translate(-50%, -50%);
+  transform: translate(50%, -50%);
   transition: var(--sb-transition-slow);
 }
 
 .psb-swap-btn:hover {
   color: var(--color-white);
   background: var(--color-primary-hover);
-  transform: translate(-50%, -50%) rotate(180deg);
+  transform: translate(50%, -50%) rotate(180deg);
 }
 
 /* -------------------- DROPDOWNS -------------------- */
@@ -253,12 +253,13 @@
 /* Below lg (was max-width: 90rem) */
 @media (max-width: 991.98px) {
   .psb-swap-btn {
-    left: 50%;
-    top: 22%;
+    right: 50%;
+    top: 100%;
+    transform: translate(50%, -50%);
   }
 
   .psb-swap-btn:hover {
-    transform: translate(-50%, -50%) rotate(270deg);
+    transform: translate(50%, -50%) rotate(270deg);
   }
 }
 

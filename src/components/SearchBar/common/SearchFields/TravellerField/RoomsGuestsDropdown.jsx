@@ -47,75 +47,95 @@ NumberSelector.propTypes = {
  *   roomConfigs: { adults: number, children: number }[]
  * }) => void} props.onApply
  * @param {() => void} [props.onCancel]
- * @param {number} [props.maxRooms=4]
- * @param {number} [props.maxAdultsPerRoom=12]
- * @param {number} [props.maxChildrenPerRoom=10]
+ * @param {number} [props.maxRooms=20]
+ * @param {number} [props.maxAdultsPerRoom=40]
+ * @param {number} [props.maxChildrenPerRoom=40]
  * @param {string} [props.className]
  */
 export default function RoomsGuestsDropdown({
   initialRooms = [{ adults: 2, children: 0 }],
   onApply,
   onCancel,
-  maxRooms = 4,
-  maxAdultsPerRoom = 12,
-  maxChildrenPerRoom = 10,
+  maxRooms = 20,
+  maxAdultsPerRoom = 40,
+  maxChildrenPerRoom = 40,
   className = '',
 }) {
-  const [roomConfigs, setRoomConfigs] = useState(() =>
-    initialRooms.length > 0
-      ? initialRooms.map((r) => ({
-          adults: Math.max(1, Number(r.adults) || 1),
-          children: Math.max(0, Number(r.children) || 0),
-        }))
-      : [{ adults: 2, children: 0 }],
+  const [rooms, setRooms] = useState(() =>
+    Math.max(1, initialRooms?.length || 1),
+  );
+  const [adults, setAdults] = useState(() =>
+    Math.max(
+      1,
+      initialRooms?.reduce((sum, r) => sum + (Number(r.adults) || 0), 0) || 2,
+    ),
+  );
+  const [children, setChildren] = useState(() =>
+    Math.max(
+      0,
+      initialRooms?.reduce((sum, r) => sum + (Number(r.children) || 0), 0) || 0,
+    ),
   );
 
   // Re-sync when parent re-opens with new values
   useEffect(() => {
     if (!initialRooms?.length) return;
-    setRoomConfigs(
-      initialRooms.map((r) => ({
-        adults: Math.max(1, Number(r.adults) || 1),
-        children: Math.max(0, Number(r.children) || 0),
-      })),
+    setRooms(Math.max(1, initialRooms.length));
+    setAdults(
+      Math.max(
+        1,
+        initialRooms.reduce((sum, r) => sum + (Number(r.adults) || 0), 0),
+      ),
+    );
+    setChildren(
+      Math.max(
+        0,
+        initialRooms.reduce((sum, r) => sum + (Number(r.children) || 0), 0),
+      ),
     );
   }, [initialRooms]);
 
   const adultOptions = generateOptions(1, maxAdultsPerRoom);
   const childOptions = generateOptions(0, maxChildrenPerRoom + 1);
+  const roomOptions = generateOptions(1, maxRooms);
 
-  const updateRoom = (index, field, value) => {
-    setRoomConfigs((prev) =>
-      prev.map((room, i) => (i === index ? { ...room, [field]: value } : room)),
-    );
-  };
+  const notifyChange = (newRooms, newAdults, newChildren, isExplicitApply = false) => {
+    const baseAdults = Math.max(1, Math.floor(newAdults / newRooms));
+    const extraAdults = newAdults % newRooms;
+    const baseChildren = Math.floor(newChildren / newRooms);
+    const extraChildren = newChildren % newRooms;
 
-  const addRoom = (e) => {
-    e?.stopPropagation?.();
-    setRoomConfigs((prev) => {
-      if (prev.length >= maxRooms) return prev;
-      return [...prev, { adults: 1, children: 0 }];
+    const roomConfigs = Array.from({ length: newRooms }, (_, i) => ({
+      adults: Math.max(1, baseAdults + (i < extraAdults ? 1 : 0)),
+      children: baseChildren + (i < extraChildren ? 1 : 0),
+    }));
+
+    onApply?.({
+      rooms: newRooms,
+      adults: newAdults,
+      children: newChildren,
+      roomConfigs,
+      isExplicitApply,
     });
   };
 
-  const removeRoom = (index) => {
-    setRoomConfigs((prev) => {
-      if (prev.length <= 1) return prev;
-      return prev.filter((_, i) => i !== index);
-    });
+  const handleRoomCountChange = (newCount) => {
+    setRooms(newCount);
+    notifyChange(newCount, adults, children, false);
+  };
+
+  const handleAdultsChange = (newAdults) => {
+    setAdults(newAdults);
+    notifyChange(rooms, newAdults, children, false);
+  };
+
+  const handleChildrenChange = (newChildren) => {
+    setChildren(newChildren);
+    notifyChange(rooms, adults, newChildren, false);
   };
 
   const handleApply = () => {
-    const rooms = roomConfigs.length;
-    const adults = roomConfigs.reduce((sum, r) => sum + r.adults, 0);
-    const children = roomConfigs.reduce((sum, r) => sum + r.children, 0);
-
-    onApply?.({
-      rooms,
-      adults,
-      children,
-      roomConfigs: roomConfigs.map((r) => ({ ...r })),
-    });
+    notifyChange(rooms, adults, children, true);
   };
 
   return (
@@ -126,63 +146,52 @@ export default function RoomsGuestsDropdown({
       onClick={(e) => e.stopPropagation()}
     >
       <div className="rg-scroll-area">
-        {roomConfigs.map((room, idx) => (
-          <section key={idx} className="rg-room-section">
-            <header className="rg-room-header">
-              <span>Room {idx + 1}</span>
-              {idx > 0 && (
-                <button
-                  type="button"
-                  className="rg-room-remove"
-                  onClick={() => removeRoom(idx)}
-                >
-                  Remove
-                </button>
-              )}
-            </header>
+        <div className="rg-selection-row">
+          <div className="rg-selection-label" id="rg-rooms-label">
+            Rooms
+          </div>
+          <div className="rg-pill-scroll">
+            <NumberSelector
+              labelId="rg-rooms-label"
+              options={roomOptions}
+              selectedValue={rooms}
+              onChange={handleRoomCountChange}
+            />
+          </div>
+        </div>
 
-            <div className="rg-selection-row">
-              <div className="rg-selection-label" id={`rg-adults-${idx}`}>
-                Adults
-                <span className="rg-selection-sub">≥ 12 yrs</span>
-              </div>
-              <div className="rg-pill-scroll">
-                <NumberSelector
-                  labelId={`rg-adults-${idx}`}
-                  options={adultOptions}
-                  selectedValue={room.adults}
-                  onChange={(val) => updateRoom(idx, 'adults', val)}
-                />
-              </div>
-            </div>
+        <div className="rg-selection-row">
+          <div className="rg-selection-label" id="rg-adults-label">
+            Adults
+            <span className="rg-selection-sub">≥ 12 yrs</span>
+          </div>
+          <div className="rg-pill-scroll">
+            <NumberSelector
+              labelId="rg-adults-label"
+              options={adultOptions}
+              selectedValue={adults}
+              onChange={handleAdultsChange}
+            />
+          </div>
+        </div>
 
-            <div className="rg-selection-row">
-              <div className="rg-selection-label" id={`rg-children-${idx}`}>
-                Children
-                <span className="rg-selection-sub">&lt; 12 yrs</span>
-              </div>
-              <div className="rg-pill-scroll">
-                <NumberSelector
-                  labelId={`rg-children-${idx}`}
-                  options={childOptions}
-                  selectedValue={room.children}
-                  onChange={(val) => updateRoom(idx, 'children', val)}
-                />
-              </div>
-            </div>
-          </section>
-        ))}
+        <div className="rg-selection-row">
+          <div className="rg-selection-label" id="rg-children-label">
+            Children
+            <span className="rg-selection-sub">&lt; 12 yrs</span>
+          </div>
+          <div className="rg-pill-scroll">
+            <NumberSelector
+              labelId="rg-children-label"
+              options={childOptions}
+              selectedValue={children}
+              onChange={handleChildrenChange}
+            />
+          </div>
+        </div>
       </div>
 
       <footer className="rg-actions">
-        {roomConfigs.length < maxRooms ? (
-          <button type="button" className="rg-add-room-btn" onClick={addRoom}>
-            + Add Another Room
-          </button>
-        ) : (
-          <span className="rg-selection-sub">Max {maxRooms} rooms reached</span>
-        )}
-
         <div className="rg-actions-right">
           {onCancel && (
             <button type="button" className="rg-cancel-btn" onClick={onCancel}>

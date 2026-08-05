@@ -1,15 +1,31 @@
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
-import { CityField, DateField, RoomsGuestsField, SwapButton } from "./common/SearchFields";
+import {
+  CityField,
+  DateField,
+  RoomsGuestsField,
+  SwapButton,
+} from "./common/SearchFields";
 import OptionPillGroup from "./common/OptionPillGroup";
 import PopularSuggestions from "./common/PopularSuggestions";
 import SearchButton from "./common/SearchButton";
-import { formatDateDDMMYYYY, toISODateString, getDayName } from "./utils/dateHelpers";
+import SearchBenefitsBar from "./common/SearchBenefitsBar/SearchBenefitsBar";
+import {
+  formatDateDDMMYYYY,
+  toISODateString,
+  getDayName,
+} from "./utils/dateHelpers";
+import cityIcon from "../../assets/icons/city.png";
+import calendarIcon from "../../assets/icons/calendar.png";
+import guestIcon from "../../assets/icons/guest.png";
 
 import "./common.css";
 import "./PackageSearchBar.css";
 
 import usePackageSearch from "./hooks/usePackageSearch";
-import { PACKAGE_DESTINATIONS, PACKAGE_POPULAR_DESTINATIONS } from "./data/packageDestinations";
+import {
+  PACKAGE_DESTINATIONS,
+  PACKAGE_POPULAR_DESTINATIONS,
+} from "./data/packageDestinations";
 import { PACKAGE_BUDGET_RANGES } from "./data/packageBudgetRanges";
 import { PACKAGE_TYPES } from "./data/packageTypes";
 
@@ -33,7 +49,10 @@ const packageFieldClassNames = {
 };
 
 export default function PackageSearchBar({ initialSearch, onSearch }) {
-  const search = usePackageSearch({ initialSearch, cities: PACKAGE_DESTINATIONS });
+  const search = usePackageSearch({
+    initialSearch,
+    cities: PACKAGE_DESTINATIONS,
+  });
   const {
     from,
     setFrom,
@@ -83,7 +102,6 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
     clearRecentSearches,
     handleRecentClick,
     handleSearch,
-
   } = search;
 
   return (
@@ -109,6 +127,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
         {/* FROM */}
         <CityField
           label="From"
+          icon={cityIcon}
           value={from}
           query={fromQuery}
           setQuery={setFromQuery}
@@ -126,13 +145,13 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
             setShowFromDropdown(false);
           }}
           classNames={packageFieldClassNames}
+          action={<SwapButton onClick={swapCities} className="psb-swap-btn" />}
         />
-
-        <SwapButton onClick={swapCities} className="psb-swap-btn" />
 
         {/* TO */}
         <CityField
           label="To"
+          icon={cityIcon}
           value={to}
           query={toQuery}
           setQuery={setToQuery}
@@ -155,6 +174,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
         {/* DEPARTURE DATE */}
         <DateField
           label="Departure Date"
+          icon={calendarIcon}
           value={departureDate}
           subtitle={departureDate ? getDayName(departureDate) : ""}
           placeholder="Select Date"
@@ -177,6 +197,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
         {/* ROOMS & GUESTS */}
         <RoomsGuestsField
           fieldRef={roomsGuestsRef}
+          icon={guestIcon}
           rooms={rooms}
           adults={adults}
           childrenCount={children}
@@ -237,12 +258,14 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
           </div>
 
           <PopularSuggestions
+            label="Popular Searches"
+            variant="card"
             items={PACKAGE_POPULAR_DESTINATIONS}
             getLabel={(dest) => dest.city}
-            getKey={(dest, i) => i}
+            getSubtitle={(dest) => dest.tagline}
+            getIcon={(dest) => dest.icon}
+            getKey={(dest) => dest.city}
             onSelect={selectPopularDestination}
-            rowClassName="common-popular-row"
-            itemClassName="common-popular-btn"
           />
         </div>
 
@@ -288,6 +311,7 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
           </button>
         </div>
       )}
+      <SearchBenefitsBar />
     </div>
   );
 }

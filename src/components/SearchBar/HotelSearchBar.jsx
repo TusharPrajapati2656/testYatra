@@ -9,19 +9,20 @@ import OptionPillGroup from "./common/OptionPillGroup/OptionPillGroup";
 import PopularSuggestions from "./common/PopularSuggestions/PopularSuggestions";
 import SearchButton from "./common/SearchButton";
 import Calendar from "./common/SearchFields/Calendar";
+import SearchBenefitsBar from "./common/SearchBenefitsBar/SearchBenefitsBar";
 
 import useHotelSearch from "./hooks/useHotelSearch";
 import { HOTEL_CITIES, HOTEL_POPULAR_DESTINATIONS } from "./data/hotelCities";
 import { formatDateDDMMYYYY, getDayName } from "./utils/dateHelpers";
+import cityIcon from "../../assets/icons/city.png";
+import calendarIcon from "../../assets/icons/calendar.png";
+import guestIcon from "../../assets/icons/guest.png";
+import rupeeIcon from "../../assets/icons/rupee.png";
 
 const PRICE_SLIDER_MIN = 0;
 const PRICE_SLIDER_MAX = 50000;
 const PRICE_SLIDER_STEP = 500;
 
-/**
- * HotelSearchBar
- * City · dates · rooms/guests · price range slider · search.
- */
 export default function HotelSearchBar({
   initialSearch = defaultHotelSearch,
   onSearch,
@@ -86,20 +87,28 @@ export default function HotelSearchBar({
     }
   }, [showPriceDropdown, priceRange]);
 
-  const roomTypeOptions = [
+  const [stayType, setStayType] = useState("stay");
+  const [groupCodeInput, setGroupCodeInput] = useState("");
+
+  const hotelStayOptions = [
     {
-      key: "standard",
-      value: false,
-      label: `Upto ${rooms} Room${rooms > 1 ? "s" : ""}`,
+      key: "stay",
+      value: "stay",
+      label: "Stay",
+    },
+    {
+      key: "hourly",
+      value: "hourly",
+      label: (
+        <>
+          Hourly Stay <span className="hsb-new-badge">new</span>
+        </>
+      ),
     },
     {
       key: "group",
-      value: true,
-      label: (
-        <>
-          Group Deals <span className="hsb-new-badge">new</span>
-        </>
-      ),
+      value: "group",
+      label: "Group Code",
     },
   ];
 
@@ -158,6 +167,9 @@ export default function HotelSearchBar({
     }
 
     handleSearch(onSearch, {
+      stayType,
+      groupCode: stayType === "group" ? groupCodeInput : undefined,
+      isHourly: stayType === "hourly",
       priceRange: nextRange,
       minPrice: nextRange?.min ?? PRICE_SLIDER_MIN,
       maxPrice: nextRange?.max ?? PRICE_SLIDER_MAX,
@@ -168,19 +180,47 @@ export default function HotelSearchBar({
     <div className="landing-card">
       <ServiceNavbar activeTab="hotels" />
 
-      <OptionPillGroup
-        options={roomTypeOptions}
-        value={groupDeals}
-        onChange={setGroupDeals}
-        name="hotelType"
-        ariaLabel="Room type"
-        getOptionValue={(opt) => opt.value}
-        classNames={{ row: "hsb-hotel-options" }}
-      />
+      <div className="hsb-options-row">
+        <OptionPillGroup
+          options={hotelStayOptions}
+          value={stayType}
+          onChange={setStayType}
+          name="hotelType"
+          ariaLabel="Hotel stay type"
+          getOptionValue={(opt) => opt.value}
+          classNames={{ row: "hsb-hotel-options" }}
+        />
+
+        {stayType === "group" && (
+          <div className="hsb-group-code-wrap">
+            <i className="bi bi-ticket-perforated-fill" aria-hidden="true" />
+            <input
+              type="text"
+              className="hsb-group-code-input"
+              placeholder="Enter Group / Corporate Code"
+              value={groupCodeInput}
+              onChange={(e) => setGroupCodeInput(e.target.value)}
+            />
+            {groupCodeInput && (
+              <span className="hsb-group-code-badge">
+                <i className="bi bi-check-circle-fill" /> Code Applied
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* {stayType === "hourly" && (
+          <div className="hsb-hourly-info-pill">
+            <i className="bi bi-clock-history" aria-hidden="true" />
+            <span>Book 3, 6, or 12 Hour Micro-Stays</span>
+          </div>
+        )} */}
+      </div>
 
       <div className="common-fields-outer">
         <CityField
           label="City, Property Name Or Location"
+          icon={cityIcon}
           value={city}
           getTitle={(c) => c?.city || ""}
           getSubtitle={(c) =>
@@ -226,6 +266,7 @@ export default function HotelSearchBar({
 
         <DateField
           label="Check-In"
+          icon={calendarIcon}
           value={checkIn}
           subtitle={checkIn ? getDayName(checkIn) : ""}
           placeholder="Select Date"
@@ -233,6 +274,8 @@ export default function HotelSearchBar({
           setShowCalendar={setShowCheckInCalendar}
           onDateSelect={handleCheckInSelect}
           minDate={new Date().toISOString().split("T")[0]}
+          startDate={checkIn}
+          endDate={checkOut}
           fieldRef={startDateRef}
           CalendarComponent={Calendar}
           classNames={{
@@ -248,6 +291,7 @@ export default function HotelSearchBar({
 
         <DateField
           label="Check-Out"
+          icon={calendarIcon}
           value={checkOut}
           subtitle={checkOut ? getDayName(checkOut) : ""}
           placeholder="Select Date"
@@ -255,6 +299,8 @@ export default function HotelSearchBar({
           setShowCalendar={setShowCheckOutCalendar}
           onDateSelect={handleCheckOutSelect}
           minDate={checkIn}
+          startDate={checkIn}
+          endDate={checkOut}
           fieldRef={endDateRef}
           CalendarComponent={Calendar}
           classNames={{
@@ -270,6 +316,7 @@ export default function HotelSearchBar({
 
         <RoomsGuestsField
           fieldRef={roomsGuestsRef}
+          icon={guestIcon}
           rooms={rooms}
           adults={adults}
           childrenCount={children}
@@ -296,7 +343,10 @@ export default function HotelSearchBar({
               }
             }}
           >
-            <div className="common-field-label">Price Per Night</div>
+            <div className="common-field-label">
+              <img src={rupeeIcon} alt="" className="common-field-icon-img" />
+              <span>Price Per Night</span>
+            </div>
             <div className="common-big-city">
               {priceRange ? priceRange.label : "Any Price"}
             </div>
@@ -403,13 +453,16 @@ export default function HotelSearchBar({
         <div className="common-filter-box">
           <div className="common-fare-row" />
           <PopularSuggestions
+            label="Popular Searches"
+            variant="card"
             items={HOTEL_POPULAR_DESTINATIONS}
-            getLabel={(dest) => dest.city}
-            getKey={(dest, i) => i}
+            getLabel={(d) => d.city}
+            getSubtitle={(d) => d.tagline}
+            getIcon={(d) => d.icon}
+            getKey={(d) => d.city}
             onSelect={handlePopularDestination}
-            rowClassName="common-popular-row"
-            itemClassName="common-popular-btn"
           />
+
         </div>
 
         <SearchButton
@@ -422,6 +475,7 @@ export default function HotelSearchBar({
           }}
         />
       </div>
+      <SearchBenefitsBar />
     </div>
   );
 }

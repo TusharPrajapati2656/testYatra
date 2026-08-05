@@ -1,5 +1,5 @@
 import { formatDate, amenityIcon, hotelImageSrc } from "../helpers";
-import "../styles/booking-overview.css"
+import "../styles/booking-overview.css";
 import { DEFAULT_HOTEL_IMAGE } from "../constants";
 
 export default function BookingDetailsCard({
@@ -35,9 +35,11 @@ export default function BookingDetailsCard({
             <img src={imgSrc} alt={hotel.name} className="hgd-hotel-img" />
             {hotel.stars > 0 && (
               <span className="hgd-star-badge">
-                {Array.from({ length: Math.min(hotel.stars, 5) }).map((_, i) => (
-                  <i key={i} className="bi bi-star-fill" />
-                ))}
+                {Array.from({ length: Math.min(hotel.stars, 5) }).map(
+                  (_, i) => (
+                    <i key={i} className="bi bi-star-fill" />
+                  ),
+                )}
               </span>
             )}
           </div>
@@ -67,25 +69,21 @@ export default function BookingDetailsCard({
             <strong>{checkInLabel}</strong>
             <small>From 2:00 PM</small>
           </div>
-          <div className="hgd-stay-divider" />
+          <div className="ht-dates__mid">
+            <i className="bi bi-moon-stars-fill" aria-hidden="true" />
+            <span>
+              {nights} night{nights > 1 ? "s" : ""}
+            </span>
+            <small>
+              {roomsCount} room{roomsCount > 1 ? "s" : ""}
+            </small>
+          </div>
           <div className="hgd-stay-item">
             <span className="hgd-stay-label">
               <i className="bi bi-calendar-x" /> Check-out
             </span>
             <strong>{checkOutLabel}</strong>
             <small>Until 11:00 AM</small>
-          </div>
-          <div className="hgd-stay-divider" />
-          <div className="hgd-stay-item">
-            <span className="hgd-stay-label">
-              <i className="bi bi-moon-stars" /> Duration
-            </span>
-            <strong>
-              {nights} night{nights > 1 ? "s" : ""}
-            </strong>
-            <small>
-              {roomsCount} room{roomsCount > 1 ? "s" : ""}
-            </small>
           </div>
         </div>
       </div>

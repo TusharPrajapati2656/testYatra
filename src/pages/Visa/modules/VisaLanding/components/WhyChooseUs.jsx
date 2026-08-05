@@ -27,7 +27,7 @@ export default function WhyChooseUs({ pageType = "visa" }) {
   return (
     <section className="why-choose-us" aria-labelledby="why-choose-us-heading">
       <header className="why-choose-us__header">
-        <span className="why-choose-us__badge">{data.badge}</span>
+        <span className="faq-section__badge">{data.badge}</span>
         <h2 id="why-choose-us-heading" className="why-choose-us__heading">
           {data.heading}
         </h2>

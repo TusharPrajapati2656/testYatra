@@ -10,11 +10,11 @@
 
 .hgd-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 34rem;
+  grid-template-columns: minmax(0, 1fr) 35rem;
   gap: var(--space-5, 2rem);
   max-width: var(--container-lg, 128rem);
   margin: 0 auto;
-  padding: var(--space-5, 2rem) var(--space-4, 1.6rem) var(--space-10, 4rem);
+  padding: 0 2rem 1.6rem 4rem;
   align-items: start;
 }
 
@@ -259,7 +259,6 @@
   line-height: 1;
 }
 
-.hgd-form-hint,
 .hgd-secure-hint {
   margin: 0;
   text-align: center;
@@ -441,12 +440,12 @@
 }
 
 .hgd-select-menu::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--color-primary);
   border-radius: 0.4rem;
 }
 
 .hgd-select-menu::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--color-primary);
 }
 
 .hgd-select-option {

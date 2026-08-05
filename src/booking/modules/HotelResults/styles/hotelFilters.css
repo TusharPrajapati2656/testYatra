@@ -1,24 +1,26 @@
-/* =========================================================
-   HotelFilters — desktop sidebar + mobile bottom sheet
-   ========================================================= */
 
 /* ---------- Desktop sidebar (default) ---------- */
 .hsb-filters {
   background: #ffffff;
   border-radius: 1.6rem;
   border: 0.1rem solid #e2e8f0;
-  padding: 2rem 1rem;
+  padding: 1.8rem 1rem 1.8rem 1.4rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   box-shadow: 0 1rem 2.5rem -0.5rem rgba(15, 23, 42, 0.08);
+  max-height: calc(100vh - 10.5rem);
+  overflow: hidden;
+  position: sticky;
+  top: 8.5rem;
+  align-self: start;
 }
 
 .hsb-filter-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 0.15rem solid #f1f5f9;
+  border-bottom: 0.15rem solid #e2e8f0;
   padding-bottom: 1.2rem;
   flex-shrink: 0;
   gap: 1rem;
@@ -79,6 +81,50 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+/* Custom scrollbar styling for .hsb-filters-body starting below header */
+.hsb-filters-body::-webkit-scrollbar {
+  width: 0.7rem;
+}
+
+.hsb-filters-body::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 0.4rem;
+}
+
+.hsb-filters-body::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 1rem;
+}
+
+.hsb-filters-body::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+.hsb-filters-body::-webkit-scrollbar-button:single-button:decrement {
+  display: block;
+  height: 12px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2364748b'%3E%3Cpath d='M7.247 4.86l-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592c.86 0 1.32-1.012.753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.hsb-filters-body::-webkit-scrollbar-button:single-button:increment {
+  display: block;
+  height: 12px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2364748b'%3E%3Cpath d='M7.247 11.14l-4.796-5.481C1.885 5.012 2.345 4 3.204 4h9.592c.86 0 1.32 1.012.753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .hsb-filter-group {

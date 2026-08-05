@@ -18,6 +18,7 @@ import TripTypeSelector from "./common/Dropdown/TripTypeSelector";
 import { filterItems } from "./common/Dropdown/utils/dropdownHelpers";
 import { useAuth } from "../../context/useAuth";
 import { searchToParams } from "../../booking/shared/bookingData";
+import SearchBenefitsBar from "./common/SearchBenefitsBar/SearchBenefitsBar";
 import "./FlightSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
@@ -214,6 +215,7 @@ export default function FlightSearchBar({ initialSearch, onSearch }) {
         handlePopularRoute={handlePopularRoute}
         handleSearch={handleSearch}
       />
+      <SearchBenefitsBar />
     </div>
   );
 }

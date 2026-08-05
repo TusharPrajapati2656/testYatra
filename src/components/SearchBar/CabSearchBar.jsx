@@ -3,6 +3,7 @@ import { CityField, DateField, SwapButton } from "./common/SearchFields";
 import OptionPillGroup from "./common/OptionPillGroup";
 import PopularSuggestions from "./common/PopularSuggestions";
 import SearchButton from "./common/SearchButton";
+import SearchBenefitsBar from "./common/SearchBenefitsBar/SearchBenefitsBar";
 
 import {
   cabLocations,
@@ -16,6 +17,8 @@ import "./CabSearchBar.css";
 
 import useCabSearch, { TIME_SLOTS } from "./hooks/useCabSearch";
 import { getDayName } from "./utils/dateHelpers";
+import cityIcon from "../../assets/icons/city.png";
+import calendarIcon from "../../assets/icons/calendar.png";
 
 export default function CabSearchBar({
   initialSearch = defaultCabSearch,
@@ -132,6 +135,7 @@ export default function CabSearchBar({
         {/* PICKUP */}
         <CityField
           label="Pickup location"
+          icon={cityIcon}
           value={pickup}
           getTitle={(v) => v || "Enter pickup"}
           getSubtitle={() => locationSubtitle}
@@ -155,21 +159,24 @@ export default function CabSearchBar({
           }}
           onSelect={selectPickup}
           classNames={cabFieldClassNames}
-        />
-
-        {/* SWAP */}
-        <SwapButton
-          onClick={handleSwap}
-          className="csb-swap"
-          disabled={isRental}
-          ariaLabel="Swap pickup and drop locations"
+          action={
+            <SwapButton
+              onClick={handleSwap}
+              className="csb-swap"
+              disabled={isRental}
+              ariaLabel="Swap pickup and drop locations"
+            />
+          }
         />
 
         {/* DROP or RENTAL PACKAGE */}
         {isRental ? (
           <div className="common-field-cell">
             <div className="common-field-inner">
-              <div className="common-field-label">Rental package</div>
+              <div className="common-field-label">
+                <i className="bi bi-box-seam-fill" aria-hidden="true" />
+                <span>Rental package</span>
+              </div>
               <select
                 className="common-big-city"
                 value={rentalPackage}
@@ -189,6 +196,7 @@ export default function CabSearchBar({
         ) : (
           <CityField
             label="Drop location"
+            icon={cityIcon}
             value={drop}
             getTitle={(v) => v || "Enter drop"}
             getSubtitle={() => locationSubtitle}
@@ -218,6 +226,7 @@ export default function CabSearchBar({
         {/* PICKUP DATE */}
         <DateField
           label="Pickup date"
+          icon={calendarIcon}
           value={pickupDate}
           subtitle={pickupDate ? getDayName(pickupDate) : dateSubtitle}
           placeholder="Select date"
@@ -225,6 +234,8 @@ export default function CabSearchBar({
           setShowCalendar={setShowPickupCalendar}
           onDateSelect={handlePickupDateSelect}
           minDate={minDateToday}
+          startDate={pickupDate}
+          endDate={isRoundTrip ? returnDate : null}
           fieldRef={pickupDateRef}
           classNames={cabDateClassNames}
         />
@@ -235,7 +246,10 @@ export default function CabSearchBar({
             className="common-field-inner csb-date-label"
             onClick={() => setShowTimeDropdown((visible) => !visible)}
           >
-            <div className="common-field-label">Pickup time</div>
+            <div className="common-field-label">
+              <i className="bi bi-clock-fill" aria-hidden="true" />
+              <span>Pickup time</span>
+            </div>
             <div className="common-big-city">{formatDisplayTime(pickupTime)}</div>
             <div className="common-sub-city">
               <i className="bi bi-clock" aria-hidden="true" /> 30 min slots
@@ -267,6 +281,8 @@ export default function CabSearchBar({
             setShowCalendar={setShowReturnCalendar}
             onDateSelect={selectReturnDate}
             minDate={pickupDate || minDateToday}
+            startDate={pickupDate}
+            endDate={returnDate}
             fieldRef={returnDateRef}
             classNames={cabDateClassNames}
           />
@@ -300,6 +316,7 @@ export default function CabSearchBar({
           }}
         />
       </div>
+      <SearchBenefitsBar />
     </div>
   );
 }

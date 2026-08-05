@@ -118,21 +118,46 @@ export default function HotelDetail({ hotelSearch, setHotelBooking }) {
       <Header />
       <main className="sb-hd-wrap">
         <HotelHeader hotel={hotel} onBack={() => navigate(-1)} />
-        <HotelGallery
-          images={images}
-          activeImage={detail.activeImage}
-          onSelect={detail.setActiveImage}
-        />
-        <NavTabs activeTab={activeTab} onChange={setActiveTab} />
 
-        {show("overview") && (
-          <section className="sb-hd-overview-container">
-            <OverviewSection
-              hotel={hotel}
-              isDescExpanded={isDescExpanded}
-              onToggleDesc={() => setIsDescExpanded((v) => !v)}
-              onOpenModal={setActiveModal}
+        <div className="sb-hd-main-layout">
+          <div className="sb-hd-content-left">
+            <HotelGallery
+              images={images}
+              activeImage={detail.activeImage}
+              onSelect={detail.setActiveImage}
             />
+            <NavTabs activeTab={activeTab} onChange={setActiveTab} />
+
+            {show("overview") && (
+              <OverviewSection
+                hotel={hotel}
+                isDescExpanded={isDescExpanded}
+                onToggleDesc={() => setIsDescExpanded((v) => !v)}
+                onOpenModal={setActiveModal}
+              />
+            )}
+
+            {show("rooms") && (
+              <RoomsSection
+                hotelRooms={hotelRooms}
+                selectedRoomIndex={detail.selectedRoomIndex}
+                setSelectedRoomIndex={detail.setSelectedRoomIndex}
+                nights={search.nights}
+                onBook={handleProceedToBooking}
+              />
+            )}
+            {show("location") && <LocationSection hotel={hotel} />}
+            {show("rules") && <RulesSection hotel={hotel} />}
+            {show("reviews") && <ReviewsSection hotel={hotel} />}
+            {show("similar") && (
+              <SimilarSection
+                hotel={hotel}
+                similar={similarProperties}
+                onNavigate={onSimilarNavigate}
+              />
+            )}
+          </div>
+
             <BookingSidebar
               hotelRooms={hotelRooms}
               selectedRoomIndex={detail.selectedRoomIndex}
@@ -147,28 +172,7 @@ export default function HotelDetail({ hotelSearch, setHotelBooking }) {
               handleGuestChange={search.handleGuestChange}
               onBook={handleProceedToBooking}
             />
-          </section>
-        )}
-
-        {show("rooms") && (
-          <RoomsSection
-            hotelRooms={hotelRooms}
-            selectedRoomIndex={detail.selectedRoomIndex}
-            setSelectedRoomIndex={detail.setSelectedRoomIndex}
-            nights={search.nights}
-            onBook={handleProceedToBooking}
-          />
-        )}
-        {show("location") && <LocationSection hotel={hotel} />}
-        {show("rules") && <RulesSection hotel={hotel} />}
-        {show("reviews") && <ReviewsSection hotel={hotel} />}
-        {show("similar") && (
-          <SimilarSection
-            hotel={hotel}
-            similar={similarProperties}
-            onNavigate={onSimilarNavigate}
-          />
-        )}
+        </div>
       </main>
 
       {activeModal === "highlights" && (

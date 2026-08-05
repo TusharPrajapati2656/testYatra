@@ -45,9 +45,6 @@ export default function OfferCard({ offer }) {
             {badge}
           </span>
         )}
-        <div className="offer-card__brand-logo" aria-hidden="true">
-          {brandLogo}
-        </div>
       </div>
 
       <div className="offer-card__content">

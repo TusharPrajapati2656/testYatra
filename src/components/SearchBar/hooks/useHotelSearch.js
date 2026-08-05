@@ -134,6 +134,7 @@ export default function useHotelSearch({ initialSearch, cities }) {
       nextDay.setDate(nextDay.getDate() + 1);
       setCheckOut(toISODateString(nextDay));
     }
+    setShowCheckOutCalendar(true);
   };
 
   const handleCheckOutSelect = (newDate) => {
@@ -147,16 +148,28 @@ export default function useHotelSearch({ initialSearch, cities }) {
     setShowCheckOutCalendar(false);
   };
 
-  const updateRooms = (delta) => {
-    setRooms((prev) => Math.max(1, Math.min(4, prev + delta)));
+  const updateRooms = (delta, absoluteVal) => {
+    if (typeof absoluteVal === "number") {
+      setRooms(Math.max(1, Math.min(20, absoluteVal)));
+    } else if (typeof delta === "number") {
+      setRooms((prev) => Math.max(1, Math.min(20, prev + delta)));
+    }
   };
 
-  const updateAdults = (delta) => {
-    setAdults((prev) => Math.max(1, Math.min(8, prev + delta)));
+  const updateAdults = (delta, absoluteVal) => {
+    if (typeof absoluteVal === "number") {
+      setAdults(Math.max(1, Math.min(40, absoluteVal)));
+    } else if (typeof delta === "number") {
+      setAdults((prev) => Math.max(1, Math.min(40, prev + delta)));
+    }
   };
 
-  const updateChildren = (delta) => {
-    setChildren((prev) => Math.max(0, Math.min(4, prev + delta)));
+  const updateChildren = (delta, absoluteVal) => {
+    if (typeof absoluteVal === "number") {
+      setChildren(Math.max(0, Math.min(40, absoluteVal)));
+    } else if (typeof delta === "number") {
+      setChildren((prev) => Math.max(0, Math.min(40, prev + delta)));
+    }
   };
 
   // Kept verbatim from the original — see dateHelpers.js for why this isn't

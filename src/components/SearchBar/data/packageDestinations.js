@@ -1,6 +1,16 @@
-/**
- * Package destination data, extracted verbatim from PackageSearchBar.jsx.
- */
+import goaIcon from "../../../assets/icons/goa.png";
+import baliIcon from "../../../assets/icons/bali.png";
+import dubaiIcon from "../../../assets/icons/dubai.png";
+import manaliIcon from "../../../assets/icons/manali.png";
+
+// PACKAGE_DESTINATIONS unchanged...
+
+export const PACKAGE_POPULAR_DESTINATIONS = [
+  { city: "Goa", country: "India", tagline: "Beach Packages", icon: goaIcon },
+  { city: "Bali", country: "Indonesia", tagline: "Island Escapes", icon: baliIcon },
+  { city: "Dubai", country: "UAE", tagline: "Luxury Getaways", icon: dubaiIcon },
+  { city: "Manali", country: "India", tagline: "Mountain Stays", icon: manaliIcon },
+];
 
 export const PACKAGE_DESTINATIONS = [
   { city: "New Delhi", code: "DEL", country: "India", highlight: "Historical monuments & culture", packages: 342 },
@@ -20,11 +30,4 @@ export const PACKAGE_DESTINATIONS = [
   { city: "Maldives", code: "MLE", country: "Maldives", highlight: "Overwater villas", packages: 289 },
   { city: "London", code: "LHR", country: "UK", highlight: "Royal history & museums", packages: 178 },
   { city: "Zurich", code: "ZRH", country: "Switzerland", highlight: "Alps & scenic trains", packages: 156 },
-];
-
-export const PACKAGE_POPULAR_DESTINATIONS = [
-  { city: "Goa", country: "India" },
-  { city: "Bali", country: "Indonesia" },
-  { city: "Dubai", country: "UAE" },
-  { city: "Manali", country: "India" },
 ];
