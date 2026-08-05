@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useHotelCard } from '../../hooks/useHotelCard';
+import { useHotelCard } from '../hooks/useHotelCard';
 import { AMENITY_META } from "./amenityIcons";
 import { Card, CardFooter, CardPrice, WishlistToggle, CtaButton } from "./Card";
 import './HotelCard.css';

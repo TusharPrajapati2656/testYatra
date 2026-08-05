@@ -1,4 +1,3 @@
-import { Navigate } from "react-router-dom";
 import Home from "../modules/Home/Home";
 import HotelHome from "../modules/HotelHome/HotelHome";
 import HotelResults from "../modules/HotelResults/HotelResults";
@@ -29,8 +28,6 @@ export const getBookingRoutes = ({
   promo,
   setPromo,
   selectedSeats,
-  selectedAddons,
-  setSelectedAddons,
   setSelectedSeats,
   bookingAddons,
   setBookingAddons,
@@ -239,10 +236,6 @@ export const getBookingRoutes = ({
           selectedSeats={selectedSeats}
         />
       ),
-    },
-    {
-      path: "*",
-      element: <Navigate to="/" replace />,
     },
   ];
 };

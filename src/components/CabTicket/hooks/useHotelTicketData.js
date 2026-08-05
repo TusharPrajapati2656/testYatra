@@ -1,0 +1,1 @@
+export { useCabTicketData as useHotelTicketData } from "./useCabTicketData";

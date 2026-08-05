@@ -35,7 +35,7 @@ export default function CountryCard({ country, saved, onToggleSave, onSelect }) 
             className={`vl-save ${saved ? "is-saved" : ""}`}
             aria-label={`Save ${country.name}`}
             aria-pressed={saved}
-            onClick={() => onToggleSave(country.id)}
+            onClick={() => onToggleSave(country)}
           >
             <i className={`bi bi-heart${saved ? "-fill" : ""}`} />
           </button>

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import { Calendar } from "./common/SearchFields";
+import PopularSuggestions from "./common/popular/PopularSuggestions";
 
 
 import {
@@ -11,6 +12,7 @@ import {
   cabRentalPackages,
   cabTripTypes,
   defaultCabSearch,
+  getCurrentTimeSlot,
 } from "../../pages/Cab/shared/cabData";
 import "./CabSearchBar.css";
 
@@ -60,13 +62,40 @@ export default function CabSearchBar({
   const [pickupDate, setPickupDate] = useState(
     initialSearch?.pickupDate || defaultCabSearch.pickupDate,
   );
+  // Always default to the nearest upcoming 30-min slot from current time
   const [pickupTime, setPickupTime] = useState(
-    initialSearch?.pickupTime || defaultCabSearch.pickupTime,
+    initialSearch?.pickupTime || getCurrentTimeSlot(),
   );
+
+  // Live clock — updates every 60 s so subtitle stays current
+  const [liveClock, setLiveClock] = useState(() => {
+    const now = new Date();
+    return now.toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+  });
+
+  useEffect(() => {
+    const tick = () => {
+      const now = new Date();
+      setLiveClock(
+        now.toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        }),
+      );
+    };
+    const id = setInterval(tick, 60000); // update every minute
+    return () => clearInterval(id);
+  }, []);
   const [returnDate, setReturnDate] = useState(initialSearch?.returnDate || "");
   const [rentalPackage, setRentalPackage] = useState(
     initialSearch?.rentalPackage || cabRentalPackages[0].key,
   );
+  const [airportTransferType, setAirportTransferType] = useState("pickup"); // "pickup" or "drop"
 
   const [pickupQuery, setPickupQuery] = useState("");
   const [dropQuery, setDropQuery] = useState("");
@@ -83,6 +112,19 @@ export default function CabSearchBar({
   const pickupDateRef = useRef(null);
   const returnDateRef = useRef(null);
   const timeRef = useRef(null);
+  const currentSlotRef = useRef(null); // ref to scroll time dropdown to NOW
+
+  // Auto-scroll time dropdown to current slot when it opens
+  useEffect(() => {
+    if (showTimeDropdown && currentSlotRef.current) {
+      setTimeout(() => {
+        currentSlotRef.current?.scrollIntoView({
+          block: "center",
+          behavior: "smooth",
+        });
+      }, 50);
+    }
+  }, [showTimeDropdown]);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -110,20 +152,52 @@ export default function CabSearchBar({
   const isRental = tripType === "rental";
   const isRoundTrip = tripType === "round-trip";
 
+  const adjustAirportLocations = (type, transferType) => {
+    if (type !== "airport") return;
+    const airports = cabLocations.filter((l) => l.toLowerCase().includes("airport"));
+    const nonAirports = cabLocations.filter((l) => !l.toLowerCase().includes("airport"));
+    
+    if (transferType === "pickup") {
+      if (!pickup.toLowerCase().includes("airport")) {
+        setPickup(airports[0] || "");
+      }
+      if (drop.toLowerCase().includes("airport")) {
+        setDrop(nonAirports[0] || "");
+      }
+    } else {
+      if (!drop.toLowerCase().includes("airport")) {
+        setDrop(airports[0] || "");
+      }
+      if (pickup.toLowerCase().includes("airport")) {
+        setPickup(nonAirports[0] || "");
+      }
+    }
+  };
+
   const filteredPickupOptions = useMemo(
     () =>
-      cabLocations.filter((location) =>
-        location.toLowerCase().includes(pickupQuery.toLowerCase()),
-      ),
-    [pickupQuery],
+      cabLocations.filter((location) => {
+        const matchesQuery = location.toLowerCase().includes(pickupQuery.toLowerCase());
+        if (tripType === "airport") {
+          const isAirport = location.toLowerCase().includes("airport");
+          return matchesQuery && (airportTransferType === "pickup" ? isAirport : !isAirport);
+        }
+        return matchesQuery;
+      }),
+    [pickupQuery, tripType, airportTransferType, pickup, drop],
   );
 
   const filteredDropOptions = useMemo(
     () =>
-      cabLocations.filter((location) =>
-        location.toLowerCase().includes(dropQuery.toLowerCase()),
-      ),
-    [dropQuery],
+      cabLocations.filter((location) => {
+        const matchesQuery = location.toLowerCase().includes(dropQuery.toLowerCase());
+        if (tripType === "airport") {
+          const isAirport = location.toLowerCase().includes("airport");
+          return matchesQuery && (airportTransferType === "drop" ? isAirport : !isAirport);
+        }
+        return matchesQuery;
+      }),
+    [dropQuery, tripType, airportTransferType, pickup, drop],
   );
 
   const handleSwap = () => {
@@ -145,6 +219,14 @@ export default function CabSearchBar({
     if (key === "round-trip" && !returnDate) {
       setReturnDate(pickupDate);
     }
+    if (key === "airport") {
+      adjustAirportLocations(key, airportTransferType);
+    }
+  };
+
+  const handleAirportTransferTypeChange = (val) => {
+    setAirportTransferType(val);
+    adjustAirportLocations("airport", val);
   };
 
   const validate = () => {
@@ -177,12 +259,16 @@ export default function CabSearchBar({
       rentalPackage: isRental ? rentalPackage : null,
     };
 
+    try {
+      sessionStorage.setItem("yt_cab_search", JSON.stringify(searchData));
+    } catch {}
+
     onSearch?.(searchData);
     navigate("/cab-results", { state: searchData });
   };
 
   return (
-    <div className="csb-card">
+    <div className="csb-card csb-card-center">
       {/* SERVICE NAVBAR */}
       <ServiceNavbar activeTab="cabs" />
 
@@ -209,6 +295,30 @@ export default function CabSearchBar({
           </label>
         ))}
       </div>
+
+      {/* AIRPORT SUB OPTIONS */}
+      {tripType === "airport" && (
+        <div className="csb-airport-sub-row">
+          <label className="csb-airport-radio-label">
+            <input
+              type="radio"
+              name="csbAirportTransferType"
+              checked={airportTransferType === "pickup"}
+              onChange={() => handleAirportTransferTypeChange("pickup")}
+            />
+            <span>Pickup from Airport</span>
+          </label>
+          <label className="csb-airport-radio-label">
+            <input
+              type="radio"
+              name="csbAirportTransferType"
+              checked={airportTransferType === "drop"}
+              onChange={() => handleAirportTransferTypeChange("drop")}
+            />
+            <span>Drop to Airport</span>
+          </label>
+        </div>
+      )}
 
       {/* FIELDS */}
       <div className="common-fields-outer">
@@ -256,18 +366,18 @@ export default function CabSearchBar({
               ))}
             </div>
           )}
+          {/* SWAP BUTTON */}
+          {!isRental && (
+            <button
+              type="button"
+              className="csb-swap"
+              aria-label="Swap pickup and drop locations"
+              onClick={handleSwap}
+            >
+              <i className="bi bi-arrow-left-right" aria-hidden="true" />
+            </button>
+          )}
         </div>
-
-        {/* SWAP */}
-        <button
-          type="button"
-          className="csb-swap"
-          aria-label="Swap pickup and drop locations"
-          onClick={handleSwap}
-          disabled={isRental}
-        >
-          <i className="bi bi-arrow-left-right" aria-hidden="true" />
-        </button>
 
         {/* DROP or RENTAL PACKAGE */}
         {isRental ? (
@@ -275,7 +385,7 @@ export default function CabSearchBar({
             <div className="common-field-inner">
               <div className="csb-field-label">Rental package</div>
               <select
-                className="csb-native-select"
+                class="csb-big-value"
                 value={rentalPackage}
                 onChange={(event) => setRentalPackage(event.target.value)}
               >
@@ -354,11 +464,12 @@ export default function CabSearchBar({
             </div>
           </div>
           {showPickupCalendar && (
-            <div className="fsb-dropdown fsb-calendar-dropdown">
+            <div className="csb-dropdown csb-calendar-dropdown">
               <Calendar
                 selectedDate={pickupDate}
                 onDateSelect={handlePickupDateSelect}
                 minDate={toISODate(new Date())}
+                months={1}
               />
             </div>
           )}
@@ -373,23 +484,34 @@ export default function CabSearchBar({
             <div className="csb-field-label">Pickup time</div>
             <div className="csb-big-value">{formatDisplayTime(pickupTime)}</div>
             <div className="csb-sub-value">
-              <i className="bi bi-clock" aria-hidden="true" /> 30 min slots
+              <i className="bi bi-clock" aria-hidden="true" />
+              {" "}Now: <strong>{liveClock}</strong>
             </div>
           </div>
           {showTimeDropdown && (
             <div className="csb-dropdown csb-time-dropdown">
-              {TIME_SLOTS.map((slot) => (
-                <div
-                  key={slot}
-                  className={`csb-dropdown-item ${pickupTime === slot ? "csb-time-active" : ""}`}
-                  onClick={() => {
-                    setPickupTime(slot);
-                    setShowTimeDropdown(false);
-                  }}
-                >
-                  {formatDisplayTime(slot)}
-                </div>
-              ))}
+              {/* Header showing current actual time */}
+              <div className="csb-time-dropdown-header">
+                <i className="bi bi-clock-fill" /> Current time: <strong>{liveClock}</strong>
+              </div>
+              {TIME_SLOTS.map((slot) => {
+                const isNow = slot === getCurrentTimeSlot();
+                const isSelected = pickupTime === slot;
+                return (
+                  <div
+                    key={slot}
+                    ref={isNow ? currentSlotRef : null}
+                    className={`csb-dropdown-item${isSelected ? " csb-time-active" : ""}${isNow ? " csb-time-now" : ""}`}
+                    onClick={() => {
+                      setPickupTime(slot);
+                      setShowTimeDropdown(false);
+                    }}
+                  >
+                    {formatDisplayTime(slot)}
+                    {isNow && <span className="csb-now-badge">NOW</span>}
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
@@ -419,6 +541,7 @@ export default function CabSearchBar({
                     setShowReturnCalendar(false);
                   }}
                   minDate={pickupDate || toISODate(new Date())}
+                  months={1}
                 />
               </div>
             )}
@@ -434,23 +557,20 @@ export default function CabSearchBar({
 
       {/* POPULAR ROUTES + SEARCH */}
       <div className="csb-popular-row">
-        <div className="popular-location">
-          <span className="common-section-label">Popular</span>
-          {cabPopularRoutes.map((route) => (
-            <button
-              type="button"
-              key={`${route.pickup}-${route.drop}`}
-              className="common-fare-btn"
-              onClick={() => {
-                setPickup(route.pickup);
-                setDrop(route.drop);
-                setError("");
-              }}
-            >
-              {route.pickup.split(" ")[0]} → {route.drop.split(" ")[0]}
-            </button>
-          ))}
-        </div>
+        <PopularSuggestions
+          label="Popular"
+          items={cabPopularRoutes}
+          variant="card"
+          getKey={(route, i) => i}
+          getLabel={(route) => `${route.fromName} → ${route.toName}`}
+          getSubtitle={(route) => route.subText}
+          getIcon={(route) => route.image}
+          onSelect={(route) => {
+            setPickup(route.pickup);
+            setDrop(route.drop);
+            setError("");
+          }}
+        />
 
         <div className="csb-searching-btn">
           <button

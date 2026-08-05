@@ -3,18 +3,16 @@ import PropTypes from "prop-types";
 import "./OfferCard.css";
 
 /**
- * Reusable premium Offer Card component.
+ * Clean & Sleek Offer Card matching the latest design.
  */
 export default function OfferCard({ offer }) {
   const {
-    brandLogo,
     bannerImage,
     title,
     description,
     couponCode,
     validity,
     badge,
-    bookUrl,
     detailsUrl,
   } = offer;
 
@@ -33,6 +31,7 @@ export default function OfferCard({ offer }) {
 
   return (
     <article className="offer-card" aria-labelledby={`title-${offer.id}`}>
+      {/* Top Banner Image with Glass/Pill Badge */}
       <div className="offer-card__media-wrapper">
         <img
           src={bannerImage}
@@ -45,21 +44,20 @@ export default function OfferCard({ offer }) {
             {badge}
           </span>
         )}
-        <div className="offer-card__brand-logo" aria-hidden="true">
-          {brandLogo}
-        </div>
       </div>
 
+      {/* Card Content Body */}
       <div className="offer-card__content">
         <h3 className="offer-card__title" id={`title-${offer.id}`}>
           {title}
         </h3>
         <p className="offer-card__desc">{description}</p>
 
-        <div className="offer-card__coupon-container">
-          <div className="offer-card__coupon-details">
+        {/* Light Dashed Coupon Box */}
+        <div className="offer-card__coupon-box">
+          <div className="offer-card__coupon-left">
             <span className="offer-card__coupon-label">COUPON CODE</span>
-            <code className="offer-card__coupon-code">{couponCode}</code>
+            <span className="offer-card__coupon-code">{couponCode}</span>
           </div>
           <button
             onClick={handleCopyCode}
@@ -70,22 +68,18 @@ export default function OfferCard({ offer }) {
           </button>
         </div>
 
-        <p className="offer-card__validity">📅 {validity}</p>
-
-        <div className="offer-card__actions">
+        {/* Bottom Metadata Row: Calendar Validity & T&C Apply */}
+        <div className="offer-card__footer">
+          <div className="offer-card__validity">
+            <span className="offer-card__cal-emoji">🗓️</span>
+            <span className="offer-card__validity-text">{validity}</span>
+          </div>
           <a
             href={detailsUrl}
-            className="offer-card__link-btn"
+            className="offer-card__tc-link"
             aria-label={`View terms and details for ${title}`}
           >
             T&amp;C Apply
-          </a>
-          <a
-            href={bookUrl}
-            className="offer-card__primary-btn"
-            aria-label={`Book now using offer ${title}`}
-          >
-            Book Now
           </a>
         </div>
       </div>
@@ -97,14 +91,13 @@ OfferCard.propTypes = {
   offer: PropTypes.shape({
     id: PropTypes.string.isRequired,
     category: PropTypes.string.isRequired,
-    brandLogo: PropTypes.string.isRequired,
     bannerImage: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
     couponCode: PropTypes.string.isRequired,
     validity: PropTypes.string.isRequired,
     badge: PropTypes.string,
-    bookUrl: PropTypes.string.isRequired,
     detailsUrl: PropTypes.string.isRequired,
   }).isRequired,
 };
+

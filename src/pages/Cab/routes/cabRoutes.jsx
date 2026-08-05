@@ -5,6 +5,7 @@ import RiderDetails from "../modules/RiderDetails/RiderDetails";
 import CabReview from "../modules/CabReview/CabReview";
 import CabPayment from "../modules/CabPayment/CabPayment";
 import CabConfirmation from "../modules/CabConfirmation/CabConfirmation";
+import TaxiTourDetails from "../modules/TaxiTourDetails/TaxiTourDetails";
 
 export const getCabRoutes = ({
   search,
@@ -21,6 +22,10 @@ export const getCabRoutes = ({
   {
     path: "/cabs",
     element: <CabHome cabSearch={search} setCabSearch={setSearch} />,
+  },
+  {
+    path: "/cab/tour-details",
+    element: <TaxiTourDetails setCabBooking={setBooking} />,
   },
   {
     path: "/cab-results",

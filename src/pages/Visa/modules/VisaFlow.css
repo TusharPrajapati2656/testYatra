@@ -603,3 +603,23 @@
     width: 100%;
   }
 }
+
+@media (max-width: 480px) {
+  .sb-wrap {
+    padding: 0 1.6rem;
+  }
+  
+  .sb-card {
+    padding: 2rem;
+  }
+  
+  .visa-doc-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .sb-success-steps li {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+}

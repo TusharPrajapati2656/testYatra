@@ -1,0 +1,330 @@
+/* ---- Yatra B2B promotional banner (variables.css tokens) ---- */
+
+.ht-ad {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: var(--border-width-sm) solid var(--ticket-border);
+}
+
+.ht-ad__promo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5fr auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 15rem;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--ticket-radius);
+  overflow: hidden;
+  background: linear-gradient(
+    128deg,
+    var(--color-primary-active) 0%,
+    var(--ticket-primary) 45%,
+    var(--color-primary) 100%
+  );
+  color: var(--color-white);
+  box-shadow: var(--ticket-shadow);
+}
+
+/* Soft glow blobs */
+.ht-ad__promo::before,
+.ht-ad__promo::after {
+  content: "";
+  position: absolute;
+  border-radius: var(--radius-circle);
+  pointer-events: none;
+}
+
+.ht-ad__promo::before {
+  width: 20rem;
+  height: 20rem;
+  right: -5rem;
+  top: -8rem;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.18) 0%,
+    transparent 68%
+  );
+}
+
+.ht-ad__promo::after {
+  width: 14rem;
+  height: 14rem;
+  left: -4rem;
+  bottom: -6rem;
+  background: radial-gradient(
+    circle,
+    rgba(255, 176, 32, 0.24) 0%,
+    transparent 70%
+  );
+}
+
+.ht-ad__promo-left,
+.ht-ad__promo-center,
+.ht-ad__promo-right {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.ht-ad__kicker {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--ticket-warning);
+  color: var(--color-ink-900);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.ht-ad__headline {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-tight);
+  color: var(--color-white);
+}
+
+.ht-ad__headline span {
+  color: var(--ticket-warning);
+}
+
+.ht-ad__sub {
+  margin: var(--space-2) 0 0;
+  max-width: 42rem;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ht-ad__icon-ring {
+  width: 9rem;
+  height: 9rem;
+  border-radius: var(--radius-circle);
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: var(--border-width-lg) solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.18);
+}
+
+.ht-ad__icon-ring i {
+  font-size: 3.8rem;
+  color: var(--ticket-warning);
+}
+
+.ht-ad__promo-right {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  justify-self: end;
+  min-width: 15rem;
+}
+
+.ht-ad__pill {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.ht-ad__pill span {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--ticket-muted);
+}
+
+.ht-ad__pill strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-black);
+  letter-spacing: 0.04em;
+  color: var(--ticket-success);
+}
+
+.ht-ad__deal {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: var(--border-width-sm) dashed rgba(255, 255, 255, 0.55);
+}
+
+.ht-ad__deal em {
+  display: block;
+  font-style: normal;
+  font-size: var(--fs-caption);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ht-ad__deal b {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-extrabold);
+  color: var(--ticket-warning);
+}
+
+.ht-ad__strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.ht-ad__chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 4.8rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--ticket-primary-light);
+  border: var(--border-width-sm) solid var(--ticket-border);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  color: var(--ticket-text);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ht-ad__chip:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.ht-ad__chip i {
+  font-size: 1.55rem;
+  color: var(--ticket-primary);
+  flex-shrink: 0;
+}
+
+/* Tablet / mobile */
+@media (max-width: 800px) {
+  .ht-ad__promo {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    min-height: auto;
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .ht-ad__sub {
+    max-width: 100%;
+  }
+
+  .ht-ad__promo-right {
+    width: 100%;
+    justify-self: stretch;
+    max-width: 28rem;
+  }
+
+  .ht-ad__strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .ht-ad__headline {
+    font-size: 2rem;
+  }
+
+  .ht-ad__icon-ring {
+    width: 7.2rem;
+    height: 7.2rem;
+  }
+
+  .ht-ad__icon-ring i {
+    font-size: 3rem;
+  }
+
+  .ht-ad__strip {
+    grid-template-columns: 1fr;
+  }
+
+  .ht-ad__chip {
+    justify-content: flex-start;
+    padding-left: var(--space-4);
+  }
+}
+
+/* Print */
+@media print {
+  .ht-ad {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    margin-top: auto !important;
+    padding-top: 1rem !important;
+    border-top: 0.1rem solid var(--ticket-border) !important;
+    break-inside: avoid;
+  }
+
+  .ht-ad__promo {
+    display: grid !important;
+    grid-template-columns: 1.5fr auto 1fr !important;
+    min-height: 15rem !important;
+    padding: 1.6rem 2rem !important;
+    background: linear-gradient(
+      128deg,
+      #003b7d 0%,
+      #0b5ed7 45%,
+      #3a7ca5 100%
+    ) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .ht-ad__kicker {
+    background: #ffb020 !important;
+    color: #0f172a !important;
+  }
+
+  .ht-ad__headline span,
+  .ht-ad__deal b {
+    color: #ffb020 !important;
+  }
+
+  .ht-ad__pill {
+    background: #fff !important;
+  }
+
+  .ht-ad__pill strong {
+    color: #1bb55c !important;
+  }
+
+  .ht-ad__strip {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 0.6rem !important;
+    margin-top: 1rem !important;
+  }
+
+  .ht-ad__chip {
+    background: #eef5ff !important;
+    border-color: #dbe5f0 !important;
+    color: #172b4d !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .ht-ad__chip i {
+    color: #0b5ed7 !important;
+  }
+}

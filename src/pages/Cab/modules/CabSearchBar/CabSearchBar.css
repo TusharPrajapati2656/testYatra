@@ -717,16 +717,34 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (width <= 1024px) {
-  .cab-fields,
-  .cab-results-layout,
-  .cab-detail-hero,
-  .cab-result-card {
+@media (max-width: 1024px) {
+  .cab-fields {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .cab-field,
+  .cab-field:first-child,
+  .cab-field:last-of-type {
+    border-radius: 0.7rem;
   }
 
   .cab-swap {
     transform: rotate(90deg);
+    margin: 0;
+  }
+
+  .cab-results-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cab-detail-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .cab-result-card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .cab-result-price {
@@ -734,12 +752,23 @@
     text-align: left;
     border-left: 0;
     border-top: 0.1rem solid var(--booking-line);
+    padding-top: 1.5rem;
   }
 }
 
 @media (max-width: 1200px) {
   html{
     font-size: 56.25% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .cab-nav-row {
+    padding: 1.2rem 1rem 0;
+  }
+  .cab-nav-tab {
+    flex: 1;
+    min-width: unset;
   }
 }
 
@@ -761,12 +790,12 @@
   .cab-search-actions {
     align-items: stretch;
     flex-direction: column;
+    gap: 1rem;
   }
 
-  .cab-field,
-  .cab-field:first-child,
-  .cab-field:last-of-type {
-    border-radius: 0.7rem;
+  .cab-search-actions .sb-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .cab-confirm-title, 
@@ -781,10 +810,13 @@
   .cab-confirm-card {
     padding: 1.7rem;
   }
+  
   .cab-notice-card{
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     gap: 1rem;
+    text-align: center;
   }
 
   .cab-trust-row {

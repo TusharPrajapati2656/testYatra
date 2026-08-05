@@ -3,7 +3,6 @@ import Header from "../../../../components/common/Header/Header";
 import WhyChooseUs from "./components/WhyChooseUs";
 import Testimonials from "./components/Testimonials";
 
-import Hero from "./components/Hero";
 import SearchBar from "./components/SearchBar";
 import SectionHeader from "./components/SectionHeader";
 import CountryGrid from "./components/CountryGrid";
@@ -31,7 +30,7 @@ export default function VisaLanding() {
     handleKeyDown,
   } = useVisaSearch(countries, selectCountry);
 
-  const { savedIds, toggleSaved } = useSavedCountries();
+  const { savedIds, toggleSaved } = useSavedCountries(countries.map((country) => country.id));
 
   const handleViewAllCountries = () => {
     updateQuery("");

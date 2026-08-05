@@ -21,9 +21,10 @@
 /* Header layout rules */
 .offers-section__header {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 3.6rem;
+  font-size: 2.4rem;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 1.3rem;
 }
 
 .offers-section__tagline {
@@ -36,10 +37,10 @@
 }
 
 .offers-section__title {
-  font-size: 3.6rem;
+  font-size: 2.4rem;
   font-weight: 800;
   color: var(--color-primary-dark);
-  margin: 0 0 1.2rem 0;
+  margin: 0;
   line-height: 1.15;
 }
 
@@ -49,36 +50,6 @@
   margin: 0;
   max-width: 60rem;
   line-height: 1.5;
-}
-
-/* Arrows controls on desktop */
-.offers-section__controls {
-  display: flex;
-  gap: 1.2rem;
-}
-
-.offers-section__arrow {
-  background-color: var(--color-white);
-  border: 0.1rem solid #e0e0e0;
-  color: var(--color-primary-dark);
-  width: 4.8rem;
-  height: 4.8rem;
-  border-radius: var(--radius-circle);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.04);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.offers-section__arrow:hover {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
-  box-shadow: 0 0.6rem 2rem rgba(13, 59, 102, 0.25);
-  transform: translateY(-0.2rem);
 }
 
 /* Category filter navigations bar */
@@ -137,26 +108,80 @@
 
 /* Infinite Track Slider Shell */
 .offers-section__slider-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+.offers-section__slider-inner {
   overflow: hidden;
   position: relative;
   width: 100%;
   cursor: grab;
+  padding: 1.2rem 0;
+  border-radius: 1.6rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.offers-section__slider-wrapper:active {
+.offers-section__slider-inner:hover {
+  box-shadow: 0 8px 30px rgba(13, 59, 102, 0.06);
+}
+
+.offers-section__slider-inner:active {
   cursor: grabbing;
+}
+
+/* Vertically Centered Side Arrow Controls */
+.offers-section__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  color: #0f172a;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.offers-section__arrow:hover {
+  background: #0d3b66;
+  color: #ffffff;
+  border-color: #0d3b66;
+  box-shadow: 0 6px 20px rgba(13, 59, 102, 0.3);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.offers-section__arrow--prev {
+  left: -0.2rem;
+}
+
+.offers-section__arrow--next {
+  right: -0.2rem;
 }
 
 .offers-section__slider-track {
   display: flex;
+  justify-content: flex-start;
+  width: 100%;
   will-change: transform;
 }
 
 /* Responsive slides configurations mapping constraints */
 .offers-section__slide {
-  flex: 0 0 calc(100% / 3); /* 3 column baseline layout */
-  padding: 0 1.2rem;
+  flex: 0 0 25%; /* 4 column baseline layout for Desktop */
+  padding: 0 1rem;
   box-sizing: border-box;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 /* Fallback styling block */
@@ -196,14 +221,24 @@
 
 /* Breakpoint rules based on requested scope constraints */
 
-/* Small desktop systems viewport */
-@media (max-width: 1100px) {
+/* Medium desktop / Tablet landscape (3 cards) */
+@media (max-width: 1200px) {
   .offers-section__slide {
-    flex: 0 0 50%; /* Double col layouts */
+    flex: 0 0 calc(100% / 3); /* 3 Card layout */
+  }
+
+  .offers-section__slider-wrapper {
+    padding: 0 1.6rem;
   }
 }
 
-/* Tablet setups */
+/* Tablet portrait (2 cards) */
+@media (max-width: 900px) {
+  .offers-section__slide {
+    flex: 0 0 50%; /* 2 Card layout */
+  }
+}
+
 @media (max-width: 768px) {
   .offers-section {
     padding: 6rem 0;
@@ -216,10 +251,6 @@
     margin-bottom: 2.8rem;
   }
   
-  .offers-section__controls {
-    display: none; /* Rely on dots and swipe */
-  }
-
   .offers-section__pagination {
     display: flex;
   }
@@ -229,10 +260,10 @@
   }
 }
 
-/* Mobile setups mapping (Down to 47.8rem) */
+/* Mobile setup (1 card) */
 @media (max-width: 580px) {
   .offers-section__slide {
-    flex: 0 0 100%; /* Single col layouts */
+    flex: 0 0 100%; /* 1 Card layout */
     padding: 0;
   }
 

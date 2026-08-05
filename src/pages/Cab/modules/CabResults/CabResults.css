@@ -9,10 +9,10 @@
   width: 100%;
   max-width: var(--cabresults-page-max-width);
   margin: 0 auto;
-  padding: 2.4rem 3.2rem 6rem;
+  padding: 1rem 2.4rem 4rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.2rem;
 }
 
 /* ---------------------------------------------------------------- */
@@ -37,24 +37,28 @@
 }
 
 .btn--login {
-  background-color: var(--cabresults-bg-subtle);
-  color: var(--cabresults-text-primary);
-  border: 0.1rem solid var(--cabresults-border-strong);
+  background-color: #0f172a;
+  color: #f5f5f7;
+  border: 0.1rem solid #0f172a;
 }
 
 .btn--login:hover {
-  background-color: var(--cabresults-border);
+  background-color: #1e293b;
+  color: #f5f5f7 !important;
+  border-color: #1e293b;
 }
 
 .btn--edit-search {
-  background-color: transparent;
-  color: var(--cabresults-brand-blue);
-  border: 0.1rem solid var(--cabresults-border-strong);
+  background-color: var(--cabresults-brand-blue);
+  color: #f5f5f7;
+  border: 0.1rem solid var(--cabresults-brand-blue);
   padding: 1rem 1.6rem;
 }
 
 .btn--edit-search:hover {
-  background-color: var(--cabresults-bg-subtle);
+  background-color: var(--cabresults-brand-blue-dark, #1d4ed8);
+  color: #f5f5f7 !important;
+  border-color: var(--cabresults-brand-blue-dark, #1d4ed8);
 }
 
 .btn--edit-search__icon {
@@ -64,28 +68,44 @@
 
 .btn--select-cab {
   background-color: var(--cabresults-brand-blue);
-  color: var(--cabresults-text-inverse);
+  color: #f5f5f7;
   padding: 1.1rem 2.4rem;
   border-radius: var(--cabresults-radius-sm);
+  transition: all 0.2s ease;
 }
 
 .btn--select-cab:hover {
-  background-color: var(--cabresults-brand-blue-dark);
+  background-color: var(--cabresults-brand-blue) !important;
+  color: #f5f5f7 !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 .cab-card--selected .btn--select-cab {
   background-color: var(--cabresults-success);
+  color: #f5f5f7;
+}
+
+.cab-card--selected .btn--select-cab:hover {
+  background-color: var(--cabresults-success);
+  color: #f5f5f7 !important;
+  box-shadow: none;
 }
 
 .btn--show-more {
   align-self: center;
-  background-color: transparent;
-  color: var(--cabresults-brand-blue);
+  background-color: var(--cabresults-brand-blue);
+  color: #f5f5f7;
   font-size: 1.5rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: 2rem;
+  transition: all 0.2s ease;
 }
 
 .btn--show-more:hover {
-  text-decoration: underline;
+  background-color: var(--cabresults-brand-blue-dark, #1d4ed8);
+  color: #f5f5f7 !important;
+  text-decoration: none;
 }
 
 .btn--show-more__icon {
@@ -95,16 +115,24 @@
 
 .btn--proceed {
   width: 100%;
-  background-color: var(--cabresults-brand-blue);
-  color: var(--cabresults-text-inverse);
-  border-radius: var(--cabresults-radius-sm);
+  background-color: var(--cabresults-brand-blue, #2563eb) !important;
+  color: #ffffff !important;
+  border-radius: var(--cabresults-radius-sm, 1rem);
   padding: 1.4rem 2rem;
   font-size: 1.6rem;
   justify-content: space-between;
+  transition: all 0.2s ease;
+  border: none !important;
+  outline: none;
 }
 
-.btn--proceed:hover {
-  background-color: var(--cabresults-brand-blue-dark);
+.btn--proceed:hover,
+.btn--proceed:focus,
+.btn--proceed:active,
+.btn--proceed:focus-visible {
+  background-color: var(--cabresults-brand-blue-dark, #1d4ed8) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0.4rem 1.4rem rgba(29, 78, 216, 0.35) !important;
 }
 
 .btn--proceed__icon {
@@ -114,8 +142,14 @@
 
 .btn--retry {
   background-color: var(--cabresults-brand-blue);
-  color: var(--cabresults-text-inverse);
+  color: #f5f5f7;
   border-radius: var(--cabresults-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.btn--retry:hover {
+  background-color: var(--cabresults-brand-blue-dark);
+  color: #f5f5f7 !important;
 }
 
 /* ---------------------------------------------------------------- */
@@ -329,10 +363,10 @@
   background-color: var(--cabresults-bg-card);
   border-radius: var(--cabresults-radius-lg);
   border: 0.1rem solid var(--cabresults-border);
-  padding: 2.4rem;
+  padding: 1.6rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.2rem;
 }
 
 .ride-selection__header {
@@ -367,15 +401,15 @@
 }
 
 .sort-control {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
+      position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
 }
 
 .sort-control__label {
-  font-size: 1.3rem;
-  color: var(--cabresults-text-muted);
+  font-size: 2rem;
+  color: var(--cabresults-text-primary);
 }
 
 .sort-control__select {
@@ -415,19 +449,26 @@
   align-items: center;
   gap: 2rem;
   padding: 2rem;
-  border: 0.1rem solid var(--cabresults-border);
-  border-radius: var(--cabresults-radius-md);
-  transition: border-color var(--cabresults-transition-base), box-shadow var(--cabresults-transition-base);
+  background-color: #ffffff;
+  border: 0.15rem solid #e2e8f0;
+  border-radius: var(--cabresults-radius-md, 1.2rem);
+  transition: all 0.25s ease;
 }
 
 .cab-card:hover {
-  border-color: var(--cabresults-brand-blue);
-  box-shadow: var(--cabresults-shadow-md);
+  border-color: #2563eb;
+  background-color: #f8fafc;
+  box-shadow: 0 0.6rem 2rem rgba(37, 99, 235, 0.08);
 }
 
 .cab-card--selected {
-  border-color: var(--cabresults-success);
-  background-color: var(--cabresults-success-bg);
+  background-color: #f0f7ff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 0.2rem #2563eb, 0 0.6rem 2rem rgba(37, 99, 235, 0.12) !important;
+}
+
+.cab-card--selected:hover {
+  background-color: #e0f2fe !important;
 }
 
 .cab-card__badge {
@@ -963,4 +1004,171 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST PREMIUM HOVER EFFECTS FOR CAB RESULTS
+   ========================================================================== */
+
+.btn--select-cab {
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn--select-cab:hover {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.cab-card--selected .btn--select-cab {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.cab-card--selected .btn--select-cab:hover {
+  background-color: #16a34a;
+  color: #ffffff !important;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn--proceed {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  border: none !important;
+  outline: none;
+}
+
+.btn--proceed:hover,
+.btn--proceed:focus,
+.btn--proceed:active,
+.btn--proceed:focus-visible {
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0.6rem 1.8rem rgba(29, 78, 216, 0.35) !important;
+  transform: translateY(-0.1rem);
+}
+
+.btn--edit-search {
+  border: 0.15rem solid #2563eb;
+  background-color: #2563eb;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.btn--edit-search:hover {
+  background-color: #1d4ed8;
+  color: #ffffff !important;
+  border-color: #1d4ed8;
+  box-shadow: 0 0.4rem 1.2rem rgba(37, 99, 235, 0.25);
+}
+
+.btn--show-more {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 0.8rem 2rem;
+  border-radius: 2rem;
+  border: 0.15rem solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn--show-more:hover {
+  background-color: #1d4ed8;
+  color: #ffffff !important;
+  border-color: #1d4ed8;
+  box-shadow: 0 0.4rem 1.2rem rgba(37, 99, 235, 0.25);
+  text-decoration: none;
+}
+
+.ride-card__details-toggle,
+.cab-card__details-toggle {
+  color: #2563eb;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.6rem;
+  transition: all 0.2s ease;
+}
+
+.ride-card__details-toggle:hover,
+.cab-card__details-toggle:hover {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* Hourly Rental Packages Horizontal Slider (Matches Screenshot) */
+.hourly-packages-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #ffffff;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: var(--radius-xl, 1.2rem);
+  padding: 1.2rem;
+  box-shadow: 0 1rem 3rem rgba(15, 23, 42, 0.05);
+}
+
+.hourly-packages-arrow {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #04090e;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  transition: color 0.2s;
+  outline: none;
+}
+
+.hourly-packages-arrow:hover {
+  color: #0f172a;
+}
+
+.hourly-packages-track-wrapper {
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+}
+
+.hourly-packages-track-wrapper::-webkit-scrollbar {
+  display: none; /* Safari/Chrome */
+}
+
+.hourly-packages-track {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0.4rem 0;
+  margin: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.hourly-packages-item {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.8rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #20324c;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: 0.1rem solid transparent;
+}
+
+.hourly-packages-item:hover {
+  color: #2563eb;
+}
+
+.hourly-packages-item.active {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+  font-weight: 700;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }

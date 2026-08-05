@@ -1,26 +1,25 @@
 .offer-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-bg-card, var(--color-white));
-  border-radius: var(--border-radius-lg);
-  border: 0.1rem solid var(--color-border-light);
+  background-color: #ffffff;
+  border-radius: 1.2rem;
+  border: 1px solid #eef2f6;
   overflow: hidden;
   height: 100%;
-  box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
   position: relative;
 }
 
 .offer-card:hover {
-  transform: translateY(-0.6rem);
-  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 /* Media/Hero Banner Styling */
 .offer-card__media-wrapper {
   position: relative;
   width: 100%;
-  padding-top: 50%; /* Aspect Ratio 2:1 */
+  padding-top: 52%;
   overflow: hidden;
 }
 
@@ -31,59 +30,39 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: all 0.3s ease;
 }
 
-.offer-card:hover .offer-card__image {
-  transform: scale(1.05);
-}
-
-/* Badges & Accents */
+/* Glass / Pill Badge Top Left */
 .offer-card__badge {
   position: absolute;
   top: 1.2rem;
   left: 1.2rem;
-  background: linear-gradient(135deg, var(--color-accent-gold, #d4af37), var(--color-accent, #c5a059));
-  color: var(--color-white);
-  font-size: 1.1rem;
-  font-weight: 700;
-  padding: 0.5rem 1rem;
-  border-radius: 0.4rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.15);
-}
-
-.offer-card__brand-logo {
-  position: absolute;
-  bottom: -2rem;
-  right: 1.6rem;
-  background-color: var(--color-white);
-  width: 4rem;
-  height: 4rem;
-  border-radius: var(--radius-circle);
-  box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  border: 0.2rem solid var(--color-white);
+  background: rgba(85, 130, 110, 0.72);
+  background: linear-gradient(135deg, rgba(140, 160, 90, 0.85), rgba(70, 120, 130, 0.85));
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.6rem;
+  letter-spacing: 0.03em;
   z-index: 2;
 }
 
 /* Content Area Layout */
 .offer-card__content {
+  background-color: #ffffff;
   display: flex;
   flex-direction: column;
-  padding: 2.4rem 1.8rem 1.8rem 1.8rem;
+  padding: 1.6rem 1.6rem 1.4rem 1.6rem;
   flex-grow: 1;
 }
 
 .offer-card__title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--color-text-title);
-  line-height: 1.4;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #1a2533;
+  line-height: 1.25;
   margin: 0 0 0.8rem 0;
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -93,8 +72,8 @@
 
 .offer-card__desc {
   font-size: 1.3rem;
-  line-height: 1.6;
-  color: var(--color-text-body);
+  line-height: 1.45;
+  color: #556070;
   margin: 0 0 1.6rem 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -102,106 +81,100 @@
   overflow: hidden;
 }
 
-/* Coupon Container styling matching premium MMT design */
-.offer-card__coupon-container {
+/* Dashed Cream Coupon Box */
+.offer-card__coupon-box {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #faf9f6;
-  border: 0.1rem dashed #dcd6cd;
-  border-radius: var(--border-radius-sm);
-  padding: 0.8rem 1.2rem;
+  background-color: #fcfbf7;
+  border: 1px dashed #e2dec9;
+  border-radius: 0.4rem;
+  padding: 1.2rem 1.4rem;
   margin-bottom: 1.6rem;
 }
 
-.offer-card__coupon-details {
+.offer-card__coupon-left {
   display: flex;
   flex-direction: column;
+  gap: 0.3rem;
 }
 
 .offer-card__coupon-label {
-  font-size: 0.9rem;
-  color: #8c8c8c;
-  font-weight: 600;
+  font-size: 1.25rem;
+  color: #888888;
+  font-weight: 700;
   letter-spacing: 0.05em;
-  margin-bottom: 0.2rem;
+  text-transform: uppercase;
 }
 
 .offer-card__coupon-code {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--color-primary, #0d3b66);
+  font-family: 'Georgia', 'Cambria', serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #2b6b8b;
+  letter-spacing: 0.03em;
 }
 
 .offer-card__copy-btn {
-  background: none;
+  background: transparent;
   border: none;
-  color: var(--color-primary, #0d3b66);
-  font-weight: 700;
-  font-size: 1.2rem;
+  color: #2e7ca8;
+  font-weight: 800;
+  font-size: 1.4rem;
   cursor: pointer;
-  padding: 0.4rem 0.8rem;
-  border-radius: 0.4rem;
-  transition: var(--transition-smooth);
+  padding: 0;
+  transition: color 0.2s ease;
 }
 
 .offer-card__copy-btn:hover {
-  background-color: rgba(13, 59, 102, 0.06);
+  color: #1a567a;
+  text-decoration: underline;
 }
 
 .offer-card__copy-btn.is-copied {
-  color: #2e7d32;
-  background-color: #e8f5e9;
+  color: #166534;
 }
 
-.offer-card__validity {
-  font-size: 1.1rem;
-  color: #8c8c8c;
-  margin: 0 0 2rem 0;
-  font-style: italic;
-}
-
-/* Actions Section */
-.offer-card__actions {
+/* Footer Section with Validity & T&C Apply */
+.offer-card__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-top: auto;
-  gap: 1.2rem;
 }
 
-.offer-card__link-btn {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #a0a0a0;
-  text-decoration: underline;
-  transition: var(--transition-smooth);
+.offer-card__validity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.offer-card__link-btn:hover {
-  color: var(--color-text-title);
-}
-
-.offer-card__primary-btn {
+.offer-card__cal-emoji {
   font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--color-white);
-  background: linear-gradient(135deg, var(--color-primary, #0d3b66), var(--color-primary-dark, #051622));
-  padding: 1rem 2rem;
-  text-decoration: none;
-  border-radius: var(--border-radius-sm);
-  transition: var(--transition-smooth);
-  box-shadow: 0 0.4rem 1.2rem rgba(13, 59, 102, 0.15);
 }
 
-.offer-card__primary-btn:hover {
-  transform: translateY(-0.1rem);
-  box-shadow: 0 0.6rem 1.8rem rgba(13, 59, 102, 0.3);
+.offer-card__validity-text {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: #8892a0;
+  font-weight: 500;
+}
+
+.offer-card__tc-link {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #778395;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.offer-card__tc-link:hover {
+  color: #2b3648;
 }
 
 @media (max-width: 768px) {
   .offer-card__content {
-    padding: 2rem 1.4rem 1.4rem 1.4rem;
+    padding: 1.4rem;
   }
 }
+

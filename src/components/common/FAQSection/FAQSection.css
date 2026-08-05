@@ -1,0 +1,360 @@
+/* ==========================================================================
+   FAQ Section Styling
+   Built with 1fr 1fr CSS Grid layout and design variables from variables.css.
+   ========================================================================== */
+
+/* Main Container Section */
+.faq-section {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--color-border, #e2e8f0);
+  background-color: var(--color-surface, #ffffff);
+}
+
+.faq-section--cab {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.faq-section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Header Section */
+.faq-section__header {
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+.faq-section__badge {
+  display: inline-block;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-size: 1.25rem;
+  font-weight: 800;
+  padding: 0.5rem 1.4rem;
+  border-radius: 99rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.faq-section__title {
+  color: #0f172a;
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin: 0 0 0.8rem 0;
+  line-height: 1.2;
+}
+
+.faq-section__subtitle {
+  color: #64748b;
+  font-size: 1.5rem;
+  margin: 0;
+  line-height: 1.6;
+  max-width: 900px;
+}
+
+/* Grid Layout (2 Equal Columns: 1fr 1fr) */
+.faq-section__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem;
+}
+
+/* Question Card Styling */
+.faq-card {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 0;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.faq-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.faq-card.is-open {
+  border-bottom: 1px solid #e2e8f0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.faq-card--cab.is-open {
+  border-bottom: 1px solid #e2e8f0;
+  background: transparent;
+}
+
+.faq-card__header-row {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: 100%;
+}
+
+.faq-card__icon-wrap {
+  flex-shrink: 0;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: all 0.2s ease;
+}
+
+.faq-card:hover .faq-card__icon-wrap {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.faq-card__question {
+  color: #0f172a;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+  flex: 1;
+}
+
+.faq-card__toggle-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  transition: color 0.2s ease;
+}
+
+.faq-card:hover .faq-card__toggle-btn {
+  color: #2563eb;
+}
+
+.faq-card__body {
+  margin-top: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.faq-card__answer {
+  color: #475569;
+  font-size: 1.4rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Cab Routes footer section styles */
+.faq-routes-section {
+  margin-top: 4.5rem;
+  padding-top: 4.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.faq-routes-section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.faq-routes-section__group {
+  margin-bottom: 3.5rem;
+}
+
+.faq-routes-section__group:last-child {
+  margin-bottom: 0;
+}
+
+.faq-routes-section__group-title {
+  color: #0f172a;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0 0 1.6rem 0;
+}
+
+.faq-routes-section__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem 1.6rem;
+}
+
+.faq-routes-section__link {
+  font-size: 1.2rem;
+  color: #1070e0;
+  text-decoration: none;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.faq-routes-section__link:hover {
+  color: #0d58b0;
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .faq-routes-section__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .faq-routes-section__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-routes-section__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .faq-section__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* State Cab Slider Styles */
+.faq-routes-section__group--slider {
+  margin-top: 4.5rem;
+  padding-top: 4.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.faq-slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.faq-slider-content {
+  display: flex;
+  gap: 2.8rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  padding: 1rem 0.5rem;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+
+.faq-slider-content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.faq-slider-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 130px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.faq-slider-card:hover {
+  transform: translateY(-5px);
+}
+
+.faq-slider-img-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f1f5f9;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.faq-slider-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faq-slider-badge {
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.4rem;
+  margin-top: -1.2rem;
+  z-index: 2;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.faq-slider-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 1.2rem 0 0 0;
+  line-height: 1.4;
+  height: 3.4rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.faq-slider-arrow {
+  position: absolute;
+  z-index: 10;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.faq-slider-arrow:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+}
+
+.faq-slider-arrow--left {
+  left: -1.9rem;
+}
+
+.faq-slider-arrow--right {
+  right: -1.9rem;
+}
+
+@media (max-width: 768px) {
+  .faq-slider-arrow {
+    display: none; /* Hide arrows on touch devices in favor of native swipe */
+  }
+}

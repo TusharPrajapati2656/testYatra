@@ -10,43 +10,121 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.4rem;
+}
+
+.popular-routes__item {
+  width: 100%;
 }
 
 .popular-routes__card {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
+  gap: 1.4rem;
   padding: 1.2rem 1.6rem;
-  border-radius: 0.8rem;
-  border: 0.1rem solid var(--line);
-  background: var(--color-white);
-  color: var(--ink);
-  font-size: 1.3rem;
-  font-weight: 600;
+  border-radius: 1.4rem;
+  border: 0.15rem solid #e2e8f0;
+  background: #ffffff;
   text-decoration: none;
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s ease, transform 0.15s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0.4rem 1.4rem rgba(15, 23, 42, 0.04);
 }
 
-.popular-routes__card:hover,
-.popular-routes__card:focus-visible {
-  border-color: var(--blue);
-  transform: translateY(-0.2rem);
+.popular-routes__card:hover {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0.8rem 2.4rem rgba(37, 99, 235, 0.14);
+  transform: translateY(-0.3rem);
 }
 
-.popular-routes__card:focus-visible {
-  outline: 0.2rem solid var(--blue2);
-  outline-offset: 0.2rem;
+.popular-routes__media-badge {
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.08);
 }
 
-.popular-routes__city {
+.popular-routes__thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.popular-routes__card:hover .popular-routes__thumb-img {
+  transform: scale(1.12);
+}
+
+.popular-routes__icon-avatar {
+  font-size: 2.2rem;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popular-routes__card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  overflow: hidden;
+}
+
+.popular-routes__city-pair {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   white-space: nowrap;
 }
 
-.popular-routes__arrow {
-  color: var(--blue);
-  font-size: 1.4rem;
+.popular-routes__city-from,
+.popular-routes__city-to {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.popular-routes__trip-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #2563eb;
+  font-size: 1.8rem;
+  transition: transform 0.2s ease;
+}
+
+.popular-routes__card:hover .popular-routes__trip-icon {
+  transform: translateX(0.3rem);
+}
+
+.popular-routes__distance-tag {
+  font-size: 1.15rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .popular-routes__card-vertical {
+    padding: 1.2rem;
+  }
+
+  .popular-routes__city-from,
+  .popular-routes__city-to {
+    font-size: 1.35rem;
+  }
+
+  .popular-routes__action-cta span {
+    display: none;
+  }
+
+  .popular-routes__action-cta {
+    padding: 0.6rem;
+    border-radius: 50%;
+  }
 }

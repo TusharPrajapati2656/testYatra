@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { isWishlisted as saved, toggleWishlistItem } from "../utils/wishlist";
 
 /**
  * useHotelCard.js
@@ -24,7 +25,7 @@ const RATING_TIERS = [
 ];
 
 export function useHotelCard(hotel, { onSelect } = {}) {
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [isWishlisted, setIsWishlisted] = useState(() => saved(`hotel-${hotel.id}`));
   const [selectState, setSelectState] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
   const [error, setError] = useState(null);
 
@@ -69,8 +70,8 @@ export function useHotelCard(hotel, { onSelect } = {}) {
   }, [hotel]);
 
   const toggleWishlist = useCallback(() => {
-    setIsWishlisted((prev) => !prev);
-  }, []);
+    setIsWishlisted(toggleWishlistItem({ id: `hotel-${hotel.id}`, type: "Hotel", title: hotel.name, subtitle: hotel.location, image: hotel.image, price: formattedPrice, rating: hotel.rating }));
+  }, [formattedPrice, hotel]);
 
   const handleSelect = useCallback(async () => {
     if (selectState === 'loading') return;

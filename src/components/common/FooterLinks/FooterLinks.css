@@ -27,7 +27,7 @@
 .footer-links__link {
   display: inline-block;
   color: var(--pb-text-muted, #8a9ba8);
-  font-size: 1.7rem;
+  font-size: 1.3rem;
   text-decoration: none;
   transition: var(--pb-transition-smooth, all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1));
 }
@@ -37,3 +37,56 @@
   color: var(--pb-text-primary, var(--color-white));
   transform: translateX(0.4rem);
 }
+
+/* Hyperlink Footer Section */
+.hyperlink {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  background-color: var(--color-surface-alt, #f8fafc);
+  border-radius: 1.6rem;
+  border: 1px solid var(--color-border, #e2e8f0);
+}
+
+.hyperlink__section {
+  margin-bottom: 2rem;
+}
+
+.hyperlink__heading {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-900, #0f172a);
+  margin: 0 0 1rem 0;
+}
+
+.hyperlink__list {
+  font-size: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+}
+
+.hyperlink__item {
+  color: #94a3b8;
+}
+
+.hyperlink__anchor {
+  display: inline-block;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-ink-600, #475569);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 0.15s ease;
+}
+
+.hyperlink__anchor:hover,
+.hyperlink__anchor:focus-visible {
+  color: var(--color-primary, #2563eb);
+}
+

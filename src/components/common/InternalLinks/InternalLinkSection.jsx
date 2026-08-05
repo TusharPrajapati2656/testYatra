@@ -29,12 +29,19 @@ function InternalLinkSection({
   const headingId = `ils-heading-${toSlug(title)}`;
 
   return (
-    <section className={`ils-section${className ? ` ${className}` : ""}`} aria-labelledby={headingId}>
+    <section className={`ils-section ils-section--horizontal${className ? ` ${className}` : ""}`} aria-labelledby={headingId}>
       <header className="ils-section__header">
-        <HeadingTag id={headingId} className="ils-section__title">
-          {title}
-        </HeadingTag>
-        {description && <p className="ils-section__description">{description}</p>}
+        <div className="ils-section__title-wrapper">
+          <span className="ils-section__icon-badge">
+            <i className="bi bi-compass-fill" />
+          </span>
+          <div>
+            <HeadingTag id={headingId} className="ils-section__title">
+              {title}
+            </HeadingTag>
+            {description && <p className="ils-section__description">{description}</p>}
+          </div>
+        </div>
       </header>
 
       {children ?? (
@@ -42,7 +49,8 @@ function InternalLinkSection({
           {links.map((link) => (
             <li key={link.id ?? link.to} className="ils-section__item">
               <Link to={link.to} className="ils-section__link">
-                {link.label}
+                <i className="bi bi-arrow-right-circle-fill ils-section__link-icon" />
+                <span>{link.label}</span>
               </Link>
             </li>
           ))}
@@ -51,8 +59,8 @@ function InternalLinkSection({
 
       {viewAllLink?.to && (
         <Link to={viewAllLink.to} className="ils-section__view-all">
-          {viewAllLink.label ?? "View all"}
-          <span aria-hidden="true" className="ils-section__view-all-arrow">→</span>
+          <span>{viewAllLink.label ?? "View all"}</span>
+          <i className="bi bi-arrow-right ils-section__view-all-arrow" />
         </Link>
       )}
     </section>

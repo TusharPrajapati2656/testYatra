@@ -123,9 +123,9 @@
 
 .sb-review-btn-outline-action {
   width: 12rem;
-  background: var(--color-white);
-  border: 0.1rem solid #cbd5e1;
-  color: #2563eb;
+  background: #2563eb;
+  border: 0.1rem solid #2563eb;
+  color: #ffffff;
   padding: 0.8rem 1.6rem;
   font-size: 1.3rem;
   font-weight: 600;
@@ -136,8 +136,43 @@
 }
 
 .sb-review-btn-outline-action:hover {
-  background-color: #f8fafc;
-  border-color: #2563eb;
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.sb-review-assign-driver-box {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.sb-review-assign-driver-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  user-select: none;
+  background: #f8fafc;
+  padding: 0.65rem 1.2rem;
+  border-radius: 0.8rem;
+  border: 1.5px solid #cbd5e1;
+  transition: all 0.2s ease;
+}
+
+.sb-review-assign-driver-checkbox-label:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.sb-review-assign-driver-checkbox {
+  width: 1.8rem;
+  height: 1.8rem;
+  accent-color: #16a34a;
+  cursor: pointer;
 }
 
 .sb-review-route-display-row {
@@ -335,9 +370,9 @@
 }
 
 .sb-review-coupon-apply-btn {
-  background: var(--color-white);
+  background: #2563eb;
   border: 0.15rem solid #2563eb;
-  color: #2563eb;
+  color: var(--color-white);
   padding: 0 3.2rem;
   font-size: 1.3rem;
   font-weight: 700;
@@ -348,7 +383,7 @@
 }
 
 .sb-review-coupon-apply-btn:hover {
-  background-color: #2563eb;
+  background-color: #1d4ed8;
   color: var(--color-white);
 }
 
@@ -705,8 +740,8 @@
   gap: 16px;
   padding: 16px 20px;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
+  
+  
   margin-bottom: 20px;
 }
 
@@ -768,8 +803,7 @@
   gap: 14px;
   padding: 14px 16px;
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  
   transition: all 0.2s ease;
 }
 

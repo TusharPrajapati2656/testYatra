@@ -48,8 +48,7 @@ export default function Payment({
   gst,
   insurance,
   selectedSeats = [],
-  selectedAddons = { meals: [], baggage: null },
-  bookingAddons = selectedAddons,
+  bookingAddons = { meals: [], baggage: null },
   quoteId,
   onConfirm,
 }) {

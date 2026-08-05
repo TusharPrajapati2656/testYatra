@@ -1,70 +1,49 @@
 /* Header component styles live in ../../booking.css. */
 
-.sb-profile-menu { position: relative; }
-.sb-profile-trigger { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
-.sb-profile-dropdown { position: absolute; top: 44px; right: 0; z-index: 20; min-width: 190px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.16); color: #172033; }
-.sb-profile-dropdown strong, .sb-profile-dropdown small { display: block; }
-.sb-profile-dropdown small { margin: 3px 0 10px; color: #667085; }
-.sb-profile-dropdown button { display: block; width: 100%; padding: 8px 4px; border: 0; background: transparent; text-align: left; cursor: pointer; color: inherit; }
-.sb-profile-dropdown button:hover { background: #f2f5f7; border-radius: 6px; }
-.sb-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 24px;
-}
-
-.sb-header-left, .sb-header-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-/* Category Navigation Container */
-.sb-category-nav {
+.sb-profile-menu {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 4px 6px;
-  border-radius: 24px;
 }
-
-/* Individual Tab */
-.sb-nav-tab {
-  background: transparent;
-  border: none;
-  outline: none;
-  padding: 8px 16px;
-  font-size: 14px;
-  font-weight: 500;
+.sb-profile-trigger {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 700;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #4a5568;
-  transition: color 0.3s ease;
-  z-index: 1;
 }
-
-.sb-header-hero .sb-nav-tab {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.sb-nav-tab.active,
-.sb-header-hero .sb-nav-tab.active {
-  color: #0066ff;
-}
-
-/* Sliding Indicator Bar */
-.sb-nav-indicator {
+.sb-profile-dropdown {
   position: absolute;
-  bottom: 0;
-  height: 100%;
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 0;
+  top: 44px;
+  right: 0;
+  z-index: 20;
+  min-width: 190px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  color: #172033;
+}
+.sb-profile-dropdown strong,
+.sb-profile-dropdown small {
+  display: block;
+}
+.sb-profile-dropdown small {
+  margin: 3px 0 10px;
+  color: #667085;
+}
+.sb-profile-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+.sb-profile-dropdown button:hover {
+  background: #f2f5f7;
+  border-radius: 6px;
 }

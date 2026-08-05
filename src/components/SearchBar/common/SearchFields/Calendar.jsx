@@ -28,7 +28,7 @@ const getMonthDays = (date) => {
   return dates;
 };
 
-export default function Calendar({ selectedDate, onDateSelect, minDate }) {
+export default function Calendar({ selectedDate, onDateSelect, minDate, months = 2 }) {
   const [currentMonth, setCurrentMonth] = useState(
     new Date(selectedDate || Date.now()),
   );
@@ -132,10 +132,13 @@ export default function Calendar({ selectedDate, onDateSelect, minDate }) {
         </button>
       </div>
 
-      <div className="fsb-calendar-months">
+      <div 
+        className="fsb-calendar-months" 
+        style={{ gridTemplateColumns: `repeat(${months}, 1fr)` }}
+      >
         {renderMonth(currentMonth)}
 
-        {renderMonth(
+        {months >= 2 && renderMonth(
           new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1),
         )}
       </div>

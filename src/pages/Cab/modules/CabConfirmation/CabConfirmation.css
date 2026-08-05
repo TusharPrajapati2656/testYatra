@@ -1,0 +1,919 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ==========================================================================
+   CAB CONFIRMATION — VARIABLES & BASE
+   ========================================================================== */
+:root {
+  --cc-blue:    #2563eb;
+  --cc-green:   #16a34a;
+  --cc-red:     #dc2626;
+  --cc-amber:   #d97706;
+  --cc-ink:     #0f172a;
+  --cc-muted:   #64748b;
+  --cc-border:  #e2e8f0;
+  --cc-surface: #f8fafc;
+  --cc-white:   #ffffff;
+  --cc-radius:  1.2rem;
+  --cc-shadow:  0 4px 24px rgba(15,23,42,0.08);
+}
+
+/* ==========================================================================
+   PAGE LAYOUT
+   ========================================================================== */
+.cc-page-wrap {
+  max-width: 920px;
+  margin: 0 auto 4rem;
+  padding: 0 1.6rem;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* ==========================================================================
+   HERO SECTION (screen-only)
+   ========================================================================== */
+.cc-hero-section {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0891b2 100%);
+  padding: 2.4rem 2.4rem 2.8rem;
+  color: var(--cc-white);
+}
+
+.cc-hero-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.cc-hero-icon-wrap {
+  width: 6rem;
+  height: 6rem;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.2rem solid rgba(255,255,255,0.5);
+}
+
+.cc-hero-icon {
+  font-size: 2.8rem;
+  color: var(--cc-white);
+}
+
+.cc-hero-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin: 0 0 0.4rem;
+}
+
+.cc-hero-sub {
+  font-size: 1.4rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.cc-confirmed-badge {
+  margin-left: auto;
+  background: #dcfce7;
+  color: var(--cc-green);
+  font-weight: 800;
+  font-size: 1.3rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   ACTION BUTTONS (screen-only)
+   ========================================================================== */
+.cc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1.8rem 1.6rem;
+  flex-wrap: wrap;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  border-radius: 0.8rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.cc-btn-primary {
+  background: var(--cc-blue);
+  color: var(--cc-white);
+}
+.cc-btn-primary:hover { background: #1d4ed8; box-shadow: 0 4px 14px rgba(37,99,235,0.4); }
+
+.cc-btn-secondary {
+  background: #0f766e;
+  color: var(--cc-white);
+}
+.cc-btn-secondary:hover { background: #0d5f58; }
+
+.cc-btn-outline {
+  background: var(--cc-blue);
+  color: var(--cc-white);
+  border: 0.15rem solid var(--cc-blue);
+}
+.cc-btn-outline:hover { background: #1d4ed8; }
+
+.cc-btn-ghost {
+  background: var(--cc-muted);
+  color: var(--cc-white);
+  border: 0.15rem solid var(--cc-muted);
+}
+.cc-btn-ghost:hover { background: #475569; }
+
+/* ==========================================================================
+   VOUCHER CARD
+   ========================================================================== */
+.cc-voucher {
+  background: var(--cc-white);
+  border-radius: 1.6rem;
+  border: 0.1rem solid var(--cc-border);
+  box-shadow: var(--cc-shadow);
+  overflow: hidden;
+}
+
+/* ─── VOUCHER HEADER ────────────────────────────────────────── */
+.cc-voucher-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.4rem 2.8rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  color: var(--cc-white);
+  flex-wrap: wrap;
+}
+
+.cc-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: var(--cc-white);
+  margin-bottom: 0.4rem;
+}
+
+.cc-brand-logo i {
+  font-size: 2rem;
+  color: #60a5fa;
+}
+
+.cc-brand-tagline {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.6rem;
+}
+
+.cc-support-line {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.cc-voucher-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8rem;
+}
+
+.cc-meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.cc-meta-label {
+  font-size: 1rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cc-meta-value {
+  font-size: 1.3rem;
+  color: var(--cc-white);
+}
+
+.cc-booking-id {
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #60a5fa;
+}
+
+.cc-status-badge {
+  background: #dcfce7;
+  color: #16a34a;
+  padding: 0.3rem 1rem;
+  border-radius: 2rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* ─── ROUTE BANNER ──────────────────────────────────────────── */
+.cc-route-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 2.8rem;
+  background: #f0f7ff;
+  border-bottom: 0.1rem solid #bfdbfe;
+  gap: 1.6rem;
+}
+
+.cc-route-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 0 0 30%;
+}
+
+.cc-route-point-right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.cc-route-dot-from {
+  font-size: 2rem;
+  color: var(--cc-blue);
+  margin-top: 0.2rem;
+}
+
+.cc-route-dot-to {
+  font-size: 2rem;
+  color: var(--cc-green);
+  margin-top: 0.2rem;
+}
+
+.cc-route-tag {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cc-muted);
+  display: block;
+}
+
+.cc-route-city {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--cc-ink);
+  margin: 0.2rem 0;
+}
+
+.cc-route-addr {
+  font-size: 1.1rem;
+  color: var(--cc-muted);
+  margin: 0;
+  max-width: 24rem;
+}
+
+.cc-route-line-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cc-route-dist {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cc-blue);
+}
+
+.cc-route-line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+}
+
+.cc-route-line-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--cc-blue);
+  flex-shrink: 0;
+}
+
+.cc-route-line-track {
+  flex: 1;
+  height: 0.2rem;
+  background: repeating-linear-gradient(90deg, var(--cc-blue) 0, var(--cc-blue) 6px, transparent 6px, transparent 12px);
+}
+
+.cc-route-car {
+  font-size: 1.8rem;
+  color: var(--cc-blue);
+  margin: 0 0.6rem;
+}
+
+.cc-route-dur {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--cc-muted);
+}
+
+/* ─── TIMING STRIP ──────────────────────────────────────────── */
+.cc-timing-strip {
+  display: flex;
+  align-items: center;
+  background: var(--cc-white);
+  border-bottom: 0.1rem solid var(--cc-border);
+  padding: 0;
+}
+
+.cc-timing-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.8rem;
+}
+
+.cc-timing-item > i {
+  font-size: 1.8rem;
+  color: var(--cc-blue);
+  flex-shrink: 0;
+}
+
+.cc-timing-label {
+  font-size: 1rem;
+  color: var(--cc-muted);
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cc-timing-val {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cc-ink);
+  display: block;
+}
+
+.cc-timing-divider {
+  width: 0.1rem;
+  height: 4rem;
+  background: var(--cc-border);
+  flex-shrink: 0;
+}
+
+/* ─── BODY GRID ──────────────────────────────────────────────── */
+.cc-body-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 0.1rem solid var(--cc-border);
+}
+
+.cc-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-right: 0.1rem solid var(--cc-border);
+}
+
+.cc-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ─── CARD COMMON ────────────────────────────────────────────── */
+.cc-card {
+  padding: 2rem 2.2rem;
+  border-bottom: 0.1rem solid var(--cc-border);
+}
+
+.cc-card:last-child {
+  border-bottom: none;
+}
+
+.cc-card-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--cc-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 0.15rem solid var(--cc-border);
+}
+
+/* ─── CAB ROW ────────────────────────────────────────────────── */
+.cc-cab-row {
+  display: flex;
+  gap: 1.4rem;
+  align-items: flex-start;
+  margin-bottom: 1.4rem;
+}
+
+.cc-cab-icon-wrap {
+  width: 5.2rem;
+  height: 5.2rem;
+  background: #eff6ff;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cc-cab-icon {
+  font-size: 2.4rem;
+  color: var(--cc-blue);
+}
+
+.cc-cab-category {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cc-ink);
+  display: block;
+}
+
+.cc-cab-model {
+  font-size: 1.2rem;
+  color: var(--cc-muted);
+  margin: 0.2rem 0 0.8rem;
+}
+
+.cc-cab-specs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cc-cab-specs span {
+  font-size: 1.15rem;
+  color: var(--cc-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ─── NUMBER PLATE ──────────────────────────────────────────── */
+.cc-plate-row {
+  margin-bottom: 1.4rem;
+}
+
+.cc-number-plate {
+  display: inline-flex;
+  align-items: center;
+  border: 0.2rem solid #1e293b;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+.cc-plate-ind {
+  background: #1e293b;
+  color: var(--cc-white);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.cc-plate-num {
+  background: #fef9c3;
+  color: #1e293b;
+  font-size: 1.6rem;
+  font-weight: 900;
+  padding: 0.4rem 1.2rem;
+  letter-spacing: 0.12em;
+}
+
+/* ─── DRIVER ─────────────────────────────────────────────────── */
+.cc-driver-row {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 1.2rem;
+  background: var(--cc-surface);
+  border-radius: 0.8rem;
+  margin-bottom: 1.6rem;
+}
+
+.cc-driver-avatar i {
+  font-size: 3.2rem;
+  color: var(--cc-muted);
+}
+
+.cc-driver-info strong {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cc-ink);
+  display: block;
+}
+
+.cc-driver-info p {
+  font-size: 1.2rem;
+  color: var(--cc-muted);
+  margin: 0.2rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cc-star {
+  color: #f59e0b;
+}
+
+/* ─── OTP BOX ────────────────────────────────────────────────── */
+.cc-otp-box {
+  background: linear-gradient(135deg, #1d4ed8, #0891b2);
+  border-radius: 1.2rem;
+  padding: 1.8rem;
+  text-align: center;
+  color: var(--cc-white);
+}
+
+.cc-otp-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 1.2rem;
+}
+
+.cc-otp-digits {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cc-otp-digit {
+  width: 4rem;
+  height: 4.8rem;
+  background: rgba(255,255,255,0.15);
+  border: 0.15rem solid rgba(255,255,255,0.4);
+  border-radius: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--cc-white);
+  backdrop-filter: blur(4px);
+}
+
+.cc-otp-hint {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.75);
+  margin: 0;
+}
+
+/* ─── INFO GRID (Passenger) ──────────────────────────────────── */
+.cc-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.cc-info-full {
+  grid-column: 1 / -1;
+}
+
+.cc-info-label {
+  font-size: 1.05rem;
+  color: var(--cc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.cc-info-val {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cc-ink);
+}
+
+/* ─── FARE TABLE ──────────────────────────────────────────────── */
+.cc-fare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.3rem;
+  margin-bottom: 1.6rem;
+}
+
+.cc-fare-table td {
+  padding: 0.7rem 0;
+  color: var(--cc-ink);
+  border-bottom: 0.1rem solid #f1f5f9;
+}
+
+.cc-fare-amt {
+  text-align: right;
+  font-weight: 600;
+}
+
+.cc-fare-table tfoot td {
+  padding-top: 1rem;
+}
+
+.cc-total-row td {
+  border-top: 0.2rem solid var(--cc-border) !important;
+  font-size: 1.4rem;
+  color: var(--cc-ink);
+}
+
+.cc-paid-row td {
+  color: var(--cc-green);
+}
+
+.cc-paid-green {
+  color: var(--cc-green) !important;
+  font-weight: 700 !important;
+}
+
+.cc-zero {
+  color: var(--cc-muted) !important;
+  font-weight: 600 !important;
+}
+
+.cc-discount-row td {
+  color: var(--cc-green);
+}
+
+.cc-paid-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #dcfce7;
+  color: var(--cc-green);
+  font-size: 1.2rem;
+  font-weight: 800;
+  padding: 0.6rem 1.4rem;
+  border-radius: 2rem;
+  letter-spacing: 0.06em;
+}
+
+/* ─── POLICIES ───────────────────────────────────────────────── */
+.cc-policy-card,
+.cc-guidelines-card {
+  background: var(--cc-surface);
+}
+
+.cc-exc-title,
+.cc-cancel-title {
+  margin-top: 1.6rem !important;
+}
+
+.cc-policy-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cc-policy-list li {
+  font-size: 1.2rem;
+  color: var(--cc-ink);
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.cc-inc li i   { color: var(--cc-green); }
+.cc-exc li i   { color: var(--cc-red); }
+.cc-cancel li  { color: var(--cc-muted); }
+
+/* ─── VOUCHER FOOTER ─────────────────────────────────────────── */
+.cc-voucher-footer {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  padding: 2rem 2.8rem;
+  background: #f0f7ff;
+  border-top: 0.1rem solid var(--cc-border);
+  flex-wrap: wrap;
+}
+
+.cc-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.cc-qr-inner {
+  width: 80px;
+  height: 80px;
+  background: var(--cc-white);
+  border: 0.2rem solid var(--cc-ink);
+  border-radius: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+}
+
+.cc-qr-label {
+  font-size: 1rem;
+  color: var(--cc-muted);
+  font-weight: 600;
+}
+
+.cc-footer-text {
+  flex: 1;
+}
+
+.cc-footer-thanks {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cc-ink);
+  margin: 0 0 0.4rem;
+}
+
+.cc-footer-note {
+  font-size: 1.15rem;
+  color: var(--cc-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cc-footer-legal {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cc-footer-legal p {
+  font-size: 1.05rem;
+  color: var(--cc-muted);
+  margin: 0 0 0.3rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .cc-body-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .cc-confirmed-badge {
+    margin-left: 0;
+  }
+  
+  .cc-route-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .cc-route-divider {
+    transform: rotate(90deg);
+  }
+  
+  .cc-timing-strip {
+    flex-direction: column;
+  }
+  
+  .cc-footer-content {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .cc-footer-legal {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cc-hero-section {
+    padding: 2rem 1.6rem;
+  }
+  
+  .cc-voucher {
+    border-radius: 1rem;
+  }
+  
+  .cc-actions {
+    flex-direction: column;
+  }
+  
+  .cc-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .cc-card-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   PRINT / PDF STYLES
+   ========================================================================== */
+@media print {
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* ── Hide everything that is NOT the voucher ── */
+  .no-print,
+  .cc-hero-section,
+  .cc-actions,
+  header,
+  nav,
+  footer,
+  .sb-header,
+  .stepper-container,
+  .sb-stepper,
+  .cc-btn {
+    display: none !important;
+  }
+
+  .cc-page-wrap {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .cc-voucher {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  /* A4 page setup */
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  /* Avoid page breaks inside key sections */
+  .cc-body-grid,
+  .cc-card,
+  .cc-otp-box,
+  .cc-voucher-footer,
+  .cc-route-banner,
+  .cc-timing-strip,
+  .cc-voucher-header {
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}

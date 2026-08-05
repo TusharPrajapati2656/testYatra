@@ -44,8 +44,27 @@
   .sb-pd-side {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
+    height: 14rem;
   }
   .sb-pd-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sb-pd-gallery {
+    padding-top: 1.6rem;
+  }
+  .sb-pd-main {
+    height: 24rem;
+  }
+  .sb-pd-side {
+    grid-template-columns: 1fr;
+    height: 28rem;
+    grid-template-rows: 1fr 1fr;
+  }
+  .sb-pd-layout {
+    gap: 1.6rem;
+    padding: 2rem 0 4rem;
   }
 }

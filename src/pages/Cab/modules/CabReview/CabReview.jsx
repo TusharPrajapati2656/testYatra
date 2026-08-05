@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   MdLocationOn,
@@ -23,6 +23,7 @@ import {
   getCabFareBreakup,
 } from "../../shared/cabData";
 import "./CabReview.css";
+import logoWhite from "../../../../assets/images/logo/logo-dark.png";
 
 export default function CabReview({
   cabSearch,
@@ -30,9 +31,69 @@ export default function CabReview({
   rider,
   promo,
   setPromo,
+  setCabBooking,
 }) {
   const navigate = useNavigate();
-  const [code, setCode] = useState("");
+  const voucherRef = useRef(null);
+  const [assignDriverChecked, setAssignDriverChecked] = useState(() => {
+    try {
+      if (sessionStorage.getItem("yt_driver_assigned") === "true") return true;
+      if (cabBooking?.isDriverAssigned || cabBooking?.cab?.isDriverAssigned) return true;
+    } catch {}
+    return false;
+  });
+
+  const defaultDriver = {
+    name: "Rajesh Kumar (Partner Driver)",
+    phone: "+91 99887 76655",
+    rating: "4.9",
+    trips: "1,450",
+    isAssigned: true,
+  };
+
+  const handleToggleAssignDriver = (checked) => {
+    setAssignDriverChecked(checked);
+    const driverObj = checked ? defaultDriver : null;
+
+    const updatedBooking = {
+      ...(effectiveCabBooking || {}),
+      driver: driverObj,
+      isDriverAssigned: checked,
+    };
+
+    if (setCabBooking) {
+      setCabBooking(updatedBooking);
+    }
+
+    try {
+      sessionStorage.setItem("yt_cab_booking", JSON.stringify(updatedBooking));
+      sessionStorage.setItem("yt_driver_assigned", checked ? "true" : "false");
+    } catch {}
+  };
+
+  const handleDownloadPdf = async () => {
+    const el = voucherRef.current;
+    if (!el) return;
+    const loadLib = () =>
+      new Promise((resolve, reject) => {
+        if (window.html2pdf) { resolve(window.html2pdf); return; }
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+        s.onload = () => resolve(window.html2pdf);
+        s.onerror = () => reject(new Error("CDN load failed"));
+        document.head.appendChild(s);
+      });
+    try {
+      const h2p = await loadLib();
+      h2p().set({
+        margin: [8, 8, 8, 8],
+        filename: `YatraB2B-Voucher-AssignedDriver.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, logging: false },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+      }).from(el).save();
+    } catch { alert("Could not load PDF library. Check your internet connection."); }
+  };
 
   const effectiveCabBooking = useMemo(() => {
     if (cabBooking?.cab) return cabBooking;
@@ -155,9 +216,9 @@ export default function CabReview({
                 <button
                   type="button"
                   className="sb-review-btn-outline-action"
-                  onClick={() => navigate(-1)}
+                  onClick={() => navigate("/cab-results")}
                 >
-                  Edit trip
+                  Edit Trip
                 </button>
               </div>
 
@@ -206,13 +267,18 @@ export default function CabReview({
                     <h2 className="sb-card-title">Cab summary</h2>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className="sb-review-btn-outline-action"
-                  onClick={() => navigate(-1)}
-                >
-                  Change cab
-                </button>
+
+                <div className="sb-review-assign-driver-box">
+                  <label className="sb-review-assign-driver-checkbox-label">
+                    <input
+                      type="checkbox"
+                      className="sb-review-assign-driver-checkbox"
+                      checked={assignDriverChecked}
+                      onChange={(e) => handleToggleAssignDriver(e.target.checked)}
+                    />
+                    <span>Assign Driver &amp; Print Voucher</span>
+                  </label>
+                </div>
               </div>
 
               <div className="sb-review-cab-row-content">
@@ -243,6 +309,7 @@ export default function CabReview({
             </section>
 
             {/* Upgraded Rider Details Summary Card */}
+            {/* Upgraded Rider Details Summary Card */}
             <section
               className="sb-card sb-review-card sb-review-rider-upgraded-card"
               aria-label="Rider Details Summary"
@@ -253,9 +320,9 @@ export default function CabReview({
                     <MdPerson className="sb-title-icon" />
                   </div>
                   <div className="sb-card-header-meta">
-                    <h2 className="sb-card-title">Rider & Contact Details</h2>
+                    <h2 className="sb-card-title">Passenger &amp; Contact Summary</h2>
                     <p className="sb-card-subtitle" style={{ fontSize: "13px", color: "#64748b", margin: "2px 0 0" }}>
-                      Driver & trip updates will be sent to this contact
+                      Driver &amp; trip notifications will be sent to this contact
                     </p>
                   </div>
                 </div>
@@ -265,23 +332,23 @@ export default function CabReview({
                   onClick={() => navigate("/cab/rider-details")}
                   style={{ display: "flex", alignItems: "center", gap: "6px" }}
                 >
-                  <MdEdit style={{ fontSize: "14px" }} /> Edit
+                  <MdEdit style={{ fontSize: "14px" }} /> Edit Info
                 </button>
               </div>
 
-              {/* Rider Avatar Header */}
+              {/* Rider Avatar Banner */}
               <div className="sb-review-rider-profile-header">
                 <div className="sb-review-rider-avatar">
                   {rider?.name ? rider.name.charAt(0).toUpperCase() : "G"}
                 </div>
                 <div className="sb-review-rider-main-info">
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                     <h3 className="sb-review-rider-name">{rider?.name || "Guest Rider"}</h3>
                     <span className="sb-review-rider-verified-badge">
-                      <MdCheckCircle style={{ fontSize: "13px" }} /> Primary Contact
+                      <MdCheckCircle style={{ fontSize: "13px" }} /> Verified Primary Contact
                     </span>
                   </div>
-                  <span className="sb-review-rider-sub">Passenger details for booking voucher</span>
+                  <span className="sb-review-rider-sub">Passenger details for booking voucher &amp; driver dispatch</span>
                 </div>
               </div>
 
@@ -336,13 +403,13 @@ export default function CabReview({
                 </div>
 
                 {rider?.instructions && (
-                  <div className="sb-review-info-tile sb-review-tile-full" style={{ background: "#f8fafc" }}>
+                  <div className="sb-review-info-tile sb-review-tile-full sb-review-tile-instructions">
                     <div className="sb-review-tile-icon-box" style={{ background: "#e0e7ff", color: "#4338ca" }}>
                       <MdStickyNote2 />
                     </div>
                     <div className="sb-review-tile-content">
-                      <span className="sb-review-tile-label">Special Instructions</span>
-                      <strong className="sb-review-tile-value" style={{ fontWeight: "500", color: "#334155" }}>
+                      <span className="sb-review-tile-label">Pickup &amp; Flight Instructions</span>
+                      <strong className="sb-review-tile-value" style={{ fontWeight: "500", color: "#334155", whitespace: "pre-line" }}>
                         {rider.instructions}
                       </strong>
                     </div>

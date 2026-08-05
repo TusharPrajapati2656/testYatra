@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { defaultHotelSearch } from "../../booking/shared/bookingData";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
+import PopularSuggestions from "./common/popular/PopularSuggestions";
 import "./HotelSearchBar.css";
 import { useNavigate } from "react-router-dom";
 
@@ -42,11 +43,48 @@ const CITIES = [
   },
 ]; 
 
+import goaIcon from "../../assets/icons/goa.png";
+import manaliIcon from "../../assets/icons/manali.png";
+import jaipurIcon from "../../assets/icons/jaipur.png";
+import udaipurIcon from "../../assets/icons/udaipur.png";
+
 const POPULAR_DESTINATIONS = [
-  { city: "Goa", country: "India" },
-  { city: "Manali", country: "India" },
-  { city: "Jaipur", country: "India" },
-  { city: "Udaipur", country: "India" },
+  {
+    city: "Goa",
+    country: "India",
+    fromName: "Delhi",
+    toName: "Goa",
+    image: goaIcon,
+    subIcon: "🏨",
+    subText: "Beach Resorts & Stays",
+  },
+  {
+    city: "Manali",
+    country: "India",
+    fromName: "Delhi",
+    toName: "Manali",
+    image: manaliIcon,
+    subIcon: "🏔️",
+    subText: "Mountain View Hotels",
+  },
+  {
+    city: "Jaipur",
+    country: "India",
+    fromName: "Delhi",
+    toName: "Jaipur",
+    image: jaipurIcon,
+    subIcon: "🏰",
+    subText: "Heritage Luxury Stays",
+  },
+  {
+    city: "Udaipur",
+    country: "India",
+    fromName: "Mumbai",
+    toName: "Udaipur",
+    image: udaipurIcon,
+    subIcon: "🕌",
+    subText: "Lake View Villas",
+  },
 ];
 
 const PRICE_RANGES = [
@@ -165,9 +203,10 @@ export default function HotelSearchBar({
     return `${day}-${month}-${d.getFullYear()}`;
   };
 
-  const getMonthDayName = (val) => {
-    if (!val) return "";
+  const getDateParts = (val) => {
+    if (!val) return { big: "Select Date", sub: "" };
     const d = new Date(val);
+    if (isNaN(d.getTime())) return { big: "Select Date", sub: "" };
     const days = [
       "Sunday",
       "Monday",
@@ -190,6 +229,28 @@ export default function HotelSearchBar({
       "Oct",
       "Nov",
       "Dec",
+    ];
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = months[d.getMonth()];
+    const yearShort = String(d.getFullYear()).slice(-2);
+    const dayName = days[d.getDay()];
+    return {
+      big: `${day} ${month}'${yearShort}`,
+      sub: dayName,
+    };
+  };
+
+  const getMonthDayName = (val) => {
+    if (!val) return "";
+    const d = new Date(val);
+    const days = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
     ];
     return `${days[d.getDay()]}`;
   };
@@ -242,7 +303,7 @@ export default function HotelSearchBar({
             className="hsb-radio-hidden"
           />
           <span className="hsb-option-circle" />
-          Upto {rooms} Room{rooms > 1 ? "s" : ""}
+          STAY {rooms} Room{rooms > 1 ? "s" : ""}
         </label>
 
         <label
@@ -320,12 +381,10 @@ export default function HotelSearchBar({
           >
             <div className="hsb-field-label">Check-In</div>
             <div className="hsb-big-value">
-              {checkIn ? formatDate(checkIn).split("-")[0] : "Select Date"}
+              {getDateParts(checkIn).big}
             </div>
             <div className="hsb-sub-value">
-              {checkIn
-                ? `${formatDate(checkIn).split("-")[1]} ${getMonthDayName(checkIn).substring(0, 3)}'${checkIn.split("-")[0].slice(-2)}`
-                : ""}
+              {getDateParts(checkIn).sub}
             </div>
           </div>
           {showCheckInCalendar && (
@@ -347,12 +406,10 @@ export default function HotelSearchBar({
           >
             <div className="hsb-field-label">Check-Out</div>
             <div className="hsb-big-value">
-              {checkOut ? formatDate(checkOut).split("-")[0] : "Select Date"}
+              {getDateParts(checkOut).big}
             </div>
             <div className="hsb-sub-value">
-              {checkOut
-                ? `${formatDate(checkOut).split("-")[1]} ${getMonthDayName(checkOut).substring(0, 3)}'${checkOut.split("-")[0].slice(-2)}`
-                : ""}
+              {getDateParts(checkOut).sub}
             </div>
           </div>
           {showCheckOutCalendar && (
@@ -509,21 +566,21 @@ export default function HotelSearchBar({
 
       {/* POPULAR DESTINATIONS + SEARCH */}
       <div className="hsb-popular-row">
-        <div className="popular-location">
-          <span className="common-section-label">Popular</span>
-          {POPULAR_DESTINATIONS.map((dest, i) => (
-            <button
-              key={i}
-              className="common-fare-btn"
-              onClick={() => {
-                const found = CITIES.find((c) => c.city === dest.city);
-                if (found) setCity(found);
-              }}
-            >
-              {dest.city}
-            </button>
-          ))}
-        </div>
+        <PopularSuggestions
+          label="Popular"
+          items={POPULAR_DESTINATIONS}
+          variant="card"
+          rowClassName="popular-location"
+          itemClassName="fsb-popular-card"
+          getKey={(dest, i) => i}
+          getLabel={(dest) => `${dest.fromName} → ${dest.toName}`}
+          getSubtitle={(dest) => dest.subText}
+          getIcon={(dest) => dest.image}
+          onSelect={(dest) => {
+            const found = CITIES.find((c) => c.city === dest.city);
+            if (found) setCity(found);
+          }}
+        />
         <div className="hbs-searching-btn">
           <button className="hsb-search-btn" onClick={handleSearch}>
             <i className="bi bi-search hsb-search-icon" aria-hidden="true" />

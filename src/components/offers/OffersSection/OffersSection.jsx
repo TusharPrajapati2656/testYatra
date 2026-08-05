@@ -6,73 +6,40 @@ import OfferCard from "./OfferCard/OfferCard";
 import "./OffersSection.css";
 
 /**
- * Premium Flight & Travel Offers Section Module with seamless looping.
+ * Modern Clean Responsive Offers Section Carousel.
+ * Supports 4 cards (desktop), 3 & 2 cards (tablets), 1 card (mobile).
  */
 export default function OffersSection() {
   const offersData = usePromos();
   const {
     activeTab,
     setActiveTab,
-    currentIndex,
-    setCurrentIndex,
-    isTransitioning,
-    extendedOffers,
+    pageIndex,
+    setPageIndex,
+    totalPages,
+    filteredOffers,
     realOffersCount,
     handleNext,
     handlePrev,
     setIsPaused,
     touchHandlers,
-  } = useOffersSlider(offersData, 4500);
+  } = useOffersSlider(offersData, 5000);
 
-  // Determine slide step multipliers dynamically based on the CSS media layout definitions
-  const getTranslationPercentage = () => {
-    const width = window.innerWidth;
-    if (width <= 580) return currentIndex * 100;       // 1 Card view
-    if (width <= 1100) return currentIndex * 50;       // 2 Card view
-    return currentIndex * (100 / 3);                   // 3 Card view
-  };
-
+  // Smooth slide translation style by page index
   const trackStyle = {
-    transform: `translateX(-${getTranslationPercentage()}%)`,
-    transition: isTransitioning ? "transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)" : "none",
+    transform: `translateX(-${pageIndex * 100}%)`,
+    transition: "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)",
   };
-
-  // Maps true index highlights back to simple pagination dot indicators
-  const normalizedDotIndex = realOffersCount > 0 ? currentIndex % realOffersCount : 0;
 
   return (
-    <section className="offers-section" aria-label="Special Travel Offers">
+    <section id="offers" className="offers-section" aria-label="Special Travel Offers">
       <div className="offers-section__container">
         
         {/* Header Title Section */}
         <header className="offers-section__header">
           <div className="offers-section__header-text">
-            <span className="offers-section__tagline">EXCLUSIVE DEALS</span>
-            <h2 className="offers-section__title">Unmissable Offers For You</h2>
-            <p className="offers-section__subtitle">
-              Book premium airlines, luxury stays, and seamless transit visa cards at unmatched rates.
-            </p>
+            <h2 className="offers-section__title">Offers For You</h2>
           </div>
-
-          {/* Navigation Controls */}
-          {realOffersCount > 1 && (
-            <div className="offers-section__controls">
-              <button
-                onClick={handlePrev}
-                className="offers-section__arrow offers-section__arrow--prev"
-                aria-label="Previous offers"
-              >
-                &#10094;
-              </button>
-              <button
-                onClick={handleNext}
-                className="offers-section__arrow offers-section__arrow--next"
-                aria-label="Next offers"
-              >
-                &#10095;
-              </button>
-            </div>
-          )}
         </header>
 
         {/* Categories Tab Filters */}
@@ -95,41 +62,67 @@ export default function OffersSection() {
           </ul>
         </nav>
 
-        {/* Carousel Container */}
-        <div
-          className="offers-section__slider-wrapper"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          {...touchHandlers}
-        >
-          {extendedOffers.length > 0 ? (
-            <div className="offers-section__slider-track" style={trackStyle}>
-              {extendedOffers.map((offer, index) => (
-                /* Append index mapping to clone primary keys uniquely */
-                <div key={`${offer.id}-clone-${index}`} className="offers-section__slide">
-                  <OfferCard offer={offer} />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="offers-section__empty-state">
-              <p>No special offers found in this category. Stay tuned for exciting upcoming deals!</p>
-            </div>
+        {/* Carousel Container with Vertically Centered Side Arrows */}
+        <div className="offers-section__slider-wrapper">
+          {totalPages > 1 && (
+            <>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePrev();
+                }}
+                className="offers-section__arrow offers-section__arrow--prev"
+                aria-label="Previous offers"
+              >
+                &#10094;
+              </button>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleNext();
+                }}
+                className="offers-section__arrow offers-section__arrow--next"
+                aria-label="Next offers"
+              >
+                &#10095;
+              </button>
+            </>
           )}
+
+          <div
+            className="offers-section__slider-inner"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            {...touchHandlers}
+          >
+            {filteredOffers.length > 0 ? (
+              <div className="offers-section__slider-track" style={trackStyle}>
+                {filteredOffers.map((offer) => (
+                  <div key={offer.id} className="offers-section__slide">
+                    <OfferCard offer={offer} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="offers-section__empty-state">
+                <p>No special offers found in this category. Stay tuned for exciting upcoming deals!</p>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Bottom Pagination Dots */}
-        {realOffersCount > 1 && (
-          <div className="offers-section__pagination" aria-hidden="true">
-            {Array.from({ length: realOffersCount }).map((_, index) => (
+        {totalPages > 1 && (
+          <div className="offers-section__pagination" aria-label="Carousel Pagination">
+            {Array.from({ length: totalPages }).map((_, index) => (
               <span
                 key={index}
                 className={`offers-section__dot ${
-                  normalizedDotIndex === index ? "is-active" : ""
+                  pageIndex === index ? "is-active" : ""
                 }`}
                 onClick={() => {
                   setIsPaused(false);
-                  setCurrentIndex(index);
+                  setPageIndex(index);
                 }}
               />
             ))}
@@ -139,3 +132,4 @@ export default function OffersSection() {
     </section>
   );
 }
+

@@ -3,6 +3,9 @@ body {
   color: var(--booking-ink);
 }
 
+/* ==========================================================================
+   HEADER (merged sticky / service-links styles)
+   ========================================================================== */
 .sb-header {
   width: 100vw;
   max-width: 144rem;
@@ -11,14 +14,43 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 3rem;
+  margin-bottom: 2rem;
   position: relative;
   z-index: 20;
   border-radius: 0 0 1.2rem 1.2rem;
+  transition: padding 240ms ease, background-color 240ms ease,
+    box-shadow 240ms ease, color 180ms ease, border-radius 240ms ease;
+  will-change: padding, background-color, box-shadow;
 }
 .sb-header-hero {
   background: transparent;
   border: 0;
   color: var(--color-white);
+}
+.sb-header.is-sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  background: var(--color-white);
+  box-shadow: 0 0.4rem 1.6rem rgba(15, 23, 42, 0.14);
+  color: var(--ink);
+  padding-block: 0.75rem;
+  z-index: 999;
+  animation: sb-header-enter 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes sb-header-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .sb-logo-button {
   border: 0;
@@ -27,18 +59,19 @@ body {
 }
 .sb-brand {
   width: 11.2rem;
+  height: 3.6rem;
+  display: flex;
+  align-items: center;
 }
-
 .logo {
   width: 10rem;
-  height: auto;
+  height: 3.6rem;
+  object-fit: contain;
   background: transparent;
 }
-
 .sb-header:not(.sb-header-hero) {
-  color:white;
+  color: var(--ink);
 }
-
 .sb-brand-light {
   color: var(--color-white);
 }
@@ -47,10 +80,55 @@ body {
   align-items: center;
   gap: 2.5rem;
 }
+.sb-service-links {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: sb-service-links-enter 240ms ease-out both;
+}
+@keyframes sb-service-links-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-header,
+  .sb-header.is-sticky,
+  .sb-service-links {
+    animation: none;
+    transition: none;
+  }
+}
+.sb-header nav .sb-service-link {
+  padding: 0.4rem 0;
+  color: inherit;
+  font-size: var(--fs-button);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sb-header nav .sb-service-link:hover,
+.sb-header nav .sb-service-link.is-active {
+  color: var(--color-primary, #0b63ce);
+}
+.sb-header-hero nav .sb-service-link:hover,
+.sb-header-hero nav .sb-service-link.is-active {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.5rem;
+}
 .sb-header nav a {
   color: inherit;
   text-decoration: none;
-  font-size: 1.4rem;
+  font-size: var(--fs-button);
   font-weight: 600;
 }
 .sb-header nav button {
@@ -61,7 +139,7 @@ body {
 }
 .sb-mytrips {
   padding-right: 2.2rem !important;
-  border-right: 0.1rem solid rgba(150, 170, 190, 0.4) !important;
+  /* border-right: 0.1rem solid rgba(150, 170, 190, 0.4) !important; */
 }
 .sb-login {
   padding: 0.9rem 1.5rem !important;
@@ -70,6 +148,35 @@ body {
 }
 .sb-account {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+/* Wallet button (kept from previous header styles) */
+.sb-wallet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.sb-wallet-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.sb-header:not(.sb-header-hero) .sb-wallet-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+.sb-header:not(.sb-header-hero) .sb-wallet-btn:hover {
+  background: #e2e8f0;
 }
 .sb-account-avatar {
   width: 3.6rem !important;
@@ -92,10 +199,10 @@ body {
   right: 0;
   min-width: 19rem;
   background: var(--color-white);
-  color: var(--booking-ink);
+  color: var(--ink, var(--booking-ink));
   border-radius: 1rem;
   box-shadow: 0 1.2rem 3rem rgba(15, 23, 42, 0.18);
-  border: 0.1rem solid var(--booking-line);
+  border: 0.1rem solid var(--line, var(--booking-line));
   padding: 0.6rem;
   display: flex;
   flex-direction: column;
@@ -107,7 +214,7 @@ body {
   font-size: 1.2rem;
   font-weight: 700;
   color: #3c4650;
-  border-bottom: 0.1rem solid var(--booking-line);
+  border-bottom: 0.1rem solid var(--line, var(--booking-line));
   margin-bottom: 0.3rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -121,12 +228,35 @@ body {
   padding: 0.9rem 1rem !important;
   border-radius: 0.6rem !important;
   font-size: 1.3rem;
-  color: var(--booking-ink) !important;
+  color: var(--ink, var(--booking-ink)) !important;
   text-align: left;
 }
 .sb-account-menu button:hover {
   background: var(--color-surface, #f3f5f8);
 }
+@media (max-width: 900px) {
+  .sb-header nav a,
+  .sb-mytrips {
+    display: none;
+  }
+  .sb-service-links {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .sb-header {
+    height: 6.2rem;
+    padding: 0 1.5rem;
+  }
+  .sb-brand {
+    font-size: 1.9rem;
+  }
+  .sb-brand > span:first-child {
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+}
+
 .sb-hero {
   color: white;
   background-size: 100vw 30rem;
@@ -1822,10 +1952,6 @@ body {
 }
 
 @media (max-width: 900px) {
-  .sb-header nav a,
-  .sb-mytrips {
-    display: none;
-  }
   .sb-search-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1876,17 +2002,6 @@ body {
   }
 }
 @media (max-width: 620px) {
-  .sb-header {
-    height: 6.2rem;
-    padding: 0 1.5rem;
-  }
-  .sb-brand {
-    font-size: 1.9rem;
-  }
-  .sb-brand > span:first-child {
-    width: 3.1rem;
-    height: 3.1rem;
-  }
   .sb-search-card {
     padding: 1.6rem 1.5rem 3.1rem;
   }

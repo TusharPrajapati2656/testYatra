@@ -1,6 +1,6 @@
 import DestinationCard from './DestinationCard';
-import { useDestinations } from '../../hooks/useDestinations';
-import api from '../../services/api';
+import { useDestinations } from '../hooks/useDestinations';
+import api from '../services/api';
 import './DestinationsSection.css';
 
 /**

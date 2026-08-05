@@ -1,0 +1,237 @@
+/* TaxiTourDetails — Fares per Cab Type Page Styles */
+
+.ttd-page {
+  background: var(--color-bg, #f5f8fc);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ttd-main {
+  flex: 1;
+  padding: 3.5rem 2rem 5rem;
+}
+
+.ttd-container {
+  max-width: var(--container-max, 1440px);
+  margin: 0 auto;
+}
+
+/* Header Section matching screenshot */
+.ttd-header {
+  text-align: center;
+  margin-bottom: 3.2rem;
+}
+
+.ttd-subcaption {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #ff6b35;
+  margin-bottom: 0.4rem;
+}
+
+.ttd-heading {
+  margin: 0;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+/* Cabs Grid */
+.ttd-cabs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+/* Individual Cab Card matching user screenshot */
+.ttd-cab-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 2.6rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0.8rem;
+}
+
+.ttd-cab-card:hover {
+  transform: translateY(-0.6rem);
+  box-shadow: 0 2rem 4.5rem rgba(0, 0, 0, 0.16);
+  border-color: #cbd5e1;
+}
+
+/* Outer image container */
+.ttd-card-img-wrap {
+  width: 100%;
+  height: 280px;
+  border-radius: 2.2rem;
+  overflow: hidden;
+  position: relative;
+  background: #cbd5e1;
+}
+
+.ttd-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ttd-cab-card:hover .ttd-card-img {
+  transform: scale(1.06);
+}
+
+/* Floating White Overlay Card */
+.ttd-card-overlay {
+  position: relative;
+  margin: -65px 1rem 0.6rem;
+  background: #ffffff;
+  border-radius: 1.8rem;
+  padding: 2rem 1.8rem 1.6rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.12), 0 0.2rem 0.6rem rgba(0, 0, 0, 0.04);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Route Display Row */
+.ttd-card-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 0.2rem 0 0.6rem;
+}
+
+.ttd-card-city {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #000000;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Compass Icon with 'to' badge */
+.ttd-card-compass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  flex-shrink: 0;
+}
+
+.ttd-compass-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ttd-compass-badge {
+  position: absolute;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  background: #ffffff;
+  padding: 0 0.3rem;
+  border-radius: 0.3rem;
+  line-height: 1;
+}
+
+/* Divider Line */
+.ttd-card-divider {
+  width: 100%;
+  height: 1px;
+  background: #e2e8f0;
+  margin: 0.8rem 0 1.4rem;
+}
+
+/* Bottom Row */
+.ttd-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ttd-card-price-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.ttd-card-price-label {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 0.2rem;
+}
+
+.ttd-card-price {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #000000;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Book Now Button matching screenshot */
+.ttd-card-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 1.1rem 2.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.ttd-card-book-btn:hover {
+  background: #1d4ed8;
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.5);
+  transform: translateY(-2px);
+}
+
+.ttd-btn-arrow {
+  font-size: 1.6rem;
+  font-weight: 900;
+  transition: transform 0.2s ease;
+}
+
+.ttd-card-book-btn:hover .ttd-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Responsive Breakdown */
+@media (max-width: 1100px) {
+  .ttd-cabs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ttd-main {
+    padding: 2.4rem 1.4rem 4rem;
+  }
+  .ttd-heading {
+    font-size: 2.2rem;
+  }
+  .ttd-cabs-grid {
+    grid-template-columns: 1fr;
+  }
+}

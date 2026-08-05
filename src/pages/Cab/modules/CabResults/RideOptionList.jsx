@@ -1,8 +1,11 @@
 import { useState, useCallback } from "react";
-import Suv from "../../../../assets/images/logo/suv.png";
-import Luxury from "../../../../assets/images/logo/luxury.png";
-import Sedan from "../../../../assets/images/logo/sedan.png";
-import Mini from "../../../../assets/images/logo/mini.png";
+const REAL_CAB_PHOTOS = {
+  suv: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&auto=format&fit=crop&q=80",
+  luxury: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&auto=format&fit=crop&q=80",
+  sedan: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&auto=format&fit=crop&q=80",
+  mini: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&auto=format&fit=crop&q=80",
+};
+
 import "./RideOptionList.css";
 
 const RIDE_OPTIONS = [
@@ -10,7 +13,7 @@ const RIDE_OPTIONS = [
     id: "mini",
     name: "Mini",
     tag: "Recommended",
-    image: Mini,
+    image: REAL_CAB_PHOTOS.mini,
     models: "Maruti Swift Dzire or similar",
     seats: 4,
     bags: 2,
@@ -23,7 +26,7 @@ const RIDE_OPTIONS = [
     id: "sedan",
     name: "Sedan",
     tag: null,
-    image : Sedan,
+    image: REAL_CAB_PHOTOS.sedan,
     models: "Honda Amaze / Toyota Etios or similar",
     seats: 4,
     bags: 3,
@@ -36,7 +39,7 @@ const RIDE_OPTIONS = [
     id: "suv",
     name: "SUV",
     tag: null,
-    image: Suv,
+    image: REAL_CAB_PHOTOS.suv,
     models: "Maruti Ertiga / Toyota Innova or similar",
     seats: 6,
     bags: 4,
@@ -49,7 +52,7 @@ const RIDE_OPTIONS = [
     id: "luxury",
     name: "Luxury",
     tag: null,
-    image: Luxury,
+    image: REAL_CAB_PHOTOS.luxury,
     models: "Toyota Camry / Skoda Superb or similar",
     seats: 4,
     bags: 2,
@@ -177,16 +180,8 @@ function RideOptionCard({
       <div className="ride-card__identity">
         <div className="ride-card__name-row">
           <h3 className="ride-card__name">{option.name}</h3>
-          <span className="ride-card__inline-spec">
-            <IconUser className="ride-card__inline-icon" />
-            {option.seats}
-          </span>
-          <span className="ride-card__inline-spec">
-            <IconBag className="ride-card__inline-icon" />
-            {option.bags}
-          </span>
+          
         </div>
-        <p className="ride-card__models">{option.models}</p>
       </div>
 
       <div className="ride-card__specs">
@@ -212,7 +207,7 @@ function RideOptionCard({
 
       <div className="ride-card__fare">
         <span className="ride-card__price">{formatFare(option.fare)}</span>
-        <span className="ride-card__price-caption">One way</span>
+       
       </div>
 
       <div className="ride-card__actions">
@@ -237,25 +232,75 @@ function RideOptionCard({
       </div>
 
       {isExpanded && (
-        <div id={detailsId} className="ride-card__details">
-          <dl className="ride-card__details-grid">
-            <div className="ride-card__details-row">
-              <dt>Vehicle type</dt>
-              <dd>{option.models}</dd>
+        <div className="ride-card__modal-overlay" onClick={() => onToggleDetails(option.id)}>
+          <div className="ride-card__modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="ride-card__modal-header">
+              <h3>{option.name} Details</h3>
+              <button
+                type="button"
+                className="ride-card__modal-close"
+                onClick={() => onToggleDetails(option.id)}
+                aria-label="Close details"
+              >
+                &times;
+              </button>
             </div>
-            <div className="ride-card__details-row">
-              <dt>Seating capacity</dt>
-              <dd>{option.seats} passengers</dd>
+            <div className="ride-card__modal-body">
+              {/* Vehicle Specifications */}
+              <div className="ride-card__modal-section">
+                <h4 className="ride-card__section-title"><i className="bi bi-car-front-fill" /> Vehicle &amp; Capacity</h4>
+                <div className="ride-card__modal-grid">
+                  <div className="ride-card__modal-pill">
+                    <span className="ride-card__modal-label">Vehicle Type</span>
+                    <strong className="ride-card__modal-val">{option.models || option.name || "Sedan / Hatchback"}</strong>
+                  </div>
+                  <div className="ride-card__modal-pill">
+                    <span className="ride-card__modal-label">Seating Capacity</span>
+                    <strong className="ride-card__modal-val">{option.seats || 4} Passengers</strong>
+                  </div>
+                  <div className="ride-card__modal-pill">
+                    <span className="ride-card__modal-label">Luggage Capacity</span>
+                    <strong className="ride-card__modal-val">{option.bags || option.luggage || 2} Bags</strong>
+                  </div>
+                  <div className="ride-card__modal-pill">
+                    <span className="ride-card__modal-label">Air Conditioning</span>
+                    <strong className="ride-card__modal-val">{option.ac !== false ? "AC Included" : "Non-AC"}</strong>
+                  </div>
+                </div>
+              </div>
+
+              {/* Inclusions */}
+              <div className="ride-card__modal-section">
+                <h4 className="ride-card__section-title ride-card__title--success"><i className="bi bi-check-circle-fill" /> What's Included</h4>
+                <ul className="ride-card__checklist">
+                  <li><i className="bi bi-check2" /> Base Fare &amp; Fuel Charges</li>
+                  <li><i className="bi bi-check2" /> Professional Driver Allowance</li>
+                  <li><i className="bi bi-check2" /> Toll &amp; State Tax (as per itinerary)</li>
+                  <li><i className="bi bi-check2" /> Clean &amp; Sanitized Vehicle</li>
+                </ul>
+              </div>
+
+              {/* Exclusions */}
+              <div className="ride-card__modal-section">
+                <h4 className="ride-card__section-title ride-card__title--warning"><i className="bi bi-exclamation-circle-fill" /> Exclusions</h4>
+                <ul className="ride-card__checklist ride-card__checklist--cross">
+                  <li><i className="bi bi-x-lg" /> Airport Entry &amp; Parking Fees (payable directly if applicable)</li>
+                  <li><i className="bi bi-x-lg" /> Extra km / hour charges beyond booked limit</li>
+                  <li><i className="bi bi-x-lg" /> Driver night charges (if pickup/drop between 10 PM - 6 AM)</li>
+                </ul>
+              </div>
+
+              {/* Cancellation Policy */}
+              <div className="ride-card__modal-section ride-card__modal-section--policy">
+                <h4 className="ride-card__section-title"><i className="bi bi-shield-check" /> Cancellation Policy</h4>
+                <div className="ride-card__policy-box">
+                  <p><strong>Free Cancellation:</strong> Up to 6 hours before pickup time for 100% refund.</p>
+                  <p><strong>Late Cancellation:</strong> 50% charge if cancelled within 6 hours of pickup.</p>
+                  <p><strong>Post-Dispatch / No-Show:</strong> Non-refundable once driver is assigned and dispatched.</p>
+                </div>
+              </div>
             </div>
-            <div className="ride-card__details-row">
-              <dt>Luggage capacity</dt>
-              <dd>{option.bags} bags</dd>
-            </div>
-            <div className="ride-card__details-row">
-              <dt>Estimated pickup</dt>
-              <dd>{option.etaMinutes} mins</dd>
-            </div>
-          </dl>
+          </div>
         </div>
       )}
     </li>

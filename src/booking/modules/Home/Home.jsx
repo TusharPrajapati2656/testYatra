@@ -1,8 +1,7 @@
 import FlightSearchBar from "../../../components/SearchBar/FlightSearchBar";
 import heroImage from "../../../assets/images/plane.jpg";
 import Header from "../../../components/common/Header/Header";
-// import DestinationsSection from "../../../components/common/commonCards/components/DestinationsSection";
-import DestinationsSection from "../../../components/components/DestinationsSection";;
+import DestinationsSection from "../../../components/DestinationsSection";
 import InternalLinkSection from "../../../components/common/InternalLinks/InternalLinkSection";
 import PopularRoutes from "../../../components/common/PopularRoutes/PopularRoutes";
 import PopularLinks from "../../../components/common/PopularLinks/PopularLinks";

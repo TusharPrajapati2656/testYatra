@@ -18,27 +18,34 @@
   position: relative;
   display: grid;
   /* Optimized grid track allocation for wide viewports */
-  grid-template-columns: 1.2fr 2fr 2fr 1fr 1.2fr;
+  grid-template-columns: 1.2fr 2fr 2fr 1fr 1.4fr;
   align-items: center;
   gap: 1.6rem;
-  padding: 1.6rem;
-  border-radius: var(--radius-md);
+  padding: 1rem 1.6rem;
+  border-radius: var(--radius-md, 1.2rem);
+  background-color: #ffffff;
+  border: 0.15rem solid #e2e8f0;
   margin-bottom: 0.8rem;
-  box-shadow: rgba(0, 0, 0, 0.05) 0rem 0.6rem 2.4rem 0rem, rgba(0, 0, 0, 0.08) 0rem 0rem 0rem 0.1rem;
-  transition: background-color var(--ride-transition-fast);
+  box-shadow: rgba(15, 23, 42, 0.05) 0rem 0.4rem 1.6rem 0rem;
+  transition: all 0.25s ease;
 }
 
 .ride-card--selected {
-  background-color: var(--ride-bg-subtle);
-  box-shadow: 0 0 0 0.2rem var(--ride-brand-blue);
+  background-color: #f0f7ff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 0.2rem #2563eb, 0 0.6rem 2rem rgba(37, 99, 235, 0.12) !important;
 }
 
 .ride-list > .ride-card:first-child {
-  border-top: 0.1rem solid var(--ride-border);
+  border-top: 0.15rem solid #e2e8f0;
 }
 
 .ride-card:hover {
-  background-color: var(--ride-bg-subtle);
+  background-color: #f8fafc;
+}
+
+.ride-card--selected:hover {
+  background-color: #e0f2fe !important;
 }
 
 /* Recommended badge, pinned to the top-left corner of the row */
@@ -187,7 +194,7 @@
 }
 
 .ride-card__price-caption {
-  font-size: 1.2rem;
+  font-size: 1.7rem;
   color: var(--ride-text-muted);
 }
 
@@ -222,13 +229,29 @@
   width: 100%;
   background-color: var(--ride-brand-blue);
   color: var(--ride-white);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  padding: 1rem 1.6rem;
+  padding: 0.8rem 1.2rem;
 }
 
 .btn--select-cab:hover {
-  background-color: var(--ride-brand-blue-dark);
+  background-color: var(--ride-brand-blue) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.ride-card--selected .btn--select-cab {
+  background-color: var(--ride-success) !important;
+  color: var(--ride-white) !important;
+}
+
+.ride-card--selected .btn--select-cab:hover,
+.ride-card--selected .btn--select-cab:active,
+.ride-card--selected .btn--select-cab:focus {
+  background-color: var(--ride-success) !important;
+  color: var(--ride-white) !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 .ride-card__details-toggle {
@@ -256,39 +279,205 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Expandable details panel                                           */
+/* Expandable details panel (Modal Popup)                           */
 /* ---------------------------------------------------------------- */
 
-.ride-card__details {
-  grid-column: 1 / -1;
-  margin-top: 1.2rem;
-  padding-top: 1.6rem;
-  border-top: 0.1rem dashed var(--ride-border);
+.ride-card__modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.6rem;
 }
 
-.ride-card__details-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
+.ride-card__modal-content {
+  background-color: #ffffff;
+  border-radius: 1.6rem;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  border: 1px solid #e2e8f0;
+  animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ride-card__modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 2rem;
+  border-bottom: 0.1rem solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.ride-card__modal-header h3 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ride-card__modal-close {
+  background: #f1f5f9;
+  border: none;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.ride-card__modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.ride-card__modal-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.ride-card__modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ride-card__section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e293b;
   margin: 0;
 }
 
-.ride-card__details-row {
+.ride-card__section-title i {
+  font-size: 1.6rem;
+  color: #2563eb;
+}
+
+.ride-card__title--success i {
+  color: #16a34a;
+}
+
+.ride-card__title--warning i {
+  color: #d97706;
+}
+
+.ride-card__modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.ride-card__modal-pill {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1rem 1.4rem;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
 }
 
-.ride-card__details-row dt {
-  font-size: 1.15rem;
-  color: var(--ride-text-muted);
+.ride-card__modal-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-.ride-card__details-row dd {
-  margin: 0;
+.ride-card__modal-val {
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--ride-text-primary);
+  color: #0f172a;
+}
+
+.ride-card__checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.ride-card__checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.3rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.ride-card__checklist li i {
+  color: #16a34a;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.ride-card__checklist--cross li i {
+  color: #dc2626;
+  font-size: 1.3rem;
+}
+
+.ride-card__policy-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 1.2rem;
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.ride-card__policy-box p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: #0369a1;
+}
+
+.ride-card__policy-box p strong {
+  color: #0c4a6e;
+}
+
+@media (max-width: 576px) {
+  .ride-card__modal-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------------------------------------------------------------- */

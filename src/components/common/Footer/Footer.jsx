@@ -154,7 +154,6 @@ export default function Footer() {
         </div>
       </div>
 
-
       {/* Popular Destinations — internal-linking strip for SEO/crawlability */}
       <div className="footer-container popular-destinations-section">
         <h3 className="section-heading">Popular Destinations</h3>

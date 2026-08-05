@@ -1,15 +1,17 @@
-import Mini from "../../../../assets/images/logo/mini.png";
-import Sedan from "../../../../assets/images/logo/sedan.png";
-import Suv from "../../../../assets/images/logo/suv.png";
-import Luxury from "../../../../assets/images/logo/luxury.png";
-import Tempo from "../../../../assets/images/logo/luxury.png";
+const REAL_CAB_IMAGES = {
+  mini: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&auto=format&fit=crop&q=80",
+  sedan: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&auto=format&fit=crop&q=80",
+  suv: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&auto=format&fit=crop&q=80",
+  luxury: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&auto=format&fit=crop&q=80",
+  tempo: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=800&auto=format&fit=crop&q=80",
+};
 
 export const CAB_CATALOG = [
   {
     id: "mini",
     name: "Mini",
     tag: "Recommended",
-    image: Mini,
+    image: REAL_CAB_IMAGES.mini,
     models: "Maruti Swift Dzire or similar",
     tagline: "Best for small groups",
     seats: 4,
@@ -22,7 +24,7 @@ export const CAB_CATALOG = [
     id: "sedan",
     name: "Sedan",
     tag: null,
-    image: Sedan,
+    image: REAL_CAB_IMAGES.sedan,
     models: "Honda Amaze / Toyota Etios or similar",
     tagline: "Comfortable for city travel",
     seats: 4,
@@ -35,7 +37,7 @@ export const CAB_CATALOG = [
     id: "suv",
     name: "SUV",
     tag: null,
-    image: Suv,
+    image: REAL_CAB_IMAGES.suv,
     models: "Maruti Ertiga / Toyota Innova or similar",
     tagline: "Spacious for families",
     seats: 6,
@@ -48,7 +50,7 @@ export const CAB_CATALOG = [
     id: "luxury",
     name: "Luxury",
     tag: null,
-    image: Luxury,
+    image: REAL_CAB_IMAGES.luxury,
     models: "Toyota Camry / Skoda Superb or similar",
     tagline: "Premium experience",
     seats: 4,
@@ -61,7 +63,7 @@ export const CAB_CATALOG = [
     id: "tempo-traveller",
     name: "Tempo Traveller",
     tag: null,
-    image: Tempo,
+    image: REAL_CAB_IMAGES.tempo,
     models: "Force Tempo Traveller or similar",
     tagline: "Ideal for group travel",
     seats: 12,

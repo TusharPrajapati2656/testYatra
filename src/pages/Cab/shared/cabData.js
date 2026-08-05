@@ -4,19 +4,31 @@ export const addDays = (days) => {
   return date.toISOString().slice(0, 10);
 };
 
+// Returns the next upcoming 30-minute slot from current local time (e.g. "14:30")
+export const getCurrentTimeSlot = () => {
+  const now = new Date();
+  const totalMinutes = now.getHours() * 60 + now.getMinutes();
+  // Round UP to next 30-min boundary
+  const slotMinutes = Math.ceil(totalMinutes / 30) * 30;
+  const clampedMinutes = slotMinutes >= 1440 ? 0 : slotMinutes; // wrap midnight
+  const hours = String(Math.floor(clampedMinutes / 60)).padStart(2, "0");
+  const mins = clampedMinutes % 60 === 0 ? "00" : "30";
+  return `${hours}:${mins}`;
+};
+
 export const defaultCabSearch = {
   pickup: "New Delhi Railway Station",
   drop: "Indira Gandhi International Airport",
   tripType: "one-way",
   pickupDate: addDays(1),
-  pickupTime: "09:30",
+  pickupTime: getCurrentTimeSlot(),
 };
 
 export const cabTripTypes = [
   { key: "one-way", label: "One-way" },
   { key: "round-trip", label: "Round-trip" },
   { key: "airport", label: "Airport Transfer" },
-  { key: "rental", label: "Local Rental" },
+  { key: "rental", label: "Hourly Rental" },
 ];
 
 export const cabLocations = [
@@ -38,11 +50,113 @@ export const cabRentalPackages = [
   { key: "12hr-120km", label: "12 Hrs / 120 KM" },
 ];
 
+import goaIcon from "../../../assets/icons/goa.png";
+import manaliIcon from "../../../assets/icons/manali.png";
+import jaipurIcon from "../../../assets/icons/jaipur.png";
+import udaipurIcon from "../../../assets/icons/udaipur.png";
+import baliIcon from "../../../assets/icons/bali.png";
+import dubaiIcon from "../../../assets/icons/dubai.png";
+
 export const cabPopularRoutes = [
-  { pickup: "New Delhi Railway Station", drop: "Indira Gandhi International Airport" },
-  { pickup: "Connaught Place", drop: "Gurugram Cyber Hub" },
-  { pickup: "Noida Sector 62", drop: "Indira Gandhi International Airport" },
-  { pickup: "Mumbai Airport T2", drop: "Bandra Kurla Complex" },
+  {
+    pickup: "Delhi",
+    drop: "Goa",
+    fromName: "Delhi",
+    toName: "Goa",
+    image: goaIcon,
+    subIcon: "🚖",
+    subText: "Daily Express Cab",
+  },
+  {
+    pickup: "Delhi",
+    drop: "Manali",
+    fromName: "Delhi",
+    toName: "Manali",
+    image: manaliIcon,
+    subIcon: "🚖",
+    subText: "Outstation Taxi",
+  },
+  {
+    pickup: "Delhi",
+    drop: "Jaipur",
+    fromName: "Delhi",
+    toName: "Jaipur",
+    image: jaipurIcon,
+    subIcon: "🚕",
+    subText: "Highway One-Way",
+  },
+  {
+    pickup: "Mumbai",
+    drop: "Udaipur",
+    fromName: "Mumbai",
+    toName: "Udaipur",
+    image: udaipurIcon,
+    subIcon: "🚗",
+    subText: "Intercity Cab",
+  },
+  {
+    pickup: "Delhi",
+    drop: "Agra",
+    fromName: "Delhi",
+    toName: "Agra",
+    image: jaipurIcon,
+    subIcon: "🚕",
+    subText: "Taj Mahal Express",
+  },
+  {
+    pickup: "Delhi",
+    drop: "Chandigarh",
+    fromName: "Delhi",
+    toName: "Chandigarh",
+    image: manaliIcon,
+    subIcon: "🚖",
+    subText: "Highway Cab",
+  },
+  {
+    pickup: "Mumbai",
+    drop: "Pune",
+    fromName: "Mumbai",
+    toName: "Pune",
+    image: baliIcon,
+    subIcon: "🚗",
+    subText: "Express One-Way",
+  },
+  {
+    pickup: "Bengaluru",
+    drop: "Mysuru",
+    fromName: "Bengaluru",
+    toName: "Mysuru",
+    image: dubaiIcon,
+    subIcon: "🚖",
+    subText: "Palace City Cab",
+  },
+  {
+    pickup: "Delhi",
+    drop: "Dehradun",
+    fromName: "Delhi",
+    toName: "Dehradun",
+    image: manaliIcon,
+    subIcon: "🚕",
+    subText: "Hill Station Ride",
+  },
+  {
+    pickup: "Jaipur",
+    drop: "Udaipur",
+    fromName: "Jaipur",
+    toName: "Udaipur",
+    image: udaipurIcon,
+    subIcon: "🚗",
+    subText: "Rajasthan Road Trip",
+  },
+  {
+    pickup: "Chennai",
+    drop: "Pondicherry",
+    fromName: "Chennai",
+    toName: "Pondicherry",
+    image: goaIcon,
+    subIcon: "🚖",
+    subText: "Coastal Drive",
+  },
 ];
 
 export const cabTypes = [

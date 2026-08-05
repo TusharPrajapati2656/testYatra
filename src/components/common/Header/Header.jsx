@@ -1,29 +1,37 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Brand from "../../../booking/modules/Brand/Brand";
 import { useAuth } from "../../../context/AuthContext";
 import "./Header.css";
-
-// Navigation tabs list
-const NAV_SERVICES = [
-  { label: "Flights", icon: "bi-airplane", path: "/flights" },
-  { label: "Hotels", icon: "bi-buildings", path: "/hotels" },
-  { label: "Packages", icon: "bi-backpack", path: "/packages" },
-  { label: "Visa", icon: "bi-passport", path: "/visa" },
-  { label: "Cabs", icon: "bi-car-front", path: "/cabs" },
-];
 
 export default function Header({ transparent = false }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, openAuth, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(() => window.scrollY > 24);
   const menuRef = useRef(null);
 
-  // Active Tab & Indicator Effect Logic
-  const [activeTab, setActiveTab] = useState("/flights");
-  const [indicatorStyle, setIndicatorStyle] = useState({});
-  const tabsRef = useRef([]);
+  const homePaths = ["/", "/hotels", "/package", "/packages", "/visa", "/cabs"];
+  const isHomePage = homePaths.includes(location.pathname);
+  const useLightTheme = (transparent || isHomePage) && !hasScrolled;
+  const showServiceLinks = !isHomePage || hasScrolled;
+
+  const serviceLinks = [
+    { label: "Flights", to: "/", active: location.pathname === "/" || location.pathname === "/flights" },
+    { label: "Hotels", to: "/hotels", active: location.pathname.startsWith("/hotel") },
+    { label: "Packages", to: "/package", active: location.pathname.startsWith("/package") || location.pathname === "/packages" },
+    { label: "Visa", to: "/visa", active: location.pathname.startsWith("/visa") },
+    { label: "Cabs", to: "/cabs", active: location.pathname.startsWith("/cab") },
+  ];
+
+  useEffect(() => {
+    const updateScrolledState = () => setHasScrolled(window.scrollY > 24);
+
+    updateScrolledState();
+    window.addEventListener("scroll", updateScrolledState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolledState);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -35,40 +43,13 @@ export default function Header({ transparent = false }) {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  // Active path identify handle
-  useEffect(() => {
-    const currentPath = location.pathname;
-    const matchedTab = NAV_SERVICES.find((item) => item.path === currentPath);
-    if (matchedTab) {
-      setActiveTab(matchedTab.path);
-    }
-  }, [location.pathname]);
-
-  // Indicator positions calculation effect
-  useEffect(() => {
-    const activeIndex = NAV_SERVICES.findIndex((item) => item.path === activeTab);
-    const activeNode = tabsRef.current[activeIndex];
-
-    if (activeNode) {
-      setIndicatorStyle({
-        left: `${activeNode.offsetLeft}px`,
-        width: `${activeNode.offsetWidth}px`,
-      });
-    }
-  }, [activeTab]);
-
-  const handleServiceClick = (path) => {
-    setActiveTab(path);
-    navigate(path);
-  };
-
   const displayName =
     user?.user_metadata?.full_name ||
     user?.user_metadata?.first_name ||
     user?.email ||
     user?.phone ||
     "";
-  const initial = displayName ? displayName.trim().charAt(0).toUpperCase() : "U";
+  const initial = displayName ? displayName.trim().charAt(0).toUpperCase() : "?";
 
   const handleLogout = async () => {
     setMenuOpen(false);
@@ -77,31 +58,28 @@ export default function Header({ transparent = false }) {
   };
 
   return (
-    <header className={`sb-header ${transparent ? "sb-header-hero" : ""}`}>
-      <div className="sb-header-left">
-        <button className="sb-logo-button" onClick={() => navigate("/")}>
-          <Brand light={transparent} />
-        </button>
-
-        {/* Dynamic Category Navigation with Active Indicator */}
-        <div className="sb-category-nav">
-          {NAV_SERVICES.map((service, index) => (
-            <button
-              key={service.label}
-              ref={(el) => (tabsRef.current[index] = el)}
-              className={`sb-nav-tab ${activeTab === service.path ? "active" : ""}`}
-              onClick={() => handleServiceClick(service.path)}
-            >
-              <i className={`bi ${service.icon}`} />
-              <span>{service.label}</span>
-            </button>
-          ))}
-          {/* Sliding Indicator */}
-          <span className="sb-nav-indicator" style={indicatorStyle} />
-        </div>
-      </div>
-
-      <nav className="sb-header-right">
+    <header
+      className={`sb-header ${useLightTheme ? "sb-header-hero" : ""} ${hasScrolled ? "is-sticky" : ""}`}
+    >
+      <button className="sb-logo-button" onClick={() => navigate("/")}>
+        <Brand light={useLightTheme} />
+      </button>
+      <nav>
+        {showServiceLinks && (
+          <div className="sb-service-links" aria-label="Travel services">
+            {serviceLinks.map(({ label, to, active }) => (
+              <button
+                key={to}
+                type="button"
+                className={`sb-service-link ${active ? "is-active" : ""}`}
+                onClick={() => navigate(to)}
+                aria-current={active ? "page" : undefined}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <a href="#offers">Offers</a>
         <a href="#support">Support</a>
         <button className="sb-mytrips" onClick={() => navigate("/bookings")}>
@@ -126,10 +104,37 @@ export default function Header({ transparent = false }) {
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
-                    alert(`Profile details:\n${displayName}`);
+                    navigate("/profile");
                   }}
                 >
                   <i className="bi bi-person" /> Profile
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    navigate("/wishlist");
+                  }}
+                >
+                  <i className="bi bi-heart" /> My Wishlist
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    navigate("/wallet");
+                  }}
+                >
+                  <i className="bi bi-wallet2" /> My Wallet
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    navigate("/bookings");
+                  }}
+                >
+                  <i className="bi bi-suitcase2" /> My Bookings
                 </button>
                 <button type="button" onClick={handleLogout}>
                   <i className="bi bi-box-arrow-right" /> Logout

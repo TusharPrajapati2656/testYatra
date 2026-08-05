@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { isWishlisted as saved, toggleWishlistItem } from "../utils/wishlist";
 
 /**
  * useCabCard.js
@@ -24,7 +25,7 @@ const AVAILABILITY_META = {
 const DEFAULT_AVAILABILITY = AVAILABILITY_META.unavailable;
 
 export function useCabCard(cab, { onBook } = {}) {
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(() => saved(`cab-${cab.id}`));
   const [bookingState, setBookingState] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
   const [error, setError] = useState(null);
 
@@ -51,8 +52,8 @@ export function useCabCard(cab, { onBook } = {}) {
   const isBookable = cab?.availability !== 'unavailable';
 
   const toggleFavorite = useCallback(() => {
-    setIsFavorite((prev) => !prev);
-  }, []);
+    setIsFavorite(toggleWishlistItem({ id: `cab-${cab.id}`, type: "Cab", title: cab.name, subtitle: `${cab.pickup} → ${cab.drop}`, image: cab.image, price: formattedFare, rating: cab.rating }));
+  }, [cab, formattedFare]);
 
   const handleBook = useCallback(async () => {
     if (!isBookable || bookingState === 'loading') return;

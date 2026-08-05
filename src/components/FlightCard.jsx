@@ -1,7 +1,7 @@
 import { Plane } from "lucide-react";
 import {  ICONS } from "./icon-maps";
-import { formatINR } from "../../utils/formatCurrency";
-import { AIRLINE_LOGOS } from "../../data/airlineLogos";
+import { formatINR } from "../utils/formatCurrency";
+import { AIRLINE_LOGOS } from "../data/airlineLogos";
 import "./FlightCard.css";
 
 /**

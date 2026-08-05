@@ -46,7 +46,7 @@
 .csb-swap {
   position: absolute;
   top: 50%;
-  left: calc(2 * 100% / 6.61);
+  right: 0;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -59,19 +59,18 @@
   border-radius: var(--radius-circle);
   cursor: pointer;
   box-shadow: var(--sb-shadow-swap);
-  transform: translate(-50%, -50%);
+  transform: translate(50%, -50%);
   transition: var(--sb-transition-slow);
 }
 
 .csb-swap:hover:not(:disabled) {
   background: var(--sb-color-primary);
   color: var(--sb-color-white);
-  transform: rotate(180deg);
+  transform: translate(50%, -50%) rotate(180deg) scale(1.08);
 }
 
 .csb-swap:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+  transform: translate(50%, -50%) rotate(180deg) scale(0.95);
 }
 
 /* -------------------- DROPDOWNS -------------------- */
@@ -84,6 +83,7 @@
   box-shadow: 0 1.6rem 6.4rem rgba(0, 0, 0, 0.14);
   z-index: 200;
   border: 0.2rem solid var(--sb-color-border-lighter);
+  max-height: 36rem;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--sb-color-primary) var(--sb-color-scrollbar-track);
@@ -148,11 +148,78 @@
 
 .csb-time-dropdown {
   min-width: 32rem;
+  max-height: 36rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2563eb #eef2ff;
+}
+
+.csb-time-dropdown::-webkit-scrollbar {
+  width: 0.7rem;
+}
+
+.csb-time-dropdown::-webkit-scrollbar-track {
+  background: #eef2ff;
+  border-radius: 1rem;
+}
+
+.csb-time-dropdown::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2563eb, #1d4ed8);
+  border-radius: 1rem;
+}
+
+.csb-time-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #1e40af;
+}
+
+/* NOW slot highlight in time dropdown */
+.csb-dropdown-item.csb-time-now {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.08), transparent);
+  border-left: 0.3rem solid #22c55e;
+}
+
+.csb-dropdown-item.csb-time-now:hover {
+  background: rgba(34, 197, 94, 0.14);
+}
+
+/* NOW badge pill next to current time slot */
+.csb-now-badge {
+  margin-left: auto;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #16a34a;
+  background: rgba(34, 197, 94, 0.15);
+  border: 0.12rem solid rgba(34, 197, 94, 0.4);
+  border-radius: 10rem;
+  padding: 0.2rem 0.8rem;
+}
+
+/* Time dropdown sticky header showing current actual clock */
+.csb-time-dropdown-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.4rem 2.8rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2563eb;
+  background: #f0f4ff;
+  border-bottom: 0.15rem solid #dbeafe;
+}
+
+.csb-time-dropdown-header i {
+  color: #2563eb;
+  font-size: 1.5rem;
 }
 
 /* -------------------- CALENDAR -------------------- */
 .csb-calendar-dropdown {
-  min-width: 60rem;
+  min-width: 34rem;
+  width: 34rem;
 }
 
 .csb-calendar {
@@ -270,7 +337,7 @@
 @media (max-width: 1199.98px) {
 
   .csb-swap:hover:not(:disabled) {
-    transform: rotate(270deg);
+    transform: translate(50%, -50%) rotate(270deg);
   }
 }
 
@@ -309,3 +376,41 @@
     max-height: 56rem;
   }
 }
+
+/* Airport sub options row styling */
+.csb-airport-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  padding: 1.6rem 3.2rem;
+  background: var(--sb-color-white);
+  border-bottom: 0.15rem solid var(--sb-color-border-light);
+}
+
+.csb-airport-radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--sb-color-text-strong);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+}
+
+.csb-airport-radio-label input {
+  cursor: pointer;
+  accent-color: var(--sb-color-primary);
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+@media (max-width: 575.98px) {
+  .csb-airport-sub-row {
+    padding: 1.2rem 1.5rem;
+    gap: 1.5rem;
+  }
+  .csb-airport-radio-label {
+    font-size: 1.3rem;
+  }
+}

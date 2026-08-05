@@ -1,5 +1,5 @@
 import HotelCard from './HotelCard';
-import { hotelOptions } from '../../data/hotelData';
+import { hotelOptions } from '../data/hotelData';
 import './HotelResultsSection.css';
 
 /**

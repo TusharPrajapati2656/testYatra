@@ -26,6 +26,11 @@ import {
   MdLanguage,
   MdCheckCircle,
   MdCalendarMonth,
+  MdClose,
+  MdInfo,
+  MdRestaurant,
+  MdCancel,
+  MdRule,
 } from "react-icons/md";
 import { FaChevronDown } from "react-icons/fa";
 import Header from "../../../../components/common/Header/Header";
@@ -72,32 +77,50 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
     }
   }, [activeTripTypeId]);
 
-  const tripTypes = [
-    {
-      id: 1,
-      title: "One Way",
-      icon: <MdDirectionsCar />,
-    },
-    {
-      id: 2,
-      title: "Round Trip",
-      icon: <MdCalendarMonth />,
-    },
-    {
-      id: 3,
-      title: "Airport Transfer",
-      icon: <MdFlightLand />,
-    },
-    {
-      id: 4,
-      title: "Local Rental",
-      icon: <MdLocalTaxi />,
-    },
-    {
-      id: 5,
-      title: "Outstation",
-      icon: <MdLocationOn />,
-    },
+  // Modal State for Cab Details & Policies
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
+  const [activeModalTab, setActiveModalTab] = useState("cabDetail");
+
+  const tripTypes = useMemo(
+    () => [
+      { id: 1, key: "one-way", title: "One Way", icon: <MdDirectionsCar /> },
+      { id: 2, key: "round-trip", title: "Round Trip", icon: <MdCalendarMonth /> },
+      { id: 3, key: "airport", title: "Airport Transfer", icon: <MdFlightLand /> },
+      { id: 4, key: "rental", title: "Local Rental", icon: <MdLocalTaxi /> },
+      { id: 5, key: "outstation", title: "Outstation", icon: <MdLocationOn /> },
+    ],
+    []
+  );
+
+  const selectedTrip = useMemo(() => {
+    const rawType =
+      effectiveCabBooking?.backendRequest?.tripType ||
+      effectiveCabBooking?.tripType ||
+      effectiveCabBooking?.cab?.tripType ||
+      selectedTripTypeId ||
+      1;
+
+    if (typeof rawType === "number") {
+      return tripTypes.find((t) => t.id === rawType) || tripTypes[0];
+    }
+    if (typeof rawType === "string") {
+      const lower = rawType.toLowerCase();
+      if (lower.includes("round")) return tripTypes[1];
+      if (lower.includes("airport")) return tripTypes[2];
+      if (lower.includes("rental") || lower.includes("hourly")) return tripTypes[3];
+      if (lower.includes("outstation")) return tripTypes[4];
+    }
+    return tripTypes[0];
+  }, [effectiveCabBooking, selectedTripTypeId, tripTypes]);
+
+  const modalTabs = [
+    { key: "cabDetail", label: "Cab Details", icon: <MdDirectionsCar /> },
+    { key: "inclusions", label: "Inclusions", icon: <MdCheckCircle /> },
+    { key: "exclusions", label: "Exclusions", icon: <MdCancel /> },
+    { key: "meals", label: "Meals & Rest", icon: <MdRestaurant /> },
+    { key: "luggage", label: "Luggage Policy", icon: <MdLuggage /> },
+    { key: "cancellation", label: "Cancellation Policy", icon: <MdSecurity /> },
+    { key: "other", label: "Other Rules", icon: <MdRule /> },
   ];
 
   const driverDetails = cab?.backendRate?.driver || null;
@@ -322,9 +345,23 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
   const update = (key, value) =>
     setRider?.((current) => ({ ...current, [key]: value }));
 
-  const addInstructionTag = (text) => {
+  const addInstructionTag = (tagType) => {
+    let template = "";
+    if (tagType === "Airport pickup") {
+      template = `Flight Name & Number: \n- Arrival Gate No: \n- Flight Arrival Time: \n- Terminal No: `;
+    } else if (tagType === "I'll carry extra luggage") {
+      template = `Extra luggage count: 2 large bags. Please assign cab with ample boot space.`;
+    } else if (tagType === "Need child seat") {
+      template = `Require 1 child safety seat installed in the cab.`;
+    } else if (tagType === "Elderly assistance") {
+      template = `Elderly passenger travelling. Wheelchair/ramp or pickup assistance needed.`;
+    } else {
+      template = tagType;
+    }
+
     const existing = currentRider.instructions || "";
-    const combined = existing ? `${existing.trim()}, ${text}` : text;
+    if (existing.includes(template)) return;
+    const combined = existing ? `${existing.trim()}\n${template}` : template;
     update("instructions", combined);
   };
 
@@ -340,18 +377,19 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
 
   const handleSaveAndContinue = () => {
     const phone = String(currentRider.phone || "").replace(/\D/g, "");
-    const name = String(currentRider.name || "").trim();
+    const name = String(currentRider.name || "").trim().slice(0, 25);
     const gender = String(currentRider.gender || "").trim();
     const pickup = String(currentRider.pickupLocation || "").trim();
 
-    if (!name || phone.length !== 10 || !gender || !pickup) {
+    if (!name || name.length > 25 || phone.length !== 10 || !gender || !pickup) {
       const missing = [];
       if (!name) missing.push("Traveller Name");
+      else if (name.length > 25) missing.push("Traveller Name (max 25 characters)");
       if (phone.length !== 10) missing.push("10-Digit Mobile Number");
       if (!gender) missing.push("Gender");
       if (!pickup) missing.push("Pickup Location");
 
-      setPopupMessage(`Please fill in all mandatory contact details: ${missing.join(", ")}.`);
+      setPopupMessage(`Contact details    MANDATORY DETAILS (${missing.join(", ")})  PLEASE FILL THE DETAILS`);
       setShowErrorPopup(true);
       return;
     }
@@ -411,6 +449,25 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
     >
 
 
+      <div className="sb-rider-route-timeline" aria-label="Route breakdown">
+        <div className="sb-rider-timeline-item">
+          <div className="sb-rider-node sb-rider-node-start"></div>
+          <div className="sb-rider-timeline-text">
+            <h6>{cabBooking?.backendRequest?.routes?.[0]?.source?.name || ""}</h6>
+            <p>{cabBooking?.backendRequest?.routes?.[0]?.source?.address || ""}</p>
+          </div>
+        </div>
+        <div className="sb-rider-timeline-connector"></div>
+        <div className="sb-rider-timeline-item">
+          <div className="sb-rider-node sb-rider-node-end">
+            <MdLocationOn className="sb-rider-node-marker" />
+          </div>
+          <div className="sb-rider-timeline-text">
+            <h6>{cabBooking?.backendRequest?.routes?.[0]?.destination?.name || ""}</h6>
+            <p>{cabBooking?.backendRequest?.routes?.[0]?.destination?.address || ""}</p>
+          </div>
+        </div>
+      </div>
 
       <section className="sb-rider-coupon-card">
         <div className="sb-rider-sidebar-title">
@@ -449,15 +506,6 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
         )}
       </section>
 
-
-
-      <div className="sb-summary-row sb-rider-summary-row">
-        <span className="sb-row-label">Fare</span>
-        <span className="sb-row-value sb-rider-fare-value">
-          {money(cab?.fare || 0)}
-        </span>
-      </div>
-
       <div className="sb-summary-row sb-rider-summary-row">
         <span className="sb-row-label">Estimated arrival</span>
         <span className="sb-row-value">{cab?.eta || ""}</span>
@@ -465,31 +513,22 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
 
       <hr className="sb-summary-separator" />
 
-      <div className="sb-rider-route-timeline" aria-label="Route breakdown">
-        <div className="sb-rider-timeline-item">
-          <div className="sb-rider-node sb-rider-node-start"></div>
-          <div className="sb-rider-timeline-text">
-            <h6>{cabBooking?.backendRequest?.routes?.[0]?.source?.name || ""}</h6>
-            <p>{cabBooking?.backendRequest?.routes?.[0]?.source?.address || ""}</p>
-          </div>
-        </div>
-        <div className="sb-rider-timeline-connector"></div>
-        <div className="sb-rider-timeline-item">
-          <div className="sb-rider-node sb-rider-node-end">
-            <MdLocationOn className="sb-rider-node-marker" />
-          </div>
-          <div className="sb-rider-timeline-text">
-            <h6>{cabBooking?.backendRequest?.routes?.[0]?.destination?.name || ""}</h6>
-            <p>{cabBooking?.backendRequest?.routes?.[0]?.destination?.address || ""}</p>
-          </div>
-        </div>
-      </div>
     </aside>
   );
 
   return (
     <>
       <Header />
+      
+      {showErrorPopup && (
+        <div className="sb-popup-overlay">
+          <div className="sb-popup-card">
+            <MdInfo className="sb-popup-icon" />
+            <p>{popupMessage}</p>
+            <button onClick={() => setShowErrorPopup(false)}>OK</button>
+          </div>
+        </div>
+      )}
 
       <main className="sb-container">
         <section className="review-header-box">
@@ -497,182 +536,40 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
         </section>
 
         <BookingLayout sidebar={sidebarContent}>
-          <section className="sb-card sb-rider-trip-section">
-            <div className="sb-rider-trip-header">
-              <h2>Trip Type</h2>
-
-              <p>Select your preferred trip category</p>
-            </div>
-
-            <div className="sb-rider-trip-grid">
-              {tripTypes.map((trip) => (
-                <div
-                  key={trip.id}
-                  className={`sb-rider-trip-card ${selectedTripTypeId === trip.id ? "active" : ""}`}
-                  onClick={() => setSelectedTripTypeId(trip.id)}
-                  style={{ cursor: "pointer" }}
-                >
-                  <span className="sb-rider-trip-icon">{trip.icon}</span>
-
-                  <span className="sb-rider-trip-title">{trip.title}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* =========== Cab details Section  =========== */}
-
-          <section className="sb-card sb-rider-driver-card">
-            <div className="sb-rider-driver-header">
-              <div>
-                <h2>Driver & Cab Details</h2>
-
-                <p>Your assigned vehicle information</p>
-              </div>
-
-              <span className="sb-rider-driver-badge">Confirmed Booking</span>
-            </div>
-
-            <div className="sb-rider-driver-layout">
-              <div className="sb-rider-cab-preview">
+          {/* =========== Trip Type (compact) =========== */}
+          
+          {/* =========== Cab & Driver Card (compact, image left) =========== */}
+          <section className="sb-card sb-rider-cab-compact">
+            <div className="sb-rider-cab-row">
+              <div className="sb-rider-cab-thumb">
                 <img src={cabDetails.image} alt={cabDetails.name} />
+              </div>
 
+              <div className="sb-rider-cab-info">
                 <h3>{cabDetails.name}</h3>
-
-                <span>{cabDetails.type}</span>
+                <div className="sb-rider-trip-badge-sm">
+                <span className="sb-rider-trip-badge-icon">{selectedTrip.icon}</span>
+                <span>{selectedTrip.title}</span>
               </div>
-
-              <div className="sb-rider-driver-content">
-                <div className="sb-rider-spec-grid">
-                  <div className="sb-rider-spec-card">
-                    <MdLocalGasStation />
-
-                    <div>
-                      <small>Fuel</small>
-
-                      <strong>{cabDetails.fuel}</strong>
-                    </div>
-                  </div>
-
-                  <div className="sb-rider-spec-card">
-                    <MdSettings />
-
-                    <div>
-                      <small>Transmission</small>
-
-                      <strong>{cabDetails.transmission}</strong>
-                    </div>
-                  </div>
-
-                  <div className="sb-rider-spec-card">
-                    <MdAirlineSeatReclineNormal />
-
-                    <div>
-                      <small>Seats</small>
-
-                      <strong>{cabDetails.seats}</strong>
-                    </div>
-                  </div>
-
-                  <div className="sb-rider-spec-card">
-                    <MdLuggage />
-
-                    <div>
-                      <small>Luggage</small>
-
-                      <strong>{cabDetails.luggage}</strong>
-                    </div>
-                  </div>
-
-                  <div className="sb-rider-spec-card">
-                    <MdAcUnit />
-
-                    <div>
-                      <small>Comfort</small>
-
-                      <strong>{cabDetails.ac}</strong>
-                    </div>
-                  </div>
-
-                  <div className="sb-rider-spec-card">
-                    <MdCalendarMonth />
-
-                    <div>
-                      <small>Model</small>
-
-                      <strong>{cabDetails.year}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="sb-rider-driver-profile">
-                  <div className="sb-rider-driver-avatar">
-                    <MdPerson />
-                  </div>
-
-                  <div className="sb-rider-driver-info">
-                    {!driverDetails ? (
-                      <>
-                        <div className="sb-rider-driver-name">
-                          <h4>Driver assigned after booking</h4>
-                        </div>
-                        <p className="sb-rider-driver-note">
-                          Driver name, contact and live trip details will be received from the cab partner after confirmation.
-                        </p>
-                      </>
-                    ) : (
-                      <>
-                        <div className="sb-rider-driver-name">
-                          <h4>{driverDetails.name}</h4>
-
-                          <span>
-                            <MdCheckCircle />
-                            Verified Driver
-                          </span>
-                        </div>
-
-                        <div className="sb-rider-driver-meta">
-                          <span>
-                            <MdStar />
-
-                            {driverDetails.rating}
-                          </span>
-
-                          <span>
-                            <MdAccessTime />
-
-                            {driverDetails.experience}
-                          </span>
-
-                          <span>
-                            <MdLanguage />
-
-                            {driverDetails.languages}
-                          </span>
-                        </div>
-
-                        <p className="sb-rider-driver-note">
-                          Driver details will be shared approximately 30 minutes
-                          before pickup.
-                        </p>
-                      </>
-                    )}
-                  </div>
-
-                  <button type="button" className="sb-rider-contact-btn" disabled={!driverDetails}>
-                    <MdPhone />
-                    Contact
-                  </button>
+                <div className="sb-rider-cab-specs-inline">
+                  <span><MdAirlineSeatReclineNormal /> {cabDetails.seats}</span>
+                  <span><MdLuggage /> {cabDetails.luggage}</span>
+                  {/* <span><MdAcUnit /> {cabDetails.ac}</span> */}
                 </div>
               </div>
+
+              <button
+                type="button"
+                className="sb-rider-details-btn"
+                onClick={() => setShowDetailsModal(true)}
+              >
+                Details & Policies
+              </button>
             </div>
-          </section>
 
-          {/* Step Indicator Header */}
-          <div className="sb-rider-step-header" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", marginBottom: "16px", fontSize: "14px", fontWeight: "600", color: "#1e293b" }}>
-            <span>Step 2: Contact Details</span>
-            <div style={{ width: "120px", height: "4px", background: "#2563eb", borderRadius: "2px" }}></div>
-          </div>
+            {/* Driver Profile (inline) */}
+          
+          </section>
 
           {/* Contact Details Form Card */}
           <section
@@ -699,28 +596,47 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
             >
               {/* Traveller Name */}
               <div className="sb-rider-field-block">
-                <label htmlFor="rider-name">
-                  Traveller Name <span className="sb-rider-required" style={{ color: "#dc2626" }}>*</span>
-                </label>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
+                  <label htmlFor="rider-name" style={{ margin: 0 }}>
+                    Traveller Name <span className="sb-rider-required" style={{ color: "#dc2626" }}>*</span>
+                  </label>
+                  <span style={{ fontSize: "11px", fontWeight: "600", color: (currentRider.name || "").length >= 25 ? "#dc2626" : "#64748b" }}>
+                    {(currentRider.name || "").length}/25
+                  </span>
+                </div>
 
                 <div className="sb-rider-icon-input-wrapper">
                   <MdPerson className="sb-rider-input-left-icon" />
                   <input
                     id="rider-name"
                     type="text"
+                    maxLength={25}
                     value={currentRider.name || ""}
-                    onChange={(event) => update("name", event.target.value)}
-                    placeholder="Enter full name"
+                    onChange={(event) => {
+                      const val = event.target.value.slice(0, 25);
+                      update("name", val);
+                    }}
+                    placeholder="Enter full name (max 25 characters)"
                     required
                   />
                 </div>
+                {(currentRider.name || "").length >= 25 && (
+                  <span style={{ fontSize: "12px", color: "#dc2626", marginTop: "4px", display: "block", fontWeight: "500" }}>
+                    Maximum 25 characters allowed
+                  </span>
+                )}
               </div>
 
               {/* Mobile */}
               <div className="sb-rider-field-block">
-                <label htmlFor="rider-phone">
-                  Mobile Number <span className="sb-rider-required" style={{ color: "#dc2626" }}>*</span>
-                </label>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
+                  <label htmlFor="rider-phone" style={{ margin: 0 }}>
+                    Mobile Number <span className="sb-rider-required" style={{ color: "#dc2626" }}>*</span>
+                  </label>
+                  <span style={{ fontSize: "11px", fontWeight: "600", color: "#64748b" }}>
+                    10 digits required
+                  </span>
+                </div>
 
                 <div className="sb-rider-prefix-wrapper" style={{ position: "relative" }}>
                   <div className="sb-rider-country-dropdown" ref={countryRef} style={{ position: "relative" }}>
@@ -819,7 +735,10 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                     type="tel"
                     maxLength={10}
                     value={currentRider.phone || ""}
-                    onChange={(event) => update("phone", event.target.value)}
+                    onChange={(event) => {
+                      const numericVal = event.target.value.replace(/\D/g, "").slice(0, 10);
+                      update("phone", numericVal);
+                    }}
                     placeholder="9876543210"
                     required
                     style={{ flex: 1, padding: "10px 14px", border: "none", outline: "none", fontSize: "14px", background: "transparent" }}
@@ -828,6 +747,11 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                     <MdCheckCircle style={{ color: "#2563eb", fontSize: "18px", marginRight: "12px" }} />
                   )}
                 </div>
+                {currentRider.phone && currentRider.phone.length > 0 && currentRider.phone.length < 10 && (
+                  <span style={{ fontSize: "12px", color: "#dc2626", marginTop: "4px", display: "block", fontWeight: "500" }}>
+                    Please enter a valid 10-digit mobile number
+                  </span>
+                )}
               </div>
 
               {/* Email */}
@@ -991,232 +915,199 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               </button>
             </div>
           </section>
-
-          <section className="sb-rider-info-grid">
-            <article className="sb-card sb-rider-list-card">
-              <div className="sb-rider-section-heading">
-                <h2>Inclusions</h2>
-
-                <p>Included in your booking</p>
-              </div>
-
-              <ul className="sb-rider-feature-list">
-                {inclusions.map((item) => (
-                  <li key={item}>
-                    <span className="sb-rider-feature-icon sb-rider-feature-icon--success">
-                      <MdCheckCircle />
-                    </span>
-
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="sb-card sb-rider-list-card">
-              <div className="sb-rider-section-heading">
-                <h2>Exclusions</h2>
-
-                <p>Not included in booking</p>
-              </div>
-
-              <ul className="sb-rider-feature-list">
-                {exclusions.map((item) => (
-                  <li key={item}>
-                    <span className="sb-rider-feature-icon sb-rider-feature-icon--danger">
-                      ✕
-                    </span>
-
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </section>
-
-          {/* ============================
-      IMPORTANT INFORMATION
-============================= */}
-
-          <section className="sb-card sb-rider-important-card">
-            <div className="sb-rider-section-heading">
-              <h2>Important Information</h2>
-
-              <p>Please read before confirming your ride.</p>
-            </div>
-
-            <div className="sb-rider-important-grid">
-              {importantInformation.map((item) => (
-                <article key={item.title} className="sb-rider-important-item">
-                  <div className="sb-rider-important-icon">{item.icon}</div>
-
-                  <div>
-                    <h4>{item.title}</h4>
-
-                    <p>{item.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* ===========================
-      CANCELLATION POLICY
-=========================== */}
-
-          <section className="sb-card sb-rider-cancel-card">
-            <div className="sb-rider-section-heading">
-              <h2>Cancellation Policy</h2>
-
-              <p>Cancellation charges based on pickup time.</p>
-            </div>
-
-            <div className="sb-rider-cancel-timeline">
-              {cancellationPolicy.map((item) => (
-                <div
-                  key={item.time}
-                  className={`sb-rider-cancel-item ${item.type}`}
-                >
-                  <div className="sb-rider-cancel-dot"></div>
-
-                  <div className="sb-rider-cancel-content">
-                    <h4>{item.time}</h4>
-
-                    <span>{item.charge}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Bottom Trust Section */}
-          <section
-            className="sb-trust-container"
-            aria-label="Trust and reliability features"
-          >
-            <div className="sb-trust-item">
-              <div className="sb-trust-icon-outer">
-                <MdVerified className="sb-trust-icon" />
-              </div>
-              <div className="sb-trust-meta">
-                <h6>100% Safe Rides</h6>
-                <p>Verified partners & drivers</p>
-              </div>
-            </div>
-
-            <div className="sb-trust-item">
-              <div className="sb-trust-icon-outer">
-                <MdCurrencyRupee className="sb-trust-icon" />
-              </div>
-              <div className="sb-trust-meta">
-                <h6>Transparent Pricing</h6>
-                <p>No hidden charges</p>
-              </div>
-            </div>
-
-            <div className="sb-trust-item">
-              <div className="sb-trust-icon-outer">
-                <MdLocationOn className="sb-trust-icon" />
-              </div>
-              <div className="sb-trust-meta">
-                <h6>Real-time Tracking</h6>
-                <p>Know your driver location</p>
-              </div>
-            </div>
-
-            <div className="sb-trust-item">
-              <div className="sb-trust-icon-outer">
-                <MdSupportAgent className="sb-trust-icon" />
-              </div>
-              <div className="sb-trust-meta">
-                <h6>24x7 Customer Support</h6>
-                <p>We're here to help</p>
-              </div>
-            </div>
-          </section>
-
-          {/* ===========================
-        CUSTOMER REVIEWS
-=========================== */}
-
-          <section className="sb-card sb-rider-review-card">
-            <div className="sb-rider-review-header">
-              <div>
-                <h2>Customer Reviews</h2>
-
-                <p>Based on {totalReviewCount.toLocaleString()} verified bookings</p>
-              </div>
-
-              <div className="sb-rider-overall-rating">
-                <h1>{Number(averageRating).toFixed(1)}</h1>
-
-                <span>{"★".repeat(Math.min(5, Math.max(1, Math.round(Number(averageRating)))))}</span>
-              </div>
-            </div>
-
-            <div className="sb-rider-rating-grid">
-              <div className="sb-rider-rating-bars">
-                {ratingBreakdown.map((item) => (
-                  <div key={item.label} className="sb-rider-rating-row">
-                    <span>{item.label}</span>
-
-                    <div className="sb-rider-progress">
-                      <div
-                        className="sb-rider-progress-fill"
-                        style={{ width: `${item.value}%` }}
-                      />
-                    </div>
-
-                    <strong>{item.value}%</strong>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="sb-rider-review-grid">
-              {reviews.map((review) => (
-                <article key={review.id} className="sb-rider-review-item">
-                  <div className="sb-rider-review-top">
-                    <div className="sb-rider-avatar">
-                      {review.name.charAt(0)}
-                    </div>
-
-                    <div>
-                      <h4>{review.name}</h4>
-
-                      <small>
-                        {review.date} • {review.trip}
-                      </small>
-                    </div>
-
-                    <span className="sb-rider-review-badge">
-                      Verified Booking
-                    </span>
-                  </div>
-
-                  <div className="sb-rider-review-stars">
-                    {"★".repeat(Math.min(5, Math.max(1, Math.round(review.rating || 5))))}
-
-                    {"☆".repeat(5 - Math.min(5, Math.max(1, Math.round(review.rating || 5))))}
-                  </div>
-
-                  <p className="sb-rider-review-text">{review.text}</p>
-
-                  <div className="sb-rider-review-actions">
-                    <button type="button" className="sb-rider-helpful-btn">
-                      👍 Helpful
-                    </button>
-
-                    <button type="button" className="sb-rider-readmore-btn">
-                      Read More
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
         </BookingLayout>
       </main>
+
+      {/* MakeMyTrip Style Cab Details & Policies Popup Modal */}
+      {showDetailsModal && (
+        <div className="sb-cab-modal-backdrop" onClick={() => setShowDetailsModal(false)}>
+          <div className="sb-cab-modal-container" onClick={(e) => e.stopPropagation()}>
+            <div className="sb-cab-modal-header">
+              <div className="sb-cab-modal-title">
+                <MdDirectionsCar className="modal-title-icon" />
+                <div>
+                  <h3>Cab Details & Booking Policies</h3>
+                  <p>{cabDetails.name} • {selectedTrip.title}</p>
+                </div>
+              </div>
+              <button type="button" className="sb-cab-modal-close-btn" onClick={() => setShowDetailsModal(false)} aria-label="Close modal">
+                <MdClose />
+              </button>
+            </div>
+
+            <div className="sb-cab-modal-nav-tabs">
+              {modalTabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  className={`sb-cab-modal-tab-btn ${activeModalTab === tab.key ? "active" : ""}`}
+                  onClick={() => setActiveModalTab(tab.key)}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="sb-cab-modal-body">
+              {activeModalTab === "cabDetail" && (
+                <div className="sb-modal-tab-content">
+                  <h4>Vehicle Specifications & Features</h4>
+                  <div className="sb-modal-spec-grid">
+                    <div className="sb-modal-spec-item">
+                      <MdDirectionsCar className="spec-icon" />
+                      <div>
+                        <label>Car Model</label>
+                        <span>{cabDetails.name} ({cabDetails.year})</span>
+                      </div>
+                    </div>
+                    <div className="sb-modal-spec-item">
+                      <MdAirlineSeatReclineNormal className="spec-icon" />
+                      <div>
+                        <label>Seating Capacity</label>
+                        <span>{cabDetails.seats}</span>
+                      </div>
+                    </div>
+                    <div className="sb-modal-spec-item">
+                      <MdLuggage className="spec-icon" />
+                      <div>
+                        <label>Luggage Space</label>
+                        <span>{cabDetails.luggage}</span>
+                      </div>
+                    </div>
+                    <div className="sb-modal-spec-item">
+                      <MdAcUnit className="spec-icon" />
+                      <div>
+                        <label>Air Conditioning</label>
+                        <span>{cabDetails.ac}</span>
+                      </div>
+                    </div>
+                    <div className="sb-modal-spec-item">
+                      <MdLocalGasStation className="spec-icon" />
+                      <div>
+                        <label>Fuel Type</label>
+                        <span>{cabDetails.fuel}</span>
+                      </div>
+                    </div>
+                    <div className="sb-modal-spec-item">
+                      <MdSettings className="spec-icon" />
+                      <div>
+                        <label>Transmission</label>
+                        <span>{cabDetails.transmission}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeModalTab === "inclusions" && (
+                <div className="sb-modal-tab-content">
+                  <h4>What is Included in Your Fare?</h4>
+                  <ul className="sb-modal-check-list">
+                    <li><MdCheckCircle className="check-icon" /> <span><strong>Base Fare & Distance:</strong> Covered for the complete booked route distance.</span></li>
+                    <li><MdCheckCircle className="check-icon" /> <span><strong>Driver Allowance:</strong> Daily driver bata & wage charges included.</span></li>
+                    <li><MdCheckCircle className="check-icon" /> <span><strong>Fuel Expenses:</strong> All fuel costs for the trip are fully covered.</span></li>
+                    <li><MdCheckCircle className="check-icon" /> <span><strong>GST & Taxes:</strong> Standard government service taxes included.</span></li>
+                    <li><MdCheckCircle className="check-icon" /> <span><strong>Trip Support:</strong> 24x7 helpline & live GPS trip monitoring.</span></li>
+                  </ul>
+                </div>
+              )}
+
+              {activeModalTab === "exclusions" && (
+                <div className="sb-modal-tab-content">
+                  <h4>What is NOT Included (Pay directly if applicable)?</h4>
+                  <ul className="sb-modal-cross-list">
+                    <li><MdCancel className="cross-icon" /> <span><strong>Toll & State Permits:</strong> Payable directly at toll booths as actuals.</span></li>
+                    <li><MdCancel className="cross-icon" /> <span><strong>Parking Charges:</strong> Airport/railway station parking fees to be paid to driver.</span></li>
+                    <li><MdCancel className="cross-icon" /> <span><strong>Extra Distance:</strong> Additional KM charges apply if route exceeds booked limit.</span></li>
+                    <li><MdCancel className="cross-icon" /> <span><strong>Night Charges:</strong> Applicable if vehicle runs between 10 PM & 6 AM.</span></li>
+                  </ul>
+                </div>
+              )}
+
+              {activeModalTab === "meals" && (
+                <div className="sb-modal-tab-content">
+                  <h4>Meals & Driver Rest Policy</h4>
+                  <div className="sb-modal-info-box">
+                    <div className="sb-modal-info-card">
+                      <MdRestaurant className="info-icon" />
+                      <div>
+                        <h5>Driver Meal Breaks</h5>
+                        <p>For journeys longer than 4 hours, driver will take a 20-30 minute meal break at a clean highway eatery. Passengers do NOT need to pay for driver meals.</p>
+                      </div>
+                    </div>
+                    <div className="sb-modal-info-card">
+                      <MdCheckCircle className="info-icon green" />
+                      <div>
+                        <h5>Complimentary Refreshments</h5>
+                        <p>2 Bottled Water bottles (500ml each) provided complimentary in cab upon pickup.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeModalTab === "luggage" && (
+                <div className="sb-modal-tab-content">
+                  <h4>Luggage & Capacity Guidelines</h4>
+                  <ul className="sb-modal-bullet-list">
+                    <li>Standard boot space supports up to 2 large suitcases (up to 25kg each) or 3 cabin trolleys.</li>
+                    <li>Oversized luggage or extra bags must fit in trunk without blocking driver's rear view.</li>
+                    <li>For extra heavy luggage, consider upgrading to an SUV vehicle type.</li>
+                  </ul>
+                </div>
+              )}
+
+              {activeModalTab === "cancellation" && (
+                <div className="sb-modal-tab-content">
+                  <h4>Cancellation & Refund Policy</h4>
+                  <div className="sb-modal-timeline">
+                    <div className="sb-modal-timeline-step green">
+                      <span className="step-badge">Free</span>
+                      <div>
+                        <h5>Cancel 6+ Hours Before Pickup</h5>
+                        <p>100% Full Refund credited to original payment mode.</p>
+                      </div>
+                    </div>
+                    <div className="sb-modal-timeline-step orange">
+                      <span className="step-badge warning">30% Fee</span>
+                      <div>
+                        <h5>Cancel 2 - 6 Hours Before Pickup</h5>
+                        <p>30% Cancellation fee applies; 70% refunded.</p>
+                      </div>
+                    </div>
+                    <div className="sb-modal-timeline-step red">
+                      <span className="step-badge danger">No Refund</span>
+                      <div>
+                        <h5>Cancel Within 2 Hours / No Show</h5>
+                        <p>Non-refundable once driver is dispatched.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeModalTab === "other" && (
+                <div className="sb-modal-tab-content">
+                  <h4>Important Travel Guidelines & Rules</h4>
+                  <ul className="sb-modal-bullet-list">
+                    <li><strong>ID Proof:</strong> Carrying valid Govt Photo ID (Aadhaar / Passport / Driving License) is mandatory.</li>
+                    <li><strong>No Smoking / Alcohol:</strong> Smoking & alcohol consumption is strictly prohibited inside the vehicle.</li>
+                    <li><strong>Driver Dispatch:</strong> Driver contact details & vehicle registration number will be sent 30 mins before pickup.</li>
+                    <li><strong>AC Policy:</strong> AC will remain functional throughout the trip, except in steep hilly terrain where AC may be turned off for vehicle safety.</li>
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            <div className="sb-cab-modal-footer">
+              <button type="button" className="sb-cab-modal-ok-btn" onClick={() => setShowDetailsModal(false)}>
+                Got It, Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showErrorPopup && (
         <div style={{
@@ -1258,7 +1149,7 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               ⚠️
             </div>
             <h3 style={{ fontSize: "20px", fontWeight: "700", color: "#0f172a", margin: "0 0 10px" }}>
-              Contact Details Incomplete
+              Contact details not saved.
             </h3>
             <p style={{ fontSize: "14px", color: "#475569", lineHeight: "1.5", margin: "0 0 24px" }}>
               {popupMessage}
@@ -1280,7 +1171,7 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
                 transition: "all 0.2s ease"
               }}
             >
-              OK, Fill Details
+              OK, FILL DETAIL
             </button>
           </div>
         </div>

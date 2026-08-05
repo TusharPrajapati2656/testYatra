@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { FEATURED_PACKAGES } from "../../data/packageData";
+import { FEATURED_PACKAGES } from "../data/packageData";
 import PackageCard from "./PackageCard";
 import "./FeaturedPackages.css";
 

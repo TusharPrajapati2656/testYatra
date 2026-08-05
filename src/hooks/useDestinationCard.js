@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { isWishlisted as saved, toggleWishlistItem } from "../utils/wishlist";
 
 /**
  * useDestinationCard.js
@@ -17,7 +18,7 @@ import { useCallback, useMemo, useState } from 'react';
  */
 
 export function useDestinationCard(destination, { onExplore } = {}) {
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [isWishlisted, setIsWishlisted] = useState(() => saved(`destination-${destination.id}`));
   const [exploreState, setExploreState] = useState('idle'); // 'idle' | 'loading' | 'error'
   const [error, setError] = useState(null);
 
@@ -35,8 +36,8 @@ export function useDestinationCard(destination, { onExplore } = {}) {
   const hasDiscount = destination?.discountPercent != null;
 
   const toggleWishlist = useCallback(() => {
-    setIsWishlisted((prev) => !prev);
-  }, []);
+    setIsWishlisted(toggleWishlistItem({ id: `destination-${destination.id}`, type: "Flight", title: destination.city, subtitle: `${destination.originCode} → ${destination.destinationCode} · ${destination.country}`, image: destination.image, price: formattedFare }));
+  }, [destination, formattedFare]);
 
   const handleExplore = useCallback(async () => {
     if (exploreState === 'loading') return;

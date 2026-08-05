@@ -2,7 +2,7 @@ import "./Home.css";
 import PackageSearchBar from "../../../../components/SearchBar/PackageSearchBar";
 import DealsSection from "./DealsSection";
 import Header from "../../../../components/common/Header/Header";
-import FeaturedPackages from "../../../../components/components/FeaturedPackages";
+import FeaturedPackages from "../../../../components/FeaturedPackages";
 import InternalLinkSection from "../../../../components/common/InternalLinks/InternalLinkSection";
 import PopularLinks from "../../../../components/common/PopularLinks/PopularLinks";
 import { useInternalLinks } from "../../../../hooks/useInternalLinks";

@@ -477,9 +477,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.6rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin: 0 auto;
   border: none;
-  border-radius: 0.8rem;
+  border-radius: 50%;
   background: var(--sb-color-white);
   color: var(--sb-color-ink);
   font-size: 1.3rem;
@@ -496,6 +498,7 @@
 .fsb-calendar-day.fsb-selected {
   background: var(--sb-color-primary);
   color: var(--sb-color-white);
+  border-radius: 50%;
 }
 
 .fsb-calendar-day.fsb-today:not(.fsb-selected) {

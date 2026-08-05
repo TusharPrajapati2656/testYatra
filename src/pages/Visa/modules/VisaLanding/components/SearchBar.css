@@ -85,7 +85,8 @@
   }
   
   .vl-search__container {
-    padding: 2.2rem 2rem;
+    width: 90%;
+    padding: 1.8rem;
   }
 
   .vl-search__form-row {
@@ -101,5 +102,12 @@
   .vl-search__btn-submit {
     min-height: 5rem;
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .vl-search__container {
+    width: 95%;
+    padding: 1.2rem;
   }
 }

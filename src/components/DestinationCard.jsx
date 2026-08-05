@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useDestinationCard } from "../../hooks/useDestinationCard";
+import { useDestinationCard } from "../hooks/useDestinationCard";
 import { Card, CardFooter, CardPrice, WishlistToggle, CtaButton } from "./Card";
 import './DestinationCard.css';
 

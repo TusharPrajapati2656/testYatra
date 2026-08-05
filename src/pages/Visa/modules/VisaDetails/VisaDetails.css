@@ -513,3 +513,28 @@
 .vd-tabs a:first-child {
   color: #0d5fe8;
 }
+
+@media (max-width: 1024px) {
+  .vd-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .vd-stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .vd-check-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .vd-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .vd-tabs {
+    flex-wrap: wrap;
+    gap: 1.6rem;
+  }
+}

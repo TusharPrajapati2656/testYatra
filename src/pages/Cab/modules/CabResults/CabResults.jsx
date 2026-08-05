@@ -9,10 +9,13 @@ import PopularRoutes from "../../../../components/common/PopularRoutes/PopularRo
 import { useInternalLinks } from "../../../../hooks/useInternalLinks";
 import api from "../../../../services/api";
 import { INTERNAL_LINK_SECTIONS } from "../../../../constants/internalLinkSections";
-import Suv from "../../../../assets/images/logo/suv.png";
-import Luxury from "../../../../assets/images/logo/luxury.png";
-import Sedan from "../../../../assets/images/logo/sedan.png";
-import Mini from "../../../../assets/images/logo/mini.png";
+const REAL_CAB_PHOTOS = {
+  suv: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&auto=format&fit=crop&q=80",
+  luxury: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&auto=format&fit=crop&q=80",
+  sedan: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&auto=format&fit=crop&q=80",
+  mini: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&auto=format&fit=crop&q=80",
+};
+
 import "./CabResults.css";
 
 const getFallbackCabImage = (cab) => {
@@ -34,7 +37,7 @@ const getFallbackCabImage = (cab) => {
     typeStr.includes("6") ||
     typeStr.includes("7")
   ) {
-    return Suv;
+    return REAL_CAB_PHOTOS.suv;
   }
   if (
     typeStr.includes("luxury") ||
@@ -43,7 +46,7 @@ const getFallbackCabImage = (cab) => {
     typeStr.includes("bmw") ||
     typeStr.includes("mercedes")
   ) {
-    return Luxury;
+    return REAL_CAB_PHOTOS.luxury;
   }
   if (
     typeStr.includes("sedan") ||
@@ -51,9 +54,9 @@ const getFallbackCabImage = (cab) => {
     typeStr.includes("dzire") ||
     typeStr.includes("amaze")
   ) {
-    return Sedan;
+    return REAL_CAB_PHOTOS.sedan;
   }
-  return Mini;
+  return REAL_CAB_PHOTOS.mini;
 };
 
 const BOOKING_STEPS = [
@@ -406,6 +409,9 @@ function ProgressSteps({ steps, currentStepId }) {
 }
 
 function SearchSummaryBar({ trip, onEditSearch }) {
+  const isRental = trip.type === "rental";
+  const isRoundTrip = trip.type === "round-trip";
+
   return (
     <div
       className="search-summary"
@@ -426,18 +432,37 @@ function SearchSummaryBar({ trip, onEditSearch }) {
         <span className="search-summary__caption">{trip.from.address}</span>
       </div>
 
-      <IconSwap className="search-summary__swap-icon" aria-hidden="true" />
+      {!isRental && (
+        <>
+          <IconSwap className="search-summary__swap-icon" aria-hidden="true" />
+          <div className="search-summary__field">
+            <span className="search-summary__eyebrow">To</span>
+            <div className="search-summary__value-row">
+              <IconMapPin className="search-summary__pin-icon" aria-hidden="true" />
+              <span className="search-summary__value">
+                {trip.to.city} ({trip.to.code})
+              </span>
+            </div>
+            <span className="search-summary__caption">{trip.to.address}</span>
+          </div>
+        </>
+      )}
 
-      <div className="search-summary__field">
-        <span className="search-summary__eyebrow">To</span>
-        <div className="search-summary__value-row">
-          <IconMapPin className="search-summary__pin-icon" aria-hidden="true" />
-          <span className="search-summary__value">
-            {trip.to.city} ({trip.to.code})
-          </span>
-        </div>
-        <span className="search-summary__caption">{trip.to.address}</span>
-      </div>
+      {isRental && (
+        <>
+          <IconSwap className="search-summary__swap-icon" style={{opacity: 0}} aria-hidden="true" />
+          <div className="search-summary__field">
+            <span className="search-summary__eyebrow">Rental Package</span>
+            <div className="search-summary__value-row">
+              <IconMapPin className="search-summary__pin-icon" aria-hidden="true" />
+              <span className="search-summary__value">
+                {trip.rentalPackage || "8 Hrs / 80 KM"}
+              </span>
+            </div>
+            <span className="search-summary__caption">Local Rental</span>
+          </div>
+        </>
+      )}
 
       <div className="search-summary__divider" aria-hidden="true" />
 
@@ -448,8 +473,12 @@ function SearchSummaryBar({ trip, onEditSearch }) {
             className="search-summary__meta-icon"
             aria-hidden="true"
           />
-          <span className="search-summary__value">{trip.dateTime}</span>
+          <span className="search-summary__value">{trip.date}</span>
         </div>
+        <span className="search-summary__caption">
+          Pickup at {trip.time}
+          {isRoundTrip && trip.returnDate && ` | Return: ${trip.returnDate}`}
+        </span>
       </div>
 
       <div className="search-summary__divider" aria-hidden="true" />
@@ -567,33 +596,58 @@ function BookingSummaryPanel({ trip, selectedCab, onProceed }) {
           />
           <span>
             <span className="booking-summary__route-name">
-              {trip.from.city} ({trip.from.code})
+              {trip.from.city} {trip.from.code ? `(${trip.from.code})` : ""}
             </span>
             <span className="booking-summary__route-address">
               {trip.from.address}
             </span>
           </span>
         </li>
-        <li className="booking-summary__route-item">
-          <IconMapPin
-            className="booking-summary__route-pin"
-            aria-hidden="true"
-          />
-          <span>
-            <span className="booking-summary__route-name">
-              {trip.to.city} ({trip.to.code})
+        {trip.type === "rental" ? (
+          <li className="booking-summary__route-item">
+            <IconMapPin
+              className="booking-summary__route-pin"
+              aria-hidden="true"
+            />
+            <span>
+              <span className="booking-summary__route-name">
+                {trip.rentalPackage || "Rental Package"}
+              </span>
+              <span className="booking-summary__route-address">
+                Local Rental
+              </span>
             </span>
-            <span className="booking-summary__route-address">
-              {trip.to.address}
+          </li>
+        ) : (
+          <li className="booking-summary__route-item">
+            <IconMapPin
+              className="booking-summary__route-pin"
+              aria-hidden="true"
+            />
+            <span>
+              <span className="booking-summary__route-name">
+                {trip.to.city} {trip.to.code ? `(${trip.to.code})` : ""}
+              </span>
+              <span className="booking-summary__route-address">
+                {trip.to.address}
+              </span>
             </span>
-          </span>
-        </li>
+          </li>
+        )}
       </ul>
 
       <dl className="booking-summary__meta">
         <div className="booking-summary__meta-row">
           <dt>Date &amp; Time</dt>
-          <dd>{trip.dateTime}</dd>
+          <dd>
+            {trip.dateTime}
+            {trip.type === "round-trip" && trip.returnDate && (
+              <>
+                <br />
+                <small>Return: {trip.returnDate}</small>
+              </>
+            )}
+          </dd>
         </div>
         <div className="booking-summary__meta-row">
           <dt>Travellers</dt>
@@ -662,29 +716,132 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
   const navigate = useNavigate();
   const sentinelRef = useRef(null);
 
+  // Cab type to pre-select (passed from TaxiTourDetails VIEW DETAILS button)
+  const preSelectedCabType = location.state?.preSelectedCabType || null;  // e.g. "sedan", "ertiga", "carens", "hycross"
+
   const [cabs, setCabs] = useState([]);
   const [status, setStatus] = useState("loading"); // 'loading' | 'success' | 'error'
   const [errorMessage, setErrorMessage] = useState("");
-  const popularCabRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.CAB_ROUTES, { limit: 8 });
+  const staticPopularRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.CAB_ROUTES, { limit: 8 });
+  const [apiPopularRoutes, setApiPopularRoutes] = useState([]);
+
+  useEffect(() => {
+    let isMounted = true;
+    const fetchPopularRoutes = async () => {
+      try {
+        const { data } = await api.get("/api/cabs/popular-routes");
+        const routeList = data?.routes || data?.data || [];
+        if (isMounted && Array.isArray(routeList) && routeList.length > 0) {
+          const formatted = routeList.map((r, idx) => {
+            const fromCity = r.fromCity || r.source || r.from || "Delhi";
+            const toCity = r.toCity || r.destination || r.to || "Agra";
+            return {
+              id: r.id || `api-cab-route-${idx}`,
+              fromCity,
+              toCity,
+              distanceKm: r.distanceKm || r.distance || 200,
+              label: `${fromCity} to ${toCity} Cabs`,
+              to: `/cab-results?from=${encodeURIComponent(fromCity)}&to=${encodeURIComponent(toCity)}`,
+            };
+          });
+          setApiPopularRoutes(formatted);
+        }
+      } catch {
+        // Backend API not available — fallback gracefully without touching backend
+      }
+    };
+    fetchPopularRoutes();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const displayPopularRoutes = useMemo(() => {
+    return apiPopularRoutes.length ? apiPopularRoutes : staticPopularRoutes.links;
+  }, [apiPopularRoutes, staticPopularRoutes.links]);
   const [selectedCabId, setSelectedCabId] = useState(null);
   const [sortBy, setSortBy] = useState("recommended");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
-  const [searchData, setSearchData] = useState(() => location.state || {
-    pickup: "",
-    drop: "",
-    tripType: "one-way",
-    pickupDate: new Date().toISOString().slice(0, 10),
-    pickupTime: "09:30",
-  });
+  const packageScrollRef = useRef(null);
+
+  const scrollPackages = (direction) => {
+    if (packageScrollRef.current) {
+      const scrollAmount = 200;
+      packageScrollRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  const getSearchFromLocation = useCallback(() => {
+    const params = new URLSearchParams(location.search);
+    const fromParam = params.get("from") || params.get("pickup") || params.get("source") || params.get("route") || params.get("city") || params.get("airportRoute");
+    const toParam = params.get("to") || params.get("drop") || params.get("destination");
+    // Read tripType from URL param too (e.g. ?tripType=rental from TaxiTourDetails)
+    const tripTypeParam = params.get("tripType");
+
+    if (location.state && (location.state.pickup || location.state.from)) {
+      const p = location.state.pickup || location.state.from;
+      const d = location.state.drop || location.state.to;
+      return {
+        ...location.state,
+        pickup: p,
+        drop: d,
+        from: p,
+        to: d,
+      };
+    }
+
+    if (fromParam || toParam) {
+      const p = fromParam ? decodeURIComponent(fromParam) : "Delhi";
+      const d = toParam ? decodeURIComponent(toParam) : "Jaipur";
+      const isAirport = p.toLowerCase().includes("airport") || d.toLowerCase().includes("airport");
+      const resolvedTripType = tripTypeParam || (isAirport ? "airport" : "one-way");
+      return {
+        pickup: p,
+        drop: d,
+        from: p,
+        to: d,
+        tripType: resolvedTripType,
+        rentalPackage: resolvedTripType === "rental" ? "4hr-40km" : "",
+        pickupDate: new Date().toISOString().slice(0, 10),
+        pickupTime: "09:30",
+      };
+    }
+
+    return {
+      pickup: "Delhi",
+      drop: "Jaipur",
+      from: "Delhi",
+      to: "Jaipur",
+      tripType: "one-way",
+      pickupDate: new Date().toISOString().slice(0, 10),
+      pickupTime: "09:30",
+    };
+  }, [location.state, location.search]);
+
+  const [searchData, setSearchData] = useState(getSearchFromLocation);
+
+  useEffect(() => {
+    const updated = getSearchFromLocation();
+    setSearchData(updated);
+    setCabSearch?.(updated);
+  }, [location.search, location.state, getSearchFromLocation, setCabSearch]);
 
   const fetchCabs = useCallback(() => {
     const loadCabs = async () => {
       setStatus("loading");
       setErrorMessage("");
       try {
-        const tripType = searchData.tripType === "airport" ? 4 : searchData.tripType === "round-trip" ? 2 : 1;
+        const tripType = searchData.tripType === "rental" ? 3 : searchData.tripType === "airport" ? 4 : searchData.tripType === "round-trip" ? 2 : 1;
         const pickupLocation = searchData.pickup || searchData.from;
-        const dropLocation = searchData.drop || searchData.to;
+        let dropLocation = searchData.drop || searchData.to;
+        
+        if (searchData.tripType === "rental") {
+          dropLocation = pickupLocation; // For rental, drop is usually same as pickup or N/A
+        }
+
         if (!pickupLocation || !dropLocation) throw new Error("Please enter pickup and drop locations.");
         const sourceCoordinates = LOCATION_COORDINATES[pickupLocation] || { latitude: 28.6139, longitude: 77.2090 };
         const destinationCoordinates = LOCATION_COORDINATES[dropLocation] || { latitude: 28.5562, longitude: 77.1000 };
@@ -745,7 +902,25 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
           .filter((cab) => cab.fare > 0);
         if (!liveCabs.length) throw new Error("No cabs available for this route.");
         setCabs(liveCabs);
-        setSelectedCabId(liveCabs[0].id);
+
+        // Auto-select the cab type chosen on TaxiTourDetails page
+        if (preSelectedCabType) {
+          const typeKeywords = {
+            sedan: ["sedan", "dzire", "etios", "amaze"],
+            ertiga: ["ertiga", "mpv"],
+            carens: ["carens", "kia"],
+            hycross: ["hycross", "innova", "crysta", "suv"],
+          };
+          const keywords = typeKeywords[preSelectedCabType] || [preSelectedCabType];
+          const matched = liveCabs.find((c) => {
+            const nameStr = `${c.name} ${c.model} ${c.type} ${c.models || ""}`.toLowerCase();
+            return keywords.some((kw) => nameStr.includes(kw));
+          });
+          setSelectedCabId(matched ? matched.id : liveCabs[0].id);
+        } else {
+          setSelectedCabId(liveCabs[0].id);
+        }
+
         setStatus("success");
       } catch (error) {
         setErrorMessage(error.response?.status === 401 ? "Please login before searching cabs." : error.response?.data?.error || error.message || "Cabs could not be loaded.");
@@ -854,6 +1029,8 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
           pickupDate: values.pickupDate || values.journeyDate,
           pickupTime: values.pickupTime || "09:30",
           tripType: values.tripType || "one-way",
+          returnDate: values.returnDate || "",
+          rentalPackage: values.rentalPackage || "",
         }));
       }
     },
@@ -869,13 +1046,67 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
             from: searchData.pickup || searchData.from || "",
             to: searchData.drop || searchData.to || "",
             journeyDate: searchData.pickupDate || searchData.journeyDate || "",
+            pickupTime: searchData.pickupTime || "",
+            tripType: searchData.tripType || "one-way",
+            returnDate: searchData.returnDate || "",
+            rentalPackage: searchData.rentalPackage || "",
           }}
           onSearch={handleModifySearch}
         />
 
         <div className="content-grid">
           <section className="ride-selection" aria-label="Choose a ride">
-            <TrustBadgeList badges={TRUST_BADGES} />
+            {searchData.tripType === "rental" ? (
+              <div className="hourly-packages-slider-container">
+                <button
+                  type="button"
+                  className="hourly-packages-arrow left"
+                  onClick={() => scrollPackages("left")}
+                  aria-label="Previous packages"
+                >
+                  &lt;
+                </button>
+                <div className="hourly-packages-track-wrapper" ref={packageScrollRef}>
+                  <ul className="hourly-packages-track">
+                    {[
+                      { key: "1hr-10km", label: "1 Hour-10 Kms" },
+                      { key: "2hr-20km", label: "2 Hour-20 Kms" },
+                      { key: "3hr-30km", label: "3 Hour-30 Kms" },
+                      { key: "4hr-40km", label: "4 Hour-40 Kms" },
+                      { key: "5hr-50km", label: "5 Hour-50 Kms" },
+                      { key: "6hr-60km", label: "6 Hour-60 Kms" },
+                      { key: "7hr-70km", label: "7 Hour-70 Kms" },
+                      { key: "8hr-80km", label: "8 Hour-80 Kms" },
+                      { key: "9hr-90km", label: "9 Hour-90 Kms" },
+                      { key: "10hr-100km", label: "10 Hour-100 Kms" }
+                    ].map((pkg) => (
+                      <li
+                        key={pkg.key}
+                        className={`hourly-packages-item ${(searchData.rentalPackage || "4hr-40km") === pkg.key ? "active" : ""}`}
+                        onClick={() => {
+                          handleModifySearch({
+                            ...searchData,
+                            rentalPackage: pkg.key
+                          });
+                        }}
+                      >
+                        {pkg.label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  className="hourly-packages-arrow right"
+                  onClick={() => scrollPackages("right")}
+                  aria-label="Next packages"
+                >
+                  &gt;
+                </button>
+              </div>
+            ) : (
+              <TrustBadgeList badges={TRUST_BADGES} />
+            )}
 
             <div className="ride-selection__header">
               <div className="ride-selection__heading">
@@ -925,19 +1156,23 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
 
           <BookingSummaryPanel
             trip={{
+              type: searchData.tripType || "one-way",
+              rentalPackage: searchData.rentalPackage || "",
+              returnDate: searchData.returnDate || "",
               from: { city: searchData.pickup || searchData.from || "" },
               to: { city: searchData.drop || searchData.to || "" },
               dateTime: `${searchData.pickupDate || searchData.journeyDate || ""} ${searchData.pickupTime || ""}`,
+              travellers: searchData.travellers || "1",
             }}
             selectedCab={selectedCab}
             onProceed={handleProceed}
           />
         </div>
-      </main>
 
-      <InternalLinkSection title={popularCabRoutes.title} description={popularCabRoutes.description}>
-        <PopularRoutes routes={popularCabRoutes.links} ariaLabel={popularCabRoutes.title} />
-      </InternalLinkSection>
+        <InternalLinkSection title={staticPopularRoutes.title} description={staticPopularRoutes.description}>
+          <PopularRoutes routes={displayPopularRoutes} ariaLabel={staticPopularRoutes.title} />
+        </InternalLinkSection>
+      </main>
       <Footer />
     </div>
   );

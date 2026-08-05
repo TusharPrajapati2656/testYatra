@@ -8,8 +8,8 @@
 .sb-hotel-search-page,
 .sb-home-search {
   max-width: 144rem;
-  /* margin: 8rem auto; */
-  margin-bottom: 0;
+  margin: 4rem auto;
+  /* margin-bottom: 0; */
   padding-top: 2.75rem;
 }
 
@@ -23,6 +23,12 @@
   border-radius: var(--sb-radius-xl);
   box-shadow: var(--sb-shadow-card);
   overflow: visible;
+}
+
+.csb-card-center {
+  margin: 4rem auto !important;
+  float: none !important;
+  display: block;
 }
 
 
@@ -164,7 +170,7 @@
   font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.04rem;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--sb-color-text-light);
 }
 
@@ -179,6 +185,8 @@
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
+  border: none;
+  outline: none;
 }
 
 .csb-sub-value,
@@ -187,7 +195,7 @@
 .fsb-sub-city {
   overflow: hidden;
   color: var(--sb-color-text-light);
-  font-size: 1.1rem;
+  font-size: 1.4m;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -221,20 +229,70 @@
   flex-shrink: 0;
 }
 
-.common-fare-btn {
-  padding: 0.3rem 1.8rem;
-  background: var(--sb-color-white);
-  border: 0.1rem solid var(--sb-fare-border);
-  border-radius: var(--sb-radius-pill);
-  color: var(--sb-fare-text);
-  font-size: 1.3rem;
-  font-weight: 600;
-  transition: var(--sb-transition-slow);
+.fsb-popular-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem 1.6rem 0.8rem 0.8rem;
+  background: #ffffff;
+  /* border: 1px solid #e2e8f0; */
+  border-radius: 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  text-align: left;
+  min-width: auto;
 }
 
-.common-fare-btn:hover {
-  border-color: var(--sb-color-primary);
-  border-color: var(--sb-color-primary);
+.fsb-popular-card:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.popular-card-img {
+  width:4rem;
+  border-radius: 1.2rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.popular-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.popular-card-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.popular-card-arrow {
+  color: #3b82f6;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.popular-card-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  color: #64748b;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.popular-card-subicon {
+  font-size: 1.3rem;
+  line-height: 1;
 }
 
 /* ==========================================================================

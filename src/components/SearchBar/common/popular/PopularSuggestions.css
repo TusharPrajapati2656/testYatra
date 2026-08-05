@@ -1,0 +1,228 @@
+/* ─── Wrapper (relative anchor for the absolute panel) ─── */
+.psd-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* ─── Trigger button ─── */
+.psd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 2rem;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.psd-trigger:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+}
+
+.psd-trigger--open {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.15);
+}
+
+.psd-trigger-icon {
+  font-size: 1.2rem;
+  color: #f59e0b;
+}
+
+.psd-trigger--open .psd-trigger-icon {
+  color: #3b82f6;
+}
+
+.psd-trigger-label {
+  line-height: 1;
+}
+
+.psd-trigger-chevron {
+  font-size: 1rem;
+  opacity: 0.7;
+  transition: transform 200ms ease;
+}
+
+.psd-trigger--open .psd-trigger-chevron {
+  opacity: 1;
+}
+
+/* ─── Dropdown Panel ─── */
+.psd-panel {
+  position: absolute;
+  /* top: calc(100% + 0.7rem); */
+  left: 0;
+  z-index: 9999;
+  width: 32rem;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 1.4rem;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  animation: psd-drop-in 180ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+@keyframes psd-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ─── Panel header ─── */
+.psd-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.4rem 0.7rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.psd-panel-header-icon {
+  font-size: 1.3rem;
+  color: #f97316;
+}
+
+/* ─── List of routes ─── */
+.psd-panel-list {
+  max-height: 34rem;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+  scroll-behavior: smooth;
+}
+
+/* slim scrollbar */
+.psd-panel-list::-webkit-scrollbar {
+  width: 0.4rem;
+}
+
+.psd-panel-list::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.psd-panel-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 0.4rem;
+}
+
+/* ─── Individual route item ─── */
+.psd-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.75rem 1.4rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms ease;
+}
+
+.psd-item:hover {
+  background: #f0f9ff;
+}
+
+.psd-item:hover .psd-item-title {
+  color: #1d4ed8;
+}
+
+.psd-item:hover .psd-item-arrow {
+  transform: translateX(3px);
+  color: #3b82f6;
+}
+
+/* Thumbnail */
+.psd-item-thumb {
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f1f5f9;
+}
+
+.psd-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text block */
+.psd-item-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.psd-item-title {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #0f172a;
+  line-height: 1.2;
+  transition: color 140ms ease;
+}
+
+.psd-item-sub {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.25;
+}
+
+/* Arrow icon */
+.psd-item-arrow {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  flex-shrink: 0;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+/* ─── Legacy classes kept for backward compat ─── */
+.popular-location__header,
+.popular-location__label,
+.popular-location__toggle-btn,
+.popular-location__body,
+.popular-location__body.is-closed,
+.popular-location__body.is-open,
+.ps-popular--card,
+.ps-popular__list,
+.ps-popular__card,
+.ps-popular__icon,
+.ps-popular__text,
+.ps-popular__title,
+.ps-popular__subtitle {
+  /* retained but overridden by new psd-* classes */
+}
+
+@media (max-width: 575.98px) {
+  .psd-panel {
+    width: calc(100vw - 2rem);
+    left: 0;
+  }
+}

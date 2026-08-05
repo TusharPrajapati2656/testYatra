@@ -131,10 +131,42 @@ const CITIES = [
 ];
 
 const POPULAR_PACKAGES = [
-  { city: "Goa", country: "India" },
-  { city: "Bali", country: "Indonesia" },
-  { city: "Dubai", country: "UAE" },
-  { city: "Manali", country: "India" },
+  {
+    city: "Goa",
+    country: "India",
+    fromName: "Delhi",
+    toName: "Goa",
+    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=120&q=80",
+    subIcon: "🏝️",
+    subText: "Beach Holiday Package",
+  },
+  {
+    city: "Bali",
+    country: "Indonesia",
+    fromName: "Mumbai",
+    toName: "Bali",
+    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=120&q=80",
+    subIcon: "🌴",
+    subText: "Honeymoon Special",
+  },
+  {
+    city: "Dubai",
+    country: "UAE",
+    fromName: "Delhi",
+    toName: "Dubai",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=120&q=80",
+    subIcon: "🏙️",
+    subText: "Desert & City Tour",
+  },
+  {
+    city: "Manali",
+    country: "India",
+    fromName: "Chandigarh",
+    toName: "Manali",
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=120&q=80",
+    subIcon: "🏔️",
+    subText: "Hill Station Escape",
+  },
 ];
 
 const BUDGET_RANGES = [
@@ -656,13 +688,26 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
               <button
                 key={i}
                 type="button"
-                className="common-fare-btn"
+                className="fsb-popular-card"
                 onClick={() => {
                   const found = CITIES.find((c) => c.city === dest.city);
                   if (found) setTo(found);
                 }}
               >
-                {dest.city}
+                <img
+                  src={dest.image}
+                  alt={dest.city}
+                  className="popular-card-img"
+                />
+                <div className="popular-card-content">
+                  <div className="popular-card-title">
+                    {dest.fromName} <span className="popular-card-arrow">→</span> {dest.toName}
+                  </div>
+                  <div className="popular-card-subtitle">
+                    <span className="popular-card-subicon">{dest.subIcon}</span>
+                    <span>{dest.subText}</span>
+                  </div>
+                </div>
               </button>
             ))}
           </div>

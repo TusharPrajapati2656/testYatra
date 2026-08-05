@@ -387,7 +387,7 @@
   /* Cab Results (pages/Cab/modules/CabResults) */
   --cabresults-brand-red: #e31c23;
   --cabresults-brand-blue: #1a56db;
-  --cabresults-brand-blue-dark: #1442ad;
+  --cabresults-brand-blue-dark: #3b82f6;
   --cabresults-white: #ffffff;
   --cabresults-bg-page: #f5f6f9;
   --cabresults-bg-card: #ffffff;
@@ -424,7 +424,7 @@
   --ride-text-secondary: #5b6072;
   --ride-text-muted: #9599a8;
   --ride-brand-blue: #2547d0;
-  --ride-brand-blue-dark: #1c37a8;
+  --ride-brand-blue-dark: #3b82f6;
   --ride-success: #1b8a5a;
   --ride-radius-sm: 0.6rem;
   --ride-radius-pill: 999rem;

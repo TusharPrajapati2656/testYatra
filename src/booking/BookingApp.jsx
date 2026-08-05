@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { defaultSearch, defaultHotelSearch } from "./shared/bookingData";
 import { getBookingRoutes } from "./routes/bookingRoutes";
 import { getPackageRoutes } from "../pages/Package/routes/packageRoutes";
@@ -20,8 +20,11 @@ import {
 } from "../pages/Cab/shared/cabData";
 import { defaultVisaApplicant } from "../pages/Visa/shared/visaData";
 import Footer from "../components/common/Footer/Footer";
+import Profile from "../pages/Profile/Profile";
 import Bookings from "../pages/Bookings/Bookings";
 import BookingDetail from "../pages/Bookings/BookingDetail";
+import Wallet from "../pages/Wallet/Wallet";
+import Wishlist from "../pages/Wishlist/Wishlist";
 import "../pages/Package/shared/flow.css";
 import "./booking.css";
 import "../responsive.css";
@@ -42,7 +45,7 @@ export default function BookingApp() {
   const [contact, setContact] = useState({ phone: "", email: "" });
 
 
-const [quoteId, setQuoteId] = useState(null);
+  const [quoteId, setQuoteId] = useState(null);
 
 
   const [gst, setGst] = useState({
@@ -56,9 +59,9 @@ const [quoteId, setQuoteId] = useState(null);
   const [promo, setPromo] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
   const [selectedSeats, setSelectedSeats] = useState([]);
-  const [selectedAddons, setSelectedAddons] = useState({ meals: [], baggage: null });
-  const bookingAddons = selectedAddons;
-  const setBookingAddons = setSelectedAddons;
+  // { meals: MealSelection[], baggage: BaggageOption|null } — set when
+  // leaving /seats, read on /payment to build the real booking payload.
+  const [bookingAddons, setBookingAddons] = useState({ meals: [], baggage: null });
   const [hotelSearch, setHotelSearch] = useState(defaultHotelSearch);
   const [hotelBooking, setHotelBooking] = useState({ hotel: null, nights: 1 });
   const [hotelGuest, setHotelGuest] = useState({
@@ -130,7 +133,7 @@ const [quoteId, setQuoteId] = useState(null);
         contact,
         gst,
         selectedSeats,
-        selectedAddons,
+        bookingAddons,
       }),
     );
   };
@@ -164,9 +167,7 @@ const [quoteId, setQuoteId] = useState(null);
     setPromo,
     confirmation,
     selectedSeats,
-    selectedAddons,
     setSelectedSeats,
-    setSelectedAddons,
     bookingAddons,
     setBookingAddons,
     confirm,
@@ -180,7 +181,7 @@ const [quoteId, setQuoteId] = useState(null);
     setHotelContact,
     hotelPromo,
     setHotelPromo,
-    quoteId,        
+    quoteId,
     setQuoteId,
     hotelConfirmation,
     confirmHotel,
@@ -251,6 +252,9 @@ const [quoteId, setQuoteId] = useState(null);
       ))}
       <Route path="/bookings" element={<Bookings />} />
       <Route path="/bookings/:id" element={<BookingDetail />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/wallet" element={<Wallet />} />
+      <Route path="/wishlist" element={<Wishlist />} />
       {packageRoutes.map((route) => (
         <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
       ))}
@@ -263,6 +267,8 @@ const [quoteId, setQuoteId] = useState(null);
       {internalLinksRoutes.map((route) => (
         <Route key={route.path} path={route.path} element={renderWithFooter(route.element)} />
       ))}
+      {/* Catch-all: redirect truly unknown URLs to home */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

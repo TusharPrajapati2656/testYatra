@@ -22,7 +22,7 @@ const ServiceNavbar = ({ activeTab }) => {
             <i className={`bi ${TAB_ICONS[tab.id]} service-nav-icon`} />
           </span>
 
-          <span className="service-nav-label">{tab.label}</span>
+          <span className="service-nav-label ">{tab.label}</span>
 
           <span className="service-nav-bottom-line"></span>
         </button>

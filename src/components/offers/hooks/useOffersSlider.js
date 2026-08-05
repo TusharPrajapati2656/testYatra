@@ -1,107 +1,93 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 
 /**
- * Advanced Custom Hook handling infinite looping via cloned boundary elements.
+ * Modern Custom Hook for responsive page-by-page carousel slider with smooth transitions.
  */
-export function useOffersSlider(originalOffers, autoScrollInterval = 4500) {
+export function useOffersSlider(originalOffers, autoScrollInterval = 5000) {
   const [activeTab, setActiveTab] = useState("all");
-  
+  const [cardsPerView, setCardsPerView] = useState(() => getCardsPerView());
+
+  function getCardsPerView() {
+    const width = typeof window !== "undefined" ? window.innerWidth : 1200;
+    if (width <= 580) return 1;  // Mobile: 1 card
+    if (width <= 900) return 2;  // Small Tablet: 2 cards
+    if (width <= 1200) return 3; // Tablet / Small Desktop: 3 cards
+    return 4;                    // Desktop: 4 cards
+  }
+
+  // Update cardsPerView on window resize
+  useEffect(() => {
+    const handleResize = () => {
+      setCardsPerView(getCardsPerView());
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   // Filter core offers based on selected category
   const filteredOffers = useMemo(() => {
     if (activeTab === "all") return originalOffers;
     return originalOffers.filter((offer) => offer.category === activeTab);
   }, [activeTab, originalOffers]);
 
-  // We determine how many cards are visible simultaneously to know how many to clone.
-  // Defaulting to 3 clones covering the maximum desktop layout requirement.
-  const clonesCount = 3;
+  // Page-based index (0 to maxPageIndex)
+  const maxPageIndex = useMemo(() => {
+    if (filteredOffers.length === 0) return 0;
+    return Math.max(0, Math.ceil(filteredOffers.length / cardsPerView) - 1);
+  }, [filteredOffers.length, cardsPerView]);
 
-  // Build the extended list: Original Array + Cloned copies of the first few items
-  const extendedOffers = useMemo(() => {
-    if (filteredOffers.length === 0) return [];
-    const clones = filteredOffers.slice(0, clonesCount);
-    return [...filteredOffers, ...clones];
-  }, [filteredOffers]);
-
-  // Start index at 0 (the real first card)
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(true);
+  const [pageIndex, setPageIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const timeoutRef = useRef(null);
 
-  // Safely reset positions if the filtering categories update
+  // Reset pageIndex to 0 when tab changes or items change
   useEffect(() => {
-    setCurrentIndex(0);
-    setIsTransitioning(true);
-  }, [activeTab]);
+    setPageIndex(0);
+  }, [activeTab, cardsPerView]);
 
   const handleNext = useCallback(() => {
-    if (filteredOffers.length <= 1) return;
-    
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => prev + 1);
-  }, [filteredOffers.length]);
+    setPageIndex((prev) => (prev >= maxPageIndex ? 0 : prev + 1));
+  }, [maxPageIndex]);
 
   const handlePrev = useCallback(() => {
-    if (filteredOffers.length <= 1) return;
+    setPageIndex((prev) => (prev <= 0 ? maxPageIndex : prev - 1));
+  }, [maxPageIndex]);
 
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => {
-      // If at the start, instantly jump out to the virtual end clone position
-      if (prev === 0) {
-        setIsTransitioning(false);
-        return filteredOffers.length;
-      }
-      return prev - 1;
-    });
-  }, [filteredOffers.length]);
-
-  // Watch index adjustments to silently snap back when hitting clone limits
+  // Autoplay functionality
   useEffect(() => {
-    if (filteredOffers.length === 0) return;
-
-    // When sliding past the last real card onto the cloned cards group:
-    if (currentIndex >= filteredOffers.length) {
-      timeoutRef.current = setTimeout(() => {
-        setIsTransitioning(false); // Turn off CSS transitions smoothly
-        setCurrentIndex(0);        // Instantly jump position back to index 0
-      }, 600); // Matches the 0.6s CSS transition speed
-    }
-
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, [currentIndex, filteredOffers.length]);
-
-  // Standard Autoplay loop hooks
-  useEffect(() => {
-    if (isPaused || filteredOffers.length <= 1) return;
+    if (isPaused || maxPageIndex <= 0) return;
 
     const timer = setInterval(() => {
       handleNext();
     }, autoScrollInterval);
 
     return () => clearInterval(timer);
-  }, [isPaused, filteredOffers.length, handleNext, autoScrollInterval]);
+  }, [isPaused, maxPageIndex, handleNext, autoScrollInterval]);
 
-  // Swipe Gestures
+  // Touch Swipe Gestures
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
-  const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
-  const handleTouchMove = (e) => { touchEndX.current = e.touches[0].clientX; };
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const handleTouchMove = (e) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
   const handleTouchEnd = () => {
-    if (touchStartX.current - touchEndX.current > 50) handleNext();
-    if (touchStartX.current - touchEndX.current < -50) handlePrev();
+    const diff = touchStartX.current - touchEndX.current;
+    if (diff > 40) handleNext();
+    if (diff < -40) handlePrev();
   };
 
   return {
     activeTab,
     setActiveTab,
-    currentIndex,
-    setCurrentIndex,
-    isTransitioning,
-    extendedOffers,
+    pageIndex,
+    setPageIndex,
+    cardsPerView,
+    maxPageIndex,
+    totalPages: maxPageIndex + 1,
+    filteredOffers,
     realOffersCount: filteredOffers.length,
     handleNext,
     handlePrev,
@@ -113,3 +99,4 @@ export function useOffersSlider(originalOffers, autoScrollInterval = 4500) {
     },
   };
 }
+

@@ -64,6 +64,29 @@ button {
     gap: 2.8rem;
   }
 }
+/* If .sb-category-nav stays inside .sb-header-left */
+.sb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+.sb-header-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.sb-category-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
 @media (max-width: 992px) {
   .sb-header {
@@ -214,6 +237,41 @@ button {
   .logo {
     width: 8.8rem;
   }
+  /* Header Main Layout */
+.sb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  padding: 0 24px;
+}
+
+/* Left Section (Logo) */
+.sb-header-left {
+  display: flex;
+  align-items: center;
+  flex: 1; /* Left section flexible space */
+}
+
+/* Right Section (Account / Links) */
+.sb-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex: 1; /* Right section equal flexible space */
+}
+
+/* Center Category Nav */
+.sb-category-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto; /* Absolute horizontally center alignment */
+  white-space: nowrap;
+}
   .sb-header nav {
     font-size: 1.2rem;
     gap: 0.8rem 1rem;
