@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import {
   CityField,
@@ -103,6 +104,8 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
     handleRecentClick,
     handleSearch,
   } = search;
+
+  const [popularExpanded, setPopularExpanded] = useState(true);
 
   return (
     <div className="landing-card">
@@ -213,61 +216,16 @@ export default function PackageSearchBar({ initialSearch, onSearch }) {
 
       {/* FILTERS: BUDGET + POPULAR */}
       <div className="common-bottom-section">
-        <div className="common-filter-box">
-          <div className="common-fare-row">
-            <span className="common-section-label">Budget</span>
-            <div ref={budgetRef} className="psb-budget-field">
-              <button
-                type="button"
-                className="psb-budget-btn"
-                onClick={() => setShowBudgetDropdown((v) => !v)}
-              >
-                {budget ? budget.label : "Any Budget"}
-                <i className="bi bi-chevron-down" />
-              </button>
-              {showBudgetDropdown && (
-                <div className="psb-dropdown psb-budget-dropdown">
-                  <div className="psb-price-options">
-                    <button
-                      className={`psb-price-option ${!budget ? "psb-price-active" : ""}`}
-                      type="button"
-                      onClick={() => {
-                        setBudget(null);
-                        setShowBudgetDropdown(false);
-                      }}
-                    >
-                      Any Budget
-                    </button>
-                    {PACKAGE_BUDGET_RANGES.map((range, idx) => (
-                      <button
-                        key={idx}
-                        className={`psb-price-option ${budget === range ? "psb-price-active" : ""}`}
-                        type="button"
-                        onClick={() => {
-                          setBudget(range);
-                          setShowBudgetDropdown(false);
-                        }}
-                      >
-                        {range.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <PopularSuggestions
-            label="Popular Searches"
-            variant="card"
-            items={PACKAGE_POPULAR_DESTINATIONS}
-            getLabel={(dest) => dest.city}
-            getSubtitle={(dest) => dest.tagline}
-            getIcon={(dest) => dest.icon}
-            getKey={(dest) => dest.city}
-            onSelect={selectPopularDestination}
-          />
-        </div>
+        <PopularSuggestions
+          label="Popular Searches"
+          variant="card"
+          items={PACKAGE_POPULAR_DESTINATIONS}
+          getLabel={(dest) => dest.city}
+          getSubtitle={(dest) => dest.tagline}
+          getIcon={(dest) => dest.icon}
+          getKey={(dest) => dest.city}
+          onSelect={selectPopularDestination}
+        />
 
         <SearchButton
           onSearch={() => handleSearch(onSearch)}

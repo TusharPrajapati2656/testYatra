@@ -31,14 +31,6 @@ export default function BookingSidebar({
   return (
     <aside className="sb-hd-sidebar">
       <header className="sb-hd-card-top">
-        <div className="sb-hd-badge-row">
-          <span className="sb-hd-card-tag">
-            <i className="bi bi-patch-check-fill" /> Best Value Guaranteed
-          </span>
-          {selectedRoom.refundable && (
-            <span className="sb-hd-tag-flex">Free Cancellation</span>
-          )}
-        </div>
         <div className="sb-hd-price-heading">
           <div className="sb-hd-price-wrapper">
             <span className="sb-hd-currency-symbol">
@@ -49,6 +41,14 @@ export default function BookingSidebar({
             </span>
           </div>
           <span className="sb-hd-per-night">/ night</span>
+        </div>
+        <div className="sb-hd-badge-row">
+          <span className="sb-hd-card-tag">
+            <i className="bi bi-patch-check-fill" /> Best Value Guaranteed
+          </span>
+          {selectedRoom.refundable && (
+            <span className="sb-hd-tag-flex">Free Cancellation</span>
+          )}
         </div>
         <span className="sb-hd-tax-note">
           <i className="bi bi-info-circle" /> Excludes estimated 12% GST &amp;

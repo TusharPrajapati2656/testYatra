@@ -43,17 +43,6 @@
   border-color: var(--color-primary);
 }
 
-
-
-
-/* ==========================
-   LEFT CARD
-========================== */
-
-.common-filter-box {
-  flex: 1;
-}
-
 /* ===============================
    DATE
 ================================= */
@@ -276,8 +265,6 @@
    DROPDOWN ITEM
 ========================= */
 
-
-
 .fsb-dropdown-item {
   padding: 1.2rem 1.6rem;
   cursor: pointer;
@@ -457,7 +444,6 @@
     width: 100%;
     max-width: 32rem;
   }
-  
 
   .fsb-calendar-month:nth-child(2) {
     display: none;
@@ -476,7 +462,6 @@
 
 /* Below sm (was max-width: 48rem) */
 @media (max-width: 575.98px) {
-
   .fbs-searching-btn {
     margin-top: 1.6rem;
   }

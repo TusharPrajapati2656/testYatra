@@ -11,18 +11,18 @@ export default function FareSection({
   handleSearch,
 }) {
   return (
-    <div className="common-bottom-section">
-      <div className="common-filter-box">
-        <FareType
-          fareTypes={fareTypes}
-          fareType={fareType}
-          setFareType={setFareType}
-        />
+    <>
+      <FareType
+        fareTypes={fareTypes}
+        fareType={fareType}
+        setFareType={setFareType}
+      />
 
+      <div className="common-bottom-section">
         <PopularRoutes routes={popularRoutes} onSelect={handlePopularRoute} />
-      </div>
 
-      <SearchButton onSearch={handleSearch} label="Search Flights" />
-    </div>
+        <SearchButton onSearch={handleSearch} label="Search Flights" />
+      </div>
+    </>
   );
 }

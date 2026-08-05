@@ -51,7 +51,9 @@ export default function usePackageSearch({ initialSearch, cities }) {
 
   useEffect(() => {
     try {
-      const stored = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || "[]");
+      const stored = JSON.parse(
+        localStorage.getItem(RECENT_STORAGE_KEY) || "[]",
+      );
       setRecentSearches(Array.isArray(stored) ? stored : []);
     } catch {
       setRecentSearches([]);
@@ -128,7 +130,8 @@ export default function usePackageSearch({ initialSearch, cities }) {
   const saveRecentSearch = (entry) => {
     setRecentSearches((prev) => {
       const deduped = prev.filter(
-        (item) => !(item.fromCode === entry.fromCode && item.toCode === entry.toCode),
+        (item) =>
+          !(item.fromCode === entry.fromCode && item.toCode === entry.toCode),
       );
       const next = [entry, ...deduped].slice(0, 5);
       try {
@@ -229,6 +232,5 @@ export default function usePackageSearch({ initialSearch, cities }) {
     clearRecentSearches,
     handleRecentClick,
     handleSearch,
-
   };
 }

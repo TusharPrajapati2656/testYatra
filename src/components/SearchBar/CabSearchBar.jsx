@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import { CityField, DateField, SwapButton } from "./common/SearchFields";
 import OptionPillGroup from "./common/OptionPillGroup";
@@ -19,6 +20,7 @@ import useCabSearch, { TIME_SLOTS } from "./hooks/useCabSearch";
 import { getDayName } from "./utils/dateHelpers";
 import cityIcon from "../../assets/icons/city.png";
 import calendarIcon from "../../assets/icons/calendar.png";
+import watchIcon from "../../assets/icons/watch.png";
 
 export default function CabSearchBar({
   initialSearch = defaultCabSearch,
@@ -81,6 +83,8 @@ export default function CabSearchBar({
     formatDisplayTime,
     minDateToday,
   } = search;
+
+  const [popularExpanded, setPopularExpanded] = useState(true);
 
   const locationSubtitle = (
     <>
@@ -247,7 +251,13 @@ export default function CabSearchBar({
             onClick={() => setShowTimeDropdown((visible) => !visible)}
           >
             <div className="common-field-label">
-              <i className="bi bi-clock-fill" aria-hidden="true" />
+              <span className="common-field-icon">
+                <img
+                  src={watchIcon}
+                  alt="Watch"
+                  className="common-field-icon-img"
+                />
+              </span>
               <span>Pickup time</span>
             </div>
             <div className="common-big-city">{formatDisplayTime(pickupTime)}</div>

@@ -80,18 +80,131 @@
   border-radius: 1rem;
 }
 
-.hsb-hourly-info-pill {
-  display: inline-flex;
+/* -------------------- HOURLY STAY PANEL -------------------- */
+.hsb-hourly-panel {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: 32rem;
+  background: #ffffff;
+  border: 0.1rem solid #e2e8f0;
+  border-radius: 1.6rem;
+  box-shadow: 0 1rem 3rem rgba(15, 23, 42, 0.15);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.hsb-hourly-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.hsb-hourly-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+.hsb-hourly-duration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+.hsb-hourly-dur-btn {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  background: #eef6ff;
-  border: 0.1rem solid #bfdbfe;
+  justify-content: center;
+  padding: 0.8rem 0.4rem;
+  border: 0.15rem solid #e2e8f0;
+  border-radius: 1rem;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hsb-hourly-dur-btn:hover {
+  border-color: var(--color-primary);
+  background: #f8fafc;
+}
+
+.hsb-hourly-dur-active {
+  border-color: var(--color-primary) !important;
+  background: #eff6ff !important;
+  color: var(--color-primary) !important;
+}
+
+.hsb-hourly-dur-label {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.hsb-hourly-dur-active .hsb-hourly-dur-label {
   color: var(--color-primary);
-  font-size: 1.25rem;
+}
+
+.hsb-hourly-dur-desc {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #64748b;
+  text-align: center;
+  margin-top: 0.2rem;
+}
+
+.hsb-hourly-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.hsb-hourly-slot-btn {
+  padding: 0.6rem 0.2rem;
+  border: 0.1rem solid #e2e8f0;
+  border-radius: 0.8rem;
+  background: #ffffff;
+  font-size: 1.15rem;
   font-weight: 600;
-  padding: 0.5rem 1.4rem;
-  border-radius: 2rem;
-  animation: sbFadeIn 0.2s ease;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+}
+
+.hsb-hourly-slot-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.hsb-hourly-slot-active {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #ffffff !important;
+}
+
+.hsb-hourly-apply-btn {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 1rem;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.hsb-hourly-apply-btn:hover {
+  background: var(--color-primary-hover);
 }
 
 .hsb-radio-hidden {

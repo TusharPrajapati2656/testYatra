@@ -1,205 +1,198 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 
 /**
- * Production-grade infinite carousel hook.
+ * Finite, responsive offers carousel.
+ * - 3 / 2 / 1 cards per view (desktop / tablet / mobile)
+ * - Chevron, drag, touch, wheel
+ * - Bounds-disabled prev/next
+ * - Bidirectional autoplay
  *
- * Architecture:
- *  - Track = [tail clones] + [real items] + [head clones]
- *  - Index starts at cloneOffset (first real item)
- *  - Navigation is gated by isAnimatingRef → rapid clicks cannot race
- *  - On transitionend we silently snap from clone → equivalent real index
- *  - Cards never disappear; the track always has content under the viewport
+ * Transform math:
+ *   track width  = (totalItems / cardsPerView) * 100% of wrapper
+ *   slide basis  = 100 / totalItems % of track  → equals 100/cardsPerView % of wrapper
+ *   translateX   = -(currentIndex / totalItems) * 100 % of track  → one card step
  */
-export function useOffersSlider(originalOffers, autoScrollInterval = 4500) {
+export function useOffersSlider(originalOffers, autoScrollInterval = 3500) {
   const [activeTab, setActiveTab] = useState("all");
+  const [cardsPerView, setCardsPerView] = useState(3);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const directionRef = useRef("next");
+  const startXRef = useRef(0);
+  const dragOffsetRef = useRef(0);
+  const isPointerDownRef = useRef(false);
+  const lastWheelTimeRef = useRef(0);
+  const trackRef = useRef(null);
 
   const filteredOffers = useMemo(() => {
     if (activeTab === "all") return originalOffers;
     return originalOffers.filter((offer) => offer.category === activeTab);
   }, [activeTab, originalOffers]);
 
-  const realCount = filteredOffers.length;
+  const totalItems = filteredOffers.length;
 
-  // Enough clones to cover max visible cards (3 on desktop)
-  const CLONE_COUNT = Math.min(3, Math.max(1, realCount));
+  const updateCardsPerView = useCallback(() => {
+    const width = window.innerWidth;
+    if (width <= 600) setCardsPerView(1);
+    else if (width <= 992) setCardsPerView(2);
+    else setCardsPerView(3);
+  }, []);
 
-  // [tail clones] + [real] + [head clones]
-  const extendedOffers = useMemo(() => {
-    if (realCount === 0) return [];
-    if (realCount === 1) return filteredOffers;
-
-    const headClones = filteredOffers.slice(0, CLONE_COUNT);
-    const tailClones = filteredOffers.slice(-CLONE_COUNT);
-    return [...tailClones, ...filteredOffers, ...headClones];
-  }, [filteredOffers, realCount, CLONE_COUNT]);
-
-  const [currentIndex, setCurrentIndex] = useState(CLONE_COUNT);
-  const [isTransitioning, setIsTransitioning] = useState(true);
-  const [isPaused, setIsPaused] = useState(false);
-
-  const isAnimatingRef = useRef(false);
-  const snapTimeoutRef = useRef(null);
-  // Keep latest index accessible inside stable callbacks
-  const indexRef = useRef(currentIndex);
-  indexRef.current = currentIndex;
-
-  // Reset cleanly on category change
   useEffect(() => {
-    isAnimatingRef.current = false;
-    if (snapTimeoutRef.current) {
-      clearTimeout(snapTimeoutRef.current);
-      snapTimeoutRef.current = null;
-    }
-    setIsTransitioning(false);
-    const start = realCount > 1 ? CLONE_COUNT : 0;
-    setCurrentIndex(start);
-    indexRef.current = start;
+    updateCardsPerView();
+    window.addEventListener("resize", updateCardsPerView);
+    return () => window.removeEventListener("resize", updateCardsPerView);
+  }, [updateCardsPerView]);
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        setIsTransitioning(true);
-      });
-    });
-  }, [activeTab, realCount, CLONE_COUNT]);
-
-  const goTo = useCallback(
-    (nextIndex) => {
-      if (realCount <= 1) return;
-      // Reject while a transition is in progress – prevents race / empty track
-      if (isAnimatingRef.current) return;
-
-      isAnimatingRef.current = true;
-      setIsTransitioning(true);
-      setCurrentIndex(nextIndex);
-      indexRef.current = nextIndex;
-    },
-    [realCount]
+  const maxIndex = useMemo(
+    () => Math.max(0, totalItems - cardsPerView),
+    [totalItems, cardsPerView],
   );
 
-  const handleNext = useCallback(() => {
-    goTo(indexRef.current + 1);
-  }, [goTo]);
+  useEffect(() => {
+    setCurrentIndex((prev) => Math.min(prev, maxIndex));
+  }, [maxIndex, activeTab]);
+
+  const handleTabChange = useCallback((tabId) => {
+    setActiveTab(tabId);
+    setCurrentIndex(0);
+    setDragOffset(0);
+    dragOffsetRef.current = 0;
+  }, []);
+
+  const isPrevDisabled = currentIndex <= 0;
+  const isNextDisabled = currentIndex >= maxIndex;
 
   const handlePrev = useCallback(() => {
-    goTo(indexRef.current - 1);
-  }, [goTo]);
+    directionRef.current = "prev";
+    setCurrentIndex((prev) => Math.max(0, prev - 1));
+  }, []);
 
-  /**
-   * Called from onTransitionEnd (and a safety timeout).
-   * If we landed on a clone region, disable transition, jump to the
-   * equivalent real index, then re-enable transition on the next frame.
-   */
-  const onTransitionEnd = useCallback(() => {
-    if (realCount <= 1) {
-      isAnimatingRef.current = false;
-      return;
-    }
+  const handleNext = useCallback(() => {
+    directionRef.current = "next";
+    setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+  }, [maxIndex]);
 
-    const idx = indexRef.current;
-
-    // Past the real items → into head clones
-    if (idx >= realCount + CLONE_COUNT) {
-      setIsTransitioning(false);
-      const target = CLONE_COUNT + (idx - realCount - CLONE_COUNT);
-      setCurrentIndex(target);
-      indexRef.current = target;
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsTransitioning(true);
-          isAnimatingRef.current = false;
-        });
-      });
-      return;
-    }
-
-    // Before the real items → into tail clones
-    if (idx < CLONE_COUNT) {
-      setIsTransitioning(false);
-      const target = realCount + idx;
-      setCurrentIndex(target);
-      indexRef.current = target;
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsTransitioning(true);
-          isAnimatingRef.current = false;
-        });
-      });
-      return;
-    }
-
-    // Landed on a real item
-    isAnimatingRef.current = false;
-  }, [realCount, CLONE_COUNT]);
-
-  // Safety net if transitionend is missed
   useEffect(() => {
-    if (!isAnimatingRef.current) return;
+    if (isPaused || maxIndex <= 0 || isDragging) return undefined;
 
-    if (snapTimeoutRef.current) clearTimeout(snapTimeoutRef.current);
-    snapTimeoutRef.current = setTimeout(() => {
-      onTransitionEnd();
-    }, 700);
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => {
+        if (directionRef.current === "next") {
+          if (prev >= maxIndex) {
+            directionRef.current = "prev";
+            return Math.max(0, prev - 1);
+          }
+          return prev + 1;
+        }
+        if (prev <= 0) {
+          directionRef.current = "next";
+          return Math.min(maxIndex, prev + 1);
+        }
+        return prev - 1;
+      });
+    }, autoScrollInterval);
 
-    return () => {
-      if (snapTimeoutRef.current) clearTimeout(snapTimeoutRef.current);
-    };
-  }, [currentIndex, onTransitionEnd]);
-
-  // Autoplay
-  useEffect(() => {
-    if (isPaused || realCount <= 1) return;
-
-    const timer = setInterval(handleNext, autoScrollInterval);
     return () => clearInterval(timer);
-  }, [isPaused, realCount, handleNext, autoScrollInterval]);
+  }, [isPaused, maxIndex, isDragging, autoScrollInterval]);
 
-  // Swipe
-  const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
-
-  const handleTouchStart = useCallback((e) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchEndX.current = e.touches[0].clientX;
+  const handleDragStart = useCallback((clientX) => {
+    startXRef.current = clientX;
+    isPointerDownRef.current = true;
+    dragOffsetRef.current = 0;
+    setIsDragging(true);
+    setDragOffset(0);
   }, []);
 
-  const handleTouchMove = useCallback((e) => {
-    touchEndX.current = e.touches[0].clientX;
+  const handleDragMove = useCallback((clientX) => {
+    if (!isPointerDownRef.current) return;
+    const deltaX = clientX - startXRef.current;
+    dragOffsetRef.current = deltaX;
+    setDragOffset(deltaX);
   }, []);
 
-  const handleTouchEnd = useCallback(() => {
-    const delta = touchStartX.current - touchEndX.current;
-    if (delta > 50) handleNext();
-    else if (delta < -50) handlePrev();
-  }, [handleNext, handlePrev]);
+  const handleDragEnd = useCallback(() => {
+    if (!isPointerDownRef.current) return;
+    isPointerDownRef.current = false;
+    setIsDragging(false);
 
-  // Dot indicator index (always 0 … realCount-1)
-  const normalizedIndex =
-    realCount > 0
-      ? ((currentIndex - CLONE_COUNT) % realCount + realCount) % realCount
-      : 0;
+    const offset = dragOffsetRef.current;
+    const threshold = 40;
+
+    if (offset < -threshold && currentIndex < maxIndex) {
+      handleNext();
+    } else if (offset > threshold && currentIndex > 0) {
+      handlePrev();
+    }
+
+    dragOffsetRef.current = 0;
+    setDragOffset(0);
+  }, [currentIndex, maxIndex, handleNext, handlePrev]);
+
+  const handleWheel = useCallback(
+    (e) => {
+      const now = Date.now();
+      if (now - lastWheelTimeRef.current < 350) return;
+
+      const delta =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+
+      if (Math.abs(delta) < 20) return;
+
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+      }
+
+      lastWheelTimeRef.current = now;
+      if (delta > 0 && currentIndex < maxIndex) handleNext();
+      else if (delta < 0 && currentIndex > 0) handlePrev();
+    },
+    [currentIndex, maxIndex, handleNext, handlePrev],
+  );
+
+  const slideFlexBasis =
+    totalItems > 0 ? `${100 / totalItems}%` : "100%";
+  const baseTranslateX =
+    totalItems > 0 ? -((currentIndex * 100) / totalItems) : 0;
+  const trackWidthPercent =
+    totalItems > 0 ? (totalItems / cardsPerView) * 100 : 100;
 
   return {
     activeTab,
-    setActiveTab,
+    setActiveTab: handleTabChange,
+    filteredOffers,
+    totalItems,
+    cardsPerView,
     currentIndex,
-    setCurrentIndex: (dotIdx) => {
-      if (realCount <= 1) return;
-      goTo(CLONE_COUNT + dotIdx);
-    },
-    isTransitioning,
-    extendedOffers,
-    realOffersCount: realCount,
-    handleNext,
+    setCurrentIndex: (idx) =>
+      setCurrentIndex(Math.min(Math.max(0, idx), maxIndex)),
+    maxIndex,
+    isPrevDisabled,
+    isNextDisabled,
     handlePrev,
+    handleNext,
     setIsPaused,
-    onTransitionEnd,
-    normalizedIndex,
-    touchHandlers: {
-      onTouchStart: handleTouchStart,
-      onTouchMove: handleTouchMove,
-      onTouchEnd: handleTouchEnd,
+    baseTranslateX,
+    dragOffset,
+    isDragging,
+    slideFlexBasis,
+    trackWidthPercent,
+    trackRef,
+    sliderHandlers: {
+      onMouseDown: (e) => {
+        if (e.button !== 0) return;
+        handleDragStart(e.clientX);
+      },
+      onMouseMove: (e) => handleDragMove(e.clientX),
+      onMouseUp: handleDragEnd,
+      onMouseLeave: handleDragEnd,
+      onTouchStart: (e) => handleDragStart(e.touches[0].clientX),
+      onTouchMove: (e) => handleDragMove(e.touches[0].clientX),
+      onTouchEnd: handleDragEnd,
+      onWheel: handleWheel,
     },
   };
 }

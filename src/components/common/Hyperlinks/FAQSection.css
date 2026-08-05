@@ -103,3 +103,10 @@
   margin: 0;
   line-height: var(--lh-body);
 }
+
+
+@media (max-width: 768px){
+  .faq-section__grid{
+    grid-template-columns: 1fr;
+  }
+}

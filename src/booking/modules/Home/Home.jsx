@@ -38,9 +38,9 @@ export default function Home({ search, setSearch }) {
       <section className="home-offer-section">
         <OffersSection />
       </section>
-      <section className="flight-card-section">
+      {/* <section className="flight-card-section">
         <DestinationsSection />
-      </section>
+      </section> */}
 
         <WhyChooseUs pageType="flights" />
 

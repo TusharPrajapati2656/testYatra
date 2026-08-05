@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { defaultHotelSearch } from "../../booking/shared/bookingData";
 import ServiceNavbar from "./common/SearchBar/ServiceNavbar";
 import "./common.css";
@@ -18,10 +18,27 @@ import cityIcon from "../../assets/icons/city.png";
 import calendarIcon from "../../assets/icons/calendar.png";
 import guestIcon from "../../assets/icons/guest.png";
 import rupeeIcon from "../../assets/icons/rupee.png";
+import watchIcon from "../../assets/icons/watch.png";
 
 const PRICE_SLIDER_MIN = 0;
 const PRICE_SLIDER_MAX = 50000;
 const PRICE_SLIDER_STEP = 500;
+
+const HOURLY_DURATIONS = [
+  { key: "3h", label: "3 Hours", desc: "Quick freshen up" },
+  { key: "6h", label: "6 Hours", desc: "Day stay flex" },
+  { key: "12h", label: "12 Hours", desc: "Half-day stay" },
+];
+
+const HOURLY_SLOTS = [
+  "08:00 AM",
+  "10:00 AM",
+  "12:00 PM",
+  "02:00 PM",
+  "04:00 PM",
+  "06:00 PM",
+  "08:00 PM",
+];
 
 export default function HotelSearchBar({
   initialSearch = defaultHotelSearch,
@@ -89,6 +106,23 @@ export default function HotelSearchBar({
 
   const [stayType, setStayType] = useState("stay");
   const [groupCodeInput, setGroupCodeInput] = useState("");
+  const [popularExpanded, setPopularExpanded] = useState(true);
+
+  // Hourly Stay state
+  const hourlyRef = useRef(null);
+  const [hourlyDuration, setHourlyDuration] = useState("3 Hours");
+  const [checkInTime, setCheckInTime] = useState("10:00 AM");
+  const [showHourlyDropdown, setShowHourlyDropdown] = useState(false);
+
+  useEffect(() => {
+    const handleClick = (e) => {
+      if (hourlyRef.current && !hourlyRef.current.contains(e.target)) {
+        setShowHourlyDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
 
   const hotelStayOptions = [
     {
@@ -170,6 +204,8 @@ export default function HotelSearchBar({
       stayType,
       groupCode: stayType === "group" ? groupCodeInput : undefined,
       isHourly: stayType === "hourly",
+      hourlyDuration: stayType === "hourly" ? hourlyDuration : undefined,
+      checkInTime: stayType === "hourly" ? checkInTime : undefined,
       priceRange: nextRange,
       minPrice: nextRange?.min ?? PRICE_SLIDER_MIN,
       maxPrice: nextRange?.max ?? PRICE_SLIDER_MAX,
@@ -208,13 +244,6 @@ export default function HotelSearchBar({
             )}
           </div>
         )}
-
-        {/* {stayType === "hourly" && (
-          <div className="hsb-hourly-info-pill">
-            <i className="bi bi-clock-history" aria-hidden="true" />
-            <span>Book 3, 6, or 12 Hour Micro-Stays</span>
-          </div>
-        )} */}
       </div>
 
       <div className="common-fields-outer">
@@ -289,30 +318,112 @@ export default function HotelSearchBar({
           }}
         />
 
-        <DateField
-          label="Check-Out"
-          icon={calendarIcon}
-          value={checkOut}
-          subtitle={checkOut ? getDayName(checkOut) : ""}
-          placeholder="Select Date"
-          showCalendar={showCheckOutCalendar}
-          setShowCalendar={setShowCheckOutCalendar}
-          onDateSelect={handleCheckOutSelect}
-          minDate={checkIn}
-          startDate={checkIn}
-          endDate={checkOut}
-          fieldRef={endDateRef}
-          CalendarComponent={Calendar}
-          classNames={{
-            cell: "common-field-cell",
-            inner: "common-field-inner",
-            label: "common-field-label",
-            value: "common-big-city",
-            subtitle: "common-sub-city",
-            addLabel: "common-big-city",
-            dropdown: "fsb-dropdown fsb-calendar-dropdown",
-          }}
-        />
+        {stayType === "hourly" ? (
+          <div ref={hourlyRef} className="common-field-cell">
+            <div
+              className="common-field-inner"
+              onClick={() => setShowHourlyDropdown((prev) => !prev)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setShowHourlyDropdown((prev) => !prev);
+                }
+              }}
+            >
+              <div className="common-field-label">
+                <span className="common-field-icon">
+                  <img
+                    src={watchIcon}
+                    alt="Watch"
+                    className="common-field-icon-img"
+                  />
+                </span>
+                <span>Duration &amp; Time</span>
+              </div>
+              <div className="common-big-city">
+                {hourlyDuration} • {checkInTime}
+              </div>
+              <div className="common-sub-city">Tap to select duration & slot</div>
+            </div>
+
+            {showHourlyDropdown && (
+              <div
+                className="hsb-hourly-panel"
+                role="dialog"
+                aria-label="Select stay duration and check-in time"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="hsb-hourly-section">
+                  <span className="hsb-hourly-title">Select Duration</span>
+                  <div className="hsb-hourly-duration-grid">
+                    {HOURLY_DURATIONS.map((dur) => (
+                      <button
+                        key={dur.key}
+                        type="button"
+                        className={`hsb-hourly-dur-btn ${hourlyDuration === dur.label ? "hsb-hourly-dur-active" : ""}`}
+                        onClick={() => setHourlyDuration(dur.label)}
+                      >
+                        <span className="hsb-hourly-dur-label">{dur.label}</span>
+                        <span className="hsb-hourly-dur-desc">{dur.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="hsb-hourly-section">
+                  <span className="hsb-hourly-title">Select Check-in Time Slot</span>
+                  <div className="hsb-hourly-slots-grid">
+                    {HOURLY_SLOTS.map((slot) => (
+                      <button
+                        key={slot}
+                        type="button"
+                        className={`hsb-hourly-slot-btn ${checkInTime === slot ? "hsb-hourly-slot-active" : ""}`}
+                        onClick={() => setCheckInTime(slot)}
+                      >
+                        {slot}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="hsb-hourly-apply-btn"
+                  onClick={() => setShowHourlyDropdown(false)}
+                >
+                  Done
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <DateField
+            label="Check-Out"
+            icon={calendarIcon}
+            value={checkOut}
+            subtitle={checkOut ? getDayName(checkOut) : ""}
+            placeholder="Select Date"
+            showCalendar={showCheckOutCalendar}
+            setShowCalendar={setShowCheckOutCalendar}
+            onDateSelect={handleCheckOutSelect}
+            minDate={checkIn}
+            startDate={checkIn}
+            endDate={checkOut}
+            fieldRef={endDateRef}
+            CalendarComponent={Calendar}
+            classNames={{
+              cell: "common-field-cell",
+              inner: "common-field-inner",
+              label: "common-field-label",
+              value: "common-big-city",
+              subtitle: "common-sub-city",
+              addLabel: "common-big-city",
+              dropdown: "fsb-dropdown fsb-calendar-dropdown",
+            }}
+          />
+        )}
 
         <RoomsGuestsField
           fieldRef={roomsGuestsRef}
@@ -345,7 +456,7 @@ export default function HotelSearchBar({
           >
             <div className="common-field-label">
               <img src={rupeeIcon} alt="" className="common-field-icon-img" />
-              <span>Price Per Night</span>
+              <span>{stayType === "hourly" ? "Price Per Slot" : "Price Per Night"}</span>
             </div>
             <div className="common-big-city">
               {priceRange ? priceRange.label : "Any Price"}
@@ -361,7 +472,9 @@ export default function HotelSearchBar({
               onClick={(e) => e.stopPropagation()}
             >
               <fieldset className="hsb-price-fieldset">
-                <legend className="hsb-price-legend">Price per night</legend>
+                <legend className="hsb-price-legend">
+                  {stayType === "hourly" ? "Price per slot" : "Price per night"}
+                </legend>
 
                 <div className="hsb-price-slider-head">
                   <span className="hsb-price-slider-value">
@@ -450,20 +563,16 @@ export default function HotelSearchBar({
       </div>
 
       <div className="common-bottom-section">
-        <div className="common-filter-box">
-          <div className="common-fare-row" />
-          <PopularSuggestions
-            label="Popular Searches"
-            variant="card"
-            items={HOTEL_POPULAR_DESTINATIONS}
-            getLabel={(d) => d.city}
-            getSubtitle={(d) => d.tagline}
-            getIcon={(d) => d.icon}
-            getKey={(d) => d.city}
-            onSelect={handlePopularDestination}
-          />
-
-        </div>
+        <PopularSuggestions
+          label="Popular Searches"
+          variant="card"
+          items={HOTEL_POPULAR_DESTINATIONS}
+          getLabel={(d) => d.city}
+          getSubtitle={(d) => d.tagline}
+          getIcon={(d) => d.icon}
+          getKey={(d) => d.city}
+          onSelect={handlePopularDestination}
+        />
 
         <SearchButton
           onSearch={onSearchClick}

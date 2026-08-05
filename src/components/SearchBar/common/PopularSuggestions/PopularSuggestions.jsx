@@ -13,6 +13,7 @@ export default function PopularSuggestions({
   items = [],
   label = "Popular",
   onSelect,
+  onExpandedChange,
   getKey = (item, index) => index,
   getLabel,
   getSubtitle,
@@ -24,7 +25,7 @@ export default function PopularSuggestions({
   itemClassName,
   scrollStep = 280,
   showExpandToggle = true,
-  initialExpanded = true,
+  initialExpanded = false,
 }) {
   const isCard = variant === "card";
   const listRef = useRef(null);
@@ -32,6 +33,11 @@ export default function PopularSuggestions({
   const [isExpanded, setIsExpanded] = useState(initialExpanded);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+
+  // Notify parent whenever expanded state changes
+  useEffect(() => {
+    onExpandedChange?.(isExpanded);
+  }, [isExpanded, onExpandedChange]);
 
   const resolvedRowClass =
     rowClassName ??

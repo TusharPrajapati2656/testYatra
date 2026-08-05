@@ -1,16 +1,16 @@
 .offers-section {
-  /* System Global Theme variables */
   --color-primary-dark: #051622;
   --color-accent-gold: #d4af37;
   --color-bg-light: #fdfdfd;
-  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-base:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   padding: var(--space-10) 2rem;
   background-color: var(--color-surface-alt);
   max-width: 144rem;
   margin: 0 auto;
 }
 
-/* Header layout rules */
+/* Header */
 .offers-section__header {
   margin-bottom: 1rem;
 }
@@ -39,45 +39,22 @@
   line-height: 1.5;
 }
 
-/* Arrows controls on desktop */
-.offers-section__controls {
-  display: flex;
-  gap: 1.2rem;
-}
-
-.offers-section__arrow {
-  background-color: var(--color-white);
-  border: 0.1rem solid #e0e0e0;
-  color: var(--color-primary-dark);
-  width: 4.8rem;
-  height: 4.8rem;
-  border-radius: var(--radius-circle);
-  cursor: pointer;
+/* Toolbar: tabs + arrows (was offer-section__slider — typo / inconsistent BEM) */
+.offers-section__toolbar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.04);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.offers-section__arrow:hover {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
-  box-shadow: 0 0.6rem 2rem rgba(13, 59, 102, 0.25);
-  transform: translateY(-0.2rem);
-}
-
-.offer-section__slider{
-  display: flex;
   justify-content: space-between;
+  gap: 1.6rem;
   border-bottom: 0.1rem solid #eaeaea;
   padding-bottom: 1rem;
   margin-bottom: 1rem;
 }
 
-/* Category filter navigations bar */
+.offers-section__tabs-nav {
+  min-width: 0;
+  flex: 1;
+}
+
 .offers-section__tabs-list {
   display: flex;
   list-style: none;
@@ -87,10 +64,11 @@
   overflow-x: auto;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
 
 .offers-section__tabs-list::-webkit-scrollbar {
-  display: none; /* Auto-hide native webkit trackbars */
+  display: none;
 }
 
 .offers-section__tab-btn {
@@ -126,12 +104,50 @@
   border-radius: 0.3rem 0.3rem 0 0;
 }
 
-/* Infinite Track Slider Shell */
+/* Arrow controls */
+.offers-section__controls {
+  display: flex;
+  gap: 1.2rem;
+  flex-shrink: 0;
+}
+
+.offers-section__arrow {
+  background-color: var(--color-white);
+  border: 0.1rem solid #e0e0e0;
+  color: var(--color-primary-dark);
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: var(--radius-circle);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.offers-section__arrow:disabled,
+.offers-section__arrow.is-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none !important;
+  background-color: var(--color-white);
+  border-color: #e0e0e0;
+  color: #a0a0a0;
+}
+
+/* Slider shell */
 .offers-section__slider-wrapper {
   overflow: hidden;
   position: relative;
   width: 100%;
   cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
 }
 
 .offers-section__slider-wrapper:active {
@@ -143,14 +159,17 @@
   will-change: transform;
 }
 
-/* Responsive slides configurations mapping constraints */
+/*
+ * Slide width is set inline (flex-basis = 100/totalItems % of track).
+ * Track width is set inline to (totalItems/cardsPerView)*100% of wrapper
+ * so each card occupies exactly 100/cardsPerView of the viewport.
+ */
 .offers-section__slide {
-  flex: 0 0 25%; /* 4 column baseline layout on large desktop */
-  padding: 0 1rem;
   box-sizing: border-box;
+  padding: 0 1rem;
+  min-width: 0;
 }
 
-/* Fallback styling block */
 .offers-section__empty-state {
   text-align: center;
   padding: 6rem 2.4rem;
@@ -162,9 +181,9 @@
   width: 100%;
 }
 
-/* Indicators */
+/* Pagination dots */
 .offers-section__pagination {
-  display: none; /* Rendered on smaller tablet environments only */
+  display: none;
   justify-content: center;
   gap: 0.8rem;
   margin-top: 3.2rem;
@@ -188,30 +207,10 @@
   border-radius: 0.4rem;
 }
 
-/* Breakpoint rules based on requested scope constraints */
-
-/* Medium desktop systems viewport */
-@media (max-width: 1200px) {
-  .offers-section__slide {
-    flex: 0 0 calc(100% / 3); /* 3 column layout */
-  }
-}
-
-/* Small desktop / tablet setups */
-@media (max-width: 850px) {
-  .offers-section__slide {
-    flex: 0 0 50%; /* 2 column layout */
-  }
-}
-
-/* Tablet setups */
+/* Responsive */
 @media (max-width: 768px) {
   .offers-section__header {
     margin-bottom: 2.8rem;
-  }
-  
-  .offers-section__controls {
-    display: none; /* Rely on dots and swipe */
   }
 
   .offers-section__pagination {
@@ -221,12 +220,14 @@
   .offers-section__title {
     font-size: 2.8rem;
   }
+
+  .offers-section__toolbar {
+    flex-wrap: wrap;
+  }
 }
 
-/* Mobile setups mapping */
-@media (max-width: 580px) {
+@media (max-width: 600px) {
   .offers-section__slide {
-    flex: 0 0 100%; /* Single col layout */
     padding: 0;
   }
 }

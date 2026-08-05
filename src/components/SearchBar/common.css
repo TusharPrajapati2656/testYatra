@@ -195,7 +195,7 @@
 .common-field-label img,
 .common-field-icon-img {
   width: 1.6rem;
-  height: 1.6rem; 
+  height: 1.6rem;
   object-fit: contain;
   flex-shrink: 0;
   display: block;
@@ -226,19 +226,21 @@
 .common-bottom-section {
   display: grid;
   grid-template-columns: 1fr 22rem;
+  align-items: center;
   gap: 2rem;
   padding: 1rem 2rem;
-  min-width: 0;
-  max-width: 100%;
+  width: 100%;
   overflow: hidden;
+  transition: padding 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 
 .common-fare-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin: 1.5rem 2rem 0;
 }
 
 .common-popular-row {
@@ -255,7 +257,7 @@
   display: flex;
   align-items: center;
   color: var(--sb-fare-label);
-  font-size: 1.3rem;
+  font-size: 1.5 rem;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -269,6 +271,8 @@
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
   transition: var(--sb-transition-slow);
 }
 
@@ -421,7 +425,7 @@
     left: auto;
   }
 
-  .common-bottom-section{
+  .common-bottom-section {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
@@ -429,11 +433,6 @@
 
 /* Tablet / Small Desktop - 76.8rem and below */
 @media (max-width: 768px) {
-  .common-radio-label {
-    font-size: 1.5rem;
-    padding: 1rem 1.8rem;
-  }
-
   .common-popular-row {
     margin: 1rem;
   }
@@ -457,17 +456,6 @@
 
 /* Mobile - 57.6rem and below */
 @media (max-width: 576px) {
-  .common-bottom-section {
-    padding: 1rem 1.2rem 0;
-  }
-
-  .common-radio-label {
-    justify-content: center;
-    text-align: center;
-    font-size: 1.45rem;
-    padding: 1.1rem 1.5rem;
-  }
-
   .csb-search-btn,
   .psb-search-btn,
   .hsb-search-btn,

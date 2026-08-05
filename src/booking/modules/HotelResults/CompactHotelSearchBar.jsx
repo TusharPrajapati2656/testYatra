@@ -183,7 +183,11 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           onClick={() => setActiveDropdown("city")}
         >
           <span className="common-field-label" style={{ color: "white" }}>
-            <i className="bi bi-buildings-fill" aria-hidden="true" style={{ color: "white" }} />
+            <i
+              className="bi bi-buildings-fill"
+              aria-hidden="true"
+              style={{ color: "white" }}
+            />
             <span>City, Area or Property</span>
           </span>
           <div className="common-big-city" style={{ color: "white" }}>
@@ -270,7 +274,11 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           onClick={() => setActiveDropdown("checkIn")}
         >
           <span className="common-field-label" style={{ color: "white" }}>
-            <i className="bi bi-calendar-check-fill" aria-hidden="true" style={{ color: "white" }} />
+            <i
+              className="bi bi-calendar-check-fill"
+              aria-hidden="true"
+              style={{ color: "white" }}
+            />
             <span>Check-In</span>
           </span>
           <div className="common-big-city" style={{ color: "white" }}>
@@ -299,7 +307,11 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           onClick={() => setActiveDropdown("checkOut")}
         >
           <span className="common-field-label" style={{ color: "white" }}>
-            <i className="bi bi-calendar-x-fill" aria-hidden="true" style={{ color: "white" }} />
+            <i
+              className="bi bi-calendar-x-fill"
+              aria-hidden="true"
+              style={{ color: "white" }}
+            />
             <span>Check-out</span>
           </span>
           <div className="common-big-city" style={{ color: "white" }}>
@@ -327,7 +339,11 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
           onClick={() => setActiveDropdown("rooms")}
         >
           <span className="common-field-label" style={{ color: "white" }}>
-            <i className="bi bi-people-fill" aria-hidden="true" style={{ color: "white" }} />
+            <i
+              className="bi bi-people-fill"
+              aria-hidden="true"
+              style={{ color: "white" }}
+            />
             <span>Rooms & Guests</span>
           </span>
           <div className="common-big-city" style={{ color: "white" }}>

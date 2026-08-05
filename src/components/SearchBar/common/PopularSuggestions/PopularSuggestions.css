@@ -1,5 +1,7 @@
 .ps-popular--card {
   display: flex;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center;
   width: 100%;
   max-width: 100%;
@@ -10,6 +12,8 @@
 
 .ps-popular__inline-row {
   display: flex;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center;
   gap: 1.5rem;
   width: 100%;
@@ -27,6 +31,7 @@
 /* Header Row with Label & Chevron Toggle Button */
 .ps-popular__header {
   display: flex;
+  flex-direction: row !important;
   align-items: center;
   gap: 1rem;
   flex-shrink: 0;
@@ -59,21 +64,25 @@
   transition: transform 0.2s ease;
 }
 
-
 .ps-popular__track {
   position: relative;
   display: flex;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center;
   gap: 0.6rem;
   flex: 1 1 0%;
   min-width: 0;
   max-width: 120rem;
+  max-height: 10rem;
   opacity: 1;
+  overflow: hidden;
   transform: translateX(0) scaleX(1);
   transform-origin: left center;
   visibility: visible;
   transition:
     max-width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 0.38s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.3s ease,
     transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0.38s ease;
@@ -81,6 +90,7 @@
 
 .ps-popular__track--collapsed {
   max-width: 0;
+  max-height: 0;
   opacity: 0;
   transform: translateX(-2.5rem) scaleX(0.9);
   visibility: hidden;
@@ -89,27 +99,34 @@
 
 .ps-popular__list {
   display: flex;
-  flex-wrap: nowrap;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center;
   gap: 1rem;
   width: 100%;
   max-width: 100%;
+  max-height: 6rem;
   min-width: 0;
   flex: 1 1 0%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
   padding-bottom: 0.4rem;
   scroll-behavior: smooth;
   scrollbar-width: none; /* hide native bar — use chevrons */
   -webkit-overflow-scrolling: touch;
   transition:
-    max-width 0.35s ease,
+    max-width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    padding-bottom 0.38s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.3s ease,
-    visibility 0.35s ease;
+    visibility 0.38s ease;
 }
 
 .ps-popular__list--collapsed {
   max-width: 0;
+  max-height: 0;
+  padding-bottom: 0;
+  margin: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -121,7 +138,8 @@
 
 .ps-popular__card {
   direction: ltr;
-  flex-shrink: 0;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
   display: inline-flex;
   align-items: center;
   gap: 1rem;
@@ -130,6 +148,7 @@
   border: 0.1rem solid #e6edf5;
   border-radius: 1.4rem;
   background: #ffffff;
+  margin-top: 0.4rem;
   box-shadow: 0 0.2rem 0.8rem rgba(15, 23, 42, 0.04);
   color: #0f172a;
   cursor: pointer;
@@ -188,22 +207,25 @@
 
 @media (max-width: 767.98px) {
   .ps-popular__inline-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
   }
 
   .ps-popular__track {
     width: 100%;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
   }
 
   .ps-popular__list {
     width: 100%;
     max-width: 100%;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
   }
 
   .ps-popular__card {
-    flex-shrink: 0;
+    flex-shrink: 0 !important;
   }
-
 }
