@@ -1,76 +1,126 @@
 /* ─── Wrapper (relative anchor for the absolute panel) ─── */
 .psd-wrapper {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  vertical-align: middle;
 }
 
 /* ─── Trigger button ─── */
 .psd-trigger {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.5rem 1.1rem;
-  border-radius: 2rem;
-  border: 1.5px solid #cbd5e1;
-  background: #f8fafc;
+  gap: 0.6rem;
+  padding: 0.65rem 1.3rem;
+  height: 3.8rem;
+  border-radius: 50rem;
+  border: 3px solid #cbd5e1;
+  background: #ffffff;
   color: #334155;
   font-size: 1.3rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  transition: all 220ms ease;
   white-space: nowrap;
   user-select: none;
+  overflow: hidden;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  box-sizing: border-box;
 }
 
+/* Ensure inner contents stay above hover effects */
+.psd-trigger > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover effect */
 .psd-trigger:hover {
-  background: #f1f5f9;
-  border-color: #94a3b8;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
-}
-
-.psd-trigger--open {
-  background: #eff6ff;
   border-color: #3b82f6;
   color: #1d4ed8;
-  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Open State Styling */
+.psd-trigger--open {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: #1e40af;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+}
+
+.psd-trigger--open:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  border-color: #172554;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.35);
+  transform: translateY(-1px);
 }
 
 .psd-trigger-icon {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   color: #f59e0b;
+  transition: transform 220ms ease, color 220ms ease;
+}
+
+.psd-trigger:hover .psd-trigger-icon {
+  transform: scale(1.18) rotate(-8deg);
 }
 
 .psd-trigger--open .psd-trigger-icon {
-  color: #3b82f6;
+  color: #facc15;
 }
 
 .psd-trigger-label {
   line-height: 1;
+  letter-spacing: 0.01em;
 }
 
 .psd-trigger-chevron {
-  font-size: 1rem;
-  opacity: 0.7;
-  transition: transform 200ms ease;
+  font-size: 1.05rem;
+  opacity: 0.8;
+  transition: transform 250ms ease, opacity 250ms ease;
+}
+
+.psd-trigger:hover .psd-trigger-chevron {
+  opacity: 1;
 }
 
 .psd-trigger--open .psd-trigger-chevron {
   opacity: 1;
+  transform: rotate(180deg);
+  color: #ffffff;
 }
 
-/* ─── Dropdown Panel ─── */
+/* ─── Dropdown Panel (Show Only psd-items, No Scrollbar Visible, Single Horizontal Line) ─── */
 .psd-panel {
   position: absolute;
-  /* top: calc(100% + 0.7rem); */
-  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  left: calc(100% + 0.8rem);
   z-index: 9999;
-  width: 32rem;
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 1.4rem;
-  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.14);
+  display: flex;
+  align-items: center;
+  width: auto;
+  max-width: min(850px, calc(100vw - 320px));
+  background: transparent;
+  border: none;
+  box-shadow: none;
   overflow: hidden;
-  animation: psd-drop-in 180ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  margin: 0;
+  padding: 0;
+  animation: psd-side-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.psd-panel.psd-panel--side {
+  top: 50%;
+  transform: translateY(-50%);
+  left: calc(100% + 0.8rem);
+  margin: 0;
 }
 
 @keyframes psd-drop-in {
@@ -85,63 +135,81 @@
   }
 }
 
-/* ─── Panel header ─── */
+@keyframes psd-side-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+}
+
+/* ─── Header Removed ─── */
 .psd-panel-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem 1.4rem 0.7rem;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border-bottom: 1px solid #f1f5f9;
+  display: none;
 }
 
-.psd-panel-header-icon {
-  font-size: 1.3rem;
-  color: #f97316;
-}
-
-/* ─── List of routes ─── */
+/* ─── List of routes (Seamless Hidden Scrolling with Increased Width) ─── */
 .psd-panel-list {
-  max-height: 34rem;
-  overflow-y: auto;
-  padding: 0.5rem 0;
-  scroll-behavior: smooth;
-}
-
-/* slim scrollbar */
-.psd-panel-list::-webkit-scrollbar {
-  width: 0.4rem;
-}
-
-.psd-panel-list::-webkit-scrollbar-track {
-  background: #f8fafc;
-}
-
-.psd-panel-list::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 0.4rem;
-}
-
-/* ─── Individual route item ─── */
-.psd-item {
   display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE and Edge */
+  width: 100%;
+  max-width: 100%;
+  transition: all 300ms ease;
+}
+
+/* Completely hidden scrollbar for seamless visual UI (default, hover, focus) */
+.psd-panel-list::-webkit-scrollbar,
+.psd-panel-list:hover::-webkit-scrollbar,
+.psd-panel-list::-webkit-scrollbar-thumb,
+.psd-panel-list:hover::-webkit-scrollbar-thumb,
+.psd-panel-list::-webkit-scrollbar-track {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* ─── Individual Route Card (Increased size & smooth transitions) ─── */
+.psd-item {
+  display: inline-flex;
   align-items: center;
   gap: 1rem;
-  width: 100%;
-  padding: 0.75rem 1.4rem;
-  border: none;
-  background: transparent;
+  height: 4.2rem;
+  padding: 0.5rem 1.6rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 1.8rem;
+  background: #ffffff;
   cursor: pointer;
   text-align: left;
-  transition: background 140ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 260ms ease,
+              border-color 260ms ease,
+              background-color 260ms ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
 }
 
 .psd-item:hover {
-  background: #f0f9ff;
+  background: linear-gradient(135deg, #ffffff, #eff6ff);
+  border-color: #2563eb;
+  transform: translateY(-2px) scale(1.025);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.16);
 }
 
 .psd-item:hover .psd-item-title {
@@ -149,20 +217,25 @@
 }
 
 .psd-item:hover .psd-item-arrow {
-  transform: translateX(3px);
-  color: #3b82f6;
+  transform: translateX(4px);
+  color: #2563eb;
 }
 
-/* Thumbnail */
+/* Larger Thumbnail Image */
 .psd-item-thumb {
   display: grid;
   place-items: center;
-  width: 3.8rem;
-  height: 3.8rem;
-  border-radius: 1rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1.1rem;
   overflow: hidden;
   flex-shrink: 0;
   background: #f1f5f9;
+  transition: transform 260ms ease;
+}
+
+.psd-item:hover .psd-item-thumb {
+  transform: scale(1.06);
 }
 
 .psd-item-thumb img {
@@ -173,32 +246,30 @@
 
 /* Text block */
 .psd-item-body {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  min-width: 0;
 }
 
 .psd-item-title {
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.4rem;
+  font-weight: 700;
   color: #0f172a;
   line-height: 1.2;
   transition: color 140ms ease;
 }
 
 .psd-item-sub {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 500;
   color: #64748b;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
-/* Arrow icon */
+/* Larger Arrow icon */
 .psd-item-arrow {
   font-size: 1.2rem;
-  color: #cbd5e1;
+  color: #94a3b8;
   flex-shrink: 0;
   transition: transform 150ms ease, color 150ms ease;
 }
@@ -221,8 +292,10 @@
 }
 
 @media (max-width: 575.98px) {
-  .psd-panel {
-    width: calc(100vw - 2rem);
+  .psd-panel,
+  .psd-panel.psd-panel--side {
+    top: calc(100% + 0.7rem);
     left: 0;
+    width: calc(100vw - 2rem);
   }
 }

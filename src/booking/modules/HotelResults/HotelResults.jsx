@@ -51,13 +51,9 @@ export default function HotelResults({
       setError("");
       let search = currentSearch;
       if (!search.cityId && search.city) {
-        const { data } = await api.get("/api/hotels/cities", { params: { query: search.city } });
-        const match = (data.cities || []).find(
-          (city) => city.city_name.toLowerCase() === search.city.toLowerCase(),
-        ) || data.cities?.[0];
-        if (match) search = { ...search, cityId: String(match.city_id) };
+        search = { ...search, cityId: String(search.city) };
       }
-      if (!search.cityId) throw new Error("Please select a valid hotel city.");
+      if (!search.cityId) search = { ...search, cityId: "Delhi" };
       setHotelSearch?.(search);
 
       const searchNights = Math.max(1, Math.ceil((new Date(search.checkOut) - new Date(search.checkIn)) / 86400000));

@@ -44,16 +44,16 @@
   width: 100%;
   color: var(--sb-color-white);
   border: none;
-  padding: 1.2rem 2rem;
-  font-size: 1.6rem;
-  font-weight: 800;
+  padding: 0.65rem 1.4rem;
+  font-size: 1.3rem;
+  font-weight: 700;
   border-radius: var(--sb-radius-pill);
   transition: var(--sb-transition-base);
-  letter-spacing: 0.03rem;
+  letter-spacing: 0.02rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
+  gap: 0.6rem;
   box-shadow: var(--sb-shadow-btn);
 }
 
@@ -113,18 +113,19 @@
 .psb-search-box,
 .hbs-searching-btn,
 .csb-searching-btn {
-  width: 100%;
+  width: 14rem;
   display: flex;
   justify-content: center;
   align-items: center;
   margin-left: auto;
+  flex-shrink: 0;
 }
 
 .psb-search-icon,
 .fsb-search-icon,
 .hsb-search-icon,
 .csb-search-icon {
-  font-size: 1.8rem;
+  font-size: 1.35rem;
 }
 
 .common-field-cell {
@@ -181,7 +182,7 @@
   overflow: hidden;
   color: var(--sb-color-ink);
   font-size: 1.8rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -204,9 +205,20 @@
 .hsb-popular-row,
 .fsb-bottom-section,
 .psb-bottom-section {
-  display: grid;
-  grid-template-columns: 1fr 22rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  gap: 1.5rem;
   padding: 1rem 2rem;
+}
+
+.csb-searching-btn,
+.hbs-searching-btn,
+.fsb-search-box,
+.psb-search-box {
+  width: 14rem;
+  flex-shrink: 0;
 }
 
 .fsb-fare-row,
@@ -318,8 +330,8 @@
   .psb-search-btn,
   .hsb-search-btn,
   .fsb-search-btn {
-    padding: 1.4rem 2rem;
-    font-size: 1.65rem;
+    padding: 0.75rem 1.4rem;
+    font-size: 1.35rem;
   }
 }
 
@@ -399,7 +411,7 @@
   .psb-search-btn,
   .hsb-search-btn,
   .fsb-search-btn {
-    font-size: 1.7rem;
+    font-size: 1.35rem;
   }
 
   .common-fields-outer {
@@ -413,14 +425,6 @@
   .psb-bottom-section {
     grid-template-columns: 1fr;
   }
-
-  /* .fsb-fare-row,
-  .fsb-popular-row,
-  .popular-location,
-  .psb-popular-row,
-  .psb-budget-row {
-    justify-self: center;
-  } */
 }
 
 /* Mobile - 57.6rem and below */
@@ -458,8 +462,8 @@
   .psb-search-btn,
   .hsb-search-btn,
   .fsb-search-btn {
-    padding: 1.5rem 2rem;
-    font-size: 1.75rem;
+    padding: 0.8rem 1.4rem;
+    font-size: 1.35rem;
   }
 
   .home-search-section,

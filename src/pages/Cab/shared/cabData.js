@@ -252,7 +252,29 @@ export const CAB_STEPS = ["Search", "Review", "Payment", "Confirmed"];
 
 export const money = (value) => `INR ${Number(value).toLocaleString("en-IN")}`;
 
-export const getCabById = (id) => cabTypes.find((cab) => cab.id === id);
+export const getCabById = (id) => {
+  const found = cabTypes.find((cab) => cab.id === id);
+  if (found) return found;
+
+  return {
+    id: id || "sedan-prime",
+    type: "Sedan",
+    model: "Dzire, Etios or similar",
+    image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=900",
+    seats: 4,
+    ac: true,
+    fare: 1499,
+    eta: "8 min",
+    baggage: "2 bags",
+    tag: "Best Value",
+    driver: {
+      name: "Ramesh Kumar",
+      rating: 4.8,
+      trips: 1820,
+      phone: "+91 98765 43210",
+    },
+  };
+};
 
 export const getCabFareBreakup = (cab) => {
   const base = cab?.fare || cabTypes[1].fare;

@@ -156,13 +156,17 @@ export default function HotelSearchBar({
 
   useEffect(() => {
     if (cityQuery.trim().length < 2) return setApiCities([]);
-    const timer = setTimeout(async () => {
-      try {
-        const { data } = await api.get("/api/hotels/cities", { params: { query: cityQuery } });
-        setApiCities((data.cities || []).map((item) => ({ city: item.city_name, cityId: String(item.city_id), country: item.country, state: item.state_province || "", properties: "" })));
-      } catch { setApiCities([]); }
-    }, 250);
-    return () => clearTimeout(timer);
+    const q = cityQuery.trim().toLowerCase();
+    const matched = CITIES.filter((c) =>
+      c.city.toLowerCase().includes(q) || (c.state && c.state.toLowerCase().includes(q))
+    ).map((c) => ({
+      city: c.city,
+      cityId: String(c.cityId || c.city),
+      country: c.country || "India",
+      state: c.state || "",
+      properties: c.properties || "150+ Hotels",
+    }));
+    setApiCities(matched);
   }, [cityQuery]);
 
   const totalGuests = adults + children;
@@ -260,13 +264,8 @@ export default function HotelSearchBar({
     // default, so resolve it here too (the user need not re-select it).
     let selectedCity = city;
     if (!selectedCity.cityId) {
-      try {
-        const { data } = await api.get("/api/hotels/cities", { params: { query: selectedCity.city } });
-        const match = (data.cities || []).find((item) => item.city_name.toLowerCase() === selectedCity.city.toLowerCase()) || data.cities?.[0];
-        if (match) selectedCity = { ...selectedCity, cityId: String(match.city_id), country: match.country || selectedCity.country, state: match.state_province || selectedCity.state };
-      } catch {
-        // Hotel results will show the API error if the backend is unavailable.
-      }
+      const match = CITIES.find((c) => c.city.toLowerCase() === selectedCity.city.toLowerCase()) || CITIES[0];
+      if (match) selectedCity = { ...selectedCity, cityId: String(match.cityId || match.city) };
     }
     const searchData = {
       city: selectedCity.city,

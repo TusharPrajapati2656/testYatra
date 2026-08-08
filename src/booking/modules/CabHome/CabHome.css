@@ -9,7 +9,32 @@
   background-position: center top;
 }
 
-.cab-card-section{
-  max-width: 140rem;
+.cab-card-section {
+  max-width: 100%;
   margin: 2rem auto;
+}
+
+/* Ensure home-offer-section & cab-fleet__container align identically on Cabs page */
+.sb-cab-home-bg .home-offer-section,
+.sb-cab-home-bg .cab-card-section {
+  width: 100%;
+}
+
+.sb-cab-home-bg .cab-fleet {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sb-cab-home-bg .home-offer-section .offers-section__container,
+.sb-cab-home-bg .cab-fleet__container {
+  max-width: 140rem;
+  margin: 0 auto;
+  padding-left: 2.4rem;
+  padding-right: 2.4rem;
+  box-sizing: border-box;
+}
+
+.sb-cab-home-bg .cab-fleet__header {
+  padding-left: 0;
+  padding-right: 0;
 }

@@ -5,10 +5,11 @@
 }
 
 .cab-info-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  font-family: inherit;
+ max-width: 140rem;
+ margin: 0 auto;
+ padding-left: 2.4rem;
+ padding-right: 2.4rem;
+ font-family: inherit;
 }
 
 .cab-info-block {

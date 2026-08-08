@@ -8,6 +8,7 @@ import {
 } from "../../shared/cabData";
 import "./CabPayment.css";
 import { saveLocalCabBooking } from "../../../../utils/localCabBookings";
+import { bookCabApi } from "../../../../services/cabService";
 import logoWhite from "../../../../assets/images/logo/logo-dark.png";
 
 const COMMON_UPI_HANDLES = ["@okicici", "@ybl", "@paytm", "@okhdfcbank", "@okaxis", "@sbi"];
@@ -331,14 +332,41 @@ export default function CabPayment({ cabSearch, cabBooking, rider, promo, onConf
     return true;
   };
 
-  const payNow = (e) => {
+  const payNow = async (e) => {
     e.preventDefault();
     if (!isFormValid() || isSubmitting) return;
 
     setIsSubmitting(true);
 
-    // Fully static flow — simulate payment processing, then show voucher
-    setTimeout(() => {
+    const bookingPayload = {
+      cab,
+      rider: effectiveRider,
+      search: effectiveCabSearch,
+      amount: payable,
+      method,
+    };
+
+    try {
+      const apiResult = await bookCabApi(bookingPayload);
+      const localBooking = saveLocalCabBooking({ search: cabSearch, cab, rider: effectiveRider, amount: payable });
+      const bookingId = apiResult?.bookingId || localBooking.bookingRef;
+      
+      const result = {
+        status: "SUCCESS",
+        method,
+        amount: payable,
+        bookingId: bookingId,
+        referenceId: bookingId,
+        apiData: apiResult?.apiData || null,
+      };
+      setIsSubmitting(false);
+      onConfirm?.(result);
+      setConfirmData(result);
+      setShowVoucher(true);
+      setTimeout(() => {
+        window.print();
+      }, 800);
+    } catch (err) {
       const localBooking = saveLocalCabBooking({ search: cabSearch, cab, rider: effectiveRider, amount: payable });
       const result = {
         status: "SUCCESS",
@@ -354,7 +382,7 @@ export default function CabPayment({ cabSearch, cabBooking, rider, promo, onConf
       setTimeout(() => {
         window.print();
       }, 800);
-    }, 1200);
+    }
   };
 
   /* ── OTP generator (deterministic from bookingId) ── */

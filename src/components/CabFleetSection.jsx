@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import CabCard from "./CabCard";
-import api from "../services/api";
+import { fetchCabFleetFromApi, fetchCabToursFromApi } from "../services/cabService";
 import "./CabFleetSection.css";
 
 const REAL_CAR_PHOTOS = {
@@ -199,6 +199,7 @@ const SIGHTSEEING_PACKAGES = POPULAR_TAXI_TOURS;
 function CabFleetSection() {
   const navigate = useNavigate();
   const [cabs, setCabs] = useState(FALLBACK_FLEET_CABS);
+  const [tours, setTours] = useState(POPULAR_TAXI_TOURS);
   const [status, setStatus] = useState("success");
   const trackRef = useRef(null);
   const sightseeingScrollRef = useRef(null);
@@ -286,69 +287,21 @@ function CabFleetSection() {
     let active = true;
 
     const loadFleet = async () => {
+      setStatus("loading");
       try {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        const { data } = await api.post("/api/cabs/quote", {
-          tripType: 1,
-          cabType: [1, 2, 3, 5, 6, 72, 73, 74],
-          routes: [{
-            source: {
-              address: "New Delhi Railway Station",
-              name: "New Delhi Railway Station",
-              coordinates: { latitude: 28.6429, longitude: 77.2195 },
-            },
-            destination: {
-              address: "Indira Gandhi International Airport",
-              name: "Indira Gandhi International Airport",
-              coordinates: { latitude: 28.5562, longitude: 77.1 },
-            },
-            startDate: tomorrow.toISOString().slice(0, 10),
-            startTime: "09:30:00",
-          }],
-        });
-
-        const liveCabs = (data?.data?.cabRate || []).map((rate, index) => {
-          const cab = rate.cab || {};
-          const cabCategory = (cab.category || cab.type || "Cab").toLowerCase();
-          
-          let aiImage = AI_CAB_IMAGES.default;
-          if (cabCategory.includes("luxury") || cabCategory.includes("prime")) aiImage = AI_CAB_IMAGES.luxury;
-          else if (cabCategory.includes("suv")) aiImage = AI_CAB_IMAGES.suv;
-          else if (cabCategory.includes("sedan")) aiImage = AI_CAB_IMAGES.sedan;
-          else if (cabCategory.includes("mini") || cabCategory.includes("hatchback")) aiImage = AI_CAB_IMAGES.hatchback;
-
-          const route = VARIED_ROUTES[index % VARIED_ROUTES.length];
-          return {
-            id: String(cab.id ?? rate.cabType ?? rate.id ?? `cab-${index}`),
-            name: cab.type || cab.category || "Toyota Innova Crysta",
-            category: cab.category || cab.type || "SUV",
-            // Always our own stock photo — the GDS/cab-quote API's `cab.image`
-            // is unreliable (broken links, mismatched cars), so it's ignored.
-            image: aiImage,
-            seats: Number(cab.seatingCapacity || 7),
-            ac: cab.ac !== false,
-            rating: Number(cab.rating || 4.9),
-            etaMinutes: Number(rate.etaMinutes || 10),
-            distanceKm: Number(rate.distance || 15),
-            fare: { amount: Number(rate.fare?.totalAmount || 2499), currency: "INR" },
-            pickup: cab.pickup || route.pickup,
-            drop: cab.drop || route.drop,
-            availability: "available",
-          };
-        }).filter((cab) => cab.fare.amount > 0);
-
+        const [fleetData, toursData] = await Promise.all([
+          fetchCabFleetFromApi(),
+          fetchCabToursFromApi(),
+        ]);
         if (active) {
-          if (liveCabs.length > 0) {
-            setCabs(liveCabs);
-          } else {
-            setCabs(FALLBACK_FLEET_CABS);
-          }
+          setCabs(Array.isArray(fleetData) && fleetData.length > 0 ? fleetData : FALLBACK_FLEET_CABS);
+          setTours(Array.isArray(toursData) && toursData.length > 0 ? toursData : POPULAR_TAXI_TOURS);
           setStatus("success");
         }
-      } catch {
+      } catch (err) {
         if (active) {
           setCabs(FALLBACK_FLEET_CABS);
+          setTours(POPULAR_TAXI_TOURS);
           setStatus("success");
         }
       }
@@ -496,66 +449,99 @@ function CabFleetSection() {
         )}
 
         {/* Popular Cities Taxi tours section matching exact user screenshot design */}
-        <div className="cab-sightseeing-section">
-          <div className="cab-sightseeing__header">
-            <h3 className="cab-sightseeing__heading">Popular Cities Taxi tours</h3>
-            <p className="cab-sightseeing__subtitle">
-              Below is some taxi tours of ours from Delhi, for which our cabs are regularly hired as return trip &amp; one side taxi.
-            </p>
-            <div className="cab-sightseeing__divider" />
-          </div>
-
-          <div className="cab-sightseeing__carousel-wrapper">
-            <button
-              type="button"
-              className="cab-sightseeing__arrow cab-sightseeing__arrow--prev"
-              onClick={() => handleSightseeingScroll("left")}
-              aria-label="Previous Tours"
-            >
-              ‹
-            </button>
-
-            <div className="cab-sightseeing__track" ref={sightseeingScrollRef}>
-              {POPULAR_TAXI_TOURS.map((tour) => (
-                <div key={tour.id} className="sightseeing-card">
-                  <div className="sightseeing-card__img-wrap">
-                    <img
-                      src={tour.image}
-                      alt={tour.title}
-                      className="sightseeing-card__img"
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&auto=format&fit=crop&q=80";
-                      }}
-                    />
-                  </div>
-                  <div className="sightseeing-card__body">
-                    <h4 className="sightseeing-card__title">{tour.title}</h4>
-                    <p className="sightseeing-card__desc">{tour.desc}</p>
-                    <button
-                      type="button"
-                      className="sightseeing-card__btn"
-                      onClick={() => handleViewTaxiTourDetails(tour)}
-                    >
-                      VIEW DETAILS
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="cab-sightseeing__arrow cab-sightseeing__arrow--next"
-              onClick={() => handleSightseeingScroll("right")}
-              aria-label="Next Tours"
-            >
-              ›
-            </button>
-          </div>
-        </div>
+        <CabSightseeingSection />
       </div>
     </section>
+  );
+}
+
+export function CabSightseeingSection() {
+  const navigate = useNavigate();
+  const [tours, setTours] = useState(POPULAR_TAXI_TOURS);
+  const sightseeingScrollRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchCabToursFromApi().then((data) => {
+      if (active && Array.isArray(data) && data.length > 0) {
+        setTours(data);
+      }
+    });
+    return () => { active = false; };
+  }, []);
+
+  const handleSightseeingScroll = (direction) => {
+    if (!sightseeingScrollRef.current) return;
+    const scrollAmount = 320;
+    sightseeingScrollRef.current.scrollBy({
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth",
+    });
+  };
+
+  const handleViewTaxiTourDetails = (tour) => {
+    navigate(`/cab/tour-details?tour=${tour.id}`, { state: tour });
+  };
+
+  return (
+    <div className="cab-sightseeing-section">
+      <div className="cab-sightseeing__header">
+        <h3 className="cab-sightseeing__heading">Popular Cities Taxi tours</h3>
+        <p className="cab-sightseeing__subtitle">
+          Below is some taxi tours of ours from Delhi, for which our cabs are regularly hired as return trip &amp; one side taxi.
+        </p>
+        <div className="cab-sightseeing__divider" />
+      </div>
+
+      <div className="cab-sightseeing__carousel-wrapper">
+        <button
+          type="button"
+          className="cab-sightseeing__arrow cab-sightseeing__arrow--prev"
+          onClick={() => handleSightseeingScroll("left")}
+          aria-label="Previous Tours"
+        >
+          ‹
+        </button>
+
+        <div className="cab-sightseeing__track" ref={sightseeingScrollRef}>
+          {tours.map((tour) => (
+            <div key={tour.id} className="sightseeing-card">
+              <div className="sightseeing-card__img-wrap">
+                <img
+                  src={tour.image}
+                  alt={tour.title}
+                  className="sightseeing-card__img"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&auto=format&fit=crop&q=80";
+                  }}
+                />
+              </div>
+              <div className="sightseeing-card__body">
+                <h4 className="sightseeing-card__title">{tour.title}</h4>
+                <p className="sightseeing-card__desc">{tour.desc}</p>
+                <button
+                  type="button"
+                  className="sightseeing-card__btn"
+                  onClick={() => handleViewTaxiTourDetails(tour)}
+                >
+                  VIEW DETAILS
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="cab-sightseeing__arrow cab-sightseeing__arrow--next"
+          onClick={() => handleSightseeingScroll("right")}
+          aria-label="Next Tours"
+        >
+          ›
+        </button>
+      </div>
+    </div>
   );
 }
 

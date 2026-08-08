@@ -8,6 +8,8 @@ import InternalLinkSection from "../../../../components/common/InternalLinks/Int
 import PopularRoutes from "../../../../components/common/PopularRoutes/PopularRoutes";
 import { useInternalLinks } from "../../../../hooks/useInternalLinks";
 import api from "../../../../services/api";
+import { fetchCabsFromApi, generateFallbackCabs } from "../../../../services/cabService";
+import { CabSightseeingSection } from "../../../../components/CabFleetSection";
 import { INTERNAL_LINK_SECTIONS } from "../../../../constants/internalLinkSections";
 const REAL_CAB_PHOTOS = {
   suv: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&auto=format&fit=crop&q=80",
@@ -123,11 +125,16 @@ const currencyFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-const formatCurrency = (value) => currencyFormatter.format(value);
+const formatCurrency = (value) => {
+  const num = typeof value === "object" && value !== null ? Number(value.amount || value.totalAmount || value.baseFare || 0) : Number(value || 0);
+  return currencyFormatter.format(num);
+};
 
 const getFareBreakdown = (cab) => {
-  const fare = Number(cab.fare || 0);
-  const total = Number(cab.feeQuote?.totalPayable || fare);
+  if (!cab) return { fare: 0, taxesAndFees: 0, platformFee: 0, total: 0 };
+  const rawFare = typeof cab?.fare === "object" && cab?.fare !== null ? (cab.fare.amount || cab.fare.totalAmount || 0) : cab?.fare;
+  const fare = Number(rawFare || 0);
+  const total = Number(cab?.feeQuote?.totalPayable || fare);
   return { fare, taxesAndFees: Math.max(0, total - fare), platformFee: 0, total };
 };
 
@@ -721,39 +728,14 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
 
   const [cabs, setCabs] = useState([]);
   const [status, setStatus] = useState("loading"); // 'loading' | 'success' | 'error'
+  const [isFallback, setIsFallback] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const staticPopularRoutes = useInternalLinks(INTERNAL_LINK_SECTIONS.CAB_ROUTES, { limit: 8 });
   const [apiPopularRoutes, setApiPopularRoutes] = useState([]);
 
   useEffect(() => {
-    let isMounted = true;
-    const fetchPopularRoutes = async () => {
-      try {
-        const { data } = await api.get("/api/cabs/popular-routes");
-        const routeList = data?.routes || data?.data || [];
-        if (isMounted && Array.isArray(routeList) && routeList.length > 0) {
-          const formatted = routeList.map((r, idx) => {
-            const fromCity = r.fromCity || r.source || r.from || "Delhi";
-            const toCity = r.toCity || r.destination || r.to || "Agra";
-            return {
-              id: r.id || `api-cab-route-${idx}`,
-              fromCity,
-              toCity,
-              distanceKm: r.distanceKm || r.distance || 200,
-              label: `${fromCity} to ${toCity} Cabs`,
-              to: `/cab-results?from=${encodeURIComponent(fromCity)}&to=${encodeURIComponent(toCity)}`,
-            };
-          });
-          setApiPopularRoutes(formatted);
-        }
-      } catch {
-        // Backend API not available — fallback gracefully without touching backend
-      }
-    };
-    fetchPopularRoutes();
-    return () => {
-      isMounted = false;
-    };
+    // Uses staticPopularRoutes fallback directly without remote backend call
+    setApiPopularRoutes([]);
   }, []);
 
   const displayPopularRoutes = useMemo(() => {
@@ -761,7 +743,7 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
   }, [apiPopularRoutes, staticPopularRoutes.links]);
   const [selectedCabId, setSelectedCabId] = useState(null);
   const [sortBy, setSortBy] = useState("recommended");
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  // Show all results from API — no pagination limit
   const packageScrollRef = useRef(null);
 
   const scrollPackages = (direction) => {
@@ -810,6 +792,23 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
       };
     }
 
+    try {
+      const stored = sessionStorage.getItem("yt_cab_search");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed?.pickup || parsed?.from) {
+          return {
+            ...parsed,
+            pickup: parsed.pickup || parsed.from,
+            drop: parsed.drop || parsed.to,
+            from: parsed.pickup || parsed.from,
+            to: parsed.drop || parsed.to,
+            tripType: parsed.tripType || "one-way",
+          };
+        }
+      }
+    } catch {}
+
     return {
       pickup: "Delhi",
       drop: "Jaipur",
@@ -833,102 +832,45 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
     const loadCabs = async () => {
       setStatus("loading");
       setErrorMessage("");
+      setIsFallback(false);
       try {
-        const tripType = searchData.tripType === "rental" ? 3 : searchData.tripType === "airport" ? 4 : searchData.tripType === "round-trip" ? 2 : 1;
-        const pickupLocation = searchData.pickup || searchData.from;
-        let dropLocation = searchData.drop || searchData.to;
-        
-        if (searchData.tripType === "rental") {
-          dropLocation = pickupLocation; // For rental, drop is usually same as pickup or N/A
+        let resultCabs = await fetchCabsFromApi(searchData);
+
+        if (!Array.isArray(resultCabs) || resultCabs.length === 0) {
+          throw new Error("No cab options returned from Gozo API for this route.");
         }
 
-        if (!pickupLocation || !dropLocation) throw new Error("Please enter pickup and drop locations.");
-        const sourceCoordinates = LOCATION_COORDINATES[pickupLocation] || { latitude: 28.6139, longitude: 77.2090 };
-        const destinationCoordinates = LOCATION_COORDINATES[dropLocation] || { latitude: 28.5562, longitude: 77.1000 };
-        const routes = [{
-          source: { address: pickupLocation, name: pickupLocation, coordinates: sourceCoordinates },
-          destination: { address: dropLocation, name: dropLocation, coordinates: destinationCoordinates },
-          startDate: searchData.pickupDate || searchData.journeyDate,
-          startTime: `${searchData.pickupTime || "09:30"}:00`,
-        }];
-        const { data } = await api.post("/api/cabs/quote", {
-          tripType,
-          cabType: [1, 2, 3, 5, 6, 72, 73, 74],
-          routes,
-        });
-        const rates = data?.data?.cabRate || [];
-        const liveCabs = rates
-          .map((rate, index) => {
-            const rawType =
-              rate.cab?.type ||
-              rate.cab?.category ||
-              rate.cab?.model ||
-              rate.cab?.sClass ||
-              "Sedan";
-            const rawModel =
-              rate.cab?.model ||
-              rate.cab?.sClass ||
-              `${rawType} or similar`;
-            const rawImage = rate.cab?.image || "";
-
-            return {
-              id: String(
-                rate.cab?.id ?? rate.cabType ?? rate.id ?? `live-${index}`,
-              ),
-              name: rawType,
-              models: rawModel,
-              type: rawType,
-              model: rawModel,
-              image: getFallbackCabImage({
-                type: rawType,
-                model: rawModel,
-                image: rawImage,
-              }),
-              seats:
-                rate.cab?.seatingCapacity ||
-                (rawType.toLowerCase().includes("suv") ? 6 : 4),
-              bagCapacity: rate.cab?.bagCapacity || 2,
-              bigBagCapacity: rate.cab?.bigBagCapaCity || 1,
-              fuelType: rate.cab?.fuelType || "Petrol/Diesel",
-              instructions: rate.cab?.instructions || [],
-              fare: Number(rate.fare?.totalAmount ?? 0),
-              distance: rate.distance,
-              cancellationPolicy: rate.cancellationPolicy,
-              feeQuote: rate.feeQuote,
-              backendRate: rate,
-              backendRequest: { tripType, routes },
-            };
-          })
-          .filter((cab) => cab.fare > 0);
-        if (!liveCabs.length) throw new Error("No cabs available for this route.");
-        setCabs(liveCabs);
-
-        // Auto-select the cab type chosen on TaxiTourDetails page
         if (preSelectedCabType) {
           const typeKeywords = {
-            sedan: ["sedan", "dzire", "etios", "amaze"],
-            ertiga: ["ertiga", "mpv"],
-            carens: ["carens", "kia"],
-            hycross: ["hycross", "innova", "crysta", "suv"],
+            sedan: ["sedan", "dzire", "etios"],
+            ertiga: ["ertiga", "carens"],
+            innova: ["innova", "crysta"],
           };
           const keywords = typeKeywords[preSelectedCabType] || [preSelectedCabType];
-          const matched = liveCabs.find((c) => {
-            const nameStr = `${c.name} ${c.model} ${c.type} ${c.models || ""}`.toLowerCase();
-            return keywords.some((kw) => nameStr.includes(kw));
-          });
-          setSelectedCabId(matched ? matched.id : liveCabs[0].id);
-        } else {
-          setSelectedCabId(liveCabs[0].id);
+          const matched = resultCabs.find((c) =>
+            keywords.some((kw) => `${c.name || ""} ${c.type || ""}`.toLowerCase().includes(kw))
+          );
+          setSelectedCabId(matched ? matched.id : resultCabs[0].id);
+        } else if (resultCabs[0]) {
+          setSelectedCabId(resultCabs[0].id);
         }
 
+        setCabs(resultCabs);
         setStatus("success");
       } catch (error) {
-        setErrorMessage(error.response?.status === 401 ? "Please login before searching cabs." : error.response?.data?.error || error.message || "Cabs could not be loaded.");
-        setStatus("error");
+        console.warn("Gozo API request failed, falling back to mock cabs:", error.message);
+        setErrorMessage(error?.message || "Gozo API connection failed");
+        const fallback = generateFallbackCabs(searchData);
+        setCabs(fallback);
+        if (fallback[0]) {
+          setSelectedCabId(fallback[0].id);
+        }
+        setIsFallback(true);
+        setStatus("success");
       }
     };
     loadCabs();
-  }, [searchData]);
+  }, [searchData, preSelectedCabType]);
 
   useEffect(() => {
     fetchCabs();
@@ -949,8 +891,9 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
     }
   }, [cabs, sortBy]);
 
-  const visibleCabs = sortedCabs.slice(0, visibleCount);
-  const hasMoreCabs = visibleCount < sortedCabs.length;
+  // Show ALL cabs from API — no slicing or pagination
+  const visibleCabs = sortedCabs;
+  const hasMoreCabs = false;
 
   const selectedCab = useMemo(
     () => cabs.find((cab) => cab.id === selectedCabId) ?? null,
@@ -965,9 +908,8 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
     window?.dispatchEvent?.(new CustomEvent("yatrab2b:edit-search"));
   }, []);
 
-  const handleShowMore = useCallback(() => {
-    setVisibleCount((current) => current + INITIAL_VISIBLE_COUNT);
-  }, []);
+  // No-op — all results shown at once
+  const handleShowMore = useCallback(() => {}, []);
 
   // Infinite scroll implementation via Intersection Observer
   useEffect(() => {
@@ -1003,10 +945,14 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
     const cabToBook = selectedCab || cabs.find((c) => c.id === selectedCabId) || cabs[0];
     if (!cabToBook) return;
 
+    const activeTripType = searchData?.tripType || cabToBook?.tripType || cabToBook?.backendRequest?.tripType || "one-way";
+
     const bookingData = {
       cab: cabToBook,
       fare: getFareBreakdown(cabToBook),
       backendRequest: cabToBook.backendRequest,
+      tripType: activeTripType,
+      search: searchData,
     };
 
     setCabBooking?.(bookingData);
@@ -1014,8 +960,8 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
       sessionStorage.setItem("yt_cab_booking", JSON.stringify(bookingData));
     } catch {}
 
-    navigate("/cab/rider-details");
-  }, [navigate, selectedCab, cabs, selectedCabId, setCabBooking]);
+    navigate("/cab/rider-details", { state: bookingData });
+  }, [navigate, selectedCab, cabs, selectedCabId, setCabBooking, searchData]);
 
   const handleModifySearch = useCallback(
     (values) => {
@@ -1124,7 +1070,7 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
             </div>
 
             {status === "loading" && (
-              <CabListSkeleton count={INITIAL_VISIBLE_COUNT} />
+              <CabListSkeleton count={8} />
             )}
 
             {status === "error" && (
@@ -1136,6 +1082,19 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
 
             {status === "success" && (
               <>
+                {isFallback && (
+                  <div className="cab-fallback-notice" style={{ padding: "1rem 1.4rem", backgroundColor: "#fffbeb", border: "1px solid #fef3c7", borderRadius: "0.8rem", color: "#b45309", fontSize: "1.3rem", fontWeight: 600, display: "flex", flexDirection: "column", gap: "0.4rem", marginBottom: "1.2rem" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
+                      <i className="bi bi-info-circle-fill" style={{ fontSize: "1.5rem" }} />
+                      <span>Gozo API connection unavailable. Displaying local search results instead.</span>
+                    </div>
+                    {errorMessage && (
+                      <div style={{ fontSize: "1.15rem", color: "#b45309", opacity: 0.8, paddingLeft: "2.3rem" }}>
+                        Reason: {errorMessage}
+                      </div>
+                    )}
+                  </div>
+                )}
                 <RideOptionList
                   options={visibleCabs}
                   selectedCabId={selectedCabId}
@@ -1167,6 +1126,10 @@ export default function CabResults({ setCabSearch, setCabBooking }) {
             selectedCab={selectedCab}
             onProceed={handleProceed}
           />
+        </div>
+
+        <div style={{ marginTop: "3.5rem", marginBottom: "3.5rem" }}>
+          <CabSightseeingSection />
         </div>
 
         <InternalLinkSection title={staticPopularRoutes.title} description={staticPopularRoutes.description}>

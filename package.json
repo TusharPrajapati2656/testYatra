@@ -17,6 +17,7 @@
     "axios": "^1.17.0",
     "bootstrap-icons": "^1.13.1",
     "dompurify": "^3.4.10",
+    "hooks": "^0.3.2",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.23.0",

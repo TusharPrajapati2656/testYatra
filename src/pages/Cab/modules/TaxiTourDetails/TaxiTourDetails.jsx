@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import Header from "../../../../components/common/Header/Header";
 import Footer from "../../../../components/common/Footer/Footer";
 import { getCabFareBreakup } from "../../shared/cabData";
+import { fetchCabTourByIdApi } from "../../../../services/cabService";
 import "./TaxiTourDetails.css";
 
 const CAB_CAR_IMAGES = {
@@ -107,21 +108,32 @@ export default function TaxiTourDetails({ setCabBooking }) {
 
   const tourId = searchParams.get("tour") || location.state?.id || "delhi-manali-taxi";
 
+  const [apiTour, setApiTour] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetchCabTourByIdApi(tourId).then((res) => {
+      if (isMounted && res) setApiTour(res);
+    });
+    return () => { isMounted = false; };
+  }, [tourId]);
+
   const tourData = useMemo(() => {
+    if (apiTour && apiTour.cabs) return apiTour;
     if (DEFAULT_TOURS_DATA[tourId]) return DEFAULT_TOURS_DATA[tourId];
     
     // Construct dynamic fallback for any tour ID
-    const fromCity = location.state?.fromCity || "Delhi";
-    const toCity = location.state?.toCity || tourId.split("-")[1] || "Destination";
+    const fromCity = apiTour?.fromCity || location.state?.fromCity || "Delhi";
+    const toCity = apiTour?.toCity || location.state?.toCity || tourId.split("-")[1] || "Destination";
     const capitalizedTo = toCity.charAt(0).toUpperCase() + toCity.slice(1);
 
     return {
       fromCity,
       toCity: capitalizedTo,
-      distanceKm: location.state?.distanceKm || 400,
+      distanceKm: apiTour?.distanceKm || location.state?.distanceKm || 400,
       cabs: DEFAULT_TOURS_DATA["delhi-manali-taxi"].cabs,
     };
-  }, [tourId, location.state]);
+  }, [tourId, location.state, apiTour]);
 
   const handleSelectCab = (cab) => {
     const bookingCab = {

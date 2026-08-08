@@ -15,9 +15,10 @@
 }
 
 .faq-section__container {
-  max-width: 1200px;
+  max-width: 140rem;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding-left: 2.4rem;
+  padding-right: 2.4rem;
 }
 
 /* Header Section */
@@ -163,71 +164,213 @@
 }
 
 .faq-routes-section__container {
-  max-width: 1200px;
+  max-width: 140rem;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding-left: 2.4rem;
+  padding-right: 2.4rem;
 }
 
 .faq-routes-section__group {
-  margin-bottom: 3.5rem;
+  margin-bottom: 3.8rem;
+  position: relative;
 }
 
 .faq-routes-section__group:last-child {
   margin-bottom: 0;
 }
 
+.faq-routes-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
 .faq-routes-section__group-title {
   color: #0f172a;
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   font-weight: 800;
-  margin: 0 0 1.6rem 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.01em;
 }
 
-.faq-routes-section__grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1rem 1.6rem;
+.faq-routes-subtitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 0.35rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
 }
 
-.faq-routes-section__link {
-  font-size: 1.2rem;
-  color: #1070e0;
+/* ------------------------------------------------------------------ */
+/*  Carousel Track & Mouse Attraction Pill Cards                       */
+/* ------------------------------------------------------------------ */
+.faq-routes-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.faq-routes-carousel-track {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  padding: 1.2rem 0.6rem;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  cursor: grab;
+}
+
+.faq-routes-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.faq-routes-carousel-track.is-dragging {
+  cursor: grabbing !important;
+  user-select: none;
+  scroll-behavior: auto;
+}
+
+/* Mouse Attracting Pill Card */
+.faq-route-card-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.6rem;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 1.2rem;
   text-decoration: none;
-  font-weight: 500;
-  line-height: 1.5;
-  transition: color 0.15s ease;
-  white-space: nowrap;
+  color: #1e293b;
+  font-size: 1.3rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease,
+              background 0.28s ease;
+  position: relative;
   overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.faq-routes-section__link:hover {
-  color: #0d58b0;
-  text-decoration: underline;
+.faq-route-card-pill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+  transition: left 0.6s ease;
 }
 
-@media (max-width: 1024px) {
-  .faq-routes-section__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+/* Mouse Attraction Hover State */
+.faq-route-card-pill:hover {
+  transform: translateY(-5px) scale(1.04);
+  background: #ffffff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+  box-shadow: 0 12px 28px -4px rgba(37, 99, 235, 0.22),
+              0 0 16px rgba(59, 130, 246, 0.12);
 }
 
-@media (max-width: 768px) {
-  .faq-routes-section__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.faq-route-card-pill:hover::before {
+  left: 120%;
 }
 
-@media (max-width: 480px) {
-  .faq-routes-section__grid {
-    grid-template-columns: 1fr;
-  }
+.faq-route-card-pill__icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
-@media (max-width: 900px) {
-  .faq-section__grid {
-    grid-template-columns: 1fr;
-  }
+.faq-route-card-pill:hover .faq-route-card-pill__icon {
+  transform: rotate(-8deg) scale(1.12);
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.faq-route-card-pill__text {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.faq-route-card-pill__arrow {
+  font-size: 1.6rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.faq-route-card-pill:hover .faq-route-card-pill__arrow {
+  transform: translateX(4px) scale(1.2);
+  color: #2563eb;
+}
+
+/* Carousel Navigation Arrows */
+.faq-routes-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.6rem;
+  color: #334155;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-routes-carousel-arrow--left {
+  left: -1.8rem;
+  transform: translateY(-50%);
+}
+
+.faq-routes-carousel-arrow--right {
+  right: -1.8rem;
+  transform: translateY(-50%);
+}
+
+.faq-routes-carousel-arrow:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+  transform: translateY(-50%) scale(1.12);
 }
 
 /* State Cab Slider Styles */
@@ -250,9 +393,16 @@
   overflow-x: auto;
   scroll-behavior: smooth;
   width: 100%;
-  padding: 1rem 0.5rem;
+  padding: 1.2rem 0.5rem;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none;  /* IE and Edge */
+  cursor: grab;
+}
+
+.faq-slider-content.is-dragging {
+  cursor: grabbing !important;
+  user-select: none;
+  scroll-behavior: auto;
 }
 
 .faq-slider-content::-webkit-scrollbar {
@@ -266,16 +416,16 @@
   text-align: center;
   width: 130px;
   flex-shrink: 0;
-  transition: transform 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .faq-slider-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px) scale(1.06);
 }
 
 .faq-slider-img-wrap {
-  width: 80px;
-  height: 80px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   overflow: hidden;
   display: flex;
@@ -284,6 +434,12 @@
   background: #f1f5f9;
   border: 3px solid #ffffff;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  transition: all 0.28s ease;
+}
+
+.faq-slider-card:hover .faq-slider-img-wrap {
+  border-color: #2563eb;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
 }
 
 .faq-slider-img {

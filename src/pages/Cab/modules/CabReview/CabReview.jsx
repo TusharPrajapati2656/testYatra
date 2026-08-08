@@ -16,6 +16,9 @@ import {
   MdEdit,
   MdCheckCircle,
   MdStickyNote2,
+  MdCalendarMonth,
+  MdArrowForward,
+  MdLuggage,
 } from "react-icons/md";
 import Header from "../../../../components/common/Header/Header";
 import {
@@ -23,7 +26,19 @@ import {
   getCabFareBreakup,
 } from "../../shared/cabData";
 import "./CabReview.css";
-import logoWhite from "../../../../assets/images/logo/logo-dark.png";
+const formatTripTypeName = (rawType) => {
+  if (!rawType) return "One Way";
+  const lower = String(rawType).toLowerCase().trim();
+  if (lower.includes("rental") || lower.includes("hourly") || lower.includes("local")) return "Hourly Rental";
+  if (lower.includes("round")) return "Round Trip";
+  if (lower.includes("airport")) return "Airport Transfer";
+  if (lower.includes("outstation")) return "Outstation";
+  if (lower.includes("one")) return "One Way";
+
+  return lower
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+};
 
 export default function CabReview({
   cabSearch,
@@ -199,114 +214,202 @@ export default function CabReview({
 
         <div className="sb-flow-layout">
           <div className="sb-review-main-stack">
-            {/* Trip Summary Card */}
+            {/* Trip & Cab Summary Combined Card (Matches Mockup Design) */}
             <section
-              className="sb-card sb-review-card"
-              aria-label="Trip Summary"
+              className="sb-card sb-review-card sb-review-summary-container-card"
+              aria-label="Trip & Cab Summary"
             >
-              <div className="sb-card-header-group">
-                <div className="review-card-header">
-                  <div className="sb-title-icon-container">
-                    <MdLocationOn className="sb-title-icon" />
-                  </div>
-                  <div className="sb-card-header-meta">
-                    <h2 className="sb-card-title">Trip summary</h2>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="sb-review-btn-outline-action"
-                  onClick={() => navigate("/cab-results")}
-                >
-                  Edit Trip
-                </button>
-              </div>
+              {/* TOP ROW: Title + Location Pills */}
+              <div className="sb-trip-summary-top-bar">
+                <h2 className="sb-trip-summary-title">Trip Summary</h2>
 
-              <div className="sb-review-route-display-row">
-                <div className="sb-review-route-node-point">
-                  <span className="sb-review-dot-indicator sb-review-dot-start"></span>
-                  <span className="sb-review-route-location-text">
-                    {search.pickup}
-                  </span>
-                </div>
-                <div className="sb-review-route-connector-line"></div>
-                <div className="sb-review-route-node-point">
-                  <span className="sb-review-dot-indicator sb-review-dot-end"></span>
-                  <span className="sb-review-route-location-text">
-                    {search.drop}
-                  </span>
+                <div className="sb-trip-route-pills-wrapper">
+                  {/* Pickup Pill */}
+                  <div className="sb-trip-location-pill sb-trip-pickup-pill">
+                    <span className="sb-pill-dot sb-pill-dot-pickup"></span>
+                    <MdLocationOn className="sb-pill-pin-icon sb-pill-pin-pickup" />
+                    <span className="sb-pill-location-name">{search.pickup || "New Delhi Railway Station"}</span>
+                  </div>
+
+                  {/* Dotted Connecting Arrow */}
+                  <div className="sb-trip-dotted-arrow">
+                    <span className="sb-dotted-dots">•••••</span>
+                    <span className="sb-arrow-head">→</span>
+                  </div>
+
+                  {/* Drop Pill */}
+                  <div className="sb-trip-location-pill sb-trip-drop-pill">
+                    <span className="sb-pill-dot sb-pill-dot-drop"></span>
+                    <MdLocationOn className="sb-pill-pin-icon sb-pill-pin-drop" />
+                    <span className="sb-pill-location-name">{search.drop || "Indira Gandhi International Airport"}</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="sb-review-route-meta-info">
-                <span style={{ textTransform: "capitalize", fontWeight: "600" }}>{(search.tripType || "One Way").replace("-", " ")}</span>
-                <span className="sb-meta-bullet">•</span>
-                <span>
-                  Departure: {search.pickupDate} at {search.pickupTime}
+              {/* META INFO ROW: Trip Type | Date | Time */}
+              <div className="sb-trip-meta-info-row">
+                <span className="sb-trip-type-pill">
+                  <span className="sb-trip-type-icon">☍</span>
+                  {formatTripTypeName(search.tripType)}
                 </span>
-                {search.returnDate && (
-                  <>
-                    <span className="sb-meta-bullet">•</span>
-                    <span>Return: {search.returnDate}</span>
-                  </>
-                )}
+
+                <span className="sb-meta-divider">|</span>
+
+                <span className="sb-trip-meta-item">
+                  <MdCalendarMonth className="sb-meta-icon" />
+                  {search.pickupDate || "06 Aug 2026"}
+                </span>
+
+                <span className="sb-meta-divider">|</span>
+
+                <span className="sb-trip-meta-item">
+                  <MdAccessTime className="sb-meta-icon" />
+                  {search.pickupTime || "02:00 PM"}
+                </span>
               </div>
-            </section>
 
-            {/* Cab Summary Card */}
-            <section
-              className="sb-card sb-review-card"
-              aria-label="Cab Summary"
-            >
-              <div className="sb-card-header-group">
-                <div className="review-card-header">
-                  <div className="sb-title-icon-container">
-                    <MdDirectionsCar className="sb-title-icon" />
+              {/* INNER BOX: CAB SUMMARY */}
+              <div className="sb-cab-summary-inner-box">
+                {/* Cab Summary Header */}
+                <div className="sb-cab-summary-header">
+                  <div className="sb-cab-summary-title-group">
+                    <div className="sb-cab-icon-badge">
+                      <MdDirectionsCar />
+                    </div>
+                    <div className="sb-cab-title-wrapper">
+                      <h3>Cab Summary</h3>
+                      <span className="sb-cab-title-underline"></span>
+                    </div>
                   </div>
-                  <div className="sb-card-header-meta">
-                    <h2 className="sb-card-title">Cab summary</h2>
-                  </div>
-                </div>
 
-                <div className="sb-review-assign-driver-box">
-                  <label className="sb-review-assign-driver-checkbox-label">
+                  <label className="sb-cab-apply-offer-checkbox">
                     <input
                       type="checkbox"
-                      className="sb-review-assign-driver-checkbox"
                       checked={assignDriverChecked}
                       onChange={(e) => handleToggleAssignDriver(e.target.checked)}
                     />
                     <span>Assign Driver &amp; Print Voucher</span>
                   </label>
                 </div>
-              </div>
 
-              <div className="sb-review-cab-row-content">
-                <div className="sb-review-cab-img-wrapper">
-                  {cab?.image && <img src={cab.image} alt={cab.name || "Cab"} />}
+                {/* {assignDriverChecked && (
+                  <div className="sb-assigned-driver-card-banner">
+                    <div className="sb-driver-details-left">
+                      <div className="sb-driver-avatar">
+                        <MdPerson />
+                      </div>
+                      <div className="sb-driver-meta-text">
+                        <div className="sb-driver-name-row">
+                          <strong>{defaultDriver.name}</strong>
+                          <span className="sb-driver-rating-badge">★ {defaultDriver.rating}</span>
+                        </div>
+                        <p>{defaultDriver.phone} &bull; {defaultDriver.trips} Trips Completed</p>
+                      </div>
+                    </div>
+
+                    
+                  </div>
+                )} */}
+
+                {/* Main Cab Content Row */}
+                <div className="sb-cab-main-content-row">
+                  {/* Left Car Image */}
+                  <div className="sb-cab-photo-wrapper">
+                    <img
+                      src={
+                        cab?.image ||
+                        "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&auto=format&fit=crop&q=80"
+                      }
+                      alt={cab?.name || "Cab"}
+                    />
+                  </div>
+
+                  {/* Middle Car Info */}
+                  <div className="sb-cab-info-column">
+                    <div className="sb-cab-tag-badge">
+                      <span>⭐ Best for City Rides</span>
+                    </div>
+
+                    <div className="sb-cab-title-row">
+                      <h3 className="sb-cab-model-type">{cab?.type || "Prime Sedan"}</h3>
+                      <span className="sb-cab-model-subtitle">
+                        {cab?.model || "Toyota Etios or similar"}
+                      </span>
+                    </div>
+
+                    <div className="sb-cab-specs-row">
+                      <span><MdPerson /> {cab?.seats || 4} Seats</span>
+                      <span className="sb-spec-sep">|</span>
+                      <span><MdLuggage /> {cab?.bagCapacity || 2} Bags</span>
+                      <span className="sb-spec-sep">|</span>
+                      <span><MdAcUnit /> {cab?.ac !== false ? "AC" : "Non-AC"}</span>
+                     
+                      {/* <span><MdSecurity /> Verified Driver</span> */}
+                    </div>
+
+                    {/* Inset Price/ETA Pill Bar */}
+                    
+                  </div>
+
+                  {/* Right Action Button ("Edit Trip" styled like mockup) */}
+                  <div className="sb-cab-action-column">
+                    <button
+                      type="button"
+                      className="sb-review-btn-outline-action"
+                      onClick={() => navigate("/cab-results")}
+                    >
+                      Edit Trip
+                    </button>
+                  </div>
                 </div>
-                <div className="sb-review-cab-details">
-                  <h3 className="sb-review-cab-name">
-                    {cab?.type || ""}{" "}
-                    <span className="sb-review-cab-model-divider">-</span>{" "}
-                    <span className="sb-review-cab-model-name">
-                      {cab?.model || ""}
-                    </span>
-                  </h3>
-                  <div className="sb-review-cab-specs-inline">
-                    <span>
-                      <MdPerson className="sb-review-spec-inline-icon" />{" "}
-                      {cab?.seats || 4} Seats
-                    </span>
-                    <span className="sb-review-spec-separator">•</span>
-                    <span>
-                      <MdAcUnit className="sb-review-spec-inline-icon" />{" "}
-                      {cab?.ac ? "AC" : "Non-AC"}
-                    </span>
+
+                {/* Bottom Feature Badges Bar */}
+                <div className="sb-cab-features-bottom-bar">
+                  <div className="sb-feature-item">
+                    <div className="sb-feature-icon-circle">
+                      <MdSecurity />
+                    </div>
+                    <div className="sb-feature-text">
+                      <strong>Free Cancellation</strong>
+                      <p>Up to 2 hrs before pickup</p>
+                    </div>
+                  </div>
+
+                  <div className="sb-feature-item">
+                    <div className="sb-feature-icon-circle">
+                      <MdPhone />
+                    </div>
+                    <div className="sb-feature-text">
+                      <strong>24/7 Support</strong>
+                      <p>We're here to help</p>
+                    </div>
+                  </div>
+
+                  <div className="sb-feature-item">
+                    <div className="sb-feature-icon-circle">
+                      <MdReceipt />
+                    </div>
+                    <div className="sb-feature-text">
+                      <strong>No Hidden Charges</strong>
+                      <p>Transparent pricing</p>
+                    </div>
+                  </div>
+
+                  <div className="sb-feature-item">
+                    <div className="sb-feature-icon-circle">
+                      <MdCheckCircle />
+                    </div>
+                    <div className="sb-feature-text">
+                      <strong>Top Rated Drivers</strong>
+                      <p>4.8 ★ average rating</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </section>
+
+            {/* Cab Summary Card */}
+           
 
             {/* Upgraded Rider Details Summary Card */}
             {/* Upgraded Rider Details Summary Card */}

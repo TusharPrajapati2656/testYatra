@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   MdSecurity,
   MdCurrencyRupee,
@@ -53,23 +53,88 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
 
   const genderOptions = ["Male", "Female", "Other"];
   const navigate = useNavigate();
+  const location = useLocation();
 
   const effectiveCabBooking = useMemo(() => {
-    if (cabBooking?.cab) return cabBooking;
+    if (location.state?.cab || location.state?.tripType) return location.state;
+    if (cabBooking?.cab || cabBooking?.tripType) return cabBooking;
     try {
-      const stored = sessionStorage.getItem("yt_cab_booking");
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed?.cab) return parsed;
+      const storedBooking = sessionStorage.getItem("yt_cab_booking");
+      if (storedBooking) {
+        const parsed = JSON.parse(storedBooking);
+        if (parsed?.cab || parsed?.tripType) return parsed;
+      }
+      const storedSearch = sessionStorage.getItem("yt_cab_search");
+      if (storedSearch) {
+        const parsedSearch = JSON.parse(storedSearch);
+        if (parsedSearch) return { search: parsedSearch, tripType: parsedSearch.tripType };
       }
     } catch { }
     return cabBooking;
-  }, [cabBooking]);
+  }, [location.state, cabBooking]);
 
   const currentRider = rider || defaultRider;
   const cab = effectiveCabBooking?.cab;
-  const activeTripTypeId = effectiveCabBooking?.backendRequest?.tripType || (effectiveCabBooking?.tripType === "round-trip" ? 2 : 1);
+  const activeTripTypeId = useMemo(() => {
+    const raw =
+      effectiveCabBooking?.backendRequest?.tripType ||
+      effectiveCabBooking?.tripType ||
+      effectiveCabBooking?.search?.tripType ||
+      effectiveCabBooking?.cab?.tripType;
+
+    if (typeof raw === "number") return raw;
+    if (typeof raw === "string") {
+      const lower = raw.toLowerCase();
+      if (lower.includes("round")) return 2;
+      if (lower.includes("rental") || lower.includes("hourly") || lower.includes("local")) return 3;
+      if (lower.includes("airport")) return 4;
+      if (lower.includes("outstation")) return 5;
+    }
+    return 1;
+  }, [effectiveCabBooking]);
+
   const [selectedTripTypeId, setSelectedTripTypeId] = useState(activeTripTypeId);
+
+  // Resolve Pickup & Drop location details for timeline
+  const pickupCity = useMemo(() => {
+    return (
+      effectiveCabBooking?.backendRequest?.routes?.[0]?.source?.name ||
+      effectiveCabBooking?.pickup ||
+      effectiveCabBooking?.from ||
+      effectiveCabBooking?.search?.pickup ||
+      effectiveCabBooking?.search?.from ||
+      effectiveCabBooking?.cab?.pickup ||
+      "New Delhi"
+    );
+  }, [effectiveCabBooking]);
+
+  const pickupAddress = useMemo(() => {
+    return (
+      effectiveCabBooking?.backendRequest?.routes?.[0]?.source?.address ||
+      effectiveCabBooking?.pickupAddress ||
+      `${pickupCity}, India`
+    );
+  }, [effectiveCabBooking, pickupCity]);
+
+  const dropCity = useMemo(() => {
+    return (
+      effectiveCabBooking?.backendRequest?.routes?.[0]?.destination?.name ||
+      effectiveCabBooking?.drop ||
+      effectiveCabBooking?.to ||
+      effectiveCabBooking?.search?.drop ||
+      effectiveCabBooking?.search?.to ||
+      effectiveCabBooking?.cab?.drop ||
+      "Agra"
+    );
+  }, [effectiveCabBooking]);
+
+  const dropAddress = useMemo(() => {
+    return (
+      effectiveCabBooking?.backendRequest?.routes?.[0]?.destination?.address ||
+      effectiveCabBooking?.dropAddress ||
+      `${dropCity}, India`
+    );
+  }, [effectiveCabBooking, dropCity]);
 
   useEffect(() => {
     if (activeTripTypeId) {
@@ -85,33 +150,47 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
     () => [
       { id: 1, key: "one-way", title: "One Way", icon: <MdDirectionsCar /> },
       { id: 2, key: "round-trip", title: "Round Trip", icon: <MdCalendarMonth /> },
-      { id: 3, key: "airport", title: "Airport Transfer", icon: <MdFlightLand /> },
-      { id: 4, key: "rental", title: "Local Rental", icon: <MdLocalTaxi /> },
+      { id: 3, key: "rental", title: "Hourly Rental", icon: <MdLocalTaxi /> },
+      { id: 4, key: "airport", title: "Airport Transfer", icon: <MdFlightLand /> },
       { id: 5, key: "outstation", title: "Outstation", icon: <MdLocationOn /> },
     ],
     []
   );
 
-  const selectedTrip = useMemo(() => {
-    const rawType =
-      effectiveCabBooking?.backendRequest?.tripType ||
-      effectiveCabBooking?.tripType ||
-      effectiveCabBooking?.cab?.tripType ||
+  const displayTripTypeTitle = useMemo(() => {
+    const raw =
       selectedTripTypeId ||
+      effectiveCabBooking?.tripType ||
+      effectiveCabBooking?.search?.tripType ||
+      effectiveCabBooking?.backendRequest?.tripType ||
+      effectiveCabBooking?.cab?.tripType ||
       1;
 
-    if (typeof rawType === "number") {
-      return tripTypes.find((t) => t.id === rawType) || tripTypes[0];
+    if (raw === 1 || raw === "1" || raw === "one-way" || raw === "one") return "One Way";
+    if (raw === 2 || raw === "2" || raw === "round-trip" || raw === "round") return "Round Trip";
+    if (raw === 3 || raw === "3" || raw === "rental" || raw === "hourly" || raw === "local") return "Hourly Rental";
+    if (raw === 4 || raw === "4" || raw === "airport") return "Airport Transfer";
+    if (raw === 5 || raw === "5" || raw === "outstation") return "Outstation";
+
+    if (typeof raw === "string") {
+      return raw
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, (char) => char.toUpperCase());
     }
-    if (typeof rawType === "string") {
-      const lower = rawType.toLowerCase();
-      if (lower.includes("round")) return tripTypes[1];
-      if (lower.includes("airport")) return tripTypes[2];
-      if (lower.includes("rental") || lower.includes("hourly")) return tripTypes[3];
-      if (lower.includes("outstation")) return tripTypes[4];
-    }
-    return tripTypes[0];
-  }, [effectiveCabBooking, selectedTripTypeId, tripTypes]);
+    return "One Way";
+  }, [selectedTripTypeId, effectiveCabBooking]);
+
+  const selectedTrip = useMemo(() => {
+    const found = tripTypes.find((t) => t.title.toLowerCase() === displayTripTypeTitle.toLowerCase());
+    if (found) return found;
+
+    return {
+      id: 99,
+      key: displayTripTypeTitle.toLowerCase().replace(/\s+/g, "-"),
+      title: displayTripTypeTitle,
+      icon: <MdDirectionsCar />,
+    };
+  }, [displayTripTypeTitle, tripTypes]);
 
   const modalTabs = [
     { key: "cabDetail", label: "Cab Details", icon: <MdDirectionsCar /> },
@@ -453,8 +532,8 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
         <div className="sb-rider-timeline-item">
           <div className="sb-rider-node sb-rider-node-start"></div>
           <div className="sb-rider-timeline-text">
-            <h6>{cabBooking?.backendRequest?.routes?.[0]?.source?.name || ""}</h6>
-            <p>{cabBooking?.backendRequest?.routes?.[0]?.source?.address || ""}</p>
+            <h6>{pickupCity}</h6>
+            <p>{pickupAddress}</p>
           </div>
         </div>
         <div className="sb-rider-timeline-connector"></div>
@@ -463,8 +542,8 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
             <MdLocationOn className="sb-rider-node-marker" />
           </div>
           <div className="sb-rider-timeline-text">
-            <h6>{cabBooking?.backendRequest?.routes?.[0]?.destination?.name || ""}</h6>
-            <p>{cabBooking?.backendRequest?.routes?.[0]?.destination?.address || ""}</p>
+            <h6>{dropCity}</h6>
+            <p>{dropAddress}</p>
           </div>
         </div>
       </div>
@@ -548,9 +627,9 @@ export default function RiderDetails({ cabBooking, rider, setRider }) {
               <div className="sb-rider-cab-info">
                 <h3>{cabDetails.name}</h3>
                 <div className="sb-rider-trip-badge-sm">
-                <span className="sb-rider-trip-badge-icon">{selectedTrip.icon}</span>
-                <span>{selectedTrip.title}</span>
-              </div>
+                  <span className="sb-rider-trip-badge-icon">{selectedTrip.icon}</span>
+                  <span>{displayTripTypeTitle}</span>
+                </div>
                 <div className="sb-rider-cab-specs-inline">
                   <span><MdAirlineSeatReclineNormal /> {cabDetails.seats}</span>
                   <span><MdLuggage /> {cabDetails.luggage}</span>

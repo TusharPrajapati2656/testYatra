@@ -21,24 +21,20 @@
   font-weight: 700;
   color: #0f172a;
   margin: 0;
+  text-transform: capitalize;
 }
 
 /* Floating Carousel Controls for Cab Fleet Track */
 .cab-fleet__carousel-wrapper {
   position: relative;
   width: 100%;
-  /* Room for the floating arrow circles (4.6rem) so they sit clear of the
-     cards instead of overlapping the first/last card in the track —
-     absolutely-positioned .cab-fleet__controls ignores this wrapper's own
-     padding, so it must be >= the arrow diameter to actually clear it. */
-  padding: 0 5rem;
 }
 
 .cab-fleet__controls {
   position: absolute;
   top: 50%;
-  left: 0;
-  right: 0;
+  left: -2.3rem;
+  right: -2.3rem;
   transform: translateY(-50%);
   z-index: 10;
   pointer-events: none;
@@ -65,6 +61,14 @@
   transition: all 0.25s ease;
 }
 
+.cab-fleet__arrow--prev {
+  margin-left: 0;
+}
+
+.cab-fleet__arrow--next {
+  margin-right: 0;
+}
+
 .cab-fleet__arrow:hover {
   background: #2563eb;
   color: #ffffff;
@@ -75,10 +79,10 @@
 
 .cab-fleet__track {
   display: flex;
-  gap: 16px;
+  /* gap: 16px; */
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding: 10px 4px 20px;
+  /* padding: 10px 4px 20px; */
   /* Scrollbar hide for smooth UI */
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none;  /* IE and Edge */
@@ -118,9 +122,9 @@
     flex: 0 0 100%;
   }
 
-  /* Smaller arrows + gutter so they don't eat too much of a narrow track */
-  .cab-fleet__carousel-wrapper {
-    padding: 0 3rem;
+  .cab-fleet__controls {
+    left: -1.4rem;
+    right: -1.4rem;
   }
   .cab-fleet__arrow {
     width: 2.8rem;
@@ -510,10 +514,12 @@
 
 .cab-sightseeing__track {
   display: flex;
+  align-items: stretch;
   gap: 1.8rem;
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding: 0.5rem 0.4rem 1.6rem 0.4rem;
+  padding: 0.8rem 0.4rem 1.8rem 0.4rem;
+  margin: 0;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -526,14 +532,17 @@
 .sightseeing-card {
   flex: 0 0 290px;
   max-width: 290px;
+  align-self: stretch;
   background: #ffffff;
-  border:  2px solid #dbeafe;
+  border: 2px solid #dbeafe;
   border-radius: 0.4rem;
   overflow: hidden;
   box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -562,12 +571,13 @@
 }
 
 .sightseeing-card__body {
-  padding: 1.6rem 1.6rem 1.8rem 1.6rem;
+  padding: 1.6rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  flex-grow: 1;
+  flex: 1 1 auto;
+  box-sizing: border-box;
 }
 
 .sightseeing-card__title {
@@ -584,10 +594,11 @@
   color: #334155;
   line-height: 1.5;
   margin: 0 0 1.8rem 0;
-  flex-grow: 1;
+  flex: 1 1 auto;
 }
 
 .sightseeing-card__btn {
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;

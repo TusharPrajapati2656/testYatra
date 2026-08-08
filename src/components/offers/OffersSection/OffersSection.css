@@ -37,8 +37,8 @@
 }
 
 .offers-section__title {
-  font-size: 2.4rem;
-  font-weight: 800;
+  font-size: 1.6rem;
+  font-weight: 700;
   color: var(--color-primary-dark);
   margin: 0;
   line-height: 1.15;
@@ -76,7 +76,7 @@
 .offers-section__tab-btn {
   background: none;
   border: none;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 600;
   color: #7a7a7a;
   padding: 1.2rem 0;

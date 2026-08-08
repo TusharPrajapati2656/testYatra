@@ -6,6 +6,7 @@ import { Calendar } from "./common/SearchFields";
 import PopularSuggestions from "./common/popular/PopularSuggestions";
 
 
+import { getLiveCurrentLocation, searchLiveCities } from "../../services/cityService";
 import {
   cabLocations,
   cabPopularRoutes,
@@ -99,6 +100,8 @@ export default function CabSearchBar({
 
   const [pickupQuery, setPickupQuery] = useState("");
   const [dropQuery, setDropQuery] = useState("");
+  const [livePickupCities, setLivePickupCities] = useState([]);
+  const [liveDropCities, setLiveDropCities] = useState([]);
   const [showPickupDropdown, setShowPickupDropdown] = useState(false);
   const [showDropDropdown, setShowDropDropdown] = useState(false);
   const [showPickupCalendar, setShowPickupCalendar] = useState(false);
@@ -174,31 +177,86 @@ export default function CabSearchBar({
     }
   };
 
-  const filteredPickupOptions = useMemo(
-    () =>
-      cabLocations.filter((location) => {
-        const matchesQuery = location.toLowerCase().includes(pickupQuery.toLowerCase());
-        if (tripType === "airport") {
-          const isAirport = location.toLowerCase().includes("airport");
-          return matchesQuery && (airportTransferType === "pickup" ? isAirport : !isAirport);
-        }
-        return matchesQuery;
-      }),
-    [pickupQuery, tripType, airportTransferType, pickup, drop],
-  );
+  const [isDetectingGps, setIsDetectingGps] = useState(false);
 
-  const filteredDropOptions = useMemo(
-    () =>
-      cabLocations.filter((location) => {
-        const matchesQuery = location.toLowerCase().includes(dropQuery.toLowerCase());
-        if (tripType === "airport") {
-          const isAirport = location.toLowerCase().includes("airport");
-          return matchesQuery && (airportTransferType === "drop" ? isAirport : !isAirport);
-        }
-        return matchesQuery;
-      }),
-    [dropQuery, tripType, airportTransferType, pickup, drop],
-  );
+  const handleUseCurrentLocation = async (targetField = "pickup") => {
+    setIsDetectingGps(true);
+    try {
+      const loc = await getLiveCurrentLocation();
+      if (targetField === "pickup") {
+        setPickup(loc.city || loc.label);
+        setShowPickupDropdown(false);
+      } else {
+        setDrop(loc.city || loc.label);
+        setShowDropDropdown(false);
+      }
+      setError("");
+    } catch (err) {
+      setError("Unable to detect current GPS location. Please type location.");
+    } finally {
+      setIsDetectingGps(false);
+    }
+  };
+
+  useEffect(() => {
+    let active = true;
+    const q = pickupQuery.trim();
+    if (q.length < 2) {
+      setLivePickupCities([]);
+      return;
+    }
+    const timer = setTimeout(() => {
+      searchLiveCities(q).then((res) => {
+        if (active) setLivePickupCities(res.map((item) => item.label));
+      });
+    }, 200);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [pickupQuery]);
+
+  useEffect(() => {
+    let active = true;
+    const q = dropQuery.trim();
+    if (q.length < 2) {
+      setLiveDropCities([]);
+      return;
+    }
+    const timer = setTimeout(() => {
+      searchLiveCities(q).then((res) => {
+        if (active) setLiveDropCities(res.map((item) => item.label));
+      });
+    }, 200);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [dropQuery]);
+
+  const filteredPickupOptions = useMemo(() => {
+    const combined = Array.from(new Set([...livePickupCities, ...cabLocations]));
+    return combined.filter((location) => {
+      const matchesQuery = location.toLowerCase().includes(pickupQuery.toLowerCase());
+      if (tripType === "airport") {
+        const isAirport = location.toLowerCase().includes("airport");
+        return matchesQuery && (airportTransferType === "pickup" ? isAirport : !isAirport);
+      }
+      return matchesQuery;
+    });
+  }, [pickupQuery, livePickupCities, tripType, airportTransferType]);
+
+  const filteredDropOptions = useMemo(() => {
+    const combined = Array.from(new Set([...liveDropCities, ...cabLocations]));
+    return combined.filter((location) => {
+      const matchesQuery = location.toLowerCase().includes(dropQuery.toLowerCase());
+      if (tripType === "airport") {
+        const isAirport = location.toLowerCase().includes("airport");
+        return matchesQuery && (airportTransferType === "drop" ? isAirport : !isAirport);
+      }
+      return matchesQuery;
+    });
+  }, [dropQuery, liveDropCities, tripType, airportTransferType]);
 
   const handleSwap = () => {
     setPickup(drop);
@@ -340,30 +398,43 @@ export default function CabSearchBar({
           </div>
           {showPickupDropdown && (
             <div className="csb-dropdown">
+              <div
+                className="csb-dropdown-item"
+                style={{ color: "#2563eb", fontWeight: 600, borderBottom: "1px solid #f1f5f9", gap: "0.5rem" }}
+                onClick={() => handleUseCurrentLocation("pickup")}
+              >
+                <i className="bi bi-crosshair" aria-hidden="true" style={{ fontSize: "1rem" }} />
+                {isDetectingGps ? "Detecting GPS live location..." : "📍 Use current location (GPS)"}
+              </div>
               <input
                 autoFocus
                 className="csb-dropdown-input"
-                placeholder="Search pickup location..."
+                placeholder="Type any city, station or airport..."
                 value={pickupQuery}
                 onChange={(event) => setPickupQuery(event.target.value)}
               />
               {filteredPickupOptions.length === 0 && (
                 <div className="csb-dropdown-empty">No matching locations</div>
               )}
-              {filteredPickupOptions.map((location) => (
-                <div
-                  key={location}
-                  className="csb-dropdown-item"
-                  onClick={() => {
-                    setPickup(location);
-                    setShowPickupDropdown(false);
-                    setError("");
-                  }}
-                >
-                  <i className="bi bi-geo-alt-fill" aria-hidden="true" />
-                  {location}
-                </div>
-              ))}
+              {filteredPickupOptions.map((location) => {
+                const isAirport = location.toLowerCase().includes("airport");
+                const isStation = location.toLowerCase().includes("station") || location.toLowerCase().includes("railway");
+                const iconClass = isAirport ? "bi bi-airplane-fill" : isStation ? "bi bi-train-front-fill" : "bi bi-geo-alt-fill";
+                return (
+                  <div
+                    key={location}
+                    className="csb-dropdown-item"
+                    onClick={() => {
+                      setPickup(location);
+                      setShowPickupDropdown(false);
+                      setError("");
+                    }}
+                  >
+                    <i className={iconClass} aria-hidden="true" style={{ color: isAirport ? "#0284c7" : isStation ? "#d97706" : "#475569" }} />
+                    <span>{location}</span>
+                  </div>
+                );
+              })}
             </div>
           )}
           {/* SWAP BUTTON */}
@@ -385,7 +456,7 @@ export default function CabSearchBar({
             <div className="common-field-inner">
               <div className="csb-field-label">Rental package</div>
               <select
-                class="csb-big-value"
+                className="csb-big-value"
                 value={rentalPackage}
                 onChange={(event) => setRentalPackage(event.target.value)}
               >
@@ -418,10 +489,18 @@ export default function CabSearchBar({
             </div>
             {showDropDropdown && (
               <div className="csb-dropdown">
+                <div
+                  className="csb-dropdown-item"
+                  style={{ color: "#2563eb", fontWeight: 600, borderBottom: "1px solid #f1f5f9", gap: "0.5rem" }}
+                  onClick={() => handleUseCurrentLocation("drop")}
+                >
+                  <i className="bi bi-crosshair" aria-hidden="true" style={{ fontSize: "1rem" }} />
+                  {isDetectingGps ? "Detecting GPS live location..." : "📍 Use current location (GPS)"}
+                </div>
                 <input
                   autoFocus
                   className="csb-dropdown-input"
-                  placeholder="Search drop location..."
+                  placeholder="Type any city, station or airport..."
                   value={dropQuery}
                   onChange={(event) => setDropQuery(event.target.value)}
                 />
@@ -430,20 +509,25 @@ export default function CabSearchBar({
                     No matching locations
                   </div>
                 )}
-                {filteredDropOptions.map((location) => (
-                  <div
-                    key={location}
-                    className="csb-dropdown-item"
-                    onClick={() => {
-                      setDrop(location);
-                      setShowDropDropdown(false);
-                      setError("");
-                    }}
-                  >
-                    <i className="bi bi-geo-alt-fill" aria-hidden="true" />
-                    {location}
-                  </div>
-                ))}
+                {filteredDropOptions.map((location) => {
+                  const isAirport = location.toLowerCase().includes("airport");
+                  const isStation = location.toLowerCase().includes("station") || location.toLowerCase().includes("railway");
+                  const iconClass = isAirport ? "bi bi-airplane-fill" : isStation ? "bi bi-train-front-fill" : "bi bi-geo-alt-fill";
+                  return (
+                    <div
+                      key={location}
+                      className="csb-dropdown-item"
+                      onClick={() => {
+                        setDrop(location);
+                        setShowDropDropdown(false);
+                        setError("");
+                      }}
+                    >
+                      <i className={iconClass} aria-hidden="true" style={{ color: isAirport ? "#0284c7" : isStation ? "#d97706" : "#475569" }} />
+                      <span>{location}</span>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -557,20 +641,20 @@ export default function CabSearchBar({
 
       {/* POPULAR ROUTES + SEARCH */}
       <div className="csb-popular-row">
-        <PopularSuggestions
-          label="Popular"
-          items={cabPopularRoutes}
-          variant="card"
-          getKey={(route, i) => i}
-          getLabel={(route) => `${route.fromName} → ${route.toName}`}
-          getSubtitle={(route) => route.subText}
-          getIcon={(route) => route.image}
-          onSelect={(route) => {
-            setPickup(route.pickup);
-            setDrop(route.drop);
-            setError("");
-          }}
-        />
+          <PopularSuggestions
+            label="Popular"
+            items={cabPopularRoutes}
+            variant="card"
+            getKey={(route, i) => i}
+            getLabel={(route) => `${route.fromName} → ${route.toName}`}
+            getSubtitle={(route) => route.subText}
+            getIcon={(route) => route.image}
+            onSelect={(route) => {
+              setPickup(route.pickup);
+              setDrop(route.drop);
+              setError("");
+            }}
+          />
 
         <div className="csb-searching-btn">
           <button

@@ -6,33 +6,14 @@ import {
   MdAccessTime,
   MdSearch,
 } from "react-icons/md";
-import api from "../../../../services/api";
+import {
+  searchLiveCities,
+  fetchCabCitiesFromApi,
+  getLiveCurrentLocation,
+  STATIC_CITIES as POPULAR_CAB_CITIES,
+} from "../../../../services/cityService";
 import { getCurrentTimeSlot } from "../../shared/cabData";
 import "./ModifySearchBar.css";
-
-const POPULAR_CAB_CITIES = [
-  { city: "New Delhi", label: "New Delhi, Delhi", state: "Delhi", type: "City" },
-  { city: "Indira Gandhi International Airport", label: "Indira Gandhi International Airport (DEL)", state: "Delhi", type: "Airport" },
-  { city: "New Delhi Railway Station", label: "New Delhi Railway Station (NDLS)", state: "Delhi", type: "Station" },
-  { city: "Gurugram", label: "Gurugram Cyber Hub, Haryana", state: "Haryana", type: "City" },
-  { city: "Noida", label: "Noida Sector 62, Uttar Pradesh", state: "Uttar Pradesh", type: "City" },
-  { city: "Agra", label: "Agra, Uttar Pradesh", state: "Uttar Pradesh", type: "City" },
-  { city: "Jaipur", label: "Jaipur, Rajasthan", state: "Rajasthan", type: "City" },
-  { city: "Chandigarh", label: "Chandigarh, Punjab", state: "Punjab", type: "City" },
-  { city: "Dehradun", label: "Dehradun, Uttarakhand", state: "Uttarakhand", type: "City" },
-  { city: "Shimla", label: "Shimla, Himachal Pradesh", state: "Himachal Pradesh", type: "City" },
-  { city: "Manali", label: "Manali, Himachal Pradesh", state: "Himachal Pradesh", type: "City" },
-  { city: "Mumbai", label: "Mumbai, Maharashtra", state: "Maharashtra", type: "City" },
-  { city: "Chhatrapati Shivaji Maharaj International Airport", label: "Chhatrapati Shivaji International Airport (BOM)", state: "Maharashtra", type: "Airport" },
-  { city: "Bangalore", label: "Bangalore, Karnataka", state: "Karnataka", type: "City" },
-  { city: "Kempegowda International Airport", label: "Kempegowda International Airport (BLR)", state: "Karnataka", type: "Airport" },
-  { city: "Hyderabad", label: "Hyderabad, Telangana", state: "Telangana", type: "City" },
-  { city: "Chennai", label: "Chennai, Tamil Nadu", state: "Tamil Nadu", type: "City" },
-  { city: "Kolkata", label: "Kolkata, West Bengal", state: "West Bengal", type: "City" },
-  { city: "Goa", label: "Goa (Dabolim / Mopa)", state: "Goa", type: "City" },
-  { city: "Pune", label: "Pune, Maharashtra", state: "Maharashtra", type: "City" },
-  { city: "Ahmedabad", label: "Ahmedabad, Gujarat", state: "Gujarat", type: "City" },
-];
 
 function CalendarPicker({ selectedDate, onChange, onClose }) {
   const initialDate = selectedDate ? new Date(selectedDate) : new Date();
@@ -153,6 +134,24 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
 
   const [fromApiCities, setFromApiCities] = useState([]);
   const [toApiCities, setToApiCities] = useState([]);
+  const [isDetectingGps, setIsDetectingGps] = useState(false);
+
+  const handleUseCurrentLocation = async (targetField = "from") => {
+    setIsDetectingGps(true);
+    try {
+      const loc = await getLiveCurrentLocation();
+      setForm((prev) => ({
+        ...prev,
+        [targetField]: loc.city || loc.label,
+      }));
+      if (targetField === "from") setShowFromDropdown(false);
+      else setShowToDropdown(false);
+    } catch {
+      // silent catch
+    } finally {
+      setIsDetectingGps(false);
+    }
+  };
 
   const fromRef = useRef(null);
   const toRef = useRef(null);
@@ -162,6 +161,9 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
       setForm((prev) => ({
         ...prev,
         ...initialValues,
+        from: initialValues.from || initialValues.pickup || prev.from || "",
+        to: initialValues.to || initialValues.drop || prev.to || "",
+        journeyDate: initialValues.journeyDate || initialValues.pickupDate || prev.journeyDate || new Date().toISOString().slice(0, 10),
         pickupTime: initialValues.pickupTime || initialValues.time || prev.pickupTime || getCurrentTimeSlot(),
         tripType: initialValues.tripType || prev.tripType || "one-way",
         returnDate: initialValues.returnDate || prev.returnDate || "",
@@ -193,54 +195,48 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Fetch API cities for 'From'
+  // Fetch Live API cities for 'From'
   useEffect(() => {
-    if (!form.from || form.from.trim().length < 2) {
+    let active = true;
+    const q = (form.from || "").trim();
+    if (q.length < 2) {
       setFromApiCities([]);
       return;
     }
-    const timer = setTimeout(async () => {
-      try {
-        const { data } = await api.get("/api/hotels/cities", { params: { query: form.from } });
-        if (data?.cities?.length) {
-          setFromApiCities(
-            data.cities.map((item) => ({
-              city: item.city_name,
-              label: `${item.city_name}, ${item.state_province || item.country || ""}`.trim(),
-              type: "City",
-            }))
-          );
+    const timer = setTimeout(() => {
+      searchLiveCities(q).then((results) => {
+        if (active) {
+          setFromApiCities(results);
         }
-      } catch {
-        setFromApiCities([]);
-      }
-    }, 250);
-    return () => clearTimeout(timer);
+      });
+    }, 200);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, [form.from]);
 
-  // Fetch API cities for 'To'
+  // Fetch Live API cities for 'To'
   useEffect(() => {
-    if (!form.to || form.to.trim().length < 2) {
+    let active = true;
+    const q = (form.to || "").trim();
+    if (q.length < 2) {
       setToApiCities([]);
       return;
     }
-    const timer = setTimeout(async () => {
-      try {
-        const { data } = await api.get("/api/hotels/cities", { params: { query: form.to } });
-        if (data?.cities?.length) {
-          setToApiCities(
-            data.cities.map((item) => ({
-              city: item.city_name,
-              label: `${item.city_name}, ${item.state_province || item.country || ""}`.trim(),
-              type: "City",
-            }))
-          );
+    const timer = setTimeout(() => {
+      searchLiveCities(q).then((results) => {
+        if (active) {
+          setToApiCities(results);
         }
-      } catch {
-        setToApiCities([]);
-      }
-    }, 250);
-    return () => clearTimeout(timer);
+      });
+    }, 200);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, [form.to]);
 
   const filteredFromCities = useMemo(() => {
@@ -311,7 +307,6 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
     }
   };
 
-  // Removed icons, simplified tab array
   const tabs = [
     { key: "one-way", label: "Outstation One-Way" },
     { key: "round-trip", label: "Outstation Round-Trip" },
@@ -348,7 +343,6 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
 
   return (
     <div className="modify-search__container">
-      {/* Dynamic Tab Bar Converted To Dropdown Functionality Without Icons */}
       <div className="modify-search__tabs-row">
         <div className="modify-search__trip-select-wrapper">
           <label htmlFor="modify-trip-type" className="modify-search__trip-label">
@@ -368,7 +362,6 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
           </select>
         </div>
 
-        {/* Add Stop Button (Only for One-Way & Round-Trip) */}
         {(form.tripType === "one-way" || form.tripType === "round-trip") && (
           <div className="modify-search__stop-toggle">
             <button
@@ -382,7 +375,6 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
         )}
       </div>
 
-      {/* Airport Sub Options */}
       {form.tripType === "airport" && (
         <div className="modify-search__airport-sub">
           <label className="modify-search__radio-label">
@@ -407,7 +399,6 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
       )}
 
       <form className={`modify-search__form ${formLayoutClass}`} onSubmit={handleSubmit}>
-        {/* FROM */}
         <div className="modify-search__field" ref={fromRef}>
           <label htmlFor="modify-from">{fromLabel}</label>
 
@@ -434,6 +425,15 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
                 <span>Select Pickup City / Location</span>
               </div>
               <ul className="modify-search__dropdown-list">
+                <li
+                  className="modify-search__dropdown-item modify-search__dropdown-item--gps"
+                  onClick={() => handleUseCurrentLocation("from")}
+                  style={{ background: "#eff6ff", borderBottom: "1px solid #dbeafe" }}
+                >
+                  <div className="modify-search__dropdown-text" style={{ color: "#2563eb", fontWeight: 700 }}>
+                    <span>📍 {isDetectingGps ? "Detecting GPS location..." : "Use current location (GPS)"}</span>
+                  </div>
+                </li>
                 {filteredFromCities.map((item, idx) => (
                   <li
                     key={idx}
@@ -454,7 +454,6 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
           )}
         </div>
 
-        {/* SWAP BUTTON */}
         {form.tripType !== "rental" && form.tripType !== "airport" && (
           <button
             type="button"
@@ -466,7 +465,6 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
           </button>
         )}
 
-        {/* TO */}
         {form.tripType !== "rental" && (
           <div className="modify-search__field" ref={toRef}>
             <label htmlFor="modify-to">{toLabel}</label>
@@ -494,6 +492,15 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
                   <span>Select Drop City / Location</span>
                 </div>
                 <ul className="modify-search__dropdown-list">
+                  <li
+                    className="modify-search__dropdown-item modify-search__dropdown-item--gps"
+                    onClick={() => handleUseCurrentLocation("to")}
+                    style={{ background: "#eff6ff", borderBottom: "1px solid #dbeafe" }}
+                  >
+                    <div className="modify-search__dropdown-text" style={{ color: "#2563eb", fontWeight: 700 }}>
+                      <span>📍 {isDetectingGps ? "Detecting GPS location..." : "Use current location (GPS)"}</span>
+                    </div>
+                  </li>
                   {filteredToCities.map((item, idx) => (
                     <li
                       key={idx}
@@ -515,7 +522,6 @@ export default function ModifySearchBar({ initialValues, onSearch }) {
           </div>
         )}
 
-        {/* STOPS DISPLAY */}
         {form.hasStop && (form.tripType === "one-way" || form.tripType === "round-trip") && (
           <div className="modify-search__field" onClick={() => setShowStopModal(true)} style={{ cursor: "pointer" }}>
             <label>Stops</label>

@@ -132,94 +132,67 @@ export default function FAQSection({ type = "cabs" }) {
       {isCab && (
         <div className="faq-routes-section">
           <div className="faq-routes-section__container">
-            {/* Top Cab Routes */}
+            {/* Top Cab Routes Carousel */}
             <div className="faq-routes-section__group">
-              <h3 className="faq-routes-section__group-title">Top Cab Routes</h3>
-              <div className="faq-routes-section__grid">
-                {cabRoutesData.topCabRoutes.map((route, index) => (
-                  <a
-                    key={index}
-                    href={`/cab-results?route=${encodeURIComponent(route)}`}
-                    className="faq-routes-section__link"
-                    onClick={(e) => handleRouteClick(e, route)}
-                  >
-                    {route}
-                  </a>
-                ))}
+              <div className="faq-routes-header-row">
+                <h3 className="faq-routes-section__group-title">
+                  <i className="bi bi-compass-fill" style={{ color: "#2563eb", marginRight: "8px" }} />
+                  Top Cab Routes
+                </h3>
+                <span className="faq-routes-subtitle">Swipe or drag to explore top routes</span>
               </div>
+              <RouteCarouselTrack
+                items={cabRoutesData.topCabRoutes}
+                iconClass="bi bi-taxi-front-fill"
+                onRouteClick={handleRouteClick}
+              />
             </div>
 
-            {/* Cab from Top Cities */}
+            {/* Cab from Top Cities Carousel */}
             <div className="faq-routes-section__group">
-              <h3 className="faq-routes-section__group-title">Cab from Top Cities</h3>
-              <div className="faq-routes-section__grid">
-                {cabRoutesData.cabFromTopCities.map((route, index) => (
-                  <a
-                    key={index}
-                    href={`/cab-results?city=${encodeURIComponent(route)}`}
-                    className="faq-routes-section__link"
-                    onClick={(e) => handleRouteClick(e, route)}
-                  >
-                    {route}
-                  </a>
-                ))}
+              <div className="faq-routes-header-row">
+                <h3 className="faq-routes-section__group-title">
+                  <i className="bi bi-geo-alt-fill" style={{ color: "#e11d48", marginRight: "8px" }} />
+                  Cab from Top Cities
+                </h3>
+                <span className="faq-routes-subtitle">Pick cabs directly from popular hubs</span>
               </div>
+              <RouteCarouselTrack
+                items={cabRoutesData.cabFromTopCities}
+                iconClass="bi bi-building-fill-check"
+                onRouteClick={handleRouteClick}
+              />
             </div>
 
-            {/* Top Airport Cab Routes */}
+            {/* Top Airport Cab Routes Carousel */}
             <div className="faq-routes-section__group">
-              <h3 className="faq-routes-section__group-title">Top Airport Cab Routes</h3>
-              <div className="faq-routes-section__grid">
-                {cabRoutesData.topAirportCabRoutes.map((route, index) => (
-                  <a
-                    key={index}
-                    href={`/cab-results?airportRoute=${encodeURIComponent(route)}`}
-                    className="faq-routes-section__link"
-                    onClick={(e) => handleRouteClick(e, route)}
-                  >
-                    {route}
-                  </a>
-                ))}
+              <div className="faq-routes-header-row">
+                <h3 className="faq-routes-section__group-title">
+                  <i className="bi bi-airplane-fill" style={{ color: "#0284c7", marginRight: "8px" }} />
+                  Top Airport Cab Routes
+                </h3>
+                <span className="faq-routes-subtitle">24x7 Guaranteed Airport Pickups & Drops</span>
               </div>
+              <RouteCarouselTrack
+                items={cabRoutesData.topAirportCabRoutes}
+                iconClass="bi bi-airplane-engines-fill"
+                onRouteClick={handleRouteClick}
+              />
             </div>
 
-            {/* Popular State Cab Services Slider */}
+            {/* Popular State Cab Services Carousel */}
             <div className="faq-routes-section__group faq-routes-section__group--slider">
-              <h3 className="faq-routes-section__group-title">Popular State Cab Services</h3>
-              <div className="faq-slider-wrapper">
-                <button
-                  type="button"
-                  className="faq-slider-arrow faq-slider-arrow--left"
-                  onClick={() => scroll("left")}
-                  aria-label="Scroll Left"
-                >
-                  <i className="bi bi-chevron-left" />
-                </button>
-                <div className="faq-slider-content" ref={scrollRef}>
-                  {stateCabsData.map((item, index) => (
-                    <div
-                      key={index}
-                      className="faq-slider-card"
-                      style={{ cursor: "pointer" }}
-                      onClick={(e) => handleRouteClick(e, item.fullName || item.state)}
-                    >
-                      <div className="faq-slider-img-wrap">
-                        <img src={item.image} alt={item.state} className="faq-slider-img" />
-                      </div>
-                      <span className="faq-slider-badge">{item.short}</span>
-                      <p className="faq-slider-name">{item.fullName}</p>
-                    </div>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  className="faq-slider-arrow faq-slider-arrow--right"
-                  onClick={() => scroll("right")}
-                  aria-label="Scroll Right"
-                >
-                  <i className="bi bi-chevron-right" />
-                </button>
+              <div className="faq-routes-header-row">
+                <h3 className="faq-routes-section__group-title">
+                  <i className="bi bi-map-fill" style={{ color: "#16a34a", marginRight: "8px" }} />
+                  Popular State Cab Services
+                </h3>
+                <span className="faq-routes-subtitle">Interstate taxis across India</span>
               </div>
+              <StateCabsCarouselTrack
+                items={stateCabsData}
+                onRouteClick={handleRouteClick}
+              />
             </div>
           </div>
         </div>
@@ -492,3 +465,180 @@ const stateCabsData = [
     image: "https://images.unsplash.com/photo-1558431382-27e303142255?w=150&auto=format&fit=crop&q=60"
   }
 ];
+
+/* ==========================================================================
+   Carousel Tracks with Mouse Drag-to-Scroll & Interactive Effects
+   ========================================================================== */
+function RouteCarouselTrack({ items, iconClass, onRouteClick }) {
+  const trackRef = useRef(null);
+  const [isMouseDown, setIsMouseDown] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeftState, setScrollLeftState] = useState(0);
+
+  const scrollTrack = (direction) => {
+    if (trackRef.current) {
+      const amount = 360;
+      trackRef.current.scrollBy({
+        left: direction === "left" ? -amount : amount,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const handleMouseDown = (e) => {
+    if (!trackRef.current) return;
+    setIsMouseDown(true);
+    setStartX(e.pageX - trackRef.current.offsetLeft);
+    setScrollLeftState(trackRef.current.scrollLeft);
+  };
+
+  const handleMouseLeave = () => {
+    setIsMouseDown(false);
+  };
+
+  const handleMouseUp = () => {
+    setIsMouseDown(false);
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isMouseDown || !trackRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - trackRef.current.offsetLeft;
+    const walk = (x - startX) * 2;
+    trackRef.current.scrollLeft = scrollLeftState - walk;
+  };
+
+  return (
+    <div className="faq-routes-carousel-wrapper">
+      <button
+        type="button"
+        className="faq-routes-carousel-arrow faq-routes-carousel-arrow--left"
+        onClick={() => scrollTrack("left")}
+        aria-label="Scroll left"
+      >
+        <i className="bi bi-chevron-left" />
+      </button>
+
+      <div
+        className={`faq-routes-carousel-track ${isMouseDown ? "is-dragging" : ""}`}
+        ref={trackRef}
+        onMouseDown={handleMouseDown}
+        onMouseLeave={handleMouseLeave}
+        onMouseUp={handleMouseUp}
+        onMouseMove={handleMouseMove}
+      >
+        {items.map((route, idx) => (
+          <a
+            key={idx}
+            href={`/cab-results?route=${encodeURIComponent(route)}`}
+            className="faq-route-card-pill"
+            onClick={(e) => onRouteClick(e, route)}
+          >
+            <span className="faq-route-card-pill__icon">
+              <i className={iconClass} />
+            </span>
+            <span className="faq-route-card-pill__text">{route}</span>
+            <span className="faq-route-card-pill__arrow">
+              <i className="bi bi-arrow-right-short" />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        className="faq-routes-carousel-arrow faq-routes-carousel-arrow--right"
+        onClick={() => scrollTrack("right")}
+        aria-label="Scroll right"
+      >
+        <i className="bi bi-chevron-right" />
+      </button>
+    </div>
+  );
+}
+
+function StateCabsCarouselTrack({ items, onRouteClick }) {
+  const trackRef = useRef(null);
+  const [isMouseDown, setIsMouseDown] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeftState, setScrollLeftState] = useState(0);
+
+  const scrollTrack = (direction) => {
+    if (trackRef.current) {
+      const amount = 360;
+      trackRef.current.scrollBy({
+        left: direction === "left" ? -amount : amount,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const handleMouseDown = (e) => {
+    if (!trackRef.current) return;
+    setIsMouseDown(true);
+    setStartX(e.pageX - trackRef.current.offsetLeft);
+    setScrollLeftState(trackRef.current.scrollLeft);
+  };
+
+  const handleMouseLeave = () => {
+    setIsMouseDown(false);
+  };
+
+  const handleMouseUp = () => {
+    setIsMouseDown(false);
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isMouseDown || !trackRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - trackRef.current.offsetLeft;
+    const walk = (x - startX) * 2;
+    trackRef.current.scrollLeft = scrollLeftState - walk;
+  };
+
+  return (
+    <div className="faq-slider-wrapper">
+      <button
+        type="button"
+        className="faq-slider-arrow faq-slider-arrow--left"
+        onClick={() => scrollTrack("left")}
+        aria-label="Scroll Left"
+      >
+        <i className="bi bi-chevron-left" />
+      </button>
+
+      <div
+        className={`faq-slider-content ${isMouseDown ? "is-dragging" : ""}`}
+        ref={trackRef}
+        onMouseDown={handleMouseDown}
+        onMouseLeave={handleMouseLeave}
+        onMouseUp={handleMouseUp}
+        onMouseMove={handleMouseMove}
+      >
+        {items.map((item, index) => (
+          <div
+            key={index}
+            className="faq-slider-card"
+            style={{ cursor: "pointer" }}
+            onClick={(e) => onRouteClick(e, item.fullName || item.state)}
+          >
+            <div className="faq-slider-img-wrap">
+              <img src={item.image} alt={item.state} className="faq-slider-img" />
+            </div>
+            <span className="faq-slider-badge">{item.short}</span>
+            <p className="faq-slider-name">{item.fullName}</p>
+          </div>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        className="faq-slider-arrow faq-slider-arrow--right"
+        onClick={() => scrollTrack("right")}
+        aria-label="Scroll Right"
+      >
+        <i className="bi bi-chevron-right" />
+      </button>
+    </div>
+  );
+}
