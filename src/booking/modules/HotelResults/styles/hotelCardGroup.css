@@ -21,12 +21,7 @@
 .sb-lazy-img-shimmer {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    #f0f0f0 25%,
-    #e0e0e0 50%,
-    #f0f0f0 75%
-  );
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
   background-size: 200% 100%;
   animation: sbShimmer 1.4s ease-in-out infinite;
 }
@@ -42,6 +37,81 @@
 
 .sb-lazy-img-wrapper.is-loaded .sb-lazy-img-shimmer {
   display: none;
+}
+
+/* Carousel Chevron Buttons inside sb-lazy-img-wrapper */
+.sb-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  opacity: 0.85;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.sb-carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+  border-color: #ffffff;
+}
+
+.sb-carousel-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.sb-carousel-btn .bi {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.sb-carousel-btn--prev {
+  left: 0.8rem;
+}
+
+.sb-carousel-btn--next {
+  right: 0.8rem;
+}
+
+/* Carousel Slide Indicators */
+.sb-carousel-dots {
+  position: absolute;
+  bottom: 0.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.sb-carousel-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sb-carousel-dot.active {
+  background: #ffffff;
+  width: 1.6rem;
+  border-radius: 0.4rem;
 }
 
 /* ---------- HotelCard (desktop-first horizontal) ---------- */
@@ -226,9 +296,45 @@
 .sb-hotel-card-tags,
 .sb-hotel-card-amenities {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.6rem;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.45rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Firefox scrollbar fallback */
+@supports not selector(::-webkit-scrollbar) {
+  .sb-hotel-card-tags,
+  .sb-hotel-card-amenities {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+  }
+}
+
+/* WebKit (Chrome, Edge, Safari) custom scrollbar styling */
+.sb-hotel-card-tags::-webkit-scrollbar,
+.sb-hotel-card-amenities::-webkit-scrollbar {
+  height: 5px;
+}
+
+.sb-hotel-card-tags::-webkit-scrollbar-track,
+.sb-hotel-card-amenities::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+
+.sb-hotel-card-tags::-webkit-scrollbar-thumb,
+.sb-hotel-card-amenities::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.sb-hotel-card-tags::-webkit-scrollbar-thumb:hover,
+.sb-hotel-card-amenities::-webkit-scrollbar-thumb:hover {
+  background: #0b5ed7;
 }
 
 .sb-hotel-tag-pill {
@@ -285,7 +391,7 @@
 }
 
 .sb-hotel-current-price b {
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   color: #1a1a1a;
 }
 
@@ -415,7 +521,8 @@
   }
 
   .sb-hotel-card-amenities {
-    display: none;
+    display: flex;
+    overflow-x: auto;
   }
 }
 

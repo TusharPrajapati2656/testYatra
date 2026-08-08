@@ -14,10 +14,8 @@ import ImportantInfoCard from "./components/ImportantInfoCard";
 import WelcomeOfferCard from "./components/WelcomeOfferCard";
 import GuestDetailsForm from "./components/GuestDetailsForm";
 import SpecialRequestsCard from "./components/SpecialRequestsCard";
-import InsuranceCard from "./components/InsuranceCard";
 import PriceSummary from "./components/PriceSummary";
 import CouponPanel from "./components/CouponPanel";
-import TrustBadges from "./components/TrustBadges";
 import AddGuestModal from "./components/AddGuestModal";
 
 import "./HotelGuestDetails.css";
@@ -193,23 +191,9 @@ export default function HotelGuestDetails({
             value={specialRequest}
             onChange={setSpecialRequest}
           />
-          <InsuranceCard
-            selected={insuranceSelected}
-            onToggle={setInsuranceSelected}
-            nights={nights}
-          />
         </div>
 
         <aside className="hgd-sidebar">
-          <CouponPanel
-            couponInput={coupon.couponInput}
-            couponError={coupon.couponError}
-            appliedCoupon={coupon.appliedCoupon}
-            onInputChange={coupon.onInputChange}
-            onApplyManual={coupon.applyManual}
-            onApplyCoupon={coupon.applyCouponObj}
-            onRemove={coupon.removeCoupon}
-          />
           <PriceSummary
             expanded={priceExpanded}
             onToggle={() => setPriceExpanded((v) => !v)}
@@ -224,7 +208,15 @@ export default function HotelGuestDetails({
             continueToPayment={continueToPayment}
             formValid={guestForm.formValid}
           />
-          <TrustBadges />
+          <CouponPanel
+            couponInput={coupon.couponInput}
+            couponError={coupon.couponError}
+            appliedCoupon={coupon.appliedCoupon}
+            onInputChange={coupon.onInputChange}
+            onApplyManual={coupon.applyManual}
+            onApplyCoupon={coupon.applyCouponObj}
+            onRemove={coupon.removeCoupon}
+          />
         </aside>
       </main>
 

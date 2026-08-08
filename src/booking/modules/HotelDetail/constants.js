@@ -13,9 +13,11 @@ export const FALLBACK_IMAGES = [
 
 export const NAV_TABS = [
   { id: "overview", label: "Overview" },
+  { id: "dining", label: "Dining & Cafes" },
   { id: "rooms", label: "Rooms & Rates" },
   { id: "location", label: "Location" },
-  { id: "rules", label: "Rules & Photos" },
+  { id: "rules", label: "Rules & Policies" },
+  { id: "privacy-policies", label: "Privacy & Safety" },
   { id: "reviews", label: "Reviews" },
   { id: "similar", label: "Similar Stays" },
 ];

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { DEMO_COUPONS } from "../hotelGuestDetails";
 import "../styles/sidebar.css";
 
@@ -10,11 +11,36 @@ export default function CouponPanel({
   onApplyCoupon,
   onRemove,
 }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <div className="hgd-coupon-card">
-      <h4>
-        <i className="bi bi-ticket-perforated-fill" /> Have a coupon?
-      </h4>
+      <div
+        className="hgd-coupon-card-header"
+        onClick={() => setIsOpen((prev) => !prev)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setIsOpen((prev) => !prev);
+          }
+        }}
+      >
+        <h4>
+          <i className="bi bi-ticket-perforated-fill" /> Have a coupon?
+        </h4>
+        <button
+          type="button"
+          className="hgd-coupon-toggle-btn"
+          aria-label={isOpen ? "Hide coupons" : "Show coupons"}
+        >
+          <i className={`bi ${isOpen ? "bi-chevron-up" : "bi-chevron-down"}`} />
+        </button>
+      </div>
+
+      {isOpen && (
+        <div className="hgd-coupon-card-body">
 
       <div className="hgd-coupon-input-row">
         <input
@@ -89,6 +115,8 @@ export default function CouponPanel({
           );
         })}
       </div>
+    </div>
+  )}
     </div>
   );
 }

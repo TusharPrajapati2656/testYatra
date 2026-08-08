@@ -6,7 +6,7 @@ export default function OverviewSection({
 }) {
   return (
     <div className="sb-hd-overview-main">
-      <article className="sb-hd-block">
+      <article>
         <div className="sb-hd-section-header">
           <h3 className="sb-hd-title">Property Overview</h3>
         </div>
@@ -22,22 +22,6 @@ export default function OverviewSection({
           <i className={`bi bi-chevron-${isDescExpanded ? "up" : "down"}`} />
         </button>
       </article>
-
-      <div className="sb-hd-perks-banner">
-        {[
-          { icon: "bi-wifi", title: "Free Wi-Fi", sub: "High-speed throughout" },
-          { icon: "bi-water", title: "Infinity Pool", sub: "Rooftop access" },
-          { icon: "bi-cup-hot-fill", title: "Breakfast", sub: "Included options" },
-        ].map((p) => (
-          <div key={p.title} className="sb-hd-perk-item">
-            <i className={`bi ${p.icon}`} />
-            <div>
-              <strong>{p.title}</strong>
-              <small>{p.sub}</small>
-            </div>
-          </div>
-        ))}
-      </div>
 
       <div className="sb-hd-grid-2">
         <div
@@ -55,13 +39,6 @@ export default function OverviewSection({
             </span>
           </div>
           <p>Signature experiences that define this property.</p>
-          <div className="sb-hd-tags-preview">
-            {hotel.highlights?.map((h, i) => (
-              <span key={i} className="sb-hd-pill">
-                <i className="bi bi-sparkles" /> {h.title}
-              </span>
-            ))}
-          </div>
         </div>
 
         <div
@@ -79,17 +56,10 @@ export default function OverviewSection({
             </span>
           </div>
           <p>From sunrise yoga to sunset yacht cruises.</p>
-          <div className="sb-hd-tags-preview">
-            {hotel.activities?.map((a, i) => (
-              <span key={i} className="sb-hd-pill">
-                <i className="bi bi-pin-map" /> {a.title}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
 
-      <article className="sb-hd-block">
+      <article>
         <div className="sb-hd-block-header">
           <h3>Key Amenities</h3>
         </div>
@@ -98,28 +68,6 @@ export default function OverviewSection({
             <span key={item} className="sb-amenity-chip">
               <i className="bi bi-check-circle-fill" /> {item}
             </span>
-          ))}
-        </div>
-      </article>
-
-      <article className="sb-hd-block">
-        <div className="sb-hd-block-header">
-          <h3>In-House Dining & Cafes</h3>
-        </div>
-        <div className="sb-hd-dining-grid">
-          {hotel.dining?.map((d, i) => (
-            <div key={i} className="sb-hd-dining-card">
-              <div className="sb-hd-dining-icon">
-                <i className="bi bi-cup-hot-fill" />
-              </div>
-              <div className="sb-hd-dining-details">
-                <h4>{d.name}</h4>
-                <p>{d.cuisine}</p>
-                <span className="sb-hd-dining-time">
-                  <i className="bi bi-clock" /> {d.timing}
-                </span>
-              </div>
-            </div>
           ))}
         </div>
       </article>

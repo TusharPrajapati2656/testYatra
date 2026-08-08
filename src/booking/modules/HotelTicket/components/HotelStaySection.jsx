@@ -2,18 +2,39 @@ export default function HotelStaySection({
   hotel,
   hotelImage,
   hotelAddress,
-  guestPhone,
-  guestEmail,
+  hotelPhone,
+  hotelEmail,
   checkInDate,
   checkOutDate,
   nights,
 }) {
+  const isValidContact = (val) =>
+    Boolean(val && String(val).trim() !== "—" && String(val).trim() !== "-");
+
+  const displayPhone =
+    (isValidContact(hotelPhone) ? hotelPhone : null) ||
+    hotel?.contactNumber ||
+    hotel?.phone ||
+    hotel?.mobile ||
+    hotel?.telephone ||
+    hotel?.contactPhone ||
+    hotel?.hotelPhone ||
+    "+91 22 6789 0000";
+
+  const displayEmail =
+    (isValidContact(hotelEmail) ? hotelEmail : null) ||
+    hotel?.email ||
+    hotel?.contactEmail ||
+    hotel?.supportEmail ||
+    hotel?.hotelEmail ||
+    "reservations@grandpalace.com";
+
   return (
     <section className="ht-stay">
       <div className="ht-hotel">
-        <img src={hotelImage} alt={hotel.name} className="ht-hotel__img" />
+        <img src={hotelImage} alt={hotel?.name || "Hotel"} className="ht-hotel__img" />
         <div className="ht-hotel__body">
-          <h2>{hotel.name}</h2>
+          <h2>{hotel?.name}</h2>
           <p>
             <i className="bi bi-geo-alt-fill" aria-hidden="true" />
             {hotelAddress}
@@ -21,11 +42,11 @@ export default function HotelStaySection({
           <div className="ht-hotel__contact">
             <span>
               <i className="bi bi-telephone-fill" aria-hidden="true" />
-              {/* {guestPhone} */} 987654321
+              {displayPhone}
             </span>
             <span>
               <i className="bi bi-envelope-fill" aria-hidden="true" />
-              {/* {guestEmail}  */} xyz@gmail.com
+              {displayEmail}
             </span>
           </div>
         </div>

@@ -270,7 +270,7 @@ export const defaultSearch = {
 };
 
 // Search <-> URL query string — keeps the flight search shareable/bookmarkable
-// (from=DEL&to=BOM&departure=...), the way MakeMyTrip/Yatra encode a search
+// (from=DEL&to=BOM&departure=...), the way YatraB2B/Yatra encode a search
 // into the address bar instead of hiding it in in-memory state only.
 export const searchToParams = (search) => {
   const params = new URLSearchParams();
@@ -396,14 +396,55 @@ export const hotelList = [
       "Airport transfer available on request",
     ],
     reviews: [
-      { id: "r1", author: "Ananya R.", rating: 5, comment: "Impeccable service and a very comfortable bed. Would stay again." },
-      { id: "r2", author: "Karan M.", rating: 4, comment: "Great location for early flights, breakfast spread was excellent." },
-      { id: "r3", author: "Neha S.", rating: 5, comment: "Loved the room and the skyline view from the lounge." },
+      {
+        id: "r1",
+        author: "Ananya R.",
+        rating: 5,
+        comment:
+          "Impeccable service and a very comfortable bed. Would stay again.",
+      },
+      {
+        id: "r2",
+        author: "Karan M.",
+        rating: 4,
+        comment:
+          "Great location for early flights, breakfast spread was excellent.",
+      },
+      {
+        id: "r3",
+        author: "Neha S.",
+        rating: 5,
+        comment: "Loved the room and the skyline view from the lounge.",
+      },
     ],
     rooms: [
-      { id: "rm_001", name: "Deluxe King Room", capacity: 2, price: 5899, bedType: "King Bed", refundable: true, breakfastIncluded: true },
-      { id: "rm_002", name: "Executive Suite", capacity: 3, price: 8499, bedType: "King Bed", refundable: true, breakfastIncluded: true },
-      { id: "rm_003", name: "Twin City Room", capacity: 2, price: 5399, bedType: "Twin Beds", refundable: false, breakfastIncluded: false },
+      {
+        id: "rm_001",
+        name: "Deluxe King Room",
+        capacity: 2,
+        price: 5899,
+        bedType: "King Bed",
+        refundable: true,
+        breakfastIncluded: true,
+      },
+      {
+        id: "rm_002",
+        name: "Executive Suite",
+        capacity: 3,
+        price: 8499,
+        bedType: "King Bed",
+        refundable: true,
+        breakfastIncluded: true,
+      },
+      {
+        id: "rm_003",
+        name: "Twin City Room",
+        capacity: 2,
+        price: 5399,
+        bedType: "Twin Beds",
+        refundable: false,
+        breakfastIncluded: false,
+      },
     ],
   },
   {
@@ -433,12 +474,38 @@ export const hotelList = [
       "Late checkout available on request",
     ],
     reviews: [
-      { id: "r1", author: "Farhan I.", rating: 4, comment: "Central location, easy walk to everything in CP." },
-      { id: "r2", author: "Sana R.", rating: 4, comment: "Clean rooms and helpful front desk staff." },
+      {
+        id: "r1",
+        author: "Farhan I.",
+        rating: 4,
+        comment: "Central location, easy walk to everything in CP.",
+      },
+      {
+        id: "r2",
+        author: "Sana R.",
+        rating: 4,
+        comment: "Clean rooms and helpful front desk staff.",
+      },
     ],
     rooms: [
-      { id: "rm_004", name: "Premium City Room", capacity: 2, price: 4299, bedType: "Queen Bed", refundable: true, breakfastIncluded: false },
-      { id: "rm_005", name: "Family Room", capacity: 4, price: 6299, bedType: "Two Doubles", refundable: true, breakfastIncluded: true },
+      {
+        id: "rm_004",
+        name: "Premium City Room",
+        capacity: 2,
+        price: 4299,
+        bedType: "Queen Bed",
+        refundable: true,
+        breakfastIncluded: false,
+      },
+      {
+        id: "rm_005",
+        name: "Family Room",
+        capacity: 4,
+        price: 6299,
+        bedType: "Two Doubles",
+        refundable: true,
+        breakfastIncluded: true,
+      },
     ],
   },
   {
@@ -468,13 +535,46 @@ export const hotelList = [
       "Pets not allowed",
     ],
     reviews: [
-      { id: "r1", author: "Meera K.", rating: 5, comment: "The sea view from the suite was unbeatable. Breakfast was excellent too." },
-      { id: "r2", author: "Arjun S.", rating: 4, comment: "Great location, rooms are a little compact but very charming." },
-      { id: "r3", author: "Priya D.", rating: 5, comment: "Best stay in Mumbai so far, will return." },
+      {
+        id: "r1",
+        author: "Meera K.",
+        rating: 5,
+        comment:
+          "The sea view from the suite was unbeatable. Breakfast was excellent too.",
+      },
+      {
+        id: "r2",
+        author: "Arjun S.",
+        rating: 4,
+        comment:
+          "Great location, rooms are a little compact but very charming.",
+      },
+      {
+        id: "r3",
+        author: "Priya D.",
+        rating: 5,
+        comment: "Best stay in Mumbai so far, will return.",
+      },
     ],
     rooms: [
-      { id: "rm_006", name: "Executive Suite", capacity: 3, price: 7499, bedType: "King Bed", refundable: true, breakfastIncluded: true },
-      { id: "rm_007", name: "Sea View Deluxe", capacity: 2, price: 8999, bedType: "Queen Bed", refundable: true, breakfastIncluded: true },
+      {
+        id: "rm_006",
+        name: "Executive Suite",
+        capacity: 3,
+        price: 7499,
+        bedType: "King Bed",
+        refundable: true,
+        breakfastIncluded: true,
+      },
+      {
+        id: "rm_007",
+        name: "Sea View Deluxe",
+        capacity: 2,
+        price: 8999,
+        bedType: "Queen Bed",
+        refundable: true,
+        breakfastIncluded: true,
+      },
     ],
   },
   {
@@ -504,12 +604,39 @@ export const hotelList = [
       "Pet friendly on request",
     ],
     reviews: [
-      { id: "r1", author: "Rohan D.", rating: 4, comment: "Loved the pool. Beach is a two minute walk from the resort." },
-      { id: "r2", author: "Isha V.", rating: 5, comment: "Great value for the location, staff arranged a scooter for us." },
+      {
+        id: "r1",
+        author: "Rohan D.",
+        rating: 4,
+        comment: "Loved the pool. Beach is a two minute walk from the resort.",
+      },
+      {
+        id: "r2",
+        author: "Isha V.",
+        rating: 5,
+        comment:
+          "Great value for the location, staff arranged a scooter for us.",
+      },
     ],
     rooms: [
-      { id: "rm_008", name: "Garden Balcony Room", capacity: 2, price: 5199, bedType: "Queen Bed", refundable: true, breakfastIncluded: true },
-      { id: "rm_009", name: "Poolside Cabana", capacity: 4, price: 7899, bedType: "Two Doubles", refundable: false, breakfastIncluded: true },
+      {
+        id: "rm_008",
+        name: "Garden Balcony Room",
+        capacity: 2,
+        price: 5199,
+        bedType: "Queen Bed",
+        refundable: true,
+        breakfastIncluded: true,
+      },
+      {
+        id: "rm_009",
+        name: "Poolside Cabana",
+        capacity: 4,
+        price: 7899,
+        bedType: "Two Doubles",
+        refundable: false,
+        breakfastIncluded: true,
+      },
     ],
   },
   {
@@ -540,13 +667,45 @@ export const hotelList = [
       "Pets not allowed",
     ],
     reviews: [
-      { id: "r1", author: "Meera K.", rating: 5, comment: "Stunning courtyard and warm staff, breakfast was excellent." },
-      { id: "r2", author: "Arjun S.", rating: 4, comment: "Great location, rooms are a little compact but very charming." },
-      { id: "r3", author: "Priya D.", rating: 5, comment: "Best stay in Jaipur so far, will return." },
+      {
+        id: "r1",
+        author: "Meera K.",
+        rating: 5,
+        comment: "Stunning courtyard and warm staff, breakfast was excellent.",
+      },
+      {
+        id: "r2",
+        author: "Arjun S.",
+        rating: 4,
+        comment:
+          "Great location, rooms are a little compact but very charming.",
+      },
+      {
+        id: "r3",
+        author: "Priya D.",
+        rating: 5,
+        comment: "Best stay in Jaipur so far, will return.",
+      },
     ],
     rooms: [
-      { id: "rm_010", name: "Royal Courtyard Room", capacity: 2, price: 6399, bedType: "Queen Bed", refundable: true, breakfastIncluded: true },
-      { id: "rm_011", name: "Heritage Suite", capacity: 3, price: 9899, bedType: "King Bed", refundable: true, breakfastIncluded: true },
+      {
+        id: "rm_010",
+        name: "Royal Courtyard Room",
+        capacity: 2,
+        price: 6399,
+        bedType: "Queen Bed",
+        refundable: true,
+        breakfastIncluded: true,
+      },
+      {
+        id: "rm_011",
+        name: "Heritage Suite",
+        capacity: 3,
+        price: 9899,
+        bedType: "King Bed",
+        refundable: true,
+        breakfastIncluded: true,
+      },
     ],
   },
   {
@@ -576,13 +735,44 @@ export const hotelList = [
       "Bonfire available on request (seasonal)",
     ],
     reviews: [
-      { id: "r1", author: "Devika N.", rating: 5, comment: "Views from the room were unreal, food was homely and warm." },
-      { id: "r2", author: "Ritvik P.", rating: 5, comment: "Quiet, cosy, and the staff go out of their way to help." },
-      { id: "r3", author: "Om T.", rating: 4, comment: "Slightly out of town but worth the walk for the views." },
+      {
+        id: "r1",
+        author: "Devika N.",
+        rating: 5,
+        comment: "Views from the room were unreal, food was homely and warm.",
+      },
+      {
+        id: "r2",
+        author: "Ritvik P.",
+        rating: 5,
+        comment: "Quiet, cosy, and the staff go out of their way to help.",
+      },
+      {
+        id: "r3",
+        author: "Om T.",
+        rating: 4,
+        comment: "Slightly out of town but worth the walk for the views.",
+      },
     ],
     rooms: [
-      { id: "rm_012", name: "Valley View Room", capacity: 2, price: 3699, bedType: "Queen Bed", refundable: true, breakfastIncluded: true },
-      { id: "rm_013", name: "Loft Cabin", capacity: 4, price: 5799, bedType: "Queen + Bunk", refundable: true, breakfastIncluded: true },
+      {
+        id: "rm_012",
+        name: "Valley View Room",
+        capacity: 2,
+        price: 3699,
+        bedType: "Queen Bed",
+        refundable: true,
+        breakfastIncluded: true,
+      },
+      {
+        id: "rm_013",
+        name: "Loft Cabin",
+        capacity: 4,
+        price: 5799,
+        bedType: "Queen + Bunk",
+        refundable: true,
+        breakfastIncluded: true,
+      },
     ],
   },
 ];
@@ -630,4 +820,9 @@ export const FLIGHT_STEPS = [
   "Confirmation",
 ];
 
-export const HOTEL_STEPS = ["Guest details", "Review", "Payment", "Confirmation"];
+export const HOTEL_STEPS = [
+  "Guest details",
+  "Review",
+  "Payment",
+  "Confirmation",
+];

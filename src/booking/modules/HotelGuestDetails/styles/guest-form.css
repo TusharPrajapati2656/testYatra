@@ -180,101 +180,66 @@
 
 /* ---- Special requests ---- */
 
+.hgd-special-request-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
 .hgd-char-count {
-  margin-top: 0.5rem;
-  text-align: right;
   font-size: 1.1rem;
   color: var(--color-ink-400, #94a3b8);
 }
 
-/* ---- Insurance ---- */
-
-.hgd-insurance-card {
+.hgd-special-request-actions {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4, 1.6rem);
-  padding: var(--space-4, 1.6rem);
-  border: var(--border-default);
-  border-radius: var(--radius-md, 1rem);
-  background: var(--color-surface-alt, #f5f7fa);
-  cursor: pointer;
-  transition:
-    border-color var(--transition-fast, 150ms ease),
-    background-color var(--transition-fast, 150ms ease),
-    box-shadow var(--transition-fast, 150ms ease);
+  align-items: center;
+  gap: 0.8rem;
 }
 
-.hgd-insurance-card.is-selected {
-  border-color: var(--color-success, #16a34a);
-  background: var(--color-success-bg, #e7f6ec);
-  box-shadow: 0 0 0 0.25rem rgba(22, 163, 74, 0.12);
-}
-
-.hgd-insurance-left {
-  display: flex;
-  gap: var(--space-3, 1.2rem);
-  align-items: flex-start;
-  min-width: 0;
-}
-
-.hgd-insurance-left input {
-  margin-top: 0.3rem;
-  accent-color: var(--color-success, #16a34a);
-  flex-shrink: 0;
-}
-
-.hgd-insurance-left strong {
-  display: block;
-  font-size: var(--fs-body, 1.5rem);
-  font-weight: var(--fw-bold, 700);
-  color: var(--color-ink-900, #0f172a);
-}
-
-.hgd-insurance-left > div > p {
-  margin: 0.35rem 0 0.6rem;
-  font-size: var(--fs-caption, 1.2rem);
-  color: var(--color-ink-500, #64748b);
-  line-height: var(--lh-tight, 1.35);
-}
-
-.hgd-insurance-perks {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.hgd-insurance-perks li {
+.hgd-saved-badge {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: var(--fs-caption, 1.2rem);
-  color: var(--color-ink-700, #334155);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #16a34a;
+  background: #f0fdf4;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.6rem;
+  border: 0.1rem solid #bbf7d0;
 }
 
-.hgd-insurance-perks i {
-  color: var(--color-success, #16a34a);
+.hgd-btn-save-request {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--color-primary, #3a7ca5);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.hgd-insurance-price {
-  text-align: right;
-  flex-shrink: 0;
+.hgd-btn-save-request:hover:not(:disabled) {
+  background: var(--color-primary-hover, #2c6285);
+  transform: translateY(-0.1rem);
 }
 
-.hgd-ins-amount {
-  display: block;
-  font-size: var(--fs-h5, 1.7rem);
-  font-weight: var(--fw-extrabold, 800);
-  color: var(--color-success, #16a34a);
-  line-height: 1.2;
+.hgd-btn-save-request.is-saved {
+  background: #16a34a;
 }
 
-.hgd-insurance-price small {
-  font-size: var(--fs-caption, 1.2rem);
-  color: var(--color-ink-500, #64748b);
+.hgd-btn-save-request:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* ---- Modal ---- */
@@ -395,14 +360,4 @@
 
 .hgd-btn-primary:hover {
   background: var(--color-primary-hover, #2f6690);
-}
-
-@media (max-width: 768px) {
-  .hgd-insurance-card {
-    flex-direction: column;
-  }
-
-  .hgd-insurance-price {
-    text-align: left;
-  }
 }

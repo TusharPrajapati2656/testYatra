@@ -8,7 +8,7 @@
 .sb-hotel-search-page,
 .sb-home-search {
   max-width: 144rem;
-  margin: rem auto;
+  margin: 0 auto;
   margin-bottom: 0;
   padding-top: 2.75rem;
 }

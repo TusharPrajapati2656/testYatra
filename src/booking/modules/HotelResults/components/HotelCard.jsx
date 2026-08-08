@@ -13,7 +13,11 @@ export default function HotelCard({
   return (
     <article className="sb-hotel-card-item" onClick={() => onOpen(hotel)}>
       <div className="sb-hotel-card-media">
-        <LazyHotelImage src={hotel.imageUrl} alt={hotel.name} />
+        <LazyHotelImage
+          src={hotel.imageUrl}
+          images={hotel.images}
+          alt={hotel.name}
+        />
 
         {hotel.discountPercent > 0 && (
           <span className="sb-hotel-badge-discount">
@@ -96,7 +100,7 @@ export default function HotelCard({
                 <small>/ night</small>
               </div>
               <span className="sb-hotel-tax-note">
-                + {money(Math.round(hotel.price * 0.12))} taxes & fees
+                + {money(Math.round(hotel.price * 0.12))} taxes &amp; fees
               </span>
             </div>
 

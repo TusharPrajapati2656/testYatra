@@ -8,7 +8,7 @@ export default function GuestAmountRoom({
     <section className="ht-grid">
       <div className="ht-panel">
         <h3>
-          <i className="bi bi-person-badge" aria-hidden="true" /> Guest
+          <i className="bi bi-person-badge" aria-hidden="true" />Primary Guest
         </h3>
         <p className="ht-panel__lead">
           {primaryGuest.title} {primaryGuest.first} {primaryGuest.last}

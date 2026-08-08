@@ -1,4 +1,5 @@
 import { FALLBACK_IMAGES, buildDefaultRooms } from "./constants";
+import { normalizeLocation } from "../HotelResults/utils/normalizeHotel";
 
 export function getCachedHotel(hotelCode) {
   try {
@@ -32,15 +33,21 @@ export function hydratePropertyData(primary = {}, fallback = {}, code, city) {
   const name =
     primary.name || fallback?.name || "The Grand Palatial Resort & Spa";
 
+  const rawAddress =
+    primary.address ||
+    primary.location ||
+    fallback?.address ||
+    fallback?.location ||
+    `124 Beachfront Avenue, Near Marine Drive, ${resolvedCity}`;
+
+  const cleanAddress = normalizeLocation(rawAddress, resolvedCity);
+
   return {
     id: code,
     name,
     city: resolvedCity,
-    address:
-      primary.address ||
-      fallback?.address ||
-      fallback?.location ||
-      `124 Beachfront Avenue, Near Marine Drive, ${resolvedCity}`,
+    address: cleanAddress,
+    location: cleanAddress,
     stars:
       Number.parseInt(
         primary.starRating || fallback?.starRating || fallback?.stars,

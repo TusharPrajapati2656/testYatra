@@ -55,7 +55,7 @@ export default function HotelResults({
 
   const [searchQuery, setSearchQuery] = useState("");
   const [maxPrice, setMaxPrice] = useState(50000);
-  const [minRating, setMinRating] = useState(0);
+  const [selectedRatings, setSelectedRatings] = useState(["all"]);
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [selectedViews, setSelectedViews] = useState([]);
   const [selectedRoomAmenities, setSelectedRoomAmenities] = useState([]);
@@ -78,7 +78,7 @@ export default function HotelResults({
   const resetFilters = () => {
     setSearchQuery("");
     setMaxPrice(50000);
-    setMinRating(0);
+    setSelectedRatings(["all"]);
     setSelectedLocations([]);
     setSelectedViews([]);
     setSelectedRoomAmenities([]);
@@ -126,8 +126,7 @@ export default function HotelResults({
           const searchNights = Math.max(
             1,
             Math.ceil(
-              (new Date(search.checkOut) - new Date(search.checkIn)) /
-                86400000,
+              (new Date(search.checkOut) - new Date(search.checkIn)) / 86400000,
             ) || 1,
           );
 
@@ -172,7 +171,6 @@ export default function HotelResults({
             })),
             ...hotelOptions.map((h) => ({
               ...h,
-              city: search.city,
               price: h.pricePerNight?.amount,
             })),
           ];
@@ -266,8 +264,16 @@ export default function HotelResults({
 
     list = list.filter((hotel) => hotel.price <= maxPrice);
 
-    if (minRating > 0) {
-      list = list.filter((hotel) => hotel.rating >= minRating);
+    if (selectedRatings.length > 0 && !selectedRatings.includes("all")) {
+      list = list.filter((hotel) => {
+        const r = hotel.rating || 0;
+        return selectedRatings.some((val) => {
+          if (val === 5) return r >= 4.5;
+          if (val === 4) return r >= 3.5 && r < 4.5;
+          if (val === 3) return r >= 2.5 && r < 3.5;
+          return true;
+        });
+      });
     }
 
     if (selectedLocations.length > 0) {
@@ -410,7 +416,7 @@ export default function HotelResults({
     hotels,
     searchQuery,
     maxPrice,
-    minRating,
+    selectedRatings,
     selectedLocations,
     selectedViews,
     selectedRoomAmenities,
@@ -486,12 +492,10 @@ export default function HotelResults({
 
       {isFetching && <div className="sb-top-preloader" />}
 
-      <div className="sb-search-header-wrap">
-        <CompactHotelSearchBar
-          initialSearch={currentSearch}
-          onSearch={handleSearchSubmit}
-        />
-      </div>
+      <CompactHotelSearchBar
+        initialSearch={currentSearch}
+        onSearch={handleSearchSubmit}
+      />
 
       <main className="sb-results-layout">
         <HotelFilters
@@ -499,8 +503,8 @@ export default function HotelResults({
           setSearchQuery={setSearchQuery}
           maxPrice={maxPrice}
           setMaxPrice={setMaxPrice}
-          minRating={minRating}
-          setMinRating={setMinRating}
+          selectedRatings={selectedRatings}
+          setSelectedRatings={setSelectedRatings}
           selectedLocations={selectedLocations}
           setSelectedLocations={setSelectedLocations}
           selectedViews={selectedViews}
@@ -528,9 +532,6 @@ export default function HotelResults({
                 {shown.length} Stays for {nights} Night{nights > 1 ? "s" : ""}{" "}
                 in {currentSearch.city}
               </h2>
-              <p>
-                Prices include taxes and MakeMyTrip / Yatra exclusive discounts
-              </p>
             </div>
 
             <div className="sb-result-head-actions">

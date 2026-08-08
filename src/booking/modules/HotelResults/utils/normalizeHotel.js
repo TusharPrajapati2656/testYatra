@@ -1,4 +1,112 @@
 /**
+ * Normalizes hotel location into a clean, non-redundant string.
+ * Deduplicates repeated city/state/area tokens and ensures idempotency.
+ */
+export function normalizeLocation(raw, searchCity = "") {
+  let locationStr = "";
+  let explicitCity = "";
+
+  if (typeof raw === "string") {
+    locationStr = raw;
+  } else if (raw && typeof raw === "object") {
+    explicitCity = (raw.city || raw.cityName || "").trim();
+    locationStr = raw.location || raw.address || raw.area || "";
+  }
+
+  // If no location text exists at all, construct default using available city
+  if (!locationStr || !locationStr.trim()) {
+    const defaultCity = explicitCity || searchCity || "Mumbai";
+    const locationsList = [
+      "Airport Zone",
+      "City Center",
+      "Beachfront / Marine Drive",
+      "Business District",
+      "Suburbs",
+    ];
+    const seedStr = String(
+      (typeof raw === "object" && (raw?.id || raw?.code || raw?.name)) ||
+        "hotel",
+    );
+    let seed = 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      seed = (seed << 5) - seed + seedStr.charCodeAt(i);
+      seed |= 0;
+    }
+    const locCategory = locationsList[Math.abs(seed) % locationsList.length];
+    locationStr = `${locCategory}, ${defaultCity}`;
+  }
+
+  // Split by comma and clean whitespace
+  const rawSegments = locationStr
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const uniqueSegments = [];
+  const seenLower = new Set();
+
+  for (const seg of rawSegments) {
+    const lower = seg.toLowerCase();
+
+    // Skip exact duplicate segments
+    if (seenLower.has(lower)) continue;
+
+    // Check if segment is redundant (e.g. "Delhi" when "New Delhi" is present)
+    let isRedundant = false;
+    for (const existing of Array.from(seenLower)) {
+      if (existing === lower) {
+        isRedundant = true;
+        break;
+      }
+      if (
+        existing.includes(lower) &&
+        (existing.startsWith(lower) ||
+          existing.endsWith(lower) ||
+          existing.includes(` ${lower}`))
+      ) {
+        isRedundant = true;
+        break;
+      }
+      if (
+        lower.includes(existing) &&
+        (lower.startsWith(existing) ||
+          lower.endsWith(existing) ||
+          lower.includes(` ${existing}`))
+      ) {
+        const idx = uniqueSegments.findIndex(
+          (s) => s.toLowerCase() === existing,
+        );
+        if (idx !== -1) {
+          uniqueSegments[idx] = seg;
+          seenLower.delete(existing);
+          seenLower.add(lower);
+        }
+        isRedundant = true;
+        break;
+      }
+    }
+
+    if (!isRedundant) {
+      seenLower.add(lower);
+      uniqueSegments.push(seg);
+    }
+  }
+
+  // If no city component was included in uniqueSegments, add explicitCity if available
+  if (explicitCity) {
+    const explicitLower = explicitCity.toLowerCase();
+    const hasExplicitCity = Array.from(seenLower).some(
+      (s) => s.includes(explicitLower) || explicitLower.includes(s),
+    );
+    if (!hasExplicitCity) {
+      uniqueSegments.push(explicitCity);
+    }
+  }
+
+  return uniqueSegments.join(", ");
+}
+
+/**
  * Normalize hotel object from API or static mock data sources.
  * Deterministic fallbacks keep filter/sort behaviour stable across re-renders.
  */
@@ -144,35 +252,41 @@ export function normalizeHotel(raw, searchCity = "Mumbai") {
       ? [raw.tag]
       : [];
   const tags =
-    rawTags.length > 0
-      ? rawTags
-      : ["Free Cancellation", "MakeMyTrip Preferred"];
+    rawTags.length > 0 ? rawTags : ["Free Cancellation", "YatraB2B Preferred"];
+
+  const defaultGalleries = [
+    [
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80",
+    ],
+    [
+      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1200&q=80",
+    ],
+    [
+      "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+    ],
+  ];
+
+  const images =
+    Array.isArray(raw.images) && raw.images.length > 0
+      ? raw.images
+      : defaultGalleries[getSeedIdx(defaultGalleries.length)];
 
   const imageUrl =
     raw.imageUrl ||
     raw.image ||
-    (Array.isArray(raw.images) && raw.images[0]) ||
-    `https://images.unsplash.com/photo-${
-      [1566073771259, 1564501049412, 1542314831, 1551882547, 1578683010236][
-        getSeedIdx(5)
-      ]
-    }?auto=format&fit=crop&w=1200&q=80`;
+    (Array.isArray(images) && images[0]) ||
+    defaultGalleries[0][0];
 
-  const locationsList = [
-    "Airport Zone",
-    "City Center",
-    "Beachfront / Marine Drive",
-    "Business District",
-    "Suburbs",
-  ];
-  const locCategory = locationsList[getSeedIdx(locationsList.length)];
-
-  let location = raw.location || raw.address || raw.area;
-  if (!location) {
-    location = `${locCategory}, ${searchCity}`;
-  } else if (!location.toLowerCase().includes(searchCity.toLowerCase())) {
-    location = `${location}, ${searchCity}`;
-  }
+  const location = normalizeLocation(raw, searchCity);
 
   return {
     id: raw.id || raw.code || `htl-${Math.random().toString(36).substr(2, 9)}`,
@@ -192,6 +306,7 @@ export function normalizeHotel(raw, searchCity = "Mumbai") {
     flexCheckIn,
     tags,
     imageUrl,
+    images,
     photoCount: raw.photoCount || getSeedIdx(30) + 15,
     reviewCount: raw.reviewCount || getSeedIdx(1500) + 200,
     raw,

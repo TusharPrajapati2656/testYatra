@@ -15,6 +15,7 @@
 }
 
 .sb-result-head .result-header{
+  align-content: center;
   width: 100%;
 }
 
@@ -22,11 +23,6 @@
   margin: 0 0 0.4rem;
 }
 
-.sb-result-head p {
-  margin: 0;
-  color: #64748b;
-  font-size: 1.2rem;
-}
 
 .sb-result-head-actions {
   margin-left: auto;

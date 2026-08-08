@@ -3,21 +3,8 @@ import useClickOutside from "../../../components/SearchBar/hooks/useClickOutside
 import Calendar from "../../../components/SearchBar/common/SearchFields/Calendar";
 import { formatDisplayDate } from "../../../components/SearchBar/data/dateHelpers";
 import RoomsGuestsDropdown from "../../../components/SearchBar/common/SearchFields/TravellerField/RoomsGuestsDropdown";
+import { HOTEL_CITIES } from "../../../components/SearchBar/data/hotelCities";
 import "./CompactHotelSearchBar.css";
-
-// Mock city options matching landing page searchbar setup
-const CITY_OPTIONS = [
-  { id: 1, city: "Mumbai", area: "Maharashtra, India", code: "BOM" },
-  {
-    id: 2,
-    city: "Delhi",
-    area: "National Capital Territory, India",
-    code: "DEL",
-  },
-  { id: 3, city: "Bengaluru", area: "Karnataka, India", code: "BLR" },
-  { id: 4, city: "Goa", area: "India", code: "GOI" },
-  { id: 5, city: "Hyderabad", area: "Telangana, India", code: "HYD" },
-];
 
 const PRICE_SLIDER_MIN = 0;
 const PRICE_SLIDER_MAX = 50000;
@@ -113,7 +100,20 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
 
   // Dropdown Open States
   const [activeDropdown, setActiveDropdown] = useState(null); // 'city' | 'checkIn' | 'checkOut' | 'rooms' | 'price' | null
+  const [isSticky, setIsSticky] = useState(false);
   const searchBarRef = useRef(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (searchBarRef.current) {
+        const rect = searchBarRef.current.getBoundingClientRect();
+        setIsSticky(rect.top <= 0);
+      }
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useClickOutside(searchBarRef, () => setActiveDropdown(null));
 
@@ -175,7 +175,10 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
   };
 
   return (
-    <div className="compact-hsb-wrapper" ref={searchBarRef}>
+    <div
+      className={`compact-hsb-wrapper ${isSticky ? "is-sticky" : ""}`}
+      ref={searchBarRef}
+    >
       <form className="compact-hsb-container" onSubmit={handleSearchClick}>
         {/* FIELD 1: CITY / AREA / PROPERTY */}
         <div
@@ -227,42 +230,54 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
 
               {/* SECTION: City Options List */}
               <ul className="compact-hsb-city-list" role="listbox">
-                {CITY_OPTIONS.filter(
-                  (c) =>
-                    c.city.toLowerCase().includes(destination.toLowerCase()) ||
-                    c.area.toLowerCase().includes(destination.toLowerCase()),
-                ).length > 0 ? (
-                  CITY_OPTIONS.filter(
-                    (c) =>
-                      c.city
-                        .toLowerCase()
-                        .includes(destination.toLowerCase()) ||
-                      c.area.toLowerCase().includes(destination.toLowerCase()),
-                  ).map((c) => (
-                    <li
-                      key={c.id}
-                      onClick={() => handleSelectCity(c)}
-                      role="option"
-                      tabIndex={0}
-                      onKeyDown={(e) =>
-                        e.key === "Enter" && handleSelectCity(c)
-                      }
-                    >
-                      <div className="icon-badge">
-                        <i className="bi bi-geo-alt-fill" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <strong>{c.city}</strong>
-                        <small>{c.area}</small>
-                      </div>
-                    </li>
-                  ))
-                ) : (
-                  <li className="no-results">
-                    <i className="bi bi-geo-off" />
-                    <span>No destinations found</span>
-                  </li>
-                )}
+                {(() => {
+                  const filtered = HOTEL_CITIES.filter((c) => {
+                    if (!destination) return true;
+                    const q = destination.toLowerCase();
+                    return (
+                      (c.city && c.city.toLowerCase().includes(q)) ||
+                      (c.state && c.state.toLowerCase().includes(q)) ||
+                      (c.country && c.country.toLowerCase().includes(q)) ||
+                      (c.area && c.area.toLowerCase().includes(q))
+                    );
+                  });
+
+                  if (filtered.length === 0) {
+                    return (
+                      <li className="no-results">
+                        <i className="bi bi-geo-off" />
+                        <span>No destinations found</span>
+                      </li>
+                    );
+                  }
+
+                  return filtered.map((c, idx) => {
+                    const subtitle =
+                      c.area ||
+                      (c.state
+                        ? `${c.state}, ${c.country || "India"}`
+                        : c.country || "India");
+                    return (
+                      <li
+                        key={`${c.city}-${idx}`}
+                        onClick={() => handleSelectCity(c)}
+                        role="option"
+                        tabIndex={0}
+                        onKeyDown={(e) =>
+                          e.key === "Enter" && handleSelectCity(c)
+                        }
+                      >
+                        <div className="icon-badge">
+                          <i className="bi bi-geo-alt-fill" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <strong>{c.city}</strong>
+                          <small>{subtitle}</small>
+                        </div>
+                      </li>
+                    );
+                  });
+                })()}
               </ul>
             </div>
           )}

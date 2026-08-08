@@ -10,6 +10,7 @@ import GuestAmountRoom from "./components/GuestAmountRoom";
 import AmountPaidBar from "./components/AmountPaidBar";
 import ImportantInfoSection from "./components/ImportantInfoSection";
 import AmenitiesSection from "./components/AmenitiesSection";
+import HotelPrivacySection from "./components/HotelPrivacySection";
 import AdvertisementSection from "./components/AdvertisementSection";
 import VoucherFooter from "./components/VoucherFooter";
 import "./HotelTicket.css";
@@ -64,6 +65,7 @@ export default function HotelTicket({ booking, search, guest, contact }) {
 
         <ImportantInfoSection />
         <AmenitiesSection />
+        <HotelPrivacySection hotel={data.hotel} />
 
         <AdvertisementSection />
         <VoucherFooter paymentDate={data.paymentDate} />

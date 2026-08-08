@@ -72,6 +72,9 @@ export default function HotelPayment({
   const [timeLeft, setTimeLeft] = useState(TIMER_INITIAL_SECONDS);
   const [isTimerExpired, setIsTimerExpired] = useState(false);
 
+  const [isQrBlurred, setIsQrBlurred] = useState(true);
+  const [showQrModal, setShowQrModal] = useState(false);
+
   const [upi, setUpi] = useState("");
   const [selectedBank, setSelectedBank] = useState("hdfc");
   const [selectedWallet, setSelectedWallet] = useState("amazon");
@@ -441,44 +444,6 @@ export default function HotelPayment({
             )}
           </section>
 
-          {/* Insurance */}
-          <section className="hp-card">
-            <div className="hp-card-head">
-              <div className="hp-card-head-icon hp-icon-green">
-                <i className="bi bi-shield-check" aria-hidden="true" />
-              </div>
-              <div>
-                <h2>Secure your trip</h2>
-                <p>Optional cover for medical &amp; cancellation risks</p>
-              </div>
-            </div>
-            <label
-              className={`hp-insurance-card ${insuranceSelected ? "is-selected" : ""}`}
-            >
-              <div className="hp-insurance-left">
-                <input
-                  type="checkbox"
-                  checked={insuranceSelected}
-                  onChange={(e) => setInsuranceSelected(e.target.checked)}
-                />
-                <div>
-                  <strong>Travel protection plan</strong>
-                  <p>
-                    Medical emergencies, trip disruption, and baggage delay.
-                  </p>
-                </div>
-              </div>
-              <div className="hp-insurance-right">
-                <span className="hp-ins-price">
-                  {money(INSURANCE_PER_NIGHT * nights)}
-                </span>
-                <small>
-                  for {nights} night{nights > 1 ? "s" : ""}
-                </small>
-              </div>
-            </label>
-          </section>
-
           {/* Payment methods */}
           <section className="hp-card hp-payment-card">
             <div className="hp-card-head">
@@ -514,12 +479,44 @@ export default function HotelPayment({
               <div className="hp-payment-viewport">
                 {method === "upi" && (
                   <div className="hp-tab-panel hp-fade-in">
-                    <h3>UPI</h3>
+                    <h3>UPI Payment</h3>
                     <p className="hp-panel-desc">
-                      Enter VPA or scan the QR in the summary panel.
+                      Pay using any UPI App or scan the QR Code below.
                     </p>
+
+                    <div
+                      className="hp-upi-qr-card"
+                      onClick={() => {
+                        setIsQrBlurred(false);
+                        setShowQrModal(true);
+                      }}
+                    >
+                      <div className="hp-upi-qr-header">
+                        <i className="bi bi-qr-code-scan" />
+                        <span>Scan QR Code to Pay</span>
+                      </div>
+                      <div
+                        className={`hp-upi-qr-box ${isQrBlurred ? "is-blurred" : ""}`}
+                      >
+                        <img
+                          src={qrUrl}
+                          alt="UPI Payment QR Code"
+                          className="hp-upi-qr-img"
+                        />
+                        {isQrBlurred && (
+                          <div className="hp-qr-blur-overlay">
+                            <i className="bi bi-eye-fill" />
+                            <span>Click to Reveal QR Code</span>
+                          </div>
+                        )}
+                      </div>
+                      <small className="hp-qr-click-hint">
+                        <i className="bi bi-info-circle-fill" /> Click QR Code to unblur &amp; view full popup
+                      </small>
+                    </div>
+
                     <div className="hp-field-group">
-                      <label htmlFor="upi-input">UPI ID</label>
+                      <label htmlFor="upi-input">Or enter your UPI ID</label>
                       <div className="hp-input-with-action">
                         <input
                           id="upi-input"
@@ -536,9 +533,10 @@ export default function HotelPayment({
                         )}
                       </div>
                       <small className="hp-field-hint">
-                        Request opens in your UPI app
+                        Request will open in your UPI app
                       </small>
                     </div>
+
                     <div className="hp-app-badges">
                       {["GPay", "PhonePe", "Paytm", "BHIM"].map((a) => (
                         <span key={a} className="hp-app-badge">
@@ -546,12 +544,22 @@ export default function HotelPayment({
                         </span>
                       ))}
                     </div>
+
+                    <button
+                      type="button"
+                      className="hp-pay-method-btn"
+                      onClick={handlePay}
+                      disabled={busy || isTimerExpired}
+                    >
+                      <i className="bi bi-lock-fill" />
+                      <span>{busy ? "Processing..." : `Pay ${money(total)} via UPI`}</span>
+                    </button>
                   </div>
                 )}
 
                 {method === "card" && (
                   <div className="hp-tab-panel hp-fade-in">
-                    <h3>Card</h3>
+                    <h3>Credit / Debit Card</h3>
                     <p className="hp-panel-desc">
                       Visa, Mastercard, RuPay · encrypted checkout
                     </p>
@@ -630,6 +638,16 @@ export default function HotelPayment({
                         />
                       </div>
                     </div>
+
+                    <button
+                      type="button"
+                      className="hp-pay-method-btn"
+                      onClick={handlePay}
+                      disabled={busy || isTimerExpired}
+                    >
+                      <i className="bi bi-lock-fill" />
+                      <span>{busy ? "Processing..." : `Pay ${money(total)} via Card`}</span>
+                    </button>
                   </div>
                 )}
 
@@ -656,6 +674,16 @@ export default function HotelPayment({
                         </label>
                       ))}
                     </div>
+
+                    <button
+                      type="button"
+                      className="hp-pay-method-btn"
+                      onClick={handlePay}
+                      disabled={busy || isTimerExpired}
+                    >
+                      <i className="bi bi-lock-fill" />
+                      <span>{busy ? "Processing..." : `Pay ${money(total)} via Net Banking`}</span>
+                    </button>
                   </div>
                 )}
 
@@ -683,6 +711,16 @@ export default function HotelPayment({
                         </label>
                       ))}
                     </div>
+
+                    <button
+                      type="button"
+                      className="hp-pay-method-btn"
+                      onClick={handlePay}
+                      disabled={busy || isTimerExpired}
+                    >
+                      <i className="bi bi-lock-fill" />
+                      <span>{busy ? "Processing..." : `Pay ${money(total)} via Wallet`}</span>
+                    </button>
                   </div>
                 )}
 
@@ -793,6 +831,60 @@ export default function HotelPayment({
           </div>
         </aside>
       </main>
+
+      {/* UPI QR Code Full View Popup Modal */}
+      {showQrModal && (
+        <div
+          className="hp-qr-modal-overlay"
+          onClick={() => setShowQrModal(false)}
+        >
+          <div
+            className="hp-qr-modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="hp-qr-modal-close"
+              onClick={() => setShowQrModal(false)}
+              aria-label="Close QR Modal"
+            >
+              <i className="bi bi-x-lg" />
+            </button>
+            <div className="hp-qr-modal-header">
+              <div className="hp-qr-modal-icon">
+                <i className="bi bi-qr-code-scan" />
+              </div>
+              <h3>Scan &amp; Pay via UPI</h3>
+              <p>Use GPay, PhonePe, Paytm, BHIM, or any UPI App</p>
+            </div>
+
+            <div className="hp-qr-modal-body">
+              <div className="hp-qr-modal-img-wrap">
+                <img src={qrUrl} alt="UPI Payment QR Code" />
+              </div>
+              <div className="hp-qr-modal-amount-box">
+                <span className="hp-qr-modal-amount-label">Total Amount Payable</span>
+                <strong className="hp-qr-modal-amount-val">{money(total)}</strong>
+              </div>
+            </div>
+
+            <div className="hp-qr-modal-footer">
+              <button
+                type="button"
+                className="hp-qr-modal-pay-btn"
+                onClick={() => {
+                  setShowQrModal(false);
+                  handlePay();
+                }}
+                disabled={busy || isTimerExpired}
+              >
+                <i className="bi bi-check-circle-fill" />
+                <span>{busy ? "Processing..." : "I've Scanned & Paid"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

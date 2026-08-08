@@ -73,8 +73,6 @@
   gap: 0.6rem;
   flex: 1 1 0%;
   min-width: 0;
-  max-width: 120rem;
-  max-height: 10rem;
   opacity: 1;
   overflow: hidden;
   transform: translateX(0) scaleX(1);
@@ -103,23 +101,31 @@
   flex-wrap: nowrap !important;
   align-items: center;
   gap: 1rem;
+
   width: 100%;
   max-width: 100%;
-  max-height: 6rem;
-  min-width: 0;
+
+  padding-block: 0.5rem;
   flex: 1 1 0%;
   overflow-x: auto !important;
   overflow-y: hidden !important;
   padding-bottom: 0.4rem;
   scroll-behavior: smooth;
-  scrollbar-width: none; /* hide native bar — use chevrons */
-  -webkit-overflow-scrolling: touch;
   transition:
     max-width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
     max-height 0.38s cubic-bezier(0.16, 1, 0.3, 1),
     padding-bottom 0.38s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.3s ease,
     visibility 0.38s ease;
+}
+
+.ps-popular__list::-webkit-scrollbar {
+  height: 0.3rem;
+}
+
+.ps-popular__list::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+  border-radius: 99rem;
 }
 
 .ps-popular__list--collapsed {
@@ -132,9 +138,6 @@
   pointer-events: none;
 }
 
-.ps-popular__list::-webkit-scrollbar {
-  display: none;
-}
 
 .ps-popular__card {
   direction: ltr;
