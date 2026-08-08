@@ -70,10 +70,11 @@ export default function BookingDetailsCard({
             <small>From 2:00 PM</small>
           </div>
           <div className="ht-dates__mid">
-            <i className="bi bi-moon-stars-fill" aria-hidden="true" />
             <span>
               {nights} night{nights > 1 ? "s" : ""}
             </span>
+            <i className="bi bi-moon-stars-fill" aria-hidden="true" />
+
             <small>
               {roomsCount} room{roomsCount > 1 ? "s" : ""}
             </small>

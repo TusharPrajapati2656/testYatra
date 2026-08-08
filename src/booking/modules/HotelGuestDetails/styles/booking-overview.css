@@ -2,8 +2,8 @@
 
 .hgd-hotel-overfiew--section {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: var(--space-3, 1.2rem);
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
   margin-block: var(--space-3, 1.2rem);
 }
 
@@ -370,12 +370,6 @@
   font-size: var(--fs-body, 1.5rem);
   font-weight: var(--fw-extrabold, 800);
   letter-spacing: 0.04em;
-}
-
-@media (max-width: 1024px) {
-  .hgd-hotel-overfiew--section {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 768px) {

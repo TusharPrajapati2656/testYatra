@@ -1,10 +1,3 @@
-/**
- * hotelCities.js
- * ---------------------------------------------------------------------
- * Popular hotel destination cities. `to` reuses the existing
- * "/hotel-search-results" route with the city encoded as a query param.
- */
-
 const buildHotelCityLink = (city, state, propertyCount) => ({
   id: city.toLowerCase().replace(/\s+/g, "-"),
   city,

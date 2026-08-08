@@ -1,20 +1,18 @@
-/**
- * Yatra B2B promotional banner — agent-facing hotel / travel trade offer.
- * Visual tokens sourced from global variables.css.
- */
-
 import "./AdvertisementSection.css";
+import yatraLogo from "../../../../assets/images/logo/logo-white.png";
 
 export default function AdvertisementSection() {
   return (
     <section className="ht-ad" aria-label="Yatra B2B agent promotion">
       <div className="ht-ad__promo">
         <div className="ht-ad__promo-left">
-          <span className="ht-ad__kicker">Yatra B2B exclusive</span>
-          <h3 className="ht-ad__headline">
-            Wholesale hotels.
-            <span> Higher margins.</span>
-          </h3>
+          <div className="ht-ad-logo-section">
+            <img src={yatraLogo} alt="Yatra Logo" className="yatraLogo" />
+            <h3 className="ht-ad__headline">
+              Wholesale hotels.
+              <span> Higher margins.</span>
+            </h3>
+          </div>
           <p className="ht-ad__sub">
             Net rates on 1L+ properties · Live inventory · Instant vouchers ·
             GST-ready invoices for your agency

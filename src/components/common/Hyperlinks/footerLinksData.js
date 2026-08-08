@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Navigation Data Mapping
-   Defines structure, labels, and specific routing actions for footer links.
-   Types: 'hash' (default #), 'route' (direct path), 'search' (hotel search), 'hotel' (hotel detail)
-   ========================================================================== */
-
 export const footerLinksData = [
   {
     id: "yatra-b2b",

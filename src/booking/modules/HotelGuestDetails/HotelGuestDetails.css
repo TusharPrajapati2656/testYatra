@@ -30,7 +30,7 @@
   flex-direction: column;
   gap: var(--space-4, 1.6rem);
   position: sticky;
-  top: 8rem;
+  top: 1rem;
 }
 
 /* Shared card shell */
@@ -69,11 +69,6 @@
 .hgd-card-head-icon.hgd-icon-purple {
   background: #f3e8ff;
   color: #7c3aed;
-}
-
-.hgd-card-head-icon.hgd-icon-green {
-  background: var(--color-success-bg, #e7f6ec);
-  color: var(--color-success, #16a34a);
 }
 
 .hgd-card-head h2 {

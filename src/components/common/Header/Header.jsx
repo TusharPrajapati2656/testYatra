@@ -4,7 +4,7 @@ import Brand from "../../../booking/modules/Brand/Brand";
 import { useAuth } from "../../../context/useAuth";
 import "./Header.css";
 
-export default function Header({ transparent = false }) {
+export default function Header({ transparent = false, disableSticky = false }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, openAuth, signOut } = useAuth();
@@ -14,8 +14,12 @@ export default function Header({ transparent = false }) {
 
   const homePaths = ["/", "/hotels", "/package", "/packages", "/visa", "/cabs"];
   const isHomePage = homePaths.includes(location.pathname);
-  const useLightTheme = (transparent || isHomePage) && !hasScrolled;
-  const showServiceLinks = !isHomePage || hasScrolled;
+  const isNonHomeHotelPage =
+    location.pathname.startsWith("/hotel") && location.pathname !== "/hotels";
+
+  const isSticky = hasScrolled && !isNonHomeHotelPage && !disableSticky;
+  const useLightTheme = (transparent || isHomePage) && !isSticky;
+  const showServiceLinks = !isHomePage || isSticky;
 
   const serviceLinks = [
     {
@@ -82,9 +86,9 @@ export default function Header({ transparent = false }) {
   };
 
   return (
-    <div className={`sb-header-container ${hasScrolled ? "is-sticky-wrapper" : ""}`}>
+    <div className={`sb-header-container ${isSticky ? "is-sticky-wrapper" : ""}`}>
       <header
-        className={`sb-header ${useLightTheme ? "sb-header-hero" : ""} ${hasScrolled ? "is-sticky" : ""}`}
+        className={`sb-header ${useLightTheme ? "sb-header-hero" : ""} ${isSticky ? "is-sticky" : ""}`}
       >
         <button className="sb-logo-button" onClick={() => navigate("/")}>
           <Brand light={useLightTheme} />

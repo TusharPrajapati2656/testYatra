@@ -1,24 +1,27 @@
 /* ==========================================================================
    Section: Compact Hotel SearchBar Wrapper & Container
    ========================================================================== */
-.sb-search-header-wrap {
-  max-width: 140rem;
-  padding: 2rem;
-  background-color: var(--color-surface-alt);
-}
 
 .compact-hsb-wrapper {
   width: 100%;
   margin: 0 auto;
-  position: relative;
+  position: sticky;
+  background: var(--color-primary-hover);
+  top: 0;
+  z-index: 1000;
+  transition: box-shadow 0.25s ease;
+}
+
+.compact-hsb-wrapper.is-sticky {
+  box-shadow: 0 0.8rem 2.4rem -0.4rem rgba(15, 23, 42, 0.25);
 }
 
 .compact-hsb-container {
+  max-width: 144rem;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  background: var(--color-primary-hover);
-  border-radius: 1.2rem;
 }
 
 .compact-hsb-field {

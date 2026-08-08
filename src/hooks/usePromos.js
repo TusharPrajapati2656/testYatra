@@ -47,7 +47,7 @@ export function usePromos() {
     let cancelled = false;
 
     api
-      .get("/promos")
+      .get("/promos", { validateStatus: (status) => status >= 200 && status < 300 })
       .then(({ data }) => {
         if (cancelled || !Array.isArray(data) || !data.length) return;
         setOffers(data.map(mapPromo));

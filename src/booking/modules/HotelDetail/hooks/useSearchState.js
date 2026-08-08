@@ -113,6 +113,36 @@ export function useSearchState(hotelSearch) {
     setSearchState((prev) => ({ ...prev, adults: val }));
   }, []);
 
+  const updateSearchState = useCallback(
+    (newSearch) => {
+      const finalIn =
+        newSearch.checkIn || newSearch.checkInDate || currentSearch.checkIn;
+      let finalOut =
+        newSearch.checkOut || newSearch.checkOutDate || currentSearch.checkOut;
+
+      if (!finalOut || finalOut <= finalIn) {
+        finalOut = getNextDay(finalIn);
+      }
+
+      const calculatedNights = calculateNights(finalIn, finalOut);
+
+      setSearchState((prev) => ({
+        ...prev,
+        city: newSearch.city || newSearch.destination || prev.city || "Mumbai",
+        checkIn: finalIn,
+        checkOut: finalOut,
+        rooms: Number(newSearch.rooms || prev.rooms || 1),
+        adults: Number(
+          newSearch.adults || newSearch.guests || prev.adults || 2,
+        ),
+        nights: calculatedNights,
+      }));
+
+      setNights(calculatedNights);
+    },
+    [currentSearch.checkIn, currentSearch.checkOut, getNextDay],
+  );
+
   return {
     currentSearch,
     nights,
@@ -121,5 +151,6 @@ export function useSearchState(hotelSearch) {
     calendarRef,
     handleDateSelect,
     handleGuestChange,
+    updateSearchState,
   };
 }

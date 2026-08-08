@@ -12,7 +12,7 @@ import Calendar from "./common/SearchFields/Calendar";
 import SearchBenefitsBar from "./common/SearchBenefitsBar/SearchBenefitsBar";
 
 import useHotelSearch from "./hooks/useHotelSearch";
-import { HOTEL_CITIES, HOTEL_POPULAR_DESTINATIONS } from "./data/hotelCities";
+import { HOTEL_POPULAR_DESTINATIONS } from "./data/hotelCities";
 import { formatDateDDMMYYYY, getDayName } from "./utils/dateHelpers";
 import cityIcon from "../../assets/icons/city.png";
 import calendarIcon from "../../assets/icons/calendar.png";
@@ -44,7 +44,7 @@ export default function HotelSearchBar({
   initialSearch = defaultHotelSearch,
   onSearch,
 }) {
-  const search = useHotelSearch({ initialSearch, cities: HOTEL_CITIES });
+  const search = useHotelSearch({ initialSearch });
   const {
     city,
     setCity,
@@ -72,6 +72,7 @@ export default function HotelSearchBar({
     cityQuery,
     setCityQuery,
     filteredCities,
+    isLoadingCities,
 
     cityRef,
     roomsGuestsRef,
@@ -259,6 +260,7 @@ export default function HotelSearchBar({
           setQuery={setCityQuery}
           placeholder="Search city or property..."
           items={filteredCities}
+          isLoading={isLoadingCities}
           getItemKey={(c, idx) => c.cityId || c.city || idx}
           renderItem={(c) => (
             <div className="hsb-drop-row">
@@ -345,7 +347,9 @@ export default function HotelSearchBar({
               <div className="common-big-city">
                 {hourlyDuration} • {checkInTime}
               </div>
-              <div className="common-sub-city">Tap to select duration & slot</div>
+              <div className="common-sub-city">
+                Tap to select duration & slot
+              </div>
             </div>
 
             {showHourlyDropdown && (
@@ -365,7 +369,9 @@ export default function HotelSearchBar({
                         className={`hsb-hourly-dur-btn ${hourlyDuration === dur.label ? "hsb-hourly-dur-active" : ""}`}
                         onClick={() => setHourlyDuration(dur.label)}
                       >
-                        <span className="hsb-hourly-dur-label">{dur.label}</span>
+                        <span className="hsb-hourly-dur-label">
+                          {dur.label}
+                        </span>
                         <span className="hsb-hourly-dur-desc">{dur.desc}</span>
                       </button>
                     ))}
@@ -373,7 +379,9 @@ export default function HotelSearchBar({
                 </div>
 
                 <div className="hsb-hourly-section">
-                  <span className="hsb-hourly-title">Select Check-in Time Slot</span>
+                  <span className="hsb-hourly-title">
+                    Select Check-in Time Slot
+                  </span>
                   <div className="hsb-hourly-slots-grid">
                     {HOURLY_SLOTS.map((slot) => (
                       <button
@@ -456,7 +464,9 @@ export default function HotelSearchBar({
           >
             <div className="common-field-label">
               <img src={rupeeIcon} alt="" className="common-field-icon-img" />
-              <span>{stayType === "hourly" ? "Price Per Slot" : "Price Per Night"}</span>
+              <span>
+                {stayType === "hourly" ? "Price Per Slot" : "Price Per Night"}
+              </span>
             </div>
             <div className="common-big-city">
               {priceRange ? priceRange.label : "Any Price"}

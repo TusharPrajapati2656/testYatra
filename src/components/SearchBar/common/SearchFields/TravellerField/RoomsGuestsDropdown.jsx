@@ -1,42 +1,90 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import PropTypes from 'prop-types';
 import './RoomsGuestsDropdown.css';
 
-const generateOptions = (start, count) =>
-  Array.from({ length: count }, (_, i) => start + i);
+function Stepper({
+  value,
+  min,
+  max,
+  onChange,
+  activeColor,
+  labelId,
+  ariaLabel,
+}) {
+  const listRef = useRef(null);
+  const options = Array.from({ length: max - min + 1 }, (_, i) => min + i);
 
-function NumberSelector({ options, selectedValue, onChange, labelId }) {
+  const canDecrement = value > min;
+  const canIncrement = value < max;
+
+  useEffect(() => {
+    if (listRef.current) {
+      const activeEl = listRef.current.querySelector('.is-active');
+      if (activeEl) {
+        activeEl.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+          inline: 'center',
+        });
+      }
+    }
+  }, [value]);
+
   return (
-    <ul className="rg-pill-list" aria-labelledby={labelId}>
-      {options.map((num) => {
-        const isActive = selectedValue === num;
-        return (
-          <li key={num} className="rg-pill-item">
-            <button
-              type="button"
-              className={`rg-pill-btn${isActive ? ' is-active' : ''}`}
-              aria-pressed={isActive}
-              onClick={() => onChange(num)}
-            >
-              {num}
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="rg-stepper" role="group" aria-labelledby={labelId}>
+      <button
+        type="button"
+        className="rg-stepper-btn rg-stepper-btn--control"
+        onClick={() => canDecrement && onChange(value - 1)}
+        disabled={!canDecrement}
+        aria-label={`Decrease ${ariaLabel}`}
+      >
+        −
+      </button>
+
+      <ul className="rg-pill-list" ref={listRef} aria-label={ariaLabel}>
+        {options.map((num) => {
+          const isActive = value === num;
+          return (
+            <li key={num}>
+              <button
+                type="button"
+                className={`rg-pill-btn${isActive ? ' is-active' : ''}`}
+                aria-pressed={isActive}
+                onClick={() => onChange(num)}
+              >
+                {num}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <button
+        type="button"
+        className="rg-stepper-btn rg-stepper-btn--control"
+        onClick={() => canIncrement && onChange(value + 1)}
+        disabled={!canIncrement}
+        aria-label={`Increase ${ariaLabel}`}
+      >
+        +
+      </button>
+    </div>
   );
 }
 
-NumberSelector.propTypes = {
-  options: PropTypes.arrayOf(PropTypes.number).isRequired,
-  selectedValue: PropTypes.number.isRequired,
+Stepper.propTypes = {
+  value: PropTypes.number.isRequired,
+  min: PropTypes.number.isRequired,
+  max: PropTypes.number.isRequired,
   onChange: PropTypes.func.isRequired,
+  activeColor: PropTypes.string.isRequired,
   labelId: PropTypes.string.isRequired,
+  ariaLabel: PropTypes.string.isRequired,
 };
 
 /**
- * Standalone Rooms & Guests dropdown panel.
- * Use inside any field, modal, or compact search bar.
+ * Rooms & Guests selection panel matching the design reference.
  *
  * @param {object} props
  * @param {{ adults: number, children: number }[]} [props.initialRooms]
@@ -44,12 +92,13 @@ NumberSelector.propTypes = {
  *   rooms: number,
  *   adults: number,
  *   children: number,
- *   roomConfigs: { adults: number, children: number }[]
+ *   roomConfigs: { adults: number, children: number }[],
+ *   isExplicitApply?: boolean
  * }) => void} props.onApply
  * @param {() => void} [props.onCancel]
  * @param {number} [props.maxRooms=20]
- * @param {number} [props.maxAdultsPerRoom=40]
- * @param {number} [props.maxChildrenPerRoom=40]
+ * @param {number} [props.maxAdults=40]
+ * @param {number} [props.maxChildren=40]
  * @param {string} [props.className]
  */
 export default function RoomsGuestsDropdown({
@@ -57,8 +106,8 @@ export default function RoomsGuestsDropdown({
   onApply,
   onCancel,
   maxRooms = 20,
-  maxAdultsPerRoom = 40,
-  maxChildrenPerRoom = 40,
+  maxAdults = 40,
+  maxChildren = 40,
   className = '',
 }) {
   const [rooms, setRooms] = useState(() =>
@@ -77,7 +126,6 @@ export default function RoomsGuestsDropdown({
     ),
   );
 
-  // Re-sync when parent re-opens with new values
   useEffect(() => {
     if (!initialRooms?.length) return;
     setRooms(Math.max(1, initialRooms.length));
@@ -95,113 +143,192 @@ export default function RoomsGuestsDropdown({
     );
   }, [initialRooms]);
 
-  const adultOptions = generateOptions(1, maxAdultsPerRoom);
-  const childOptions = generateOptions(0, maxChildrenPerRoom + 1);
-  const roomOptions = generateOptions(1, maxRooms);
+  const buildPayload = useCallback(
+    (newRooms, newAdults, newChildren, isExplicitApply = false) => {
+      const baseAdults = Math.max(1, Math.floor(newAdults / newRooms));
+      const extraAdults = newAdults % newRooms;
+      const baseChildren = Math.floor(newChildren / newRooms);
+      const extraChildren = newChildren % newRooms;
 
-  const notifyChange = (newRooms, newAdults, newChildren, isExplicitApply = false) => {
-    const baseAdults = Math.max(1, Math.floor(newAdults / newRooms));
-    const extraAdults = newAdults % newRooms;
-    const baseChildren = Math.floor(newChildren / newRooms);
-    const extraChildren = newChildren % newRooms;
+      const roomConfigs = Array.from({ length: newRooms }, (_, i) => ({
+        adults: Math.max(1, baseAdults + (i < extraAdults ? 1 : 0)),
+        children: baseChildren + (i < extraChildren ? 1 : 0),
+      }));
 
-    const roomConfigs = Array.from({ length: newRooms }, (_, i) => ({
-      adults: Math.max(1, baseAdults + (i < extraAdults ? 1 : 0)),
-      children: baseChildren + (i < extraChildren ? 1 : 0),
-    }));
+      return {
+        rooms: newRooms,
+        adults: newAdults,
+        children: newChildren,
+        roomConfigs,
+        isExplicitApply,
+      };
+    },
+    [],
+  );
 
-    onApply?.({
-      rooms: newRooms,
-      adults: newAdults,
-      children: newChildren,
-      roomConfigs,
-      isExplicitApply,
-    });
+  const handleRoomsChange = (val) => {
+    setRooms(val);
   };
 
-  const handleRoomCountChange = (newCount) => {
-    setRooms(newCount);
-    notifyChange(newCount, adults, children, false);
+  const handleAdultsChange = (val) => {
+    setAdults(val);
   };
 
-  const handleAdultsChange = (newAdults) => {
-    setAdults(newAdults);
-    notifyChange(rooms, newAdults, children, false);
-  };
-
-  const handleChildrenChange = (newChildren) => {
-    setChildren(newChildren);
-    notifyChange(rooms, adults, newChildren, false);
+  const handleChildrenChange = (val) => {
+    setChildren(val);
   };
 
   const handleApply = () => {
-    notifyChange(rooms, adults, children, true);
+    onApply?.(buildPayload(rooms, adults, children, true));
   };
+
+  const summary = `${rooms} Room${rooms !== 1 ? 's' : ''}, ${adults} Adult${adults !== 1 ? 's' : ''}, ${children} Child${children !== 1 ? 'ren' : ''}`;
 
   return (
     <div
       className={`rg-dropdown ${className}`.trim()}
       role="dialog"
-      aria-label="Rooms and guests"
+      aria-label="Guests and Rooms"
+      aria-modal="true"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="rg-scroll-area">
-        <div className="rg-selection-row">
-          <div className="rg-selection-label" id="rg-rooms-label">
-            Rooms
+        {/* Rooms row */}
+        <div className="rg-row">
+          <div className="rg-icon-card rg-icon-card--rooms">
+            <svg className="rg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M3 7v11h18V7H3zm2 2h14v3H5V9zm0 5h4v2H5v-2zm6 0h8v2h-8v-2z"
+                fill="currentColor"
+              />
+              <path
+                d="M7 5h10a1 1 0 011 1v1H6V6a1 1 0 011-1z"
+                fill="currentColor"
+                opacity="0.7"
+              />
+            </svg>
+            <span className="rg-icon-label">Rooms</span>
           </div>
-          <div className="rg-pill-scroll">
-            <NumberSelector
+          <div className="rg-controls">
+            <Stepper
+              value={rooms}
+              min={1}
+              max={maxRooms}
+              onChange={handleRoomsChange}
+              activeColor="#2563eb"
               labelId="rg-rooms-label"
-              options={roomOptions}
-              selectedValue={rooms}
-              onChange={handleRoomCountChange}
+              ariaLabel="Rooms"
             />
+            <p className="rg-hint" id="rg-rooms-label">
+              <span className="rg-hint-icon" aria-hidden="true">ⓘ</span>
+              How many rooms do you need?
+            </p>
           </div>
         </div>
 
-        <div className="rg-selection-row">
-          <div className="rg-selection-label" id="rg-adults-label">
-            Adults
-            <span className="rg-selection-sub">≥ 12 yrs</span>
+        {/* Adults row */}
+        <div className="rg-row">
+          <div className="rg-icon-card rg-icon-card--adults">
+            <svg className="rg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.8" />
+              <path
+                d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span className="rg-icon-label">Adults</span>
           </div>
-          <div className="rg-pill-scroll">
-            <NumberSelector
-              labelId="rg-adults-label"
-              options={adultOptions}
-              selectedValue={adults}
+          <div className="rg-controls">
+            <Stepper
+              value={adults}
+              min={1}
+              max={maxAdults}
               onChange={handleAdultsChange}
+              activeColor="#16a34a"
+              labelId="rg-adults-label"
+              ariaLabel="Adults"
             />
+            <p className="rg-hint rg-hint--green" id="rg-adults-label">
+              <span className="rg-hint-icon" aria-hidden="true">ⓘ</span>
+              Ages 12 years and above
+            </p>
           </div>
         </div>
 
-        <div className="rg-selection-row">
-          <div className="rg-selection-label" id="rg-children-label">
-            Children
-            <span className="rg-selection-sub">&lt; 12 yrs</span>
+        {/* Children row */}
+        <div className="rg-row">
+          <div className="rg-icon-card rg-icon-card--children">
+            <svg className="rg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="9" r="4" stroke="currentColor" strokeWidth="1.8" />
+              <path
+                d="M8 14c-2 1-3 3-3 5h14c0-2-1-4-3-5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              <circle cx="9.5" cy="8.5" r="0.8" fill="currentColor" />
+              <circle cx="14.5" cy="8.5" r="0.8" fill="currentColor" />
+            </svg>
+            <span className="rg-icon-label">Children</span>
           </div>
-          <div className="rg-pill-scroll">
-            <NumberSelector
-              labelId="rg-children-label"
-              options={childOptions}
-              selectedValue={children}
+          <div className="rg-controls">
+            <Stepper
+              value={children}
+              min={0}
+              max={maxChildren}
               onChange={handleChildrenChange}
+              activeColor="#ea580c"
+              labelId="rg-children-label"
+              ariaLabel="Children"
             />
+            <p className="rg-hint rg-hint--orange" id="rg-children-label">
+              <span className="rg-hint-icon" aria-hidden="true">ⓘ</span>
+              Ages below 12 years
+            </p>
           </div>
         </div>
       </div>
 
+      {/* Footer */}
       <footer className="rg-actions">
-        <div className="rg-actions-right">
-          {onCancel && (
-            <button type="button" className="rg-cancel-btn" onClick={onCancel}>
-              Cancel
-            </button>
-          )}
-          <button type="button" className="rg-apply-btn" onClick={handleApply}>
-            APPLY
+        {onCancel && (
+          <button type="button" className="rg-cancel-btn" onClick={onCancel}>
+            Cancel
           </button>
+        )}
+        <div className="rg-summary" aria-live="polite">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.6" />
+            <path
+              d="M3 19c0-2.8 2.5-5 6-5s6 2.2 6 5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <circle cx="17" cy="9" r="2.5" stroke="currentColor" strokeWidth="1.6" />
+            <path
+              d="M14 19c.4-1.8 1.8-3.2 4-3.5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span>{summary}</span>
         </div>
+        <button type="button" className="rg-apply-btn" onClick={handleApply}>
+          Apply
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path
+              d="M2 7h10M8 3l4 4-4 4"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </footer>
     </div>
   );
@@ -217,7 +344,7 @@ RoomsGuestsDropdown.propTypes = {
   onApply: PropTypes.func.isRequired,
   onCancel: PropTypes.func,
   maxRooms: PropTypes.number,
-  maxAdultsPerRoom: PropTypes.number,
-  maxChildrenPerRoom: PropTypes.number,
+  maxAdults: PropTypes.number,
+  maxChildren: PropTypes.number,
   className: PropTypes.string,
 };

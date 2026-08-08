@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
 import {
   sanitizeName,
   sanitizePhone,
@@ -9,8 +9,57 @@ import {
 
 export function useGuestForm({ guest, setGuest, contact, setContact }) {
   const [touched, setTouched] = useState({});
-  const [bookingFor, setBookingFor] = useState("self");
+  const [bookingFor, setBookingForState] = useState("self");
   const [paymentMethod, setPaymentMethod] = useState("upi");
+
+  // Prefill details for "Myself" (self)
+  const prefillSelfDetails = useCallback(() => {
+    setGuest((prev) => ({
+      ...prev,
+      title: prev?.title || "Mr",
+      first: prev?.first || "Tushar",
+      last: prev?.last || "Kumar",
+    }));
+    setContact((prev) => ({
+      ...prev,
+      phone: prev?.phone || "9899531617",
+      email: prev?.email || "tk997146@gmail.com",
+    }));
+  }, [setGuest, setContact]);
+
+  // Initial mount prefill if bookingFor is "self"
+  useEffect(() => {
+    if (bookingFor === "self" && (!guest?.first || guest.first === "")) {
+      prefillSelfDetails();
+    }
+  }, []);
+
+  const setBookingFor = useCallback(
+    (value) => {
+      setBookingForState(value);
+      if (value === "self") {
+        setGuest((prev) => ({
+          ...prev,
+          title: "Mr",
+          first: "Tushar",
+          last: "Kumar",
+        }));
+        setContact((prev) => ({
+          ...prev,
+          phone: "9899531617",
+          email: "tk997146@gmail.com",
+        }));
+      } else {
+        setGuest((prev) => ({
+          ...prev,
+          title: "",
+          first: "",
+          last: "",
+        }));
+      }
+    },
+    [setGuest, setContact],
+  );
 
   const handleBlur = useCallback((key) => {
     setTouched((prev) => ({ ...prev, [key]: true }));

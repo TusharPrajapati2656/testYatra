@@ -21,6 +21,7 @@ export default function Dropdown({
   itemClassName = "fsb-dropdown-item",
   emptyMessage,
   emptyClassName = "fsb-dropdown-empty",
+  isLoading = false,
 }) {
   return (
     <div className={className}>
@@ -32,19 +33,26 @@ export default function Dropdown({
         onChange={(e) => setQuery(e.target.value)}
       />
 
-      {emptyMessage && items.length === 0 && (
+      {isLoading && (
+        <div className={emptyClassName}>
+          <i className="bi bi-arrow-repeat spin" /> Loading destinations...
+        </div>
+      )}
+
+      {!isLoading && emptyMessage && items.length === 0 && (
         <div className={emptyClassName}>{emptyMessage}</div>
       )}
 
-      {items.map((item, index) => (
-        <div
-          key={getKey ? getKey(item, index) : index}
-          className={itemClassName}
-          onClick={() => onSelect(item)}
-        >
-          {renderItem(item)}
-        </div>
-      ))}
+      {!isLoading &&
+        items.map((item, index) => (
+          <div
+            key={getKey ? getKey(item, index) : index}
+            className={itemClassName}
+            onClick={() => onSelect(item)}
+          >
+            {renderItem(item)}
+          </div>
+        ))}
     </div>
   );
 }

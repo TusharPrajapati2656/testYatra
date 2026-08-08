@@ -72,7 +72,7 @@
 }
 
 .hgd-total-row strong {
-  font-size: var(--fs-h5, 1.7rem);
+  font-size: 1.5rem;
   font-weight: var(--fw-extrabold, 800);
   color: var(--color-ink-900, #0f172a);
 }
@@ -109,8 +109,16 @@
   box-shadow: var(--shadow-sm);
 }
 
+.hgd-coupon-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
 .hgd-coupon-card h4 {
-  margin: 0 0 var(--space-3, 1.2rem);
+  margin: 0;
   display: flex;
   align-items: center;
   gap: var(--space-2, 0.8rem);
@@ -121,6 +129,27 @@
 
 .hgd-coupon-card h4 i {
   color: var(--color-primary, #3a7ca5);
+}
+
+.hgd-coupon-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.4rem;
+  font-size: 1.6rem;
+  color: var(--color-ink-600, #64748b);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.hgd-coupon-card-header:hover .hgd-coupon-toggle-btn {
+  color: var(--color-primary, #3a7ca5);
+}
+
+.hgd-coupon-card-body {
+  margin-top: var(--space-3, 1.2rem);
 }
 
 .hgd-coupon-input-row {
@@ -291,31 +320,4 @@
 
 .hgd-btn-remove:hover {
   color: var(--color-danger, #dc2626);
-}
-
-/* ---- Trust ---- */
-
-.hgd-trust-mini {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-2, 0.8rem);
-  padding: var(--space-3, 1.2rem);
-  background: var(--color-surface-alt, #f5f7fa);
-  border-radius: var(--radius-md, 1rem);
-  border: var(--border-default);
-}
-
-.hgd-trust-mini > div {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: var(--fs-caption, 1.2rem);
-  font-weight: var(--fw-semibold, 600);
-  color: var(--color-ink-500, #64748b);
-}
-
-.hgd-trust-mini i {
-  color: var(--color-primary, #3a7ca5);
-  font-size: var(--fs-small, 1.3rem);
 }

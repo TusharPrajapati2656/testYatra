@@ -42,6 +42,7 @@ export default function CityField({
   emptyMessage,
   action,
   icon = cityIcon,
+  isLoading = false,
 }) {
   const cx = { ...DEFAULT_CLASS_NAMES, ...classNames };
 
@@ -80,6 +81,7 @@ export default function CityField({
           itemClassName={cx.dropdownItem}
           emptyMessage={emptyMessage}
           emptyClassName={cx.dropdownEmpty}
+          isLoading={isLoading}
         />
       )}
     </div>

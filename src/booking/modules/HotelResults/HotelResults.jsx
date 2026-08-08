@@ -9,11 +9,19 @@ import CompactHotelSearchBar from "./CompactHotelSearchBar";
 import SortDropdown from "./components/SortDropdown";
 import HotelCard from "./components/HotelCard";
 import HotelFilters from "./components/HotelFilters";
+import ShareQuoteBar from "./components/ShareQuoteBar";
+import ShareQuoteModal from "./components/ShareQuoteModal";
+import CompareBar from "./components/CompareBar";
+import CompareModal from "./components/CompareModal";
+import { useHotelCompare } from "./hooks/useHotelCompare";
+import { useSavedQuotes } from "./hooks/useSavedQuotes";
 import { normalizeHotel } from "./utils/normalizeHotel";
 
 import "./HotelResults.css";
 import "./styles/hotelCardGroup.css";
 import "./styles/hotelFilters.css";
+import "./styles/shareQuote.css";
+import "./styles/hotelCompare.css";
 
 export default function HotelResults({
   setHotelSearch,
@@ -55,7 +63,7 @@ export default function HotelResults({
 
   const [searchQuery, setSearchQuery] = useState("");
   const [maxPrice, setMaxPrice] = useState(50000);
-  const [minRating, setMinRating] = useState(0);
+  const [selectedRatings, setSelectedRatings] = useState(["all"]);
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [selectedViews, setSelectedViews] = useState([]);
   const [selectedRoomAmenities, setSelectedRoomAmenities] = useState([]);
@@ -69,6 +77,74 @@ export default function HotelResults({
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const sentinelRef = useRef(null);
 
+  // Agent Share Quote state
+  const [selectedQuoteHotels, setSelectedQuoteHotels] = useState([]);
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+  const [limitAlert, setLimitAlert] = useState(false);
+  const [editingQuote, setEditingQuote] = useState(null);
+
+  const {
+    saveNew: saveQuote,
+    update: updateQuote,
+    saving: quoteSaving,
+  } = useSavedQuotes({ autoLoad: false });
+
+  const toggleQuoteHotel = useCallback((hotel) => {
+    setSelectedQuoteHotels((prev) => {
+      const exists = prev.some((h) => h.id === hotel.id);
+      if (exists) {
+        setLimitAlert(false);
+        return prev.filter((h) => h.id !== hotel.id);
+      }
+      if (prev.length >= 5) {
+        setLimitAlert(true);
+        setIsQuoteModalOpen(true);
+        return prev;
+      }
+      setLimitAlert(false);
+      return [...prev, hotel];
+    });
+  }, []);
+
+  const removeQuoteHotel = useCallback((hotelId) => {
+    setSelectedQuoteHotels((prev) => prev.filter((h) => h.id !== hotelId));
+  }, []);
+
+  const clearQuote = useCallback(() => {
+    setSelectedQuoteHotels([]);
+    setLimitAlert(false);
+    setEditingQuote(null);
+  }, []);
+
+  // Reopen a saved quote from Saved Quotes page / session
+  useEffect(() => {
+    const fromState = location.state?.reopenQuote;
+    let quote = fromState;
+    if (!quote) {
+      try {
+        const raw = sessionStorage.getItem("yatra_active_quote");
+        if (raw) quote = JSON.parse(raw);
+      } catch {
+        /* ignore */
+      }
+    }
+    if (!quote?.hotels?.length) return;
+
+    setEditingQuote(quote);
+    // Map snapshots back to selectable hotel shapes (price field required by margin calc)
+    setSelectedQuoteHotels(
+      quote.hotels.map((h) => ({
+        ...h,
+        price: h.originalPrice ?? h.price ?? h.finalPrice,
+      }))
+    );
+    setIsQuoteModalOpen(true);
+    sessionStorage.removeItem("yatra_active_quote");
+  }, [location.state]);
+
+  // Hotel comparison (max 5)
+  const compare = useHotelCompare({ max: 5 });
+
   useEffect(() => {
     if (hotelBooking?.hotel) {
       setHotelBooking({ hotel: null, nights: 1 });
@@ -78,7 +154,7 @@ export default function HotelResults({
   const resetFilters = () => {
     setSearchQuery("");
     setMaxPrice(50000);
-    setMinRating(0);
+    setSelectedRatings(["all"]);
     setSelectedLocations([]);
     setSelectedViews([]);
     setSelectedRoomAmenities([]);
@@ -98,40 +174,43 @@ export default function HotelResults({
 
       let search = { ...currentSearch };
       let fetchedHotels = [];
+      const cityName = search.city || "Mumbai";
 
       try {
         if (!search.cityId) {
-          const { data } = await api.get("/api/hotels/cities", {
-            params: { query: search.city },
-          });
+          try {
+            const { data } = await api.get("/hotels/cities", {
+              params: { query: cityName },
+              validateStatus: (status) => status >= 200 && status < 300,
+            });
 
-          const match =
-            (data?.cities || []).find(
-              (city) =>
-                city.city_name.toLowerCase() === search.city.toLowerCase(),
-            ) || data?.cities?.[0];
+            const match =
+              (data?.cities || []).find(
+                (city) =>
+                  city.city_name?.toLowerCase() === cityName.toLowerCase(),
+              ) || data?.cities?.[0];
 
-          if (!match) {
-            throw new Error("Unable to resolve city.");
+            if (match) {
+              search = {
+                ...search,
+                cityId: String(match.city_id),
+                city: match.city_name || cityName,
+              };
+            }
+          } catch {
+            // Silently fall back if city resolution endpoint is unreachable
           }
-
-          search = {
-            ...search,
-            cityId: String(match.city_id),
-            city: match.city_name,
-          };
         }
 
         if (search.cityId) {
           const searchNights = Math.max(
             1,
             Math.ceil(
-              (new Date(search.checkOut) - new Date(search.checkIn)) /
-                86400000,
+              (new Date(search.checkOut) - new Date(search.checkIn)) / 86400000,
             ) || 1,
           );
 
-          const { data } = await api.get("/api/hotels/search", {
+          const { data } = await api.get("/hotels/search", {
             params: {
               cityId: search.cityId,
               cityName: search.city,
@@ -142,11 +221,12 @@ export default function HotelResults({
               roomsJson: JSON.stringify([
                 {
                   adults: Number(search.adults) || 2,
-                  children: 0,
+                  children: Number(search.children) || 0,
                   childAges: [],
                 },
               ]),
             },
+            validateStatus: (status) => status >= 200 && status < 300,
           });
 
           if (Array.isArray(data?.hotels) && data.hotels.length > 0) {
@@ -156,10 +236,7 @@ export default function HotelResults({
           }
         }
       } catch (err) {
-        console.warn(
-          "Hotel API call encountered an issue, loading fallback stays:",
-          err,
-        );
+        // Silently use client fallback stays when network API is offline
       }
 
       if (fetchedHotels.length === 0) {
@@ -172,7 +249,6 @@ export default function HotelResults({
             })),
             ...hotelOptions.map((h) => ({
               ...h,
-              city: search.city,
               price: h.pricePerNight?.amount,
             })),
           ];
@@ -266,8 +342,16 @@ export default function HotelResults({
 
     list = list.filter((hotel) => hotel.price <= maxPrice);
 
-    if (minRating > 0) {
-      list = list.filter((hotel) => hotel.rating >= minRating);
+    if (selectedRatings.length > 0 && !selectedRatings.includes("all")) {
+      list = list.filter((hotel) => {
+        const r = hotel.rating || 0;
+        return selectedRatings.some((val) => {
+          if (val === 5) return r >= 4.5;
+          if (val === 4) return r >= 3.5 && r < 4.5;
+          if (val === 3) return r >= 2.5 && r < 3.5;
+          return true;
+        });
+      });
     }
 
     if (selectedLocations.length > 0) {
@@ -410,7 +494,7 @@ export default function HotelResults({
     hotels,
     searchQuery,
     maxPrice,
-    minRating,
+    selectedRatings,
     selectedLocations,
     selectedViews,
     selectedRoomAmenities,
@@ -486,12 +570,10 @@ export default function HotelResults({
 
       {isFetching && <div className="sb-top-preloader" />}
 
-      <div className="sb-search-header-wrap">
-        <CompactHotelSearchBar
-          initialSearch={currentSearch}
-          onSearch={handleSearchSubmit}
-        />
-      </div>
+      <CompactHotelSearchBar
+        initialSearch={currentSearch}
+        onSearch={handleSearchSubmit}
+      />
 
       <main className="sb-results-layout">
         <HotelFilters
@@ -499,8 +581,8 @@ export default function HotelResults({
           setSearchQuery={setSearchQuery}
           maxPrice={maxPrice}
           setMaxPrice={setMaxPrice}
-          minRating={minRating}
-          setMinRating={setMinRating}
+          selectedRatings={selectedRatings}
+          setSelectedRatings={setSelectedRatings}
           selectedLocations={selectedLocations}
           setSelectedLocations={setSelectedLocations}
           selectedViews={selectedViews}
@@ -528,9 +610,6 @@ export default function HotelResults({
                 {shown.length} Stays for {nights} Night{nights > 1 ? "s" : ""}{" "}
                 in {currentSearch.city}
               </h2>
-              <p>
-                Prices include taxes and MakeMyTrip / Yatra exclusive discounts
-              </p>
             </div>
 
             <div className="sb-result-head-actions">
@@ -581,6 +660,13 @@ export default function HotelResults({
                     isWishlisted={wishlist.has(hotel.id)}
                     onToggleWishlist={toggleWishlist}
                     onOpen={openHotel}
+                    isQuoteSelected={selectedQuoteHotels.some(
+                      (h) => h.id === hotel.id,
+                    )}
+                    onToggleQuote={toggleQuoteHotel}
+                    isCompareSelected={compare.isSelected(hotel.id)}
+                    onToggleCompare={compare.toggle}
+                    compareDisabled={compare.isFull}
                   />
                 ))
               )}
@@ -616,6 +702,61 @@ export default function HotelResults({
           )}
         </section>
       </main>
+
+      <CompareBar
+        hotels={compare.selected}
+        max={compare.max}
+        canCompare={compare.canCompare}
+        limitReached={compare.limitReached}
+        onRemove={compare.remove}
+        onClear={compare.clear}
+        onCompare={compare.openModal}
+      />
+
+      <CompareModal
+        isOpen={compare.isModalOpen}
+        hotels={compare.selected}
+        onClose={compare.closeModal}
+        onRemove={compare.remove}
+        onViewDetails={(hotel) => {
+          compare.closeModal();
+          openHotel(hotel);
+        }}
+      />
+
+      <ShareQuoteBar
+        selectedHotels={selectedQuoteHotels}
+        onOpenModal={() => setIsQuoteModalOpen(true)}
+        onClear={clearQuote}
+      />
+
+      <ShareQuoteModal
+        isOpen={isQuoteModalOpen}
+        onClose={() => {
+          setIsQuoteModalOpen(false);
+          setEditingQuote(null);
+        }}
+        selectedHotels={selectedQuoteHotels}
+        onRemoveHotel={removeQuoteHotel}
+        limitReachedAlert={limitAlert}
+        searchDetails={
+          editingQuote?.searchDetails
+            ? { ...currentSearch, ...editingQuote.searchDetails }
+            : currentSearch
+        }
+        editingQuote={editingQuote}
+        saving={quoteSaving}
+        onSaved={async (draft) => {
+          const saved = await saveQuote(draft);
+          setEditingQuote(saved);
+          return saved;
+        }}
+        onUpdated={async (id, draft) => {
+          const saved = await updateQuote(id, draft);
+          setEditingQuote(saved);
+          return saved;
+        }}
+      />
     </div>
   );
 }

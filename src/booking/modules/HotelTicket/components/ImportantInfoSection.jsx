@@ -1,5 +1,11 @@
 import { IMPORTANT_INFO } from "../constants";
 
+const BLOCK_ICONS = {
+  "ID Proof": "bi-person-vcard",
+  "Guest Profile": "bi-people",
+  Pets: "bi-heart",
+};
+
 export default function ImportantInfoSection() {
   return (
     <section className="ht-info">
@@ -10,7 +16,13 @@ export default function ImportantInfoSection() {
       <div className="ht-info__body">
         {IMPORTANT_INFO.map((block) => (
           <div key={block.title} className="ht-info__block">
-            <strong>{block.title}</strong>
+            <strong>
+              <i
+                className={`bi ${BLOCK_ICONS[block.title] || "bi-info-circle"}`}
+                aria-hidden="true"
+              />
+              {block.title}
+            </strong>
             <ul>
               {block.points.map((p) => (
                 <li key={p}>{p}</li>

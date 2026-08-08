@@ -3,21 +3,8 @@ import useClickOutside from "../../../components/SearchBar/hooks/useClickOutside
 import Calendar from "../../../components/SearchBar/common/SearchFields/Calendar";
 import { formatDisplayDate } from "../../../components/SearchBar/data/dateHelpers";
 import RoomsGuestsDropdown from "../../../components/SearchBar/common/SearchFields/TravellerField/RoomsGuestsDropdown";
+import api from "../../../services/api";
 import "./CompactHotelSearchBar.css";
-
-// Mock city options matching landing page searchbar setup
-const CITY_OPTIONS = [
-  { id: 1, city: "Mumbai", area: "Maharashtra, India", code: "BOM" },
-  {
-    id: 2,
-    city: "Delhi",
-    area: "National Capital Territory, India",
-    code: "DEL",
-  },
-  { id: 3, city: "Bengaluru", area: "Karnataka, India", code: "BLR" },
-  { id: 4, city: "Goa", area: "India", code: "GOI" },
-  { id: 5, city: "Hyderabad", area: "Telangana, India", code: "HYD" },
-];
 
 const PRICE_SLIDER_MIN = 0;
 const PRICE_SLIDER_MAX = 50000;
@@ -113,9 +100,80 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
 
   // Dropdown Open States
   const [activeDropdown, setActiveDropdown] = useState(null); // 'city' | 'checkIn' | 'checkOut' | 'rooms' | 'price' | null
+  const [isSticky, setIsSticky] = useState(false);
   const searchBarRef = useRef(null);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (searchBarRef.current) {
+        const rect = searchBarRef.current.getBoundingClientRect();
+        setIsSticky(rect.top <= 0);
+      }
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   useClickOutside(searchBarRef, () => setActiveDropdown(null));
+
+  const [apiCities, setApiCities] = useState([]);
+  const [isCityLoading, setIsCityLoading] = useState(false);
+  const cityCacheRef = useRef(new Map());
+
+  // Fetch backend popular/query cities in CompactHotelSearchBar
+  useEffect(() => {
+    if (activeDropdown !== "city") return;
+
+    const q = (destination || "").trim().toLowerCase();
+    if (cityCacheRef.current.has(q)) {
+      setApiCities(cityCacheRef.current.get(q));
+      setIsCityLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setIsCityLoading(true);
+
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await api.get("/hotels/cities", {
+          params: { query: destination || "" },
+          signal: controller.signal,
+          validateStatus: (status) => status >= 200 && status < 300,
+        });
+
+        if (controller.signal.aborted) return;
+
+        if (Array.isArray(data?.cities) && data.cities.length > 0) {
+          const mapped = data.cities.map((c) => ({
+            city: c.city_name || c.city || c.name,
+            state: c.state_province || c.country_code || c.state || "India",
+            country: c.country || c.country_name || "India",
+            cityId: String(c.city_id || c.id || ""),
+          }));
+          cityCacheRef.current.set(q, mapped);
+          setApiCities(mapped);
+        } else {
+          cityCacheRef.current.set(q, []);
+          setApiCities([]);
+        }
+      } catch (err) {
+        if (err.name !== "CanceledError" && !controller.signal.aborted) {
+          setApiCities([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsCityLoading(false);
+        }
+      }
+    }, 250);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [activeDropdown, destination]);
 
   // Handlers
   const handleSelectCity = (cityObj) => {
@@ -175,7 +233,10 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
   };
 
   return (
-    <div className="compact-hsb-wrapper" ref={searchBarRef}>
+    <div
+      className={`compact-hsb-wrapper ${isSticky ? "is-sticky" : ""}`}
+      ref={searchBarRef}
+    >
       <form className="compact-hsb-container" onSubmit={handleSearchClick}>
         {/* FIELD 1: CITY / AREA / PROPERTY */}
         <div
@@ -227,42 +288,55 @@ export default function CompactHotelSearchBar({ initialSearch, onSearch }) {
 
               {/* SECTION: City Options List */}
               <ul className="compact-hsb-city-list" role="listbox">
-                {CITY_OPTIONS.filter(
-                  (c) =>
-                    c.city.toLowerCase().includes(destination.toLowerCase()) ||
-                    c.area.toLowerCase().includes(destination.toLowerCase()),
-                ).length > 0 ? (
-                  CITY_OPTIONS.filter(
-                    (c) =>
-                      c.city
-                        .toLowerCase()
-                        .includes(destination.toLowerCase()) ||
-                      c.area.toLowerCase().includes(destination.toLowerCase()),
-                  ).map((c) => (
-                    <li
-                      key={c.id}
-                      onClick={() => handleSelectCity(c)}
-                      role="option"
-                      tabIndex={0}
-                      onKeyDown={(e) =>
-                        e.key === "Enter" && handleSelectCity(c)
-                      }
-                    >
-                      <div className="icon-badge">
-                        <i className="bi bi-geo-alt-fill" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <strong>{c.city}</strong>
-                        <small>{c.area}</small>
-                      </div>
-                    </li>
-                  ))
-                ) : (
-                  <li className="no-results">
-                    <i className="bi bi-geo-off" />
-                    <span>No destinations found</span>
-                  </li>
-                )}
+                {(() => {
+                  if (isCityLoading) {
+                    return (
+                      <li className="no-results">
+                        <i className="bi bi-arrow-repeat spin" />
+                        <span>Searching cities...</span>
+                      </li>
+                    );
+                  }
+
+                  if (apiCities.length === 0) {
+                    return (
+                      <li className="no-results">
+                        <i className="bi bi-geo-off" />
+                        <span>No destinations found</span>
+                      </li>
+                    );
+                  }
+
+                  return apiCities.map((c, idx) => {
+                    const subtitle =
+                      c.area ||
+                      (c.state
+                        ? `${c.state}, ${c.country || "India"}`
+                        : c.country || "India");
+                    return (
+                      <li
+                        key={`${c.city}-${idx}`}
+                        onClick={() => handleSelectCity(c)}
+                        role="option"
+                        tabIndex={0}
+                        onKeyDown={(e) =>
+                          e.key === "Enter" && handleSelectCity(c)
+                        }
+                      >
+                        <div className="icon-badge">
+                          <i
+                            className="bi bi-geo-alt-fill"
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <div>
+                          <strong>{c.city}</strong>
+                          <small>{subtitle}</small>
+                        </div>
+                      </li>
+                    );
+                  });
+                })()}
               </ul>
             </div>
           )}

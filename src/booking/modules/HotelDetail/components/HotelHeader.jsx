@@ -1,9 +1,6 @@
-export default function HotelHeader({ hotel, onBack }) {
+export default function HotelHeader({ hotel }) {
   return (
     <>
-      <button type="button" className="sb-hd-back" onClick={onBack}>
-        <i className="bi bi-arrow-left" /> Back to Search Results
-      </button>
       <header className="sb-hd-header-meta">
         <div className="sb-hd-property-title">
           <h1>{hotel.name}</h1>

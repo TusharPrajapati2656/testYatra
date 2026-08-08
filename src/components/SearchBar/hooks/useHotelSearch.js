@@ -13,20 +13,23 @@ import { toISODateString } from "../utils/dateHelpers";
  * as they were — see dateHelpers.js for why they aren't shared with
  * Cab/Package's similar-looking versions.
  */
-export default function useHotelSearch({ initialSearch, cities }) {
+export default function useHotelSearch({ initialSearch }) {
   const navigate = useNavigate();
 
-  const [city, setCity] = useState(
-    cities.find((item) => item.city === initialSearch.city) || cities[0],
-  );
-  const [checkIn, setCheckIn] = useState(initialSearch.checkIn);
-  const [checkOut, setCheckOut] = useState(initialSearch.checkOut);
-  const [rooms, setRooms] = useState(initialSearch.rooms);
-  const [adults, setAdults] = useState(initialSearch.adults);
-  const [children, setChildren] = useState(initialSearch.children);
-  const [priceRange, setPriceRange] = useState(initialSearch.priceRange);
-  const [roomType, setRoomType] = useState(initialSearch.roomType);
-  const [groupDeals, setGroupDeals] = useState(initialSearch.groupDeals);
+  const [city, setCity] = useState(() => ({
+    city: initialSearch?.city || "Mumbai",
+    state: "Maharashtra",
+    country: initialSearch?.country || "India",
+    cityId: initialSearch?.cityId || "",
+  }));
+  const [checkIn, setCheckIn] = useState(initialSearch?.checkIn || "2026-06-01");
+  const [checkOut, setCheckOut] = useState(initialSearch?.checkOut || "2026-06-03");
+  const [rooms, setRooms] = useState(Number(initialSearch?.rooms) || 1);
+  const [adults, setAdults] = useState(Number(initialSearch?.adults) || 2);
+  const [children, setChildren] = useState(Number(initialSearch?.children) || 0);
+  const [priceRange, setPriceRange] = useState(initialSearch?.priceRange || null);
+  const [roomType, setRoomType] = useState(initialSearch?.roomType || "all");
+  const [groupDeals, setGroupDeals] = useState(initialSearch?.groupDeals || null);
 
   const [showCityDropdown, setShowCityDropdown] = useState(false);
   const [showRoomsGuestsDropdown, setShowRoomsGuestsDropdown] = useState(false);
@@ -35,8 +38,12 @@ export default function useHotelSearch({ initialSearch, cities }) {
   const [showCheckOutCalendar, setShowCheckOutCalendar] = useState(false);
 
   const [cityQuery, setCityQuery] = useState("");
+  const [defaultCities, setDefaultCities] = useState([]);
   const [apiCities, setApiCities] = useState([]);
   const [isLoadingCities, setIsLoadingCities] = useState(false);
+  const [cityError, setCityError] = useState(null);
+
+  const cityCacheRef = useRef(new Map());
 
   const cityRef = useRef(null);
   const roomsGuestsRef = useRef(null);
@@ -77,39 +84,100 @@ export default function useHotelSearch({ initialSearch, cities }) {
     };
   }, []);
 
-  // API driven dynamic city query search
+  // Fetch default popular cities from backend when city dropdown opens
   useEffect(() => {
-    if (!cityQuery.trim()) {
-      setApiCities([]);
-      setIsLoadingCities(false);
-      return;
-    }
-    const controller = new AbortController();
+    if (!showCityDropdown) return;
+    if (defaultCities.length > 0) return;
+
+    let cancelled = false;
     setIsLoadingCities(true);
-    const timer = setTimeout(async () => {
-      try {
-        const { data } = await api.get("/api/hotels/cities", {
-          params: { query: cityQuery },
-          signal: controller.signal,
-        });
+    setCityError(null);
+
+    api
+      .get("/hotels/cities", {
+        params: { query: "" },
+        validateStatus: (status) => status >= 200 && status < 300,
+      })
+      .then(({ data }) => {
+        if (cancelled) return;
         if (Array.isArray(data?.cities) && data.cities.length > 0) {
           const mapped = data.cities.map((c) => ({
             city: c.city_name || c.city || c.name,
-            state: c.country_code || c.state || "India",
-            country: c.country_name || c.country || "India",
-            properties: c.properties || Math.floor(Math.random() * 200) + 50,
-            cityId: c.city_id || c.id,
+            state: c.state_province || c.country_code || c.state || "India",
+            country: c.country || c.country_name || "India",
+            properties: c.properties || 150,
+            cityId: String(c.city_id || c.id || ""),
           }));
+          setDefaultCities(mapped);
+          if (!city?.cityId && mapped[0]) {
+            setCity(mapped[0]);
+          }
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setCityError("Unable to load cities");
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingCities(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [showCityDropdown, defaultCities.length, city?.cityId]);
+
+  // Debounced backend API city search with request cancellation
+  useEffect(() => {
+    const q = cityQuery.trim().toLowerCase();
+    if (!q) {
+      setApiCities([]);
+      return;
+    }
+
+    if (cityCacheRef.current.has(q)) {
+      setApiCities(cityCacheRef.current.get(q));
+      setIsLoadingCities(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setIsLoadingCities(true);
+    setCityError(null);
+
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await api.get("/hotels/cities", {
+          params: { query: cityQuery.trim() },
+          signal: controller.signal,
+          validateStatus: (status) => status >= 200 && status < 300,
+        });
+
+        if (controller.signal.aborted) return;
+
+        if (Array.isArray(data?.cities) && data.cities.length > 0) {
+          const mapped = data.cities.map((c) => ({
+            city: c.city_name || c.city || c.name,
+            state: c.state_province || c.country_code || c.state || "India",
+            country: c.country || c.country_name || "India",
+            properties: c.properties || 100,
+            cityId: String(c.city_id || c.id || ""),
+          }));
+          cityCacheRef.current.set(q, mapped);
           setApiCities(mapped);
         } else {
+          cityCacheRef.current.set(q, []);
           setApiCities([]);
         }
       } catch (err) {
-        if (err.name !== "CanceledError") setApiCities([]);
+        if (err.name !== "CanceledError" && !controller.signal.aborted) {
+          setApiCities([]);
+        }
       } finally {
-        if (!controller.signal.aborted) setIsLoadingCities(false);
+        if (!controller.signal.aborted) {
+          setIsLoadingCities(false);
+        }
       }
-    }, 250);
+    }, 300);
 
     return () => {
       clearTimeout(timer);
@@ -118,11 +186,11 @@ export default function useHotelSearch({ initialSearch, cities }) {
   }, [cityQuery]);
 
   const filteredCities = useMemo(() => {
-    if (cityQuery.trim() && apiCities.length > 0) {
+    if (cityQuery.trim()) {
       return apiCities;
     }
-    return filterItems(cities, cityQuery, ["city", "state"]);
-  }, [cities, cityQuery, apiCities]);
+    return defaultCities;
+  }, [cityQuery, apiCities, defaultCities]);
 
   const totalGuests = adults + children;
 
@@ -175,18 +243,26 @@ export default function useHotelSearch({ initialSearch, cities }) {
   // Kept verbatim from the original — see dateHelpers.js for why this isn't
   // the shared toISODateString-style helper.
   const handleSearch = (onSearch) => {
+    if (!city || !city.city) return;
+
     const searchData = {
       city: city.city,
-      country: city.country,
+      cityName: city.city,
+      cityId: city.cityId || "",
+      country: city.country || "India",
       checkIn,
       checkOut,
-      rooms,
-      adults,
-      children,
+      rooms: Number(rooms) || 1,
+      adults: Number(adults) || 2,
+      children: Number(children) || 0,
       priceRange,
       roomType,
       groupDeals,
+      hourlyStay: Boolean(groupDeals),
+      nationality: "IN",
+      currency: "INR",
     };
+
     onSearch?.(searchData);
     navigate("/hotel-search-results", { state: searchData });
   };

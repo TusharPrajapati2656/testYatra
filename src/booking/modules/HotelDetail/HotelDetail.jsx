@@ -1,6 +1,6 @@
-import { useState, useCallback, useMemo } from "react";
+import { useRef, useState, useCallback, useMemo, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import Header from "../../../components/common/Header/Header";
+import CompactHotelSearchBar from "../HotelResults/CompactHotelSearchBar";
 import { hotelList } from "../../shared/bookingData";
 import { TAX_RATE, FALLBACK_IMAGES } from "./constants";
 import { useHotelDetail } from "./hooks/useHotelDetail";
@@ -11,8 +11,9 @@ import NavTabs from "./components/NavTabs";
 import OverviewSection from "./components/OverviewSection";
 import BookingSidebar from "./components/BookingSidebar";
 import RoomsSection from "./components/RoomsSection";
+import DiningSection from "./components/DiningSection";
 import LocationSection from "./components/LocationSection";
-import RulesSection from "./components/RulesSection";
+import PrivacyPoliciesSection from "./components/PrivacyPoliciesSection";
 import ReviewsSection from "./components/ReviewsSection";
 import SimilarSection from "./components/SimilarSection";
 import DetailModal from "./components/DetailModal";
@@ -28,6 +29,49 @@ export default function HotelDetail({ hotelSearch, setHotelBooking }) {
 
   const search = useSearchState(hotelSearch);
   const detail = useHotelDetail(code, search.currentSearch.city);
+
+  const handleSearchSubmit = useCallback(
+    (newSearch) => {
+      const newCity = (newSearch.destination || newSearch.city || "")
+        .toLowerCase()
+        .trim();
+      const currentCity = (
+        search.currentSearch.city ||
+        detail.hotel?.location ||
+        ""
+      )
+        .toLowerCase()
+        .trim();
+
+      const isCityChanged = Boolean(
+        newCity &&
+        !currentCity.includes(newCity) &&
+        !newCity.includes(currentCity),
+      );
+
+      if (isCityChanged) {
+        const params = new URLSearchParams({
+          city: newSearch.destination || newSearch.city || "Mumbai",
+          checkIn: newSearch.checkInDate || newSearch.checkIn || "2026-06-01",
+          checkOut:
+            newSearch.checkOutDate || newSearch.checkOut || "2026-06-03",
+          rooms: newSearch.rooms || 1,
+          guests: newSearch.guests || 2,
+        }).toString();
+        navigate(`/hotel-search-results?${params}`);
+      } else {
+        search.updateSearchState({
+          city: search.currentSearch.city,
+          checkIn: newSearch.checkInDate || newSearch.checkIn,
+          checkOut: newSearch.checkOutDate || newSearch.checkOut,
+          rooms: newSearch.rooms,
+          guests: newSearch.guests,
+          adults: newSearch.adults || newSearch.guests,
+        });
+      }
+    },
+    [navigate, search, detail.hotel],
+  );
 
   const hotelRooms = detail.hotel?.rooms?.length ? detail.hotel.rooms : [];
   const selectedRoom = hotelRooms[detail.selectedRoomIndex] ||
@@ -97,10 +141,103 @@ export default function HotelDetail({ hotelSearch, setHotelBooking }) {
     [navigate],
   );
 
-  if (detail.loading || !detail.hotel) {
+  const heroRef = useRef(null);
+  const [showStickyNav, setShowStickyNav] = useState(false);
+
+  // Smooth scroll handler when tabs are clicked
+  const handleTabChange = useCallback((tabId) => {
+    setActiveTab(tabId);
+    const targetElement =
+      document.getElementById(`section-${tabId}`) ||
+      document.getElementById(tabId);
+    if (targetElement) {
+      const yOffset = -120;
+      const y =
+        targetElement.getBoundingClientRect().top +
+        window.pageYOffset +
+        yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  }, []);
+
+  // Scroll spy observer to highlight active tab and trigger sticky NavTabs
+  useEffect(() => {
+    const sectionIds = [
+      "overview",
+      "dining",
+      "rooms",
+      "location",
+      "privacy-policies",
+      "reviews",
+      "similar",
+    ];
+
+    const handleScroll = () => {
+      // Toggle fixed NavTabs visibility: stays active after hero section till top of footer
+      if (heroRef.current) {
+        const heroRect = heroRef.current.getBoundingClientRect();
+        const isPastHero = heroRect.bottom <= 120;
+
+        const footerEl =
+          document.querySelector("footer") ||
+          document.querySelector(".footer-container") ||
+          document.querySelector(".sb-footer") ||
+          document.querySelector(".footer");
+
+        let isBeforeFooter = true;
+        if (footerEl) {
+          const footerRect = footerEl.getBoundingClientRect();
+          isBeforeFooter = footerRect.top > 120;
+        } else {
+          const distanceToBottom =
+            document.documentElement.scrollHeight -
+            (window.scrollY + window.innerHeight);
+          isBeforeFooter = distanceToBottom > 150;
+        }
+
+        setShowStickyNav(isPastHero && isBeforeFooter);
+      }
+
+      // Scroll spy active tab highlighting
+      const scrollPosition = window.scrollY + 160;
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const id = sectionIds[i];
+        const section =
+          document.getElementById(`section-${id}`) ||
+          document.getElementById(id);
+        if (section) {
+          if (scrollPosition >= section.offsetTop) {
+            setActiveTab(id);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const hotel = detail.hotel;
+  const images = hotel?.images?.length > 0 ? hotel.images : FALLBACK_IMAGES;
+
+  const initialSearchData = useMemo(
+    () => ({
+      ...search.currentSearch,
+      destination: hotel?.name || search.currentSearch.city,
+      city: hotel?.name || search.currentSearch.city,
+    }),
+    [search.currentSearch, hotel?.name],
+  );
+
+  if (detail.loading || !hotel) {
     return (
       <div className="sb-app-bg">
-        <Header />
+        <CompactHotelSearchBar
+          initialSearch={search.currentSearch}
+          onSearch={handleSearchSubmit}
+        />
         <div className="sb-hd-loader">
           <i className="bi bi-arrow-repeat sb-spin" />
           <p>Loading hotel details...</p>
@@ -109,69 +246,80 @@ export default function HotelDetail({ hotelSearch, setHotelBooking }) {
     );
   }
 
-  const hotel = detail.hotel;
-  const images = hotel.images?.length > 0 ? hotel.images : FALLBACK_IMAGES;
-  const show = (tab) => activeTab === tab || activeTab === "all";
-
   return (
     <div className="sb-app-bg sb-hotel-bg">
-      <Header />
-      <main className="sb-hd-wrap">
-        <HotelHeader hotel={hotel} onBack={() => navigate(-1)} />
+      <CompactHotelSearchBar
+        initialSearch={initialSearchData}
+        onSearch={handleSearchSubmit}
+      />
 
-        <div className="sb-hd-main-layout">
-          <div className="sb-hd-content-left">
+      {/* Fixed Sticky Section Navigation Tabs (Shows when hero section passes) */}
+      <NavTabs
+        activeTab={activeTab}
+        onChange={handleTabChange}
+        isVisible={showStickyNav}
+      />
+
+      <main className="sb-hd-wrap">
+        <div className="sb-hd-hero-layout" ref={heroRef}>
+          <HotelHeader hotel={hotel} />
+
+          <div className="sb-hd-hero-left">
             <HotelGallery
               images={images}
               activeImage={detail.activeImage}
               onSelect={detail.setActiveImage}
             />
-            <NavTabs activeTab={activeTab} onChange={setActiveTab} />
-
-            {show("overview") && (
+            <section
+              id="section-overview"
+              className="sb-hd-section-block sb-hd-overview-hero-block"
+            >
               <OverviewSection
                 hotel={hotel}
                 isDescExpanded={isDescExpanded}
                 onToggleDesc={() => setIsDescExpanded((v) => !v)}
                 onOpenModal={setActiveModal}
               />
-            )}
-
-            {show("rooms") && (
-              <RoomsSection
-                hotelRooms={hotelRooms}
-                selectedRoomIndex={detail.selectedRoomIndex}
-                setSelectedRoomIndex={detail.setSelectedRoomIndex}
-                nights={search.nights}
-                onBook={handleProceedToBooking}
-              />
-            )}
-            {show("location") && <LocationSection hotel={hotel} />}
-            {show("rules") && <RulesSection hotel={hotel} />}
-            {show("reviews") && <ReviewsSection hotel={hotel} />}
-            {show("similar") && (
-              <SimilarSection
-                hotel={hotel}
-                similar={similarProperties}
-                onNavigate={onSimilarNavigate}
-              />
-            )}
+            </section>
           </div>
 
-            <BookingSidebar
-              hotelRooms={hotelRooms}
-              selectedRoomIndex={detail.selectedRoomIndex}
-              setSelectedRoomIndex={detail.setSelectedRoomIndex}
-              selectedRoom={selectedRoom}
-              nights={search.nights}
-              currentSearch={search.currentSearch}
-              activeCalendar={search.activeCalendar}
-              setActiveCalendar={search.setActiveCalendar}
-              calendarRef={search.calendarRef}
-              handleDateSelect={search.handleDateSelect}
-              handleGuestChange={search.handleGuestChange}
-              onBook={handleProceedToBooking}
-            />
+          <BookingSidebar
+            selectedRoom={selectedRoom}
+            nights={search.nights}
+            onBook={handleProceedToBooking}
+            onNavigateToRooms={() => handleTabChange("rooms")}
+          />
+        </div>
+
+        <div className="sb-hd-sections-wrapper">
+          <section id="section-dining" className="sb-hd-section-block">
+            <DiningSection hotel={hotel} />
+          </section>
+
+          <RoomsSection
+            hotelRooms={hotelRooms}
+            selectedRoomIndex={detail.selectedRoomIndex}
+            setSelectedRoomIndex={detail.setSelectedRoomIndex}
+            nights={search.nights}
+            onBook={handleProceedToBooking}
+          />
+
+          <LocationSection hotel={hotel} />
+
+          <section
+            id="section-privacy-policies"
+            className="sb-hd-section-block"
+          >
+            <PrivacyPoliciesSection hotel={hotel} />
+          </section>
+
+          <ReviewsSection hotel={hotel} />
+
+          <SimilarSection
+            hotel={hotel}
+            similar={similarProperties}
+            onNavigate={onSimilarNavigate}
+          />
         </div>
       </main>
 

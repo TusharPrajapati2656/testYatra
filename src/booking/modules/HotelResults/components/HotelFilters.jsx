@@ -53,10 +53,10 @@ const FLEX_OPTIONS = [
 ];
 
 const RATING_OPTIONS = [
-  { label: "4.5 & Above (Exceptional)", value: 4.5 },
-  { label: "4.0 & Above (Very Good)", value: 4.0 },
-  { label: "3.5 & Above (Good)", value: 3.5 },
-  { label: "All Ratings", value: 0 },
+  { label: "5 Star", value: 5 },
+  { label: "4 Star", value: 4 },
+  { label: "3 Star", value: 3 },
+  { label: "All Ratings", value: "all" },
 ];
 
 /**
@@ -72,8 +72,8 @@ export default function HotelFilters({
   setSearchQuery,
   maxPrice,
   setMaxPrice,
-  minRating,
-  setMinRating,
+  selectedRatings = ["all"],
+  setSelectedRatings,
   selectedLocations,
   setSelectedLocations,
   selectedViews,
@@ -117,6 +117,109 @@ export default function HotelFilters({
     );
   };
 
+  const handleRatingChange = (val) => {
+    if (val === "all") {
+      setSelectedRatings(["all"]);
+      return;
+    }
+
+    setSelectedRatings((prev = []) => {
+      const withoutAll = prev.filter((r) => r !== "all");
+      const exists = withoutAll.includes(val);
+      const next = exists
+        ? withoutAll.filter((r) => r !== val)
+        : [...withoutAll, val];
+
+      return next.length === 0 ? ["all"] : next;
+    });
+  };
+
+  // Build active filter chips array for top section
+  const activeChips = [];
+
+  if (searchQuery && searchQuery.trim()) {
+    activeChips.push({
+      id: "search",
+      label: `Search: "${searchQuery}"`,
+      onRemove: () => setSearchQuery(""),
+    });
+  }
+
+  if (maxPrice < 50000) {
+    activeChips.push({
+      id: "price",
+      label: `Max ${money(maxPrice)}`,
+      onRemove: () => setMaxPrice(50000),
+    });
+  }
+
+  if (selectedRatings.length > 0 && !selectedRatings.includes("all")) {
+    selectedRatings.forEach((val) => {
+      const opt = RATING_OPTIONS.find((r) => r.value === val);
+      activeChips.push({
+        id: `rating-${val}`,
+        label: opt ? opt.label : `${val} Star`,
+        onRemove: () => handleRatingChange(val),
+      });
+    });
+  }
+
+  selectedLocations.forEach((loc) => {
+    activeChips.push({
+      id: `loc-${loc}`,
+      label: loc,
+      onRemove: () => toggleArrayFilter(setSelectedLocations, loc),
+    });
+  });
+
+  selectedViews.forEach((view) => {
+    activeChips.push({
+      id: `view-${view}`,
+      label: view,
+      onRemove: () => toggleArrayFilter(setSelectedViews, view),
+    });
+  });
+
+  selectedRoomAmenities.forEach((ram) => {
+    activeChips.push({
+      id: `ram-${ram}`,
+      label: ram,
+      onRemove: () => toggleArrayFilter(setSelectedRoomAmenities, ram),
+    });
+  });
+
+  selectedChains.forEach((chain) => {
+    activeChips.push({
+      id: `chain-${chain}`,
+      label: chain,
+      onRemove: () => toggleArrayFilter(setSelectedChains, chain),
+    });
+  });
+
+  selectedAmenities.forEach((amenity) => {
+    activeChips.push({
+      id: `amenity-${amenity}`,
+      label: amenity,
+      onRemove: () => toggleArrayFilter(setSelectedAmenities, amenity),
+    });
+  });
+
+  selectedDeals.forEach((deal) => {
+    activeChips.push({
+      id: `deal-${deal}`,
+      label: deal,
+      onRemove: () => toggleArrayFilter(setSelectedDeals, deal),
+    });
+  });
+
+  selectedFlex.forEach((flex) => {
+    activeChips.push({
+      id: `flex-${flex}`,
+      label: flex,
+      onRemove: () => toggleArrayFilter(setSelectedFlex, flex),
+    });
+  });
+
   return (
     <>
       <div
@@ -136,13 +239,13 @@ export default function HotelFilters({
         <div className="hsb-filter-head">
           <h3>Filters</h3>
           <div className="hsb-filter-head-actions">
-            <button
+            {/* <button
               type="button"
               className="hsb-filter-clear-btn"
               onClick={onReset}
             >
               Clear all
-            </button>
+            </button> */}
             <button
               ref={closeBtnRef}
               type="button"
@@ -156,6 +259,42 @@ export default function HotelFilters({
         </div>
 
         <div className="hsb-filters-body">
+          {activeChips.length > 0 && (
+            <section className="hsb-applied-filters-section">
+              <div className="hsb-applied-filters-head">
+                <span className="hsb-applied-filters-title">
+                  <i className="bi bi-funnel-fill" aria-hidden="true" />
+                  <span>Active Filters</span>
+                  <span className="hsb-applied-filters-count">
+                    {activeChips.length}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className="hsb-applied-clear-all"
+                  onClick={onReset}
+                >
+                  Clear all
+                </button>
+              </div>
+              <div className="hsb-applied-chips">
+                {activeChips.map((chip) => (
+                  <span key={chip.id} className="hsb-applied-chip">
+                    <span>{chip.label}</span>
+                    <button
+                      type="button"
+                      className="hsb-applied-chip-remove"
+                      onClick={chip.onRemove}
+                      aria-label={`Remove filter ${chip.label}`}
+                    >
+                      <i className="bi bi-x" aria-hidden="true" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section className="hsb-filter-group">
             <h4>Search Hotel</h4>
             <div className="hsb-filter-search-box">
@@ -170,7 +309,7 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>1. Price per Room/Night</h4>
+            <h4>Price per Room/Night</h4>
             <input
               className="sb-range"
               type="range"
@@ -190,14 +329,17 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>2. User Rating</h4>
+            <h4>User Rating</h4>
             {RATING_OPTIONS.map((rating) => (
-              <label key={rating.value} className="sb-radio-label">
+              <label key={rating.value} className="sb-checkbox-label">
                 <input
-                  type="radio"
-                  name="userRating"
-                  checked={minRating === rating.value}
-                  onChange={() => setMinRating(rating.value)}
+                  type="checkbox"
+                  checked={
+                    rating.value === "all"
+                      ? selectedRatings.includes("all")
+                      : selectedRatings.includes(rating.value)
+                  }
+                  onChange={() => handleRatingChange(rating.value)}
                 />
                 <span>{rating.label}</span>
               </label>
@@ -205,7 +347,7 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>3. Top Locations</h4>
+            <h4>Top Locations</h4>
             {LOCATION_OPTIONS.map((loc) => (
               <label key={loc} className="sb-checkbox-label">
                 <input
@@ -219,7 +361,7 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>4. Room Views</h4>
+            <h4>Room Views</h4>
             {VIEW_OPTIONS.map((view) => (
               <label key={view} className="sb-checkbox-label">
                 <input
@@ -233,7 +375,7 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>5. Room Amenities</h4>
+            <h4>Room Amenities</h4>
             {ROOM_AMENITY_OPTIONS.map((ram) => (
               <label key={ram} className="sb-checkbox-label">
                 <input
@@ -249,7 +391,7 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>6. Hotel Chains</h4>
+            <h4>Top Hotels</h4>
             {CHAIN_OPTIONS.map((chain) => (
               <label key={chain} className="sb-checkbox-label">
                 <input
@@ -263,7 +405,7 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>7. Amenities</h4>
+            <h4>Amenities</h4>
             {AMENITY_OPTIONS.map((amenity) => (
               <label key={amenity} className="sb-checkbox-label">
                 <input
@@ -279,7 +421,7 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>8. Deals & Offers</h4>
+            <h4>Deals & Offers</h4>
             {DEAL_OPTIONS.map((deal) => (
               <label key={deal} className="sb-checkbox-label">
                 <input
@@ -293,7 +435,7 @@ export default function HotelFilters({
           </section>
 
           <section className="hsb-filter-group">
-            <h4>9. Flexible Check-In/Out</h4>
+            <h4>Flexible Check-In/Out</h4>
             {FLEX_OPTIONS.map((flex) => (
               <label key={flex} className="sb-checkbox-label">
                 <input
